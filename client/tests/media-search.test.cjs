@@ -23,10 +23,12 @@ test('history lists, reopens and deletes saved searches without uploading or ana
     await api.fetchSearchHistory('cursor+/=');
     assert.deepEqual(await api.readSearchHistory('saved-id'), { movie });
     await api.deleteSearchHistory('saved-id');
+    await api.clearSearchHistory();
     assert.deepEqual(requests.map(r => [r.url, r.init.method]), [
       ['https://api.test/api/media-search/history?cursor=cursor%2B%2F%3D', 'GET'],
       ['https://api.test/api/media-search/history/saved-id', 'GET'],
       ['https://api.test/api/media-search/history/saved-id', 'DELETE'],
+      ['https://api.test/api/media-search/history', 'DELETE'],
     ]);
     for (const { init } of requests) {
       assert.equal(init.headers.Authorization, 'Bearer owner-token');

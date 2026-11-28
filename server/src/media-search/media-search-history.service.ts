@@ -1,7 +1,7 @@
 import { MediaSearch, MediaSearchDeletion } from './media-search.model.js';
 import { signChatImage } from '../services/r2.service.js';
 import { publicSearchMovie } from './media-search.service.js';
-import { finishSearchDeletion } from './media-search.maintenance.js';
+import { finishSearchDeletion, wakeMediaSearchMaintenance } from './media-search.maintenance.js';
 import type { MovieSearchResult } from '../ai/types/movie-search.types.js';
 import { searchId } from './media-search.validator.js';
 
@@ -35,4 +35,12 @@ export async function deleteSearchHistory(userId: string, id: string, finish = f
   await MediaSearchDeletion.updateOne({ _id: id }, { $setOnInsert: { key: row.key, until: row.expiresAt, nextAttemptAt: new Date() } }, { upsert: true });
   try { await finish(id); return { id, pending: false }; }
   catch { return { id, pending: true }; }
+}
+/** Only completed Search results belong to history; chat and catalogue collections are untouched. */
+export async function clearSearchHistory(userId: string, deps = { searches: MediaSearch, wake: wakeMediaSearchMaintenance }) {
+  const result = await deps.searches.updateMany({ userId, status: 'completed', deletedAt: null }, {
+    $set: { deletedAt: new Date(), cleanupQueued: false },
+  });
+  deps.wake();
+  return { deletedCount: result.modifiedCount, pending: true };
 }

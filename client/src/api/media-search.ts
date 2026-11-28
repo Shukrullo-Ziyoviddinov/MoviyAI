@@ -17,6 +17,7 @@ async function historyRequest<T>(path: string, method = 'GET', signal?: AbortSig
 export const fetchSearchHistory = (cursor: string | null = null, signal?: AbortSignal) => historyRequest<{ items: SearchHistoryItem[]; nextCursor: string | null }>(cursor ? '?cursor=' + encodeURIComponent(cursor) : '', 'GET', signal);
 export const readSearchHistory = (id: string, signal?: AbortSignal) => historyRequest<SavedMediaSearch>('/' + encodeURIComponent(id), 'GET', signal);
 export const deleteSearchHistory = (id: string) => historyRequest<{ id: string; pending: boolean }>('/' + encodeURIComponent(id), 'DELETE');
+export const clearSearchHistory = () => historyRequest<{ deletedCount: number; pending: boolean }>('', 'DELETE');
 
 export function mediaKind(file: File): 'image' | 'video' {
   const video = file.type.startsWith('video/') || /\.(mp4|mov|webm)$/i.test(file.name);

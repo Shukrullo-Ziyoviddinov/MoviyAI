@@ -1,11 +1,49 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { historyCursor, listSearchHistory, readSearchHistory, deleteSearchHistory } from '../dist/media-search/media-search-history.service.js';
+import { historyCursor, listSearchHistory, readSearchHistory, deleteSearchHistory, clearSearchHistory } from '../dist/media-search/media-search-history.service.js';
 import { finishSearchDeletion, maintainMediaSearches } from '../dist/media-search/media-search.maintenance.js';
 import { MediaSearch, MediaSearchLease, MediaSearchDeletion } from '../dist/media-search/media-search.model.js';
 
 const id = 'c9b36f4c-1137-4fb2-a732-c930cc629625';
 const movie = { title: 'Example', titleUz: 'Misol', titleRu: null, confidence: 'high', posters: [{ url: 'https://example.test/poster.jpg' }], uzbekLinks: [] };
+
+test('clear-all hides every completed Search result for the owner, without touching chats or active uploads', async () => {
+  const steps = [];
+  const result = await clearSearchHistory('owner', { searches: { updateMany: async (filter, update) => {
+    assert.deepEqual(filter, { userId: 'owner', status: 'completed', deletedAt: null });
+    assert.ok(update.$set.deletedAt instanceof Date); assert.equal(update.$set.cleanupQueued, false);
+    steps.push('persist'); return { modifiedCount: 37 };
+  } }, wake: () => steps.push('wake') });
+  assert.deepEqual(result, { deletedCount: 37, pending: true }); assert.deepEqual(steps, ['persist', 'wake']);
+});
+test('clear-all does not wake cleanup when the database update fails', async () => {
+  let woke = false;
+  await assert.rejects(clearSearchHistory('owner', { searches: { updateMany: async () => { throw Error('db unavailable'); } }, wake: () => { woke = true; } }), /db unavailable/);
+  assert.equal(woke, false);
+});
+test('cleanup scheduling progresses past 20 deleted searches even while the first batch still awaits R2 cleanup', async () => {
+  const originals = { find: MediaSearch.find, update: MediaSearch.updateOne, taskFind: MediaSearchDeletion.find, taskUpdate: MediaSearchDeletion.updateOne, leases: MediaSearchLease.deleteMany };
+  const rows = Array.from({ length: 25 }, (_, i) => ({ _id: String(i), key: 'owned-' + i, expiresAt: new Date(), cleanupQueued: false }));
+  const queued = new Set();
+  MediaSearch.find = filter => ({ limit() { return this; }, lean: async () => {
+    if (filter.deletedAt && filter.status === 'completed') {
+      assert.deepEqual(filter.cleanupQueued, { $ne: true });
+      return rows.filter(row => !row.cleanupQueued).slice(0, 20);
+    }
+    return [];
+  } });
+  MediaSearch.updateOne = async filter => { rows.find(row => row._id === filter._id).cleanupQueued = true; };
+  MediaSearchDeletion.updateOne = async filter => { queued.add(filter._id); };
+  MediaSearchDeletion.find = () => ({ limit() { return this; }, lean: async () => [] });
+  MediaSearchLease.deleteMany = async () => ({});
+  try {
+    await maintainMediaSearches(); assert.equal(queued.size, 20);
+    await maintainMediaSearches(); assert.equal(queued.size, 25);
+  } finally {
+    MediaSearch.find = originals.find; MediaSearch.updateOne = originals.update;
+    MediaSearchDeletion.find = originals.taskFind; MediaSearchDeletion.updateOne = originals.taskUpdate; MediaSearchLease.deleteMany = originals.leases;
+  }
+});
 test('history pages are owner scoped, completed only, bounded and do not expose private keys', async () => {
   const find = MediaSearch.find;
   let filter, limit, projection;

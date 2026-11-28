@@ -14,4 +14,6 @@ Completed results have an outbox for the existing catalogue queue and popularity
 
 `GET /api/media-search/history?cursor=...` returns 20 owner-filtered rows and a cursor. `GET /api/media-search/history/:id` reopens the stored result with a fresh signed media URL, without AI or popularity counting. `DELETE` on that path hides the row, preserves its independent catalogue/counting outbox, deletes the private R2 object and then removes the history document. If storage deletion fails, a durable cleanup task retries. A key-only cleanup task remains through the original PUT reservation expiry to remove any late uploads, and then is removed too. The catalogue Movie, actors and poster assets are never deleted by a history action.
 
+`DELETE /api/media-search/history` clears all completed Search history for the authenticated account, including rows beyond the first page. It hides them immediately and persists cleanup intent before waking the bounded maintenance worker. Cleanup scheduling marks queued rows so failed R2 deletions cannot starve later batches. Unfinished searches, Conversation/ChatTurn records and catalogue assets are outside this action.
+
 Uses existing Google, Serper and R2 environment settings/CORS; no new API key or package is required.

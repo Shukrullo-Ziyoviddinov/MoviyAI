@@ -10,6 +10,7 @@ const schema = new Schema({
   movie: { type: Schema.Types.Mixed, default: null }, checkpoints: { type: Schema.Types.Mixed, default: {} },
   completedAt: { type: Date, default: null },
   deletedAt: { type: Date, default: null },
+  cleanupQueued: { type: Boolean, default: false },
   dispatchPending: { type: Boolean, default: false }, expiresAt: { type: Date, required: true },
 }, { timestamps: true, collection: 'ai_media_searches' });
 // No TTL: private R2 files must be deleted before removing their references.

@@ -15,6 +15,7 @@ function harness(native = false, width = 400, manage = false) {
     '@/components/settings/SettingsHeader': { SettingsHeader: 'header' },
     '@/components/settings/DeleteConversationModal': { DeleteConversationModal: 'confirm' },
     '@/components/settings/DataManageRow': { DataManageRow: 'data-row' },
+    '@/api/media-search': { clearSearchHistory: async () => { deleted.push('search-history'); return { pending: true }; } },
     'react-native': { FlatList: 'list', Pressable: 'button', Text: 'text', View: 'view', useWindowDimensions: () => ({ width }) },
     'react-native-svg': { __esModule: true, default: 'svg', Path: 'path' },
     'expo-router': { router: { push: url => navigated.push(url) } },
@@ -66,4 +67,14 @@ test('data management clears history only after Yes; opening and cancelling the 
   open(); modal = elements(h.render()).find(n => n.type === 'confirm'); modal.props.onConfirm();
   await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(h.deleted, ['*']);
   assert.equal(elements(h.render()).some(n => n.type === 'confirm'), false);
+});
+test('clearing Search history requires confirmation and never calls conversation deletion', async () => {
+  const h = harness(false, 1200, true);
+  const open = () => elements(h.render()).find(n => n.type === 'data-row' && n.props.title === 'dataManage.searchesTitle').props.onPress();
+  open(); let modal = elements(h.render()).find(n => n.type === 'confirm');
+  assert.equal(modal.props.message, 'dataManage.searchesModalBody'); assert.equal(h.deleted.length, 0);
+  modal.props.onCancel(); assert.equal(h.deleted.length, 0);
+  open(); modal = elements(h.render()).find(n => n.type === 'confirm'); modal.props.onConfirm();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(h.deleted, ['search-history']); assert.equal(h.chat.conversations.length, 2);
 });

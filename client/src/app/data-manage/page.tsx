@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { BookmarkIcon, ChatBubbleIcon, GalleryIcon, SearchIcon } from "@/components/icons";
 import { DataManageRow } from "@/components/settings/DataManageRow";
 import { SettingsHeader } from "@/components/settings/SettingsHeader";
@@ -9,6 +9,7 @@ import { useT } from "@/i18n/useT";
 import { useChat } from '@/components/chat/chat-state';
 import { useAuth } from '@/components/auth/auth-state';
 import { DeleteConversationModal } from '@/components/settings/DeleteConversationModal';
+import { clearSearchHistory } from '@/api/media-search';
 
 const ACTION_META = [
   {
@@ -59,12 +60,21 @@ export default function DataManagePage() {
   const [ask, setAsk] = useState<(typeof ACTION_META)[number] | null>(null);
   const [failed, setFailed] = useState(false);
   const [askOwner, setAskOwner] = useState<string | null>(null);
+  const [clearingSearch, setClearingSearch] = useState(false);
+  const searchLock = useRef(false);
   const chat = useChat(), { profile, openAuthModal } = useAuth();
-  const busy = chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
+  const busy = clearingSearch || chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
   async function clearChats() {
     if (busy || !profile || askOwner !== profile.id) return;
     setFailed(false);
     if (await chat.deleteAllConversations()) setAsk(null); else setFailed(true);
+  }
+  async function clearSearches() {
+    if (busy || searchLock.current || !profile || askOwner !== profile.id) return;
+    searchLock.current = true; setClearingSearch(true); setFailed(false);
+    try { await clearSearchHistory(); setAsk(null); }
+    catch { setFailed(true); }
+    finally { searchLock.current = false; setClearingSearch(false); }
   }
 
   return (
@@ -86,12 +96,13 @@ export default function DataManagePage() {
             Icon={item.Icon}
             iconColor={item.iconColor}
             iconBg={item.iconBg}
-            onPress={() => { if (busy) return; if (item.key === 'chats' && !profile) { openAuthModal(); return; } setAskOwner(profile?.id ?? null); setFailed(false); setAsk(item); }}
+            onPress={() => { if (busy) return; if ((item.key === 'chats' || item.key === 'searches') && !profile) { openAuthModal(); return; } setAskOwner(profile?.id ?? null); setFailed(false); setAsk(item); }}
           />
         ))}
       </div>
       {ask?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearChats()} />}
-      {ask && ask.key !== 'chats' ? (
+      {ask?.key === 'searches' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} errorMessage={t('mediaSearch.historyError')} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearSearches()} />}
+      {ask && ask.key !== 'chats' && ask.key !== 'searches' ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center px-6">
           <button type="button" className="absolute inset-0 border-0 bg-black/55" onClick={() => setAsk(null)} />
           <div className="relative w-full max-w-[360px] rounded-2xl border p-5" style={{ backgroundColor: colors.panel, borderColor: colors.borderSoft }}>

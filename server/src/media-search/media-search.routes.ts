@@ -6,13 +6,17 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { reserveSearch, analyzeSearch } from './media-search.service.js';
 import { searchId, searchUpload } from './media-search.validator.js';
 import { chatFailureCode } from '../ai/types/chat-progress.types.js';
-import { listSearchHistory, readSearchHistory, deleteSearchHistory } from './media-search-history.service.js';
+import { listSearchHistory, readSearchHistory, deleteSearchHistory, clearSearchHistory } from './media-search-history.service.js';
 
 const router = Router();
 const analysisLimit = rateLimit({ windowMs: 60000, limit: 12, standardHeaders: true, legacyHeaders: false, keyGenerator: req => (req as AuthRequest).userId! });
 router.use(requireAuth, rateLimit({ windowMs: 60000, limit: 90, standardHeaders: true, legacyHeaders: false, keyGenerator: req => (req as AuthRequest).userId! }));
 router.get('/history', asyncHandler(async (req, res) => {
   res.set('Cache-Control', 'private, no-store').json({ ok: true, data: await listSearchHistory((req as AuthRequest).userId!, req.query.cursor) });
+}));
+router.delete('/history', asyncHandler(async (req, res) => {
+  const data = await clearSearchHistory((req as AuthRequest).userId!);
+  res.set('Cache-Control', 'private, no-store').status(202).json({ ok: true, data });
 }));
 router.get('/history/:id', asyncHandler(async (req, res) => {
   const id = searchId.safeParse(req.params.id); if (!id.success) { res.status(400).json({ ok: false }); return; }

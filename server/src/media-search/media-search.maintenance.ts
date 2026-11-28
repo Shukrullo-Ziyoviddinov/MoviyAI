@@ -39,8 +39,9 @@ export async function maintainMediaSearches() {
     catch { console.warn('[MEDIA_SEARCH] Private upload cleanup will retry'); }
   }
   // Recover a crash between hiding a history item and creating its cleanup task.
-  for (const row of await MediaSearch.find({ deletedAt: { $ne: null }, status: 'completed' }).limit(20).lean()) {
+  for (const row of await MediaSearch.find({ deletedAt: { $ne: null }, status: 'completed', cleanupQueued: { $ne: true } }).limit(20).lean()) {
     await MediaSearchDeletion.updateOne({ _id: row._id }, { $setOnInsert: { key: row.key, until: row.expiresAt, nextAttemptAt: new Date() } }, { upsert: true });
+    await MediaSearch.updateOne({ _id: row._id, deletedAt: { $ne: null } }, { $set: { cleanupQueued: true } });
   }
   for (const task of await MediaSearchDeletion.find({ nextAttemptAt: { $lte: new Date() } }).limit(20).lean()) {
     try { await finishSearchDeletion(task._id); }
@@ -48,8 +49,11 @@ export async function maintainMediaSearches() {
   }
   await MediaSearchLease.deleteMany({ until: { $lte: new Date(Date.now() - 3600000) } });
 }
+let wakeMaintenance = () => {};
+export function wakeMediaSearchMaintenance() { wakeMaintenance(); }
 export function startMediaSearchMaintenance() {
   let running = false;
   const run = async () => { if (running) return; running = true; try { await maintainMediaSearches(); } catch { console.warn('[MEDIA_SEARCH] Maintenance will retry'); } finally { running = false; } };
+  wakeMaintenance = () => { void run(); };
   void run(); setInterval(() => { void run(); }, 15000).unref();
 }

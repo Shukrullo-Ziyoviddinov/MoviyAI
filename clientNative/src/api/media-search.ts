@@ -19,6 +19,7 @@ async function historyRequest<T>(path: string, method = 'GET', signal?: AbortSig
 export const fetchSearchHistory = (cursor: string | null = null, signal?: AbortSignal) => historyRequest<{ items: SearchHistoryItem[]; nextCursor: string | null }>(cursor ? '?cursor=' + encodeURIComponent(cursor) : '', 'GET', signal);
 export const readSearchHistory = (id: string, signal?: AbortSignal) => historyRequest<SavedMediaSearch>('/' + encodeURIComponent(id), 'GET', signal);
 export const deleteSearchHistory = (id: string) => historyRequest<{ id: string; pending: boolean }>('/' + encodeURIComponent(id), 'DELETE');
+export const clearSearchHistory = () => historyRequest<{ deletedCount: number; pending: boolean }>('', 'DELETE');
 
 export type SearchMedia = { uri: string; type: 'image' | 'video'; mimeType?: string; fileName?: string; durationSeconds?: number };
 export async function searchFromMedia(media: SearchMedia, id: string, language: string, signal: AbortSignal, progress: (stage: ChatStage) => void) {
