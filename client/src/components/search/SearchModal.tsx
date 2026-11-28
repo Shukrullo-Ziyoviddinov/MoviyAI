@@ -13,6 +13,7 @@ import { SearchMediaResultModal } from './SearchMediaResultModal';
 import { SearchHistory } from './SearchHistory';
 import { mediaKind } from '@/api/media-search';
 import { useT } from '@/i18n/useT';
+import { VideoPreview } from '@/components/chat/VideoPreview';
 
 const GUIDE_KEY = "moviy-search-guide-understood";
 const OPEN_MS = 380;
@@ -208,7 +209,7 @@ export function SearchModal({
           >
             {selectedFile ? <div className="flex min-w-0 flex-1 items-center gap-2 py-1.5 pr-2" style={{ animation: 'search-attachment-in 220ms ease-out' }}>
               <span className="h-8 w-8 shrink-0 overflow-hidden rounded-lg" style={{ backgroundColor: colors.bg }}>
-                {selectionPreview && (mediaKind(selectedFile) === 'video' ? <video src={selectionPreview} muted playsInline preload="metadata" className="h-full w-full object-cover" /> : <img src={selectionPreview} alt="" className="h-full w-full object-cover" />)}
+                {selectionPreview && (mediaKind(selectedFile) === 'video' ? <VideoPreview uri={selectionPreview} className="h-full w-full" /> : <img src={selectionPreview} alt="" className="h-full w-full object-cover" />)}
               </span>
               <span className="min-w-0 truncate text-sm font-medium" style={{ color: colors.text }}>{selectedFile.name}</span>
             </div> : <input
@@ -226,7 +227,7 @@ export function SearchModal({
               <CameraIcon size={28} color={colors.icon} strokeWidth={2.15} />
             </button>}
           </div>
-          {selectedFile && <button type="button" onClick={() => setSelectedFile(null)} aria-label={t('common.close')} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border" style={{ backgroundColor: colors.panelSoft, borderColor: colors.borderSoft, animation: 'search-attachment-in 220ms ease-out' }}><CloseIcon size={19} color={colors.textMuted} /></button>}
+          {selectedFile && <button type="button" onClick={() => setSelectedFile(null)} aria-label={t('common.close')} className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border" style={{ backgroundColor: colors.panelSoft, borderColor: colors.borderSoft, animation: 'search-attachment-in 220ms ease-out' }}><CloseIcon size={19} color={colors.textMuted} /></button>}
         </div>
 
         <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" className="hidden" onChange={event => {
