@@ -13,7 +13,7 @@ type SettingsSavedCardProps = {
 
 export function SettingsSavedCard({
   moviesCount = 0,
-  chatsCount = 18,
+  chatsCount = 0,
   onMovies,
   onChats,
 }: SettingsSavedCardProps) {

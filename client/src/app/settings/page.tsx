@@ -12,6 +12,7 @@ import { SettingsProfileCard } from "@/components/settings/SettingsProfileCard";
 import { SettingsSavedCard } from "@/components/settings/SettingsSavedCard";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
+import { useChat } from '@/components/chat/chat-state';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function SettingsPage() {
   const { token, profile, openAuthModal, logout } = useAuth();
   const t = useT();
   const [moviesCount, setMoviesCount] = useState(0);
+  const { conversations } = useChat();
 
   useEffect(() => {
     let alive = true;
@@ -58,6 +60,8 @@ export default function SettingsPage() {
       <div className="mt-4">
         <SettingsSavedCard
           moviesCount={moviesCount}
+          chatsCount={profile ? conversations.length : 0}
+          onChats={() => { if (profile) router.push('/saved-conversations'); else openAuthModal(); }}
           onMovies={() => {
             if (profile) router.push("/favorites");
             else openAuthModal();

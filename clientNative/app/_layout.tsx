@@ -68,6 +68,7 @@ function AppNavigator() {
             <Stack.Screen name="movie/[id]" />
             <Stack.Screen name="actor/[id]" />
             <Stack.Screen name="settings" />
+            <Stack.Screen name="saved-conversations" />
             <Stack.Screen name="about" />
             <Stack.Screen name="privacy" />
             <Stack.Screen name="data-manage" />

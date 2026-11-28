@@ -8,9 +8,13 @@ import { useT } from "@/i18n/useT";
 export function SettingsSavedCard({
   moviesCount = 0,
   onMovies,
+  chatsCount = 0,
+  onChats,
 }: {
   moviesCount?: number;
   onMovies?: () => void;
+  chatsCount?: number;
+  onChats?: () => void;
 }) {
   const { colors } = useTheme();
   const t = useT();
@@ -25,7 +29,7 @@ export function SettingsSavedCard({
         onPress={onMovies}
       />
       <div className="ml-16 h-px" style={{ backgroundColor: colors.borderSoft }} />
-      <SettingsMenuRow title={t("settings.savedChats")} subtitle={t("settings.savedChatsSub")} Icon={ChatBubbleIcon} value="0" />
+      <SettingsMenuRow title={t("settings.savedChats")} subtitle={t("settings.savedChatsSub")} Icon={ChatBubbleIcon} value={String(chatsCount)} onPress={onChats} />
     </div>
   );
 }

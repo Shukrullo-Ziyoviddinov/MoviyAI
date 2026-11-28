@@ -44,6 +44,14 @@
     "guideText": "Kino nomi yoki his-tuyg‘ularingizni ta’riflab, sizga yoqadigan janr va qiziqarli yo‘nalishni yozing. Yoki topa olmayotgan kinolarni rasm va video orqali tez va oson toping.",
     "guideGotIt": "Tushundim"
   },
+  "savedConversations": {
+    "confirm": "Chindan ham «{{title}}» suhbatini o‘chirmoqchimisiz?",
+    "yes": "Ha, o‘chirish",
+    "no": "Yo‘q",
+    "delete": "Suhbatni o‘chirish",
+    "empty": "Saqlangan suhbatlar hali yo‘q.",
+    "error": "Suhbatni o‘chirib bo‘lmadi. Qayta urinib ko‘ring."
+  },
   "mediaSearch": {
     "history": "Qidiruv tarixi",
     "delete": "Qidiruvni o‘chirish",

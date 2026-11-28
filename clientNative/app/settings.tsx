@@ -6,6 +6,7 @@ import { SettingsSavedCard } from '@/components/settings/SettingsSavedCard';
 import { useAuthStore } from '@/src/stores/useAuthStore';
 import { useTheme } from '@/src/stores/useThemeStore';
 import { useWishlistStore } from '@/src/stores/useWishlistStore';
+import { useChatStore } from '@/src/stores/useChatStore';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -18,6 +19,7 @@ export default function SettingsScreen() {
   const openAuthModal = useAuthStore((s) => s.openAuthModal);
   const movieIds = useWishlistStore((s) => s.movieIds);
   const loadIds = useWishlistStore((s) => s.loadIds);
+  const chatsCount = useChatStore(s => s.conversations.length);
 
   useFocusEffect(
     useCallback(() => {
@@ -52,6 +54,8 @@ export default function SettingsScreen() {
         <View style={styles.block}>
           <SettingsSavedCard
             moviesCount={profile ? movieIds.length : 0}
+            chatsCount={profile ? chatsCount : 0}
+            onChats={() => { if (profile) router.push('/saved-conversations'); else openAuthModal('profile'); }}
             onMovies={() => {
               if (!profile) {
                 openAuthModal('wishlist');

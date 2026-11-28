@@ -44,6 +44,14 @@
     "guideText": "Type a movie title or describe your mood, favorite genres, and interests. Or find movies you can’t locate via photo and video — fast and easy.",
     "guideGotIt": "Got it"
   },
+  "savedConversations": {
+    "confirm": "Are you sure you want to delete the chat “{{title}}”?",
+    "yes": "Yes, delete",
+    "no": "No",
+    "delete": "Delete chat",
+    "empty": "No saved chats yet.",
+    "error": "Could not delete this chat. Please try again."
+  },
   "mediaSearch": {
     "history": "Search history",
     "delete": "Delete search",
