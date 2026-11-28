@@ -155,7 +155,7 @@ export default function SearchScreen() {
             <CameraIcon size={28} color={colors.icon} strokeWidth={2.15} />
           </Pressable>}
         </View>
-        {pendingMedia && <Pressable accessibilityLabel={t('common.close')} onPress={() => setPendingMedia(null)} hitSlop={6} style={{ width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}><CloseIcon size={19} color={colors.textMuted} /></Pressable>}
+        {pendingMedia && <Pressable accessibilityLabel={t('common.close')} onPress={() => setPendingMedia(null)} hitSlop={6} style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: colors.panelSoft, borderWidth: 1, borderColor: colors.borderSoft, alignItems: 'center', justifyContent: 'center' }}><CloseIcon size={19} color={colors.textMuted} /></Pressable>}
       </View>
 
       {profile && (searchMedia || historyId) && <SearchMediaResultModal key={profile.id + (historyId || searchMedia!.uri)} media={searchMedia ?? undefined} historyId={historyId ?? undefined} onClose={() => { setSearchMedia(null); setHistoryId(null); setHistoryVersion(value => value + 1); }} />}

@@ -53,7 +53,7 @@ export function SearchMediaResultModal({ file, historyId, onClose }: { file?: Fi
         {preview && ((file ? mediaKind(file) : savedKind) === 'video' ? <video src={preview} controls playsInline preload="metadata" className="mx-auto max-h-52 w-full rounded-2xl bg-black object-contain" /> : <img src={preview} alt={t('mediaSearch.selected')} className="mx-auto max-h-52 w-full rounded-2xl object-contain" />)}
         {!movie && !error && <div role="status" className="flex items-center justify-center gap-3 py-8" style={{ color: colors.textMuted }}><span className="h-7 w-7 animate-spin rounded-full border-2 border-current border-t-transparent" />{t(`chat.progress.${stage}`)}…</div>}
         {error && <div role="alert" className="space-y-3 py-6 text-center" style={{ color: colors.text }}><p>{error}</p><button className="rounded-xl px-5 py-3" style={{ backgroundColor: colors.panelSoft }} onClick={() => { setError(null); setAttempt(value => value + 1); }}>{t('chat.retry')}</button></div>}
-        {movie && <div className="pt-5">
+        {movie && <div className="pt-3">
           <h3 className="text-xl font-bold" style={{ color: colors.text }}>{movie.titleUz || movie.title}{movie.year ? ` (${movie.year})` : ''}</h3>
           <div className="mt-3 grid grid-cols-2 gap-3">{movie.posters.slice(0, 2).map(poster => <img key={poster.url} src={poster.url} alt={movie.title} loading="lazy" className="aspect-[2/3] w-full rounded-xl object-cover" />)}</div>
           <UzbekMovieLinks links={movie.uzbekLinks} />

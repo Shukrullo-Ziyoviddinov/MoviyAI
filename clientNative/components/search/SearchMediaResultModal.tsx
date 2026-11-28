@@ -62,7 +62,7 @@ export function SearchMediaResultModal({ media, historyId, onClose }: { media?: 
           {displayedMedia && (displayedMedia.type === 'video' ? <View style={{ width: '100%', height: 190, borderRadius: 14, overflow: 'hidden', backgroundColor: '#000' }}><VideoPreview uri={displayedMedia.uri} /></View> : <Image source={{ uri: displayedMedia.uri }} contentFit="contain" style={{ width: '100%', height: 190, borderRadius: 14 }} />)}
           {!movie && !error && <View style={{ paddingVertical: 30, alignItems: 'center', gap: 12 }}><ActivityIndicator color={colors.accent} /><Text style={{ color: colors.textMuted }}>{t(`chat.progress.${stage}`)}…</Text></View>}
           {error && <View style={{ paddingVertical: 24, alignItems: 'center', gap: 12 }}><Text style={{ color: colors.text, textAlign: 'center' }}>{error}</Text><Pressable onPress={() => { setError(null); setAttempt(value => value + 1); }} style={{ padding: 14, backgroundColor: colors.panelSoft, borderRadius: 12 }}><Text style={{ color: colors.text }}>{t('chat.retry')}</Text></Pressable></View>}
-          {movie && <View style={{ paddingTop: 20 }}>
+          {movie && <View style={{ paddingTop: 12 }}>
             <Text style={{ fontSize: 21, fontWeight: '700', color: colors.text }}>{movie.titleUz || movie.title}{movie.year ? ` (${movie.year})` : ''}</Text>
             <View style={{ flexDirection: 'row', gap: 12, marginTop: 12 }}>{movie.posters.slice(0, 2).map(poster => <Image key={poster.url} source={{ uri: poster.url }} contentFit="cover" style={{ flex: 1, aspectRatio: 2 / 3, borderRadius: 12 }} />)}</View>
             <UzbekMovieLinks links={movie.uzbekLinks} />

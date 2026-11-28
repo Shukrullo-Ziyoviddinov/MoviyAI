@@ -226,7 +226,7 @@ export function SearchModal({
               <CameraIcon size={28} color={colors.icon} strokeWidth={2.15} />
             </button>}
           </div>
-          {selectedFile && <button type="button" onClick={() => setSelectedFile(null)} aria-label={t('common.close')} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ animation: 'search-attachment-in 220ms ease-out' }}><CloseIcon size={19} color={colors.textMuted} /></button>}
+          {selectedFile && <button type="button" onClick={() => setSelectedFile(null)} aria-label={t('common.close')} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border" style={{ backgroundColor: colors.panelSoft, borderColor: colors.borderSoft, animation: 'search-attachment-in 220ms ease-out' }}><CloseIcon size={19} color={colors.textMuted} /></button>}
         </div>
 
         <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" className="hidden" onChange={event => {
