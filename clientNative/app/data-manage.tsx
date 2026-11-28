@@ -8,6 +8,9 @@ import {
 } from '@/components/icons';
 import { DataManageRow } from '@/components/settings/DataManageRow';
 import { useTheme } from '@/src/stores/useThemeStore';
+import { useChatStore } from '@/src/stores/useChatStore';
+import { useAuthStore } from '@/src/stores/useAuthStore';
+import { DeleteConversationModal } from '@/components/settings/DeleteConversationModal';
 import { router } from 'expo-router';
 import { useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -78,6 +81,15 @@ export default function DataManageScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const [active, setActive] = useState<ActionKey | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [askOwner, setAskOwner] = useState<string | null>(null);
+  const chat = useChatStore(state => state), profile = useAuthStore(state => state.profile), requireAuth = useAuthStore(state => state.requireAuth);
+  const busy = chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
+  async function clearChats() {
+    if (busy || !profile || askOwner !== profile.id) return;
+    setFailed(false);
+    if (await chat.deleteAllConversations()) setActive(null); else setFailed(true);
+  }
 
   const current = ACTIONS.find((a) => a.key === active) ?? null;
 
@@ -126,14 +138,15 @@ export default function DataManageScreen() {
               Icon={action.Icon}
               iconColor={action.iconColor}
               iconBg={action.iconBg}
-              onPress={() => setActive(action.key)}
+              onPress={() => { if (busy) return; if (action.key === 'chats' && !requireAuth('profile')) return; setAskOwner(profile?.id ?? null); setFailed(false); setActive(action.key); }}
             />
           ))}
         </View>
       </ScrollView>
 
+      {current?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t(current.modalBodyKey)} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearChats()} />}
       <ConfirmModal
-        visible={!!current}
+        visible={!!current && current.key !== 'chats'}
         title={current ? t(current.modalTitleKey) : ''}
         message={current ? t(current.modalBodyKey) : ''}
         confirmLabel={t('common.yes')}

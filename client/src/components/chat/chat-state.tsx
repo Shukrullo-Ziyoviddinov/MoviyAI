@@ -23,6 +23,7 @@ type ChatContextValue = {
   deletingId: string | null;
   deleteError: string | null;
   deleteConversation: (id: string) => Promise<boolean>;
+  deleteAllConversations: () => Promise<boolean>;
   streamingText: string;
   conversations: ChatSummary[];
   activeId: string | null;
@@ -68,7 +69,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [session] = useState(() => createChatSession(webChatStorage));
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot);
   const { messages, sending, loading, error, conversations, activeId, streamingText, deletingId, deleteError, pinningId, pinError, listLoading,progressStage,failureCode } = snapshot;
-  const { stop,refreshMedia, retry, openChat, newChat, deleteConversation, setPinned } = session.actions;
+  const { stop,refreshMedia, retry, openChat, newChat, deleteConversation, deleteAllConversations, setPinned } = session.actions;
   const owner = ready ? profile?.id ?? null : null;
   const [initializedOwner, setInitializedOwner] = useState<string | null | undefined>(undefined);
   useEffect(() => {
@@ -165,6 +166,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         deletingId,
         deleteError,
         deleteConversation,
+        deleteAllConversations,
         streamingText,
         progressStage,
         failureCode,

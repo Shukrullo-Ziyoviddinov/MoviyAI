@@ -94,6 +94,8 @@ export async function chatImageUrls(userId: string, conversationId: string, requ
     return { fileUri: await signChatImage(key, 'GET'), mimeType: image.mimeType };
   }));
 }
+let wakeCleanup = () => {};
+export function wakeChatImageCleanup() { wakeCleanup(); }
 export function startChatImageCleanup() {
   let running = false;
   const run = async () => {
@@ -112,6 +114,7 @@ export function startChatImageCleanup() {
     } catch { console.warn('[CHAT_IMAGE_CLEANUP] Could not load pending cleanups'); }
     finally { running = false; }
   };
+  wakeCleanup = () => { void run(); };
   void run();
   setInterval(() => { void run(); }, 60000).unref();
 }

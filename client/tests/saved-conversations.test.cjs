@@ -1,8 +1,9 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), ts = require('typescript');
-function harness(native = false, width = 400) {
+function harness(native = false, width = 400, manage = false) {
   const state = [], refs = []; let i = 0, r = 0, deleted = [], opened = [], navigated = [], owner = 'owner';
   const rows = [{ id: 'one', title: 'My film', pinned: true }, { id: 'two', title: 'Other film' }];
   const chat = { owner: 'owner', initialized: true, conversations: rows, deleteConversation: async id => { deleted.push(id); chat.conversations = rows.filter(row => row.id !== id); return true; }, openChat: async id => { opened.push(id); return true; } };
+  chat.deleteAllConversations = async () => { deleted.push('*'); chat.conversations = []; return true; };
   const mocks = {
     react: { useState(initial) { const index = i++; if (!(index in state)) state[index] = initial; return [state[index], value => { state[index] = value; }]; }, useRef(initial) { return refs[r++] ?? (refs[r - 1] = { current: initial }); }, useEffect() {} },
     'next/navigation': { useRouter: () => ({ push: url => navigated.push(url) }) },
@@ -11,6 +12,9 @@ function harness(native = false, width = 400) {
     '@/components/theme/theme-state': { useTheme: () => ({ colors: {} }) }, '@/src/stores/useThemeStore': { useTheme: () => ({ colors: {} }) },
     '@/i18n/useT': { useT: () => key => key }, 'react-i18next': { useTranslation: () => ({ t: key => key }) },
     './SettingsHeader': { SettingsHeader: 'header' }, './DeleteConversationModal': { DeleteConversationModal: 'confirm' },
+    '@/components/settings/SettingsHeader': { SettingsHeader: 'header' },
+    '@/components/settings/DeleteConversationModal': { DeleteConversationModal: 'confirm' },
+    '@/components/settings/DataManageRow': { DataManageRow: 'data-row' },
     'react-native': { FlatList: 'list', Pressable: 'button', Text: 'text', View: 'view', useWindowDimensions: () => ({ width }) },
     'react-native-svg': { __esModule: true, default: 'svg', Path: 'path' },
     'expo-router': { router: { push: url => navigated.push(url) } },
@@ -20,10 +24,10 @@ function harness(native = false, width = 400) {
     '@/src/stores/useAuthStore': { useAuthStore: select => select({ profile: { id: owner }, requireAuth() {} }) },
     '@/src/stores/useSideMenuStore': {},
   };
-  const file = native ? '../clientNative/components/settings/SavedConversationsPage.tsx' : 'src/components/settings/SavedConversationsPage.tsx';
+  const file = manage ? 'src/app/data-manage/page.tsx' : native ? '../clientNative/components/settings/SavedConversationsPage.tsx' : 'src/components/settings/SavedConversationsPage.tsx';
   const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const module = { exports: {} }; new Function('require', 'module', 'exports', code)(name => mocks[name] ?? require(name), module, module.exports);
-  const render = () => { i = 0; r = 0; return module.exports.SavedConversationsPage(); };
+  const render = () => { i = 0; r = 0; return manage ? module.exports.default() : module.exports.SavedConversationsPage(); };
   return { render, chat, deleted, opened, navigated, setOwner(value) { owner = value; } };
 }
 function elements(node) { if (!node || typeof node !== 'object') return []; if (Array.isArray(node)) return node.flatMap(elements); return [node, ...elements(node.props?.children)]; }
@@ -51,4 +55,15 @@ test('native desktop shows a separate delete control; ordinary tap opens the sel
   assert.ok(row.find(n => n.props?.accessibilityLabel === 'savedConversations.delete'));
   row.find(n => n.props?.delayLongPress).props.onPress(); await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(h.opened, ['two']); assert.deepEqual(h.navigated, ['/']); assert.equal(h.deleted.length, 0);
+});
+test('data management clears history only after Yes; opening and cancelling the modal preserves every chat', async () => {
+  const h = harness(false, 1200, true);
+  const open = () => elements(h.render()).find(n => n.type === 'data-row' && n.props.title === 'dataManage.chatsTitle').props.onPress();
+  open(); let modal = elements(h.render()).find(n => n.type === 'confirm');
+  assert.equal(h.deleted.length, 0); assert.equal(modal.props.message, 'dataManage.chatsModalBody');
+  modal.props.onCancel(); assert.equal(h.deleted.length, 0);
+  assert.equal(elements(h.render()).some(n => n.type === 'confirm'), false);
+  open(); modal = elements(h.render()).find(n => n.type === 'confirm'); modal.props.onConfirm();
+  await new Promise(resolve => setImmediate(resolve)); assert.deepEqual(h.deleted, ['*']);
+  assert.equal(elements(h.render()).some(n => n.type === 'confirm'), false);
 });

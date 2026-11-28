@@ -6,6 +6,9 @@ import { DataManageRow } from "@/components/settings/DataManageRow";
 import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
+import { useChat } from '@/components/chat/chat-state';
+import { useAuth } from '@/components/auth/auth-state';
+import { DeleteConversationModal } from '@/components/settings/DeleteConversationModal';
 
 const ACTION_META = [
   {
@@ -54,6 +57,15 @@ export default function DataManagePage() {
   const { colors } = useTheme();
   const t = useT();
   const [ask, setAsk] = useState<(typeof ACTION_META)[number] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [askOwner, setAskOwner] = useState<string | null>(null);
+  const chat = useChat(), { profile, openAuthModal } = useAuth();
+  const busy = chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
+  async function clearChats() {
+    if (busy || !profile || askOwner !== profile.id) return;
+    setFailed(false);
+    if (await chat.deleteAllConversations()) setAsk(null); else setFailed(true);
+  }
 
   return (
     <div
@@ -74,11 +86,12 @@ export default function DataManagePage() {
             Icon={item.Icon}
             iconColor={item.iconColor}
             iconBg={item.iconBg}
-            onPress={() => setAsk(item)}
+            onPress={() => { if (busy) return; if (item.key === 'chats' && !profile) { openAuthModal(); return; } setAskOwner(profile?.id ?? null); setFailed(false); setAsk(item); }}
           />
         ))}
       </div>
-      {ask ? (
+      {ask?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearChats()} />}
+      {ask && ask.key !== 'chats' ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center px-6">
           <button type="button" className="absolute inset-0 border-0 bg-black/55" onClick={() => setAsk(null)} />
           <div className="relative w-full max-w-[360px] rounded-2xl border p-5" style={{ backgroundColor: colors.panel, borderColor: colors.borderSoft }}>

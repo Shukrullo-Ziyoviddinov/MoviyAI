@@ -314,6 +314,25 @@ export function createChatSession(storage: Storage) {
                 emit({ deletingId: null });
         }
     }
+    async function deleteAllConversations(): Promise<boolean> {
+        if (!state.owner || state.sending || state.loading || state.deletingId || state.pinningId) return false;
+        const version = ++revision;
+        emit({ deletingId: '*', deleteError: null, listLoading: false });
+        try {
+            const result = await api.deleteAllChats();
+            if (version !== revision) return false;
+            const activeRemains = state.activeId && result.conversations.some(chat => chat.id === state.activeId);
+            emit({ conversations: result.conversations, ...(!activeRemains ? {
+                activeId: null, messages: [], pending: null, paused: null, error: null, streamingText: '', progressStage: null, failureCode: null,
+            } : {}) });
+            if (!activeRemains) { clearTimeout(timer); timer = undefined; await remember(''); }
+            if (result.conversations.length) { emit({ deleteError: '*' }); return false; }
+            return true;
+        } catch {
+            if (version === revision) emit({ deleteError: '*' });
+            return false;
+        } finally { if (version === revision) emit({ deletingId: null }); }
+    }
     async function setPinned(id: string, pinned: boolean): Promise<boolean> {
         if (!state.owner || state.loading || state.deletingId || state.pinningId)
             return false;
@@ -356,7 +375,7 @@ export function createChatSession(storage: Storage) {
             emit({messages:state.messages.map(message=>message.kind==='media'?{...message,items:message.items.map(item=>urls.has(item.id)?{...item,uri:urls.get(item.id)!}:item)}:message)});
         } catch { /* Retry link renewal on the next interval. */ }
     }
-    const actions = { stop,refreshMedia, setPinned, deleteConversation, initialize, openChat, newChat, sendMessage, retry: () => {
+    const actions = { stop,refreshMedia, setPinned, deleteConversation, deleteAllConversations, initialize, openChat, newChat, sendMessage, retry: () => {
             if (state.pending)
                 void deliver(state.pending);
             else if (state.activeId)

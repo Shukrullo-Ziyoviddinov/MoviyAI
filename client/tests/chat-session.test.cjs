@@ -58,6 +58,7 @@ function harness() {
     chatMediaUrl: path => 'https://test.invalid'+path,
     pinChat: async (id,pinned) => {if(failPin)throw Error('pin failed');db.get(id).pinned=pinned;return {id,pinned};},
     deleteChat: async id => { if(failDelete)throw Error('delete failed');db.delete(id);return {id}; },
+    deleteAllChats: async () => { if(failDelete)throw Error('delete failed'); db.clear(); return {conversations:[],cleanupPending:true}; },
     listChats: async () => [...db.values()].map(({ turns, ...chat }) => copy(chat)),
     createChat: async id => {
       if (!db.has(id)) db.set(id, { id, pinned: false, title: 'Yangi chat', updatedAt: new Date().toISOString(), turns: [] });
@@ -254,6 +255,24 @@ test('deleting an older chat preserves the active chat; deleting the active chat
   assert.equal(await session.actions.deleteConversation(second),true);
   assert.equal(session.getState().activeId,null);assert.equal(session.getState().messages.length,0);
   const restored=h.create();await restored.actions.initialize('alice');assert.equal(restored.getState().activeId,null);
+});
+test('clearing all chats removes pinned and active history and resets the remembered chat', async () => {
+  const h=harness(), session=h.create(); await session.actions.initialize('alice');
+  session.actions.sendMessage({text:'First'}); await tick(); const first=session.getState().activeId;
+  await session.actions.setPinned(first,true); session.actions.newChat();
+  session.actions.sendMessage({text:'Second'}); await tick();
+  assert.equal(await session.actions.deleteAllConversations(),true);
+  assert.equal(session.getState().conversations.length,0); assert.equal(session.getState().messages.length,0);
+  assert.equal(session.getState().activeId,null); assert.equal(session.getState().deletingId,null);
+  const restored=h.create(); await restored.actions.initialize('alice'); assert.equal(restored.getState().activeId,null);
+});
+test('failed clear-all preserves chat data and can be retried', async () => {
+  const h=harness(), session=h.create(); await session.actions.initialize('alice');
+  session.actions.sendMessage({text:'Keep me'}); await tick();
+  h.failDelete(true); assert.equal(await session.actions.deleteAllConversations(),false);
+  assert.equal(session.getState().conversations.length,1); assert.equal(session.getState().messages.length,2);
+  assert.equal(session.getState().deleteError,'*'); assert.equal(session.getState().deletingId,null);
+  h.failDelete(false); assert.equal(await session.actions.deleteAllConversations(),true);
 });
 test('failed deletion leaves the conversation intact and can be retried', async () => {
   const h=harness(),session=h.create();await session.actions.initialize('alice');

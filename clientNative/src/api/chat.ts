@@ -114,6 +114,7 @@ export async function sendChat(id: string, requestId: string, text: string, onDe
 export const deleteChat = (id: string) => request<{
     id: string;
 }>('/' + id, undefined, 'DELETE');
+export const deleteAllChats = () => request<{ conversations: ChatSummary[]; cleanupPending: boolean }>('', undefined, 'DELETE');
 export const pinChat = (id: string, pinned: boolean) => request<{
     id: string;
     pinned: boolean;
