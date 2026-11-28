@@ -1,5 +1,6 @@
 import { GuideSmsBubble } from '@/components/common/GuideSmsBubble';
-import { CameraIcon, ChevronLeftIcon, CloseIcon, SendIcon, VideoIcon } from '@/components/icons';
+import { CameraIcon, ChevronLeftIcon, CloseIcon, SendIcon } from '@/components/icons';
+import { VideoPreview } from '@/components/chat/VideoPreview';
 import { dismissSearchGuide } from '@/src/api/auth';
 import { useAuthStore } from '@/src/stores/useAuthStore';
 import { useTheme } from '@/src/stores/useThemeStore';
@@ -133,7 +134,7 @@ export default function SearchScreen() {
           ]}
         >
           {pendingMedia ? <Animated.View style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, paddingRight: 8, opacity: selectionMotion, transform: [{ translateY: selectionMotion.interpolate({ inputRange: [0, 1], outputRange: [5, 0] }) }] }}>
-            {pendingMedia.type === 'image' ? <Image source={{ uri: pendingMedia.uri }} contentFit="cover" style={{ width: 32, height: 32, borderRadius: 8 }} /> : <View style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}><VideoIcon size={20} color={colors.icon} /></View>}
+            {pendingMedia.type === 'image' ? <Image source={{ uri: pendingMedia.uri }} contentFit="cover" style={{ width: 32, height: 32, borderRadius: 8 }} /> : <View style={{ width: 32, height: 32, borderRadius: 8, overflow: 'hidden', backgroundColor: colors.bg }}><VideoPreview key={pendingMedia.uri} uri={pendingMedia.uri} /></View>}
             <Text numberOfLines={1} style={{ flex: 1, fontSize: 14, fontWeight: '500', color: colors.text }}>{pendingMedia.fileName || t('mediaSearch.selected')}</Text>
           </Animated.View> : <TextInput
             ref={inputRef}

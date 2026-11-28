@@ -5,7 +5,7 @@ import { displayMovieTitle } from "@/utils/movieDisplay";
 
 
 import { useEffect, useState, type ReactNode } from "react";
-import { Oswald } from "next/font/google";
+import { Orbitron } from "next/font/google";
 import { useRouter } from "next/navigation";
 import {
   fetchCommentReplies,
@@ -44,7 +44,7 @@ import { TrailerModal } from "@/components/movie/TrailerModal";
 import { useTheme } from "@/components/theme/theme-state";
 import { movieCopy } from "@/data/movieCopy";
 
-const oswald = Oswald({ subsets: ["latin", "cyrillic"], weight: "700" });
+const movieTitleFont = Orbitron({ subsets: ["latin"], weight: "600", display: "swap" });
 const SAVE_ACTIVE = "#1E4FD6";
 const LIKE_ACTIVE = "#22C55E";
 const DISLIKE_ACTIVE = "#EF4444";
@@ -111,7 +111,6 @@ export function MovieDetailScreen({
 
   const lang = language === "en" ? "uz" : language;
   const title = current ? displayMovieTitle(current, lang) : "";
-  const originalTitle = current?.catalogIdentity?.originalTitle?.trim();
   const description: MovieDescription | null = current?.description
     ? (current.description[lang] ?? current.description.uz ?? null)
     : null;
@@ -292,14 +291,11 @@ export function MovieDetailScreen({
           <div className="relative px-4">
           <MovieHeroInfo poster={poster} title={title} bone={bone}>
           <h1
-            className={`${oswald.className} relative z-[2] -mt-[calc(108cqw*0.1176)] mb-1.5 text-[32px] leading-[40px] tracking-wide -skew-x-[14deg] md:mt-0 md:text-[56px] md:leading-[64px]`}
+            className={`${movieTitleFont.className} relative z-[2] -mt-[calc(108cqw*0.1176)] mb-1.5 text-[32px] leading-[40px] tracking-wide break-words md:mt-0 md:text-[56px] md:leading-[64px]`}
             style={{ color: colors.text }}
           >
             {title}
           </h1>
-          {originalTitle && originalTitle.toLowerCase() !== title.trim().toLowerCase() ? (
-            <p className="text-sm md:text-base" style={{ color: colors.text }}>{originalTitle}</p>
-          ) : null}
           <HorizontalScroll className="mt-2.5 gap-2 py-1">
             {specs.map((item) => (
               <span
