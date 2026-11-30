@@ -9,6 +9,7 @@ import { ShortProgress } from './ShortProgress';
 import { isShortTap, toggleShort, type ClipPosition, type TapStart } from './shorts-playback';
 import { fitShortDescription } from './shorts-description';
 import { ShortsLoader } from './ShortsLoader';
+import { ShortSoundButton } from './ShortSoundButton';
 
 export function ShortClip({ item, active, memory, muted, onMutedChange }: { item: ShortVideo; active: boolean; memory: Map<string, ClipPosition>; muted: boolean; onMutedChange: (muted: boolean) => void }) {
   const ref = useRef<HTMLVideoElement>(null), tap = useRef<TapStart | null>(null);
@@ -103,16 +104,14 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       {paused && active && !failed && !buffering && <span className="pointer-events-none absolute top-1/2 left-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm"><PlayIcon size={34} color="#fff" /></span>}
     </div>
     {active && buffering && !failed && <ShortsLoader />}
-    <button type="button" aria-label={t(muted ? 'shorts.unmute' : 'shorts.mute')} onClick={() => {
+    <ShortSoundButton muted={muted} onClick={() => {
       const video = ref.current;
       if (video) {
         video.muted = !muted;
         if (active && video.paused && !userPaused.current) void video.play().catch(() => setBuffering(false));
       }
       onMutedChange(!muted);
-    }} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+16px)] right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" />{muted ? <path d="m16 9 5 6m0-6-5 6" /> : <><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></>}</svg>
-    </button>
+    }} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+16px)] right-4 z-20 flex h-10 w-10 md:hidden" />
     {failed && <p role="alert" className="pointer-events-none absolute inset-x-4 top-1/2 z-20 rounded-xl bg-black/80 p-4 text-center text-sm">{t('shorts.playError')}</p>}
     <div className={`shorts-modal-details pointer-events-none absolute inset-x-0 z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-4 pt-12 pb-2 ${telegram ? 'bottom-[calc(64px+env(safe-area-inset-bottom,0px))] md:bottom-12' : 'bottom-[env(safe-area-inset-bottom,0px)] md:bottom-2'}`}>
       <div className="pointer-events-auto"><ShortMovieInfo item={item} /></div>

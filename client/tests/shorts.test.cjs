@@ -116,7 +116,7 @@ function hookHarness(){const state=[],refs=[];let si=0,ri=0;return {state,refs,r
 function findNode(tree,predicate){if(!tree||typeof tree!=='object')return null;if(predicate(tree))return tree;for(const child of [tree.props?.children].flat(Infinity)){const found=findNode(child,predicate);if(found)return found;}return null;}
 test('mobile player routes video drags to a live offset, excludes progress, and consumes a swipe before pause handling',()=>{
  const h=hookHarness(),items=['a','b','c'].map(id=>({id}));
- const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
+ const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'./ShortSoundButton':{ShortSoundButton:'sound'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
  const render=()=>{h.reset();return ShortsPlayer({id:'b'});};
  let tree=render(),view=findNode(tree,node=>!!node.props?.onPointerDownCapture),offset='0px';
  let activeClip=findNode(tree,node=>node.type==='clip'&&node.props.active);assert.equal(activeClip.props.muted,false);
@@ -136,7 +136,7 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
  const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
  let telegram=false;
- const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
+ const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
  const item={id:'one',movieId:42,videoUrl:'video',thumbnailUrl:'poster',description:'Long description. '.repeat(30)},memory=new Map();
  const render=()=>{h.reset();return ShortClip({item,active:true,memory,muted:false,onMutedChange(){}});};
  let tree=render();h.refs[0].current=video;

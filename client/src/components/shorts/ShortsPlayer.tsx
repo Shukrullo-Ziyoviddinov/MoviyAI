@@ -7,6 +7,7 @@ import { createShortsGesture } from './shorts-gesture';
 import { createShortsDrag } from './shorts-drag';
 import { readShortsReturn, rememberShortsReturn } from './shorts-return';
 import { ShortClip } from './ShortClip';
+import { ShortSoundButton } from './ShortSoundButton';
 import type { ClipPosition } from './shorts-playback';
 import { ChevronDownIcon, CloseIcon, PlayIcon } from '@/components/icons';
 import { useT } from '@/i18n/useT';
@@ -70,7 +71,14 @@ export function ShortsPlayer({ id }: { id: string }) {
     return () => { element?.removeEventListener('wheel', wheel); window.removeEventListener('keydown', key); };
   }, [gesture, router]);
   return <main ref={root} data-media-strip="" className={`${desktop ? 'shorts-modal-desktop' : 'shorts-modal-mobile'} relative flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#050609] text-white`}>
-    <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60"><CloseIcon size={23} color="#fff" /></Link>
+    <div className="contents md:absolute md:top-3 md:right-5 md:z-30 md:flex md:items-center md:gap-2">
+      <ShortSoundButton muted={muted} onClick={() => {
+        const video = viewport.current?.querySelector<HTMLVideoElement>('[aria-hidden="false"] video');
+        if (video) video.muted = !muted;
+        setMuted(value => !value);
+      }} className="hidden h-11 w-11 md:flex" />
+      <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 md:static"><CloseIcon size={23} color="#fff" /></Link>
+    </div>
     <div ref={viewport} className="relative h-full w-full overflow-hidden bg-black md:my-3 md:aspect-[9/16] md:h-[min(90%,850px)] md:w-auto md:max-w-[calc(100%-160px)] md:rounded-2xl"
       onPointerDownCapture={event => {
         suppressClick.current = false;
@@ -93,7 +101,7 @@ export function ShortsPlayer({ id }: { id: string }) {
       {error && <button onClick={feed.retry} className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 rounded-xl bg-white/15 px-5 py-3">{t('listing.retry')}</button>}
       {loaded && !items.length && !error && <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-white/60">{t('shorts.empty')}</p>}
     </div>
-    {desktop && <div className="absolute top-1/2 right-5 z-20 flex -translate-y-1/2 flex-col gap-4 lg:right-[8%]">
+    {desktop && <div className="absolute top-1/2 right-5 z-20 flex -translate-y-1/2 flex-col gap-4">
       <button aria-label={t('shorts.previous')} disabled={index === 0 && !hasPrevious} onClick={() => gesture.press(-1, performance.now())} className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-25"><span className="rotate-180"><ChevronDownIcon size={27} color="#fff" /></span></button>
       <button aria-label={t('shorts.next')} disabled={index === items.length - 1 && !hasMore} onClick={() => gesture.press(1, performance.now())} className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-25"><ChevronDownIcon size={27} color="#fff" /></button>
     </div>}
