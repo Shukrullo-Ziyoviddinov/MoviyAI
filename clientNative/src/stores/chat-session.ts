@@ -57,9 +57,9 @@ export function createChatSession(storage: Storage) {
             : [summary, ...state.conversations] };
         const processing=chat.turns.find(turn=>turn.status==='processing');
         inFlight=processing?{conversationId:chat.id,requestId:processing.requestId,text:processing.text}:null;
-        const stopped=[...chat.turns].reverse().find(turn=>turn.status==='stopped');
+        const stopped=[...chat.turns].reverse().find(turn=>turn.status==='stopped'&&!turn.uploadsDeleted);
         const paused=stopped?{lastMessageId:stopped.resumeEvents?.length?'resume-'+stopped.resumeEvents.at(-1)!.id:stopped.requestId,needsAttachment:stopped.needsAttachment,conversationId:chat.id,requestId:stopped.requestId,text:stopped.text,resume:true,media:[...(stopped.images??[]),...(stopped.videos??[])].map(item=>({id:item.id,type:item.type,uri:api.chatMediaUrl(item.path),stored:true}))}:null;
-        const failed = chat.turns.find(turn => turn.status === 'failed');
+        const failed = chat.turns.find(turn => turn.status === 'failed' && !turn.uploadsDeleted);
         emit({ paused,stopping:false,progressStage:chat.turns.find(turn=>turn.status==='processing')?.progressStage??null,failureCode:failed?.failureCode??null,streamingText: '', activeId: chat.id, messages: chat.turns.flatMap(turn => {
                 const messages: ChatMessage[] = [];
                 const media = [...(turn.images??[]),...(turn.videos??[])].map(image => ({ id: image.id, type: image.type, uri: api.chatMediaUrl(image.path), stored: true }));
@@ -333,6 +333,36 @@ export function createChatSession(storage: Storage) {
             return false;
         } finally { if (version === revision) emit({ deletingId: null }); }
     }
+    async function deleteUserUploads(): Promise<boolean> {
+        if (!state.owner || state.sending || state.loading || state.deletingId || state.pinningId) return false;
+        const version = ++revision;
+        clearTimeout(timer); timer = undefined;
+        emit({ deletingId: '@media', deleteError: null, listLoading: false });
+        try {
+            const result = await api.deleteUserMedia();
+            if (version !== revision) return false;
+            // Refresh the open chat from its stored answers, never regenerate AI output.
+            if (state.activeId) {
+                try {
+                    const saved = await api.getChat(state.activeId);
+                    if (version !== revision) return false;
+                    apply(saved);
+                    if (state.sending) poll(saved.id, version);
+                } catch {
+                    if (version !== revision) return false;
+                    // Do not retain stale signed URLs if the response refresh fails.
+                    emit({ messages: state.messages.filter(message => message.kind !== 'media'),
+                        ...(state.pending?.media?.length ? { pending: null, error: null } : {}),
+                        ...(state.paused?.media?.length ? { paused: null } : {}) });
+                }
+            }
+            if (result.remaining) { emit({ deleteError: '@media' }); return false; }
+            return true;
+        } catch {
+            if (version === revision) emit({ deleteError: '@media' });
+            return false;
+        } finally { if (version === revision) emit({ deletingId: null }); }
+    }
     async function setPinned(id: string, pinned: boolean): Promise<boolean> {
         if (!state.owner || state.loading || state.deletingId || state.pinningId)
             return false;
@@ -375,7 +405,7 @@ export function createChatSession(storage: Storage) {
             emit({messages:state.messages.map(message=>message.kind==='media'?{...message,items:message.items.map(item=>urls.has(item.id)?{...item,uri:urls.get(item.id)!}:item)}:message)});
         } catch { /* Retry link renewal on the next interval. */ }
     }
-    const actions = { stop,refreshMedia, setPinned, deleteConversation, deleteAllConversations, initialize, openChat, newChat, sendMessage, retry: () => {
+    const actions = { stop,refreshMedia, setPinned, deleteConversation, deleteAllConversations, deleteUserUploads, initialize, openChat, newChat, sendMessage, retry: () => {
             if (state.pending)
                 void deliver(state.pending);
             else if (state.activeId)

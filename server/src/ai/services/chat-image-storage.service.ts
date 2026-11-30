@@ -18,7 +18,7 @@ export async function uploadChatImages(conversationId: string, requestId: string
 }
 export async function loadChatImages(userId: string, conversationId: string, requestId: string): Promise<ChatImageInput[]> {
   const turn = await ChatTurn.findOne({ userId, conversationId, requestId }).select('+images.data').lean();
-  if (!turn) return [];
+  if (!turn || turn.mediaDeletedAt) return [];
   const result: ChatImageInput[] = [];
   for (let index = 0; index < turn.images.length; index++) {
     const image = turn.images[index];
@@ -29,11 +29,11 @@ export async function loadChatImages(userId: string, conversationId: string, req
       data = Buffer.isBuffer(image.data) ? image.data : Buffer.from(image.data.buffer);
       await putChatImage(expectedKey, data, image.mimeType);
       // Replace legacy bytes only after R2 has accepted the object.
-      await ChatTurn.updateOne({ userId, conversationId, requestId }, {
+      await ChatTurn.updateOne({ userId, conversationId, requestId, mediaDeletedAt: null }, {
         $set: { [`images.${index}.key`]: expectedKey, [`images.${index}.size`]: data.length },
         $unset: { [`images.${index}.data`]: '' },
       });
-      if (!await Conversation.exists({ _id: conversationId, userId, deletedAt: null })) {
+      if (!await Conversation.exists({ _id: conversationId, userId, deletedAt: null }) || !await ChatTurn.exists({ userId, conversationId, requestId, mediaDeletedAt: null })) {
         await deleteChatImage(expectedKey);
         throw new Error('Conversation not found');
       }
@@ -82,7 +82,9 @@ export async function cleanupConversationImages(userId: string, conversationId: 
 }
 export async function chatImageUrls(userId: string, conversationId: string, requestId: string,
   savedImages?: Array<{ key?: string | null; hash: string; mimeType: string }>) {
-  let images = savedImages ?? (await ChatTurn.findOne({ userId, conversationId, requestId }).select('-images.data').lean())?.images ?? [];
+  const row = savedImages ? null : await ChatTurn.findOne({ userId, conversationId, requestId }).select('-images.data').lean();
+  if (row?.mediaDeletedAt) return [];
+  let images = savedImages ?? row?.images ?? [];
   if (!images.length) return [];
   if (images.some(image => !image.key)) {
     await loadChatImages(userId, conversationId, requestId);

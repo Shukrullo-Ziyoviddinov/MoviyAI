@@ -100,6 +100,11 @@ export default function DataManageScreen() {
     catch { setFailed(true); }
     finally { searchLock.current = false; setClearingSearch(false); }
   }
+  async function clearMedia() {
+    if (busy || !profile || askOwner !== profile.id) return;
+    setFailed(false);
+    if (await chat.deleteUserUploads()) setActive(null); else setFailed(true);
+  }
 
   const current = ACTIONS.find((a) => a.key === active) ?? null;
 
@@ -148,7 +153,7 @@ export default function DataManageScreen() {
               Icon={action.Icon}
               iconColor={action.iconColor}
               iconBg={action.iconBg}
-              onPress={() => { if (busy) return; if ((action.key === 'chats' || action.key === 'searches') && !requireAuth('profile')) return; setAskOwner(profile?.id ?? null); setFailed(false); setActive(action.key); }}
+              onPress={() => { if (busy) return; if ((action.key === 'chats' || action.key === 'searches' || action.key === 'media') && !requireAuth('profile')) return; setAskOwner(profile?.id ?? null); setFailed(false); setActive(action.key); }}
             />
           ))}
         </View>
@@ -156,8 +161,9 @@ export default function DataManageScreen() {
 
       {current?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t(current.modalBodyKey)} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearChats()} />}
       {current?.key === 'searches' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t(current.modalBodyKey)} errorMessage={t('mediaSearch.historyError')} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearSearches()} />}
+      {current?.key === 'media' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t('dataManage.userMediaModalBody')} errorMessage={t('dataManage.mediaError')} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearMedia()} />}
       <ConfirmModal
-        visible={!!current && current.key !== 'chats' && current.key !== 'searches'}
+        visible={!!current && current.key !== 'chats' && current.key !== 'searches' && current.key !== 'media'}
         title={current ? t(current.modalTitleKey) : ''}
         message={current ? t(current.modalBodyKey) : ''}
         confirmLabel={t('common.yes')}

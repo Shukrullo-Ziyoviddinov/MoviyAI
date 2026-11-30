@@ -8,7 +8,7 @@ export const ChatVideoUpload=model('AiChatVideoUpload',schema);
 export async function reserveVideo(userId:string,conversationId:string,requestId:string,input:{hash:string;size:number;mimeType:string}){
  if(!/^[a-f0-9]{64}$/.test(input.hash)||input.size<16||input.size>CHAT_VIDEO.maxBytes||!CHAT_VIDEO.mimeTypes.includes(input.mimeType as typeof CHAT_VIDEO.mimeTypes[number]))throw Error('INVALID_VIDEO_METADATA');
  if(!await Conversation.exists({_id:conversationId,userId,deletedAt:null}))throw Error('CONVERSATION_NOT_FOUND');
- const turn=await ChatTurn.findOne({userId,conversationId,requestId}).lean();if(turn&&!(turn.status==='stopped'&&!(turn.images??[]).length&&!turn.videos?.length)&&((turn.images??[]).length||turn.videos?.[0]?.hash!==input.hash))throw Error('ATTACHMENTS_ALREADY_SELECTED');
+ const turn=await ChatTurn.findOne({userId,conversationId,requestId}).lean();if(turn?.mediaDeletedAt)throw Error('USER_MEDIA_DELETED');if(turn&&!(turn.status==='stopped'&&!(turn.images??[]).length&&!turn.videos?.length)&&((turn.images??[]).length||turn.videos?.[0]?.hash!==input.hash))throw Error('ATTACHMENTS_ALREADY_SELECTED');
  const key=chatVideoKey(conversationId,requestId,input.hash);
  const previous=await ChatVideoUpload.findOne({userId,conversationId,requestId}).lean();
  if(turn?.status==='stopped'&&!(turn.images??[]).length&&!turn.videos?.length&&previous&&previous.expiresAt>new Date()&&previous.hash!==input.hash){
@@ -27,7 +27,8 @@ export async function resolveDirectVideo(userId:string,conversationId:string,req
  return [{key:row.key,hash:row.hash,size:row.size,mimeType:row.mimeType,duration:file.duration}];
 }
 export async function chatVideoUrls(userId:string,conversationId:string,requestId:string,saved?:Array<{key:string;hash:string;mimeType:string;duration:number}>){
- const videos=saved??(await ChatTurn.findOne({userId,conversationId,requestId}).lean())?.videos??[];
+ const row=saved?null:await ChatTurn.findOne({userId,conversationId,requestId}).lean();if(row?.mediaDeletedAt)return [];
+ const videos=saved??row?.videos??[];
  return Promise.all(videos.map(async video=>{if(video.key!==chatVideoKey(conversationId,requestId,video.hash))throw Error('INVALID_VIDEO_KEY');return {fileUri:await signChatImage(video.key,'GET'),mimeType:video.mimeType,durationSeconds:video.duration};}));
 }
 export async function cleanupConversationVideos(userId:string,conversationId:string){

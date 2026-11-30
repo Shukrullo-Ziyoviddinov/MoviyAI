@@ -9,6 +9,7 @@ import { reserveImages } from '../services/direct-image.service.js';
 import {reserveVideo} from '../services/direct-video.service.js';
 import {CHAT_VIDEO} from '../config/chat-video.config.js';
 import { clearConversationHistory } from '../services/conversation-history.service.js';
+import { clearUserMedia } from '../user-media/user-media.service.js';
 const idSchema = z.string().uuid();
 async function respond(res: Response, work: () => Promise<unknown>) {
     res.setHeader('Cache-Control', 'no-store');
@@ -29,6 +30,9 @@ export async function list(req: Request, res: Response) {
 }
 export async function removeAll(req: Request, res: Response) {
     await respond(res, () => clearConversationHistory((req as AuthRequest).userId));
+}
+export async function removeMedia(req: Request, res: Response) {
+    await respond(res, () => clearUserMedia((req as AuthRequest).userId));
 }
 export async function create(req: Request, res: Response) {
     const input = z.object({ id: idSchema }).strict().safeParse(req.body);

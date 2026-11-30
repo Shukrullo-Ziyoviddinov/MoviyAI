@@ -10,6 +10,7 @@ export type ChatSummary = {
     updatedAt: string;
 };
 export type SavedTurn = {
+    uploadsDeleted?: boolean;
     answerAt?:string|null;
     resumeEvents?:Array<{id:string;text:string;createdAt:string}>;
     needsAttachment?:boolean;
@@ -107,6 +108,7 @@ export const deleteChat = (id: string) => request<{
     id: string;
 }>('/' + id, undefined, 'DELETE');
 export const deleteAllChats = () => request<{ conversations: ChatSummary[]; cleanupPending: boolean }>('', undefined, 'DELETE');
+export const deleteUserMedia = () => request<{ clearedCount: number; remaining: number; pending: boolean }>('/media', undefined, 'DELETE');
 export const pinChat = (id: string, pinned: boolean) => request<{
     id: string;
     pinned: boolean;

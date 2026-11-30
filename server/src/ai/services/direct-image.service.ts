@@ -15,6 +15,7 @@ export async function reserveImages(userId: string, conversationId: string, requ
   if (!await Conversation.exists({ _id: conversationId, userId, deletedAt: null })) throw new Error('Conversation not found');
   const references = images.map((image, index) => ({ ...image, key: chatImageKey(conversationId, requestId, index, image.hash) }));
   const turn = await ChatTurn.findOne({ userId, conversationId, requestId }).lean();
+  if (turn?.mediaDeletedAt) throw new Error('USER_MEDIA_DELETED');
   if (turn && !(turn.status==='stopped'&&!(turn.images??[]).length) && JSON.stringify((turn.images??[]).map(image => image.hash)) !== JSON.stringify(images.map(image => image.hash))) throw new Error('Attachments already selected');
   const previous=await ChatUpload.findOne({userId,conversationId,requestId}).lean();
   if(turn?.status==='stopped'&&!(turn.images??[]).length&&!turn.videos?.length&&previous&&previous.expiresAt>new Date()&&JSON.stringify(previous.images.map(image=>[image.hash,image.size,image.mimeType]))!==JSON.stringify(images.map(image=>[image.hash,image.size,image.mimeType]))){

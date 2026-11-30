@@ -4,6 +4,7 @@ function harness(native = false, width = 400, manage = false) {
   const rows = [{ id: 'one', title: 'My film', pinned: true }, { id: 'two', title: 'Other film' }];
   const chat = { owner: 'owner', initialized: true, conversations: rows, deleteConversation: async id => { deleted.push(id); chat.conversations = rows.filter(row => row.id !== id); return true; }, openChat: async id => { opened.push(id); return true; } };
   chat.deleteAllConversations = async () => { deleted.push('*'); chat.conversations = []; return true; };
+  chat.deleteUserUploads = async () => { deleted.push('user-media'); return true; };
   const mocks = {
     react: { useState(initial) { const index = i++; if (!(index in state)) state[index] = initial; return [state[index], value => { state[index] = value; }]; }, useRef(initial) { return refs[r++] ?? (refs[r - 1] = { current: initial }); }, useEffect() {} },
     'next/navigation': { useRouter: () => ({ push: url => navigated.push(url) }) },
@@ -77,4 +78,14 @@ test('clearing Search history requires confirmation and never calls conversation
   open(); modal = elements(h.render()).find(n => n.type === 'confirm'); modal.props.onConfirm();
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(h.deleted, ['search-history']); assert.equal(h.chat.conversations.length, 2);
+});
+test('uploaded files confirmation only clears user media and leaves chats and Search history intact', async () => {
+  const h=harness(false,1200,true);
+  const open=()=>elements(h.render()).find(n=>n.type==='data-row'&&n.props.title==='dataManage.mediaTitle').props.onPress();
+  open(); let modal=elements(h.render()).find(n=>n.type==='confirm');
+  assert.equal(modal.props.message,'dataManage.userMediaModalBody'); assert.equal(h.deleted.length,0);
+  modal.props.onCancel(); assert.equal(h.deleted.length,0);
+  open(); modal=elements(h.render()).find(n=>n.type==='confirm'); modal.props.onConfirm();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(h.deleted,['user-media']); assert.equal(h.chat.conversations.length,2);
 });

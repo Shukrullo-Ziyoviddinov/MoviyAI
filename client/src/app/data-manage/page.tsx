@@ -76,6 +76,11 @@ export default function DataManagePage() {
     catch { setFailed(true); }
     finally { searchLock.current = false; setClearingSearch(false); }
   }
+  async function clearMedia() {
+    if (busy || !profile || askOwner !== profile.id) return;
+    setFailed(false);
+    if (await chat.deleteUserUploads()) setAsk(null); else setFailed(true);
+  }
 
   return (
     <div
@@ -96,13 +101,14 @@ export default function DataManagePage() {
             Icon={item.Icon}
             iconColor={item.iconColor}
             iconBg={item.iconBg}
-            onPress={() => { if (busy) return; if ((item.key === 'chats' || item.key === 'searches') && !profile) { openAuthModal(); return; } setAskOwner(profile?.id ?? null); setFailed(false); setAsk(item); }}
+            onPress={() => { if (busy) return; if ((item.key === 'chats' || item.key === 'searches' || item.key === 'media') && !profile) { openAuthModal(); return; } setAskOwner(profile?.id ?? null); setFailed(false); setAsk(item); }}
           />
         ))}
       </div>
       {ask?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearChats()} />}
       {ask?.key === 'searches' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} errorMessage={t('mediaSearch.historyError')} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearSearches()} />}
-      {ask && ask.key !== 'chats' && ask.key !== 'searches' ? (
+      {ask?.key === 'media' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t('dataManage.userMediaModalBody')} errorMessage={t('dataManage.mediaError')} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearMedia()} />}
+      {ask && ask.key !== 'chats' && ask.key !== 'searches' && ask.key !== 'media' ? (
         <div className="fixed inset-0 z-[80] flex items-center justify-center px-6">
           <button type="button" className="absolute inset-0 border-0 bg-black/55" onClick={() => setAsk(null)} />
           <div className="relative w-full max-w-[360px] rounded-2xl border p-5" style={{ backgroundColor: colors.panel, borderColor: colors.borderSoft }}>

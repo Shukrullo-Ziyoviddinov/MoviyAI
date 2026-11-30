@@ -165,6 +165,8 @@
     "savedChatsSub": "Your previous AI chats"
   },
   "dataManage": {
+    "userMediaModalBody": "All photos and videos you uploaded to chats will be deleted. Chats, text and AI images will remain. Continue?",
+    "mediaError": "Could not clear all files. Wait for any active request to finish or try again shortly.",
     "title": "Manage data",
     "subtitle": "Cache, history, and saved data",
     "chatsTitle": "Chat history",

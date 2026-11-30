@@ -13,6 +13,7 @@ import { connectDb } from './db/connect.js';
 import apiRoutes from './routes/index.js';
 import { errorHandler } from './utils/errorHandler.js';
 import { startChatImageCleanup } from './ai/services/chat-image-storage.service.js';
+import { startUserMediaCleanup } from './ai/user-media/user-media.service.js';
 import { startCatalogWorker } from './ai/catalog/services/catalog-worker.service.js';
 import { startVideoImportWorker } from './ai/video-import/services/video-import-chat.service.js';
 import { startVideoImportCleanup } from './ai/video-import/services/video-import-cleanup.service.js';
@@ -63,6 +64,7 @@ async function bootstrap() {
     console.log(`MoviyAI server http://localhost:${env.port}`);
     void connectTelegramBot();
     startChatImageCleanup();
+    startUserMediaCleanup();
     startCatalogWorker();
     startPopularityWorker();
     startMediaSearchMaintenance();

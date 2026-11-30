@@ -16,7 +16,7 @@ export async function readChatImage(conversationId: string, requestId: string, i
   } catch { return null; }
   if (!await Conversation.exists({ _id: conversationId, userId, deletedAt: null })) return null;
   const turn = await ChatTurn.findOne({ conversationId, requestId, userId }).select('-images.data').lean();
-  if (!Number.isInteger(index) || index < 0 || !turn?.images[index]) return null;
+  if (!Number.isInteger(index) || index < 0 || turn?.mediaDeletedAt || !turn?.images[index]) return null;
   const images = await chatImageUrls(userId, conversationId, requestId);
   if (!await Conversation.exists({ _id: conversationId, userId, deletedAt: null })) return null;
   return images[index] ?? null;

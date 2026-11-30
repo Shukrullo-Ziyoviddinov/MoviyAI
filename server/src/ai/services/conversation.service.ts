@@ -83,9 +83,10 @@ export async function getConversation(userId: string, id: string) {
         turns: await Promise.all(turns.map(async turn => ({
             requestId: turn.requestId, text: turn.text, answer: turn.answer,
             answerAt:turn.answerAt??null,resumeEvents:turn.resumeEvents??[],
-            needsAttachment:turn.status==='stopped'&&!!turn.attachmentKind&&!turn.images?.length&&!turn.videos?.length,
-            images: (await chatImageUrls(userId, id, turn.requestId, turn.images)).map((image, index) => ({ id: `${turn.requestId}-${index}`, type: 'image' as const, path: image.fileUri })),
-            videos:(await chatVideoUrls(userId,id,turn.requestId,turn.videos??[])).map((video,index)=>({id:`${turn.requestId}-video-${index}`,type:'video' as const,path:video.fileUri,duration:video.durationSeconds})),
+            uploadsDeleted: Boolean(turn.mediaDeletedAt),
+            needsAttachment:!turn.mediaDeletedAt&&turn.status==='stopped'&&!!turn.attachmentKind&&!turn.images?.length&&!turn.videos?.length,
+            images: (turn.mediaDeletedAt ? [] : await chatImageUrls(userId, id, turn.requestId, turn.images)).map((image, index) => ({ id: `${turn.requestId}-${index}`, type: 'image' as const, path: image.fileUri })),
+            videos:(turn.mediaDeletedAt ? [] : await chatVideoUrls(userId,id,turn.requestId,turn.videos??[])).map((video,index)=>({id:`${turn.requestId}-video-${index}`,type:'video' as const,path:video.fileUri,duration:video.durationSeconds})),
             movie: turn.movie ?? null,
             characterImages: turn.characterImages ?? [],
             recommendations: turn.recommendations??[],
@@ -98,11 +99,12 @@ export async function getConversation(userId: string, id: string) {
 }
 export async function sendConversationMessage(userId: string, id: string, requestId: string, text: string, onDelta?: (text: string) => void, uploadedImages: ChatImageInput[] = [], directImages = false,directVideo=false,onProgress?:ChatProgress,resume=false,resumeEvent?:{id:string;text:string}) {
     if(!uploadedImages.length&&!directImages&&!directVideo&&isContinueRequest(text)){
-        const paused=await ChatTurn.findOne({userId,conversationId:id,status:'stopped'}).sort({createdAt:-1}).lean();
+        const paused=await ChatTurn.findOne({userId,conversationId:id,status:'stopped',mediaDeletedAt:null}).sort({createdAt:-1}).lean();
         if(paused){resumeEvent??={id:requestId,text};requestId=paused.requestId;text=paused.text;resume=true;}
     }
     if(directVideo&&(directImages||uploadedImages.length))throw new ConversationError('Send one video or images separately',400);
     const existing = await ChatTurn.findOne({ userId, conversationId: id, requestId }).select('+checkpoints').lean();
+    if (existing?.mediaDeletedAt && existing.status !== 'completed') throw new ConversationError('Uploaded files were deleted. Send a new message with a new attachment.', 409);
     if(existing?.status==='stopped'&&!resume)throw new ChatFailure('stopped');
     if(resume&&existing?.status==='stopped')resumeEvent??={id:randomUUID(),text:'Davom et'};
     if(resume&&existing?.attachmentKind&&!existing.images?.length&&!existing.videos?.length&&!directImages&&!directVideo&&!uploadedImages.length)throw new ConversationError('Attach the stopped upload again before resuming',409);
@@ -134,6 +136,7 @@ export async function sendConversationMessage(userId: string, id: string, reques
     try {
         // Recheck after acquiring the lock to avoid replaying a just-completed request.
         const replay = await ChatTurn.findOne({ userId, conversationId: id, requestId }).lean();
+        if (replay?.mediaDeletedAt && replay.status !== 'completed') throw new ConversationError('Uploaded files were deleted. Send a new message with a new attachment.', 409);
         if (replay && replay.text !== text)
             throw new ConversationError('Request ID already used for another message', 409);
         if (replay?.status === 'completed') {
@@ -141,7 +144,7 @@ export async function sendConversationMessage(userId: string, id: string, reques
             return getConversation(userId, id);
         }
         // A later message must not bypass an unanswered earlier message.
-        if (await ChatTurn.exists({ userId, conversationId: id, requestId: { $ne: requestId }, status: { $in: ['processing','failed'] } })) {
+        if (await ChatTurn.exists({ userId, conversationId: id, requestId: { $ne: requestId }, mediaDeletedAt: null, status: { $in: ['processing','failed'] } })) {
             throw new ConversationError('Retry the unanswered message before sending another', 409);
         }
         const metadataContext={signal:controller.signal,checkpoints:{},save:async()=>{}};
@@ -151,7 +154,7 @@ export async function sendConversationMessage(userId: string, id: string, reques
         if(directVideo&&replay&&(!resume||(replay.videos??[]).length)&&JSON.stringify((replay.videos??[]).map(video=>video.hash))!==JSON.stringify(videoReferences.map(video=>video.hash)))throw new ConversationError('Attachments already selected',409);
         if (replay && directImages && (!resume||(replay.images??[]).length) && JSON.stringify((replay.images??[]).map(image => image.hash)) !== JSON.stringify(references.map(image => image.hash))) throw new ConversationError('Attachments already selected', 409);
         controller.signal.throwIfAborted();
-        await ChatTurn.updateOne({ conversationId: id, userId, requestId,...(!resume?{status:{$ne:'stopped'}}:{}) }, {
+        await ChatTurn.updateOne({ conversationId: id, userId, requestId,mediaDeletedAt:null,...(!resume?{status:{$ne:'stopped'}}:{}) }, {
             $set: { status: 'processing', attemptToken: lockToken,progressStage:null,failureCode:null,attachmentKind:directVideo?'video':directImages||images.length?'image':existing?.attachmentKind??null,...((directImages||images.length)?{images:references}:{}),...(directVideo?{videos:videoReferences}:{}) }, $setOnInsert: { text,...(!directImages&&!images.length?{images:references}:{}),...(!directVideo?{videos:videoReferences}:{}) },
         }, { upsert: true });
         if(resume&&resumeEvent)await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing','resumeEvents.id':{$ne:resumeEvent.id}},{$push:{resumeEvents:{...resumeEvent,createdAt:new Date()}}});

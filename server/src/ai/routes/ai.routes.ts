@@ -71,6 +71,7 @@ const parseChatImages: RequestHandler = (req, res, next) => {
 router.post('/chat', requireAuth, aiLimit, parseMedia, asyncHandler(chat));
 router.get('/conversations', requireAuth, asyncHandler(conversations.list));
 router.delete('/conversations', requireAuth, asyncHandler(conversations.removeAll));
+router.delete('/conversations/media', requireAuth, asyncHandler(conversations.removeMedia));
 router.post('/conversations', requireAuth, asyncHandler(conversations.create));
 router.get('/conversations/:id', requireAuth, asyncHandler(conversations.get));
 router.delete('/conversations/:id', requireAuth, asyncHandler(conversations.remove));

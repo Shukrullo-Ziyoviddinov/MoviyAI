@@ -59,6 +59,14 @@ function harness() {
     pinChat: async (id,pinned) => {if(failPin)throw Error('pin failed');db.get(id).pinned=pinned;return {id,pinned};},
     deleteChat: async id => { if(failDelete)throw Error('delete failed');db.delete(id);return {id}; },
     deleteAllChats: async () => { if(failDelete)throw Error('delete failed'); db.clear(); return {conversations:[],cleanupPending:true}; },
+    deleteUserMedia: async () => {
+      if (failDelete) throw Error('delete failed');
+      for (const chat of db.values()) for (const turn of chat.turns) if (turn.images?.length || turn.videos?.length) {
+        turn.images = []; turn.videos = []; turn.uploadsDeleted = true;
+        if (turn.status !== 'completed') turn.status = 'stopped';
+      }
+      return {clearedCount:1,remaining:0,pending:true};
+    },
     listChats: async () => [...db.values()].map(({ turns, ...chat }) => copy(chat)),
     createChat: async id => {
       if (!db.has(id)) db.set(id, { id, pinned: false, title: 'Yangi chat', updatedAt: new Date().toISOString(), turns: [] });
@@ -273,6 +281,32 @@ test('failed clear-all preserves chat data and can be retried', async () => {
   assert.equal(session.getState().conversations.length,1); assert.equal(session.getState().messages.length,2);
   assert.equal(session.getState().deleteError,'*'); assert.equal(session.getState().deletingId,null);
   h.failDelete(false); assert.equal(await session.actions.deleteAllConversations(),true);
+});
+test('clearing user uploads removes media blocks but preserves conversations, text and AI movie images after reopening', async () => {
+  const h = harness(), session = h.create(); await session.actions.initialize('alice');
+  session.actions.sendMessage({ text: 'Find film', media: [{ id:'photo',type:'image',uri:'local.jpg' }] }); await tick();
+  const id = session.getState().activeId, turn = h.db.get(id).turns[0];
+  turn.movie = {title:'Film',posters:[{url:'https://ai.test/poster.jpg'}]};
+  turn.characterImages = [{name:'Hero',url:'https://ai.test/hero.jpg'}];
+  await session.actions.openChat(id);
+  assert.equal(session.getState().messages.some(message=>message.kind==='media'),true);
+  assert.equal(await session.actions.deleteUserUploads(),true);
+  assert.equal(session.getState().activeId,id); assert.equal(session.getState().conversations.length,1);
+  assert.equal(session.getState().messages.some(message=>message.kind==='media'),false);
+  const answer=session.getState().messages.find(message=>message.role==='model');
+  assert.equal(answer.text,'Answer'); assert.equal(answer.movie.posters[0].url,'https://ai.test/poster.jpg');
+  assert.equal(answer.characterImages[0].url,'https://ai.test/hero.jpg');
+  const reopened=h.create(); await reopened.actions.initialize('alice');
+  assert.equal(reopened.getState().messages.some(message=>message.kind==='media'),false);
+  assert.equal(reopened.getState().messages.filter(message=>message.kind==='text').length,2);
+});
+test('failed media deletion does not hide user uploads and remains retryable', async () => {
+  const h=harness(),session=h.create(); await session.actions.initialize('alice');
+  session.actions.sendMessage({text:'Find film',media:[{id:'clip',type:'video',uri:'local.mp4'}]}); await tick();
+  h.failDelete(true); assert.equal(await session.actions.deleteUserUploads(),false);
+  assert.equal(session.getState().messages.some(message=>message.kind==='media'),true);
+  h.failDelete(false); assert.equal(await session.actions.deleteUserUploads(),true);
+  assert.equal(session.getState().messages.some(message=>message.kind==='media'),false);
 });
 test('failed deletion leaves the conversation intact and can be retried', async () => {
   const h=harness(),session=h.create();await session.actions.initialize('alice');

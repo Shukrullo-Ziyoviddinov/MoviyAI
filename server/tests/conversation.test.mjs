@@ -26,6 +26,7 @@ function repository(conversation = false) {
   function matches(row, filter) {
     return Object.entries(filter).every(([key, value]) => {
       const actual=key==='resumeEvents.id'?(row.resumeEvents??[]).map(event=>event.id):row[key];
+      if (value === null) return actual == null; // MongoDB null queries also match missing legacy fields.
       if (value && typeof value === 'object' && !(value instanceof Date)) {
         if ('$in' in value) return value.$in.includes(row[key]);
         if ('$ne' in value) return Array.isArray(actual)?!actual.includes(value.$ne):actual !== value.$ne;
@@ -264,6 +265,28 @@ test('image turns use Gemini search, save the input/result, and expose paths ins
   assert.equal(h.ChatTurn.rows[0].images[0].data,undefined);assert.equal(h.objects.size,1);assert.ok(h.ChatTurn.rows[0].images[0].key.startsWith('chatimg/'));
   assert.equal(h.ChatTurn.rows[0].catalogDispatch,'pending');assert.equal(h.wakes(),1);
 });
+test('pending user-media deletion hides attachment URLs immediately while keeping saved AI content and text', async () => {
+ const h=harness(),id=randomUUID(),requestId=randomUUID(); await h.createConversation('alice',id);
+ await h.sendConversationMessage('alice',id,requestId,'Find movie',undefined,[{mimeType:'image/jpeg',data:Buffer.from([255,216,255])}]);
+ const row=h.ChatTurn.rows[0],answer=row.answer,movie=row.movie; row.mediaDeletedAt=new Date(); row.mediaCleanupPending=true;
+ const saved=await h.getConversation('alice',id);
+ assert.equal(saved.turns[0].images.length,0); assert.equal(saved.turns[0].videos.length,0); assert.equal(saved.turns[0].uploadsDeleted,true);
+ assert.equal(saved.turns[0].answer,answer); assert.deepEqual(saved.turns[0].movie,movie);
+ assert.equal(saved.turns[0].characterImages.length,row.characterImages.length);
+ assert.equal(h.ChatTurn.rows.length,1); assert.equal(row.images.length,1); // Retained privately until R2 cleanup succeeds.
+ assert.deepEqual(await h.loadChatImages('alice',id,requestId),[]);
+ const replay=await h.sendConversationMessage('alice',id,requestId,'Find movie');
+ assert.equal(replay.turns[0].answer,answer); assert.equal(replay.turns[0].images.length,0);
+});
+test('deleted failed media cannot be retried or resumed and does not block a new question', async () => {
+ const h=harness(),id=randomUUID(),requestId=randomUUID(); await h.createConversation('alice',id); h.fail(true);
+ await assert.rejects(h.sendConversationMessage('alice',id,requestId,'Find movie',undefined,[{mimeType:'image/jpeg',data:Buffer.from([255,216,255])}]));
+ const row=h.ChatTurn.rows[0]; row.mediaDeletedAt=new Date(); row.status='stopped'; h.fail(false);
+ await assert.rejects(h.sendConversationMessage('alice',id,requestId,'Find movie',undefined,[],false,false,undefined,true),error=>error.status===409);
+ const saved=await h.sendConversationMessage('alice',id,randomUUID(),'Salom');
+ assert.equal(saved.turns.length,2); assert.equal(saved.turns.at(-1).answer,'Answer');
+});
+
 test('a catalogue scheduler failure cannot erase a completed answer; replay does not regenerate or duplicate the turn',async()=>{
  const h=harness(),id=randomUUID(),requestId=randomUUID();await h.createConversation('alice',id);h.wakeError(true);
  const result=await h.sendConversationMessage('alice',id,requestId,'Find movie',undefined,[{mimeType:'image/jpeg',data:Buffer.from([255,216,255])}]);

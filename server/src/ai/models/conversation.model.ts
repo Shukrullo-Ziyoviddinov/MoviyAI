@@ -45,6 +45,10 @@ const turnSchema = new Schema({
     failureCode:{type:String,default:null},
     checkpoints:{type:Schema.Types.Mixed,default:{},select:false},
     attachmentKind:{type:String,enum:['image','video',null],default:null},
+    mediaDeletedAt: { type: Date, default: null },
+    mediaCleanupPending: { type: Boolean, default: false },
+    mediaCleanupAttempts: { type: Number, default: 0 },
+    mediaCleanupNextAttemptAt: { type: Date, default: new Date(0) },
     model: { type: String, default: '' },
     status: { type: String, enum: ['processing', 'completed', 'failed', 'stopped'], required: true },
 }, { timestamps: true, collection: 'ai_chat_turns' });
@@ -52,4 +56,5 @@ turnSchema.index({ conversationId: 1, requestId: 1 }, { unique: true });
 turnSchema.index({ userId: 1, conversationId: 1, createdAt: 1 });
 turnSchema.index({ popularityPending: 1, popularityRetryAt: 1, createdAt: 1 });
 turnSchema.index({ catalogDispatch: 1, status: 1, createdAt: 1 });
+turnSchema.index({ mediaCleanupPending: 1, mediaCleanupNextAttemptAt: 1 });
 export const ChatTurn = model('AiChatTurn', turnSchema);
