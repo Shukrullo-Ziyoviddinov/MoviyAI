@@ -7,11 +7,16 @@ import { acceptUpdate, startBotWorker } from './worker.js';
 import { relayMedia } from './media.js';
 import { claimResult } from './results.js';
 import { telegramAvatar } from './avatar.js';
+import { miniAppUsername } from './mini-app.js';
 
 const webhookPath = '/api/telegram/webhook';
 let connecting = false;
 let reconnect: ReturnType<typeof setTimeout> | undefined;
 export function attachTelegramBot(app: Express) {
+  app.get('/api/telegram/mini-app', async (_req, res) => {
+    try { res.set('Cache-Control', 'public, max-age=300').json({ username: await miniAppUsername() }); }
+    catch { res.status(503).json({ error: 'Bot metadata unavailable' }); }
+  });
   app.get('/api/telegram/avatar/:id', async (req, res) => {
     if (!validAvatarSignature(String(req.params.id), String(req.query.v ?? ''), String(req.query.signature ?? ''))) { res.sendStatus(403); return; }
     try {

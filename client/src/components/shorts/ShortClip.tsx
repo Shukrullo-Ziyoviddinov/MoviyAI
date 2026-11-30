@@ -12,6 +12,7 @@ import { ShortsLoader } from './ShortsLoader';
 import { ShortSoundButton } from './ShortSoundButton';
 import { ShortLikeButton } from './ShortLikeButton';
 import { ShortWishlistButton } from './ShortWishlistButton';
+import { ShortShareButton } from './ShortShareButton';
 
 export function ShortClip({ item, active, memory, muted, onMutedChange }: { item: ShortVideo; active: boolean; memory: Map<string, ClipPosition>; muted: boolean; onMutedChange: (muted: boolean) => void }) {
   const ref = useRef<HTMLVideoElement>(null), tap = useRef<TapStart | null>(null);
@@ -109,6 +110,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
     {active && <div className="absolute top-1/2 right-4 z-20 flex -translate-y-6 flex-col items-center gap-3">
       <ShortLikeButton key={item.id} id={item.id} initialCount={item.likeCount ?? 0} />
       <ShortWishlistButton key={item.movieId} movieId={item.movieId} />
+      <ShortShareButton key={`share-${item.id}`} id={item.id} title={item.title} />
     </div>}
     <ShortSoundButton muted={muted} onClick={() => {
       const video = ref.current;

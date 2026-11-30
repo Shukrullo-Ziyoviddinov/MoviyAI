@@ -286,6 +286,10 @@
     "suggestion": "Perhaps you were looking for one of these movies?"
   },
   "shorts": {
+    "shareLabel": "Share",
+    "shareCopied": "Link copied",
+    "shareError": "Unable to prepare the link. Please try again.",
+    "shareCopy": "Copy link",
     "unsaveMovie": "Remove movie from saved",
     "saveError": "Could not save this movie. Please try again.",
     "like": "Like",

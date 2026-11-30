@@ -286,6 +286,10 @@
     "suggestion": "Balki shu kinoni izlagandirsiz?"
   },
   "shorts": {
+    "shareLabel": "Ulashish",
+    "shareCopied": "Havola nusxalandi",
+    "shareError": "Havolani tayyorlab bo‘lmadi. Qayta urinib ko‘ring.",
+    "shareCopy": "Havolani nusxalash",
     "unsaveMovie": "Kinoni saqlanganlardan olib tashlash",
     "saveError": "Kinoni saqlab bo‘lmadi. Qayta urinib ko‘ring.",
     "like": "Yoqtirish",
