@@ -84,7 +84,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" />{muted ? <path d="m16 9 5 6m0-6-5 6" /> : <><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></>}</svg>
     </button>
     {failed && <p role="alert" className="pointer-events-none absolute inset-x-4 top-1/2 z-20 rounded-xl bg-black/80 p-4 text-center text-sm">{t('shorts.playError')}</p>}
-    <div className="pointer-events-none absolute inset-x-0 bottom-10 z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-4 pt-12 pb-1">
+    <div className="shorts-modal-details pointer-events-none absolute inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom,0px))] z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-4 pt-12 pb-2 md:bottom-12">
       <div className="pointer-events-auto"><ShortMovieInfo item={item} /></div>
       {item.description && <div className="shorts-modal-description-row pointer-events-auto mt-3">
         <button type="button" aria-expanded={expanded} aria-label={t(expanded ? 'shorts.collapseDescription' : 'shorts.expandDescription')}
@@ -96,7 +96,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
           <span ref={descriptionRef} className="block whitespace-pre-line">{item.description}</span>
         </button>
       </div>}
+      <ShortProgress videoRef={ref} active={active} />
     </div>
-    <ShortProgress videoRef={ref} active={active} />
   </>;
 }

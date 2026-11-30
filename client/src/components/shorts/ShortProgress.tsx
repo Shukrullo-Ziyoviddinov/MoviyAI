@@ -22,8 +22,8 @@ export function ShortProgress({ videoRef, active }: { videoRef: RefObject<HTMLVi
   }, [videoRef, active]);
   const percent = position.duration ? position.time / position.duration * 100 : 0;
   const seek = (time: number) => { if (videoRef.current) { seekShort(videoRef.current, time); setPosition(previous => ({ ...previous, time: videoRef.current!.currentTime })); } };
-  return <div className="shorts-modal-progress-bar absolute inset-x-4 bottom-1 z-30 flex h-8 items-center" data-shorts-control style={{ touchAction: 'none' }}>
-    <div aria-hidden="true" className="pointer-events-none relative h-1 w-full overflow-hidden rounded-full bg-white/25"><div className="h-full origin-left rounded-full bg-white" style={{ transform: `scaleX(${percent / 100})` }} /></div>
+  return <div className="shorts-modal-progress-bar pointer-events-auto relative z-30 mt-2 flex h-8 w-full items-center" data-shorts-control style={{ touchAction: 'none' }}>
+    <div aria-hidden="true" className="pointer-events-none relative h-1.5 w-full overflow-hidden rounded-full bg-white/35 shadow-[0_1px_4px_rgba(0,0,0,0.8)]"><div className="h-full origin-left rounded-full bg-white" style={{ transform: `scaleX(${percent / 100})` }} /></div>
     <input type="range" min={0} max={position.duration || 1} step="0.01" value={position.time} disabled={!active || !position.duration}
       aria-label={t('shorts.seek')} aria-valuetext={`${Math.floor(position.time)} / ${Math.floor(position.duration)}`}
       className="absolute inset-0 h-full w-full cursor-pointer opacity-0 focus-visible:opacity-100" style={{ touchAction: 'none' }}
