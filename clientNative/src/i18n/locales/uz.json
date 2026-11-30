@@ -282,5 +282,11 @@
     "stop": "To‘xtatish",
     "send": "Yuborish",
     "stopped": "To‘xtatildi. Davom ettirish uchun “Davom et” deb yozing yoki yangi savol yuboring."
+  },
+  "catalogSearch": {
+    "results": "Qidiruv natijalari",
+    "empty": "Kino topilmadi.",
+    "error": "Qidiruvni bajarib bo‘lmadi. Qayta urinib ko‘ring.",
+    "suggestion": "Balki shu kinoni izlagandirsiz?"
   }
 }

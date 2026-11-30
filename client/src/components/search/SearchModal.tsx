@@ -11,6 +11,7 @@ import { useTheme } from "@/components/theme/theme-state";
 import { searchCopy } from "@/data/searchCopy";
 import { SearchMediaResultModal } from './SearchMediaResultModal';
 import { SearchHistory } from './SearchHistory';
+import { CatalogSearchResults } from './CatalogSearchResults';
 import { mediaKind } from '@/api/media-search';
 import { useT } from '@/i18n/useT';
 import { VideoPreview } from '@/components/chat/VideoPreview';
@@ -76,6 +77,7 @@ export function SearchModal({
     return () => cancelAnimationFrame(frame);
   }, [profile?.id]);
   const [query, setQuery] = useState("");
+  const textSearching = Boolean(query.trim()) && !selectedFile;
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
   const [desktop, setDesktop] = useState(false);
@@ -215,6 +217,7 @@ export function SearchModal({
             </div> : <input
               ref={inputRef}
               value={query}
+              maxLength={120}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={copy.placeholder}
               enterKeyHint="search"
@@ -235,9 +238,11 @@ export function SearchModal({
           if (!file) return;
           try { mediaKind(file); setSelectedFile(file); setFileError(false); } catch { setFileError(true); }
         }} />
-        {fileError && <p role="alert" className="px-5 pt-3 text-sm" style={{ color: colors.text }}>{t('mediaSearch.invalid')}</p>}
+        {fileError && !textSearching && <p role="alert" className="px-5 pt-3 text-sm" style={{ color: colors.text }}>{t('mediaSearch.invalid')}</p>}
 
-        <SearchHistory active={open} version={historyVersion} onOpen={id => { setHistoryId(id); setGuideOn(false); }} onHasItems={setHasHistory} />
+        {textSearching && <CatalogSearchResults query={query} active={open} onNavigate={onClose} />}
+        <div className={textSearching ? 'hidden' : 'flex min-h-0 flex-1 flex-col'}>
+        <SearchHistory active={open && !textSearching} version={historyVersion} onOpen={id => { setHistoryId(id); setGuideOn(false); }} onHasItems={setHasHistory} />
         {!hasHistory && <div className="flex flex-1 flex-col items-center justify-center px-8 pb-12">
           <img src="/images/iasearch_preview_rev_1.png" alt="" className="mb-[22px] h-[150px] w-[150px] object-contain" />
           <p className="mb-2.5 text-center text-[13px] font-bold tracking-[0.3px] uppercase" style={{ color: colors.accent }}>
@@ -251,7 +256,8 @@ export function SearchModal({
           </p>
         </div>}
 
-        {guideOn ? (
+        </div>
+        {guideOn && !textSearching && !selectedFile ? (
           <div
             className="absolute right-0 left-0 z-30 pr-3.5 pl-[66px]"
             style={{

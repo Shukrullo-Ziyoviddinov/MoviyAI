@@ -282,5 +282,11 @@
     "stop": "Stop",
     "send": "Send",
     "stopped": "Stopped. Type “Continue” to resume, or send a new question."
+  },
+  "catalogSearch": {
+    "results": "Search results",
+    "empty": "No movies found.",
+    "error": "Could not search. Please try again.",
+    "suggestion": "Perhaps you were looking for one of these movies?"
   }
 }

@@ -14,6 +14,7 @@ import mediaSearchRoutes from '../media-search/media-search.routes.js';
 import movieListingRoutes from '../movie-listing/routes/movie-listing.routes.js';
 import privacyRoutes from './privacy.routes.js';
 import wishlistRoutes from './wishlist.routes.js';
+import catalogSearchRoutes from '../catalog-search/catalog-search.routes.js';
 
 const router = Router();
 router.use('/watch-embed', watchRoutes);
@@ -33,5 +34,6 @@ router.use('/actors', actorRoutes);
 router.use('/admin-access', adminAccessRoutes);
 router.use('/banners', bannerRoutes);
 router.use('/wishlist', wishlistRoutes);
+router.use('/catalog-search', catalogSearchRoutes);
 
 export default router;

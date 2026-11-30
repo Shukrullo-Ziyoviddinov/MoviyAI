@@ -9,6 +9,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { SearchMediaResultModal } from '@/components/search/SearchMediaResultModal';
 import { SearchHistory } from '@/components/search/SearchHistory';
+import { CatalogSearchResults } from '@/components/search/CatalogSearchResults';
 import type { SearchMedia } from '@/src/api/media-search';
 import { useSideMenuStore } from '@/src/stores/useSideMenuStore';
 import { router } from 'expo-router';
@@ -37,6 +38,7 @@ export default function SearchScreen() {
   const inputRef = useRef<TextInput>(null);
   const [query, setQuery] = useState('');
   const [pendingMedia, setPendingMedia] = useState<SearchMedia | null>(null);
+  const textSearching = Boolean(query.trim()) && !pendingMedia;
   const selectionMotion = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     selectionMotion.setValue(0);
@@ -139,6 +141,7 @@ export default function SearchScreen() {
           </Animated.View> : <TextInput
             ref={inputRef}
             value={query}
+            maxLength={120}
             onChangeText={setQuery}
             placeholder={t('search.placeholder')}
             placeholderTextColor={colors.textMuted}
@@ -160,6 +163,8 @@ export default function SearchScreen() {
       </View>
 
       {profile && (searchMedia || historyId) && <SearchMediaResultModal key={profile.id + (historyId || searchMedia!.uri)} media={searchMedia ?? undefined} historyId={historyId ?? undefined} onClose={() => { setSearchMedia(null); setHistoryId(null); setHistoryVersion(value => value + 1); }} />}
+      {textSearching && <CatalogSearchResults query={query} />}
+      <View style={{ flex: 1, display: textSearching ? 'none' : 'flex' }}>
       <SearchHistory version={historyVersion} onOpen={id => { setHistoryId(id); setShowGuide(false); }} onHasItems={setHasHistory} />
 
       {!hasHistory && <View style={styles.hero}>
@@ -180,9 +185,10 @@ export default function SearchScreen() {
         </Text>
       </View>}
 
+      </View>
       {guideReady ? (
         <GuideSmsBubble
-          visible={showGuide}
+          visible={showGuide && !textSearching && !pendingMedia}
           text={t('search.guideText')}
           gotItLabel={t('search.guideGotIt')}
           onGotIt={onGotIt}
