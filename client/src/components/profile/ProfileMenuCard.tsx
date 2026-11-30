@@ -9,10 +9,16 @@ import { useT } from "@/i18n/useT";
 
 export function ProfileMenuCard({
   onSavedMovies,
+  onSavedChats,
+  moviesCount = 0,
+  chatsCount = 0,
   onSettings,
   onLogout,
 }: {
   onSavedMovies?: () => void;
+  onSavedChats?: () => void;
+  moviesCount?: number;
+  chatsCount?: number;
   onSettings?: () => void;
   onLogout?: () => void;
 }) {
@@ -29,6 +35,7 @@ export function ProfileMenuCard({
         iconColor="#60A5FA"
         iconBg="rgba(37, 99, 235, 0.2)"
         onPress={onSavedMovies}
+        value={String(moviesCount)}
       />
       <div className="ml-[66px] h-px" style={{ backgroundColor: colors.borderSoft }} />
       <ProfileMenuRow
@@ -37,6 +44,8 @@ export function ProfileMenuCard({
         Icon={ChatBubbleIcon}
         iconColor="#A78BFA"
         iconBg="rgba(109, 40, 217, 0.2)"
+        onPress={onSavedChats}
+        value={String(chatsCount)}
       />
       <div className="ml-[66px] h-px" style={{ backgroundColor: colors.borderSoft }} />
       <ProfileMenuRow

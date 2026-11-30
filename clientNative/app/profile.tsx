@@ -3,7 +3,9 @@ import { ProfileMenuCard } from '@/components/profile/ProfileMenuCard';
 import { useAuthStore } from '@/src/stores/useAuthStore';
 import { useTheme } from '@/src/stores/useThemeStore';
 import { useWishlistStore } from '@/src/stores/useWishlistStore';
-import { router } from 'expo-router';
+import { useChatStore } from '@/src/stores/useChatStore';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +18,10 @@ export default function ProfileScreen() {
   const openAuthModal = useAuthStore((s) => s.openAuthModal);
   const logout = useAuthStore((s) => s.logout);
   const clearWishlist = useWishlistStore((s) => s.clear);
+  const moviesCount = useWishlistStore(s => s.movieIds.length);
+  const loadWishlistIds = useWishlistStore(s => s.loadIds);
+  const chatsCount = useChatStore(s => s.owner === profile?.id ? s.conversations.length : 0);
+  useFocusEffect(useCallback(() => { if (profile) void loadWishlistIds(true); }, [profile, loadWishlistIds]));
 
   const onLogout = async () => {
     await logout();
@@ -47,6 +53,9 @@ export default function ProfileScreen() {
 
         <View style={styles.menuWrap}>
           <ProfileMenuCard
+            moviesCount={profile ? moviesCount : 0}
+            chatsCount={chatsCount}
+            onSavedChats={() => { if (profile) router.push('/saved-conversations'); else openAuthModal('profile'); }}
             onSettings={() => router.push('/settings')}
             onSavedMovies={() => {
               if (!profile) {

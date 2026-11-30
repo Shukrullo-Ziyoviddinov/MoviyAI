@@ -17,6 +17,8 @@ import { StyleSheet, View } from 'react-native';
 type ProfileMenuCardProps = {
   onSavedMovies?: () => void;
   onSavedChats?: () => void;
+  moviesCount?: number;
+  chatsCount?: number;
   onSettings?: () => void;
   onLogout?: () => void;
 };
@@ -24,6 +26,8 @@ type ProfileMenuCardProps = {
 export function ProfileMenuCard({
   onSavedMovies,
   onSavedChats,
+  moviesCount = 0,
+  chatsCount = 0,
   onSettings,
   onLogout,
 }: ProfileMenuCardProps) {
@@ -48,6 +52,7 @@ export function ProfileMenuCard({
         iconColor="#60A5FA"
         iconBg="rgba(37, 99, 235, 0.2)"
         onPress={onSavedMovies}
+        value={String(moviesCount)}
       />
       <View style={[styles.divider, { backgroundColor: colors.borderSoft }]} />
 
@@ -58,6 +63,7 @@ export function ProfileMenuCard({
         iconColor="#A78BFA"
         iconBg="rgba(109, 40, 217, 0.2)"
         onPress={onSavedChats}
+        value={String(chatsCount)}
       />
       <View style={[styles.divider, { backgroundColor: colors.borderSoft }]} />
 

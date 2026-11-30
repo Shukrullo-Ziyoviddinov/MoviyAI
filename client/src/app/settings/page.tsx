@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { fetchWishlistIds } from "@/api/wishlist";
 import { useAuth } from "@/components/auth/auth-state";
 import { LanguageModal } from "@/components/language/LanguageModal";
 import { SettingsGeneralCard } from "@/components/settings/SettingsGeneralCard";
@@ -12,31 +10,14 @@ import { SettingsProfileCard } from "@/components/settings/SettingsProfileCard";
 import { SettingsSavedCard } from "@/components/settings/SettingsSavedCard";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
-import { useChat } from '@/components/chat/chat-state';
-import { useWishlistRevision } from '@/hooks/useWishlistRevision';
+import { useSavedItemCounts } from '@/hooks/useSavedItemCounts';
 
 export default function SettingsPage() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { token, profile, openAuthModal, logout } = useAuth();
+  const { profile, openAuthModal, logout } = useAuth();
   const t = useT();
-  const [moviesCount, setMoviesCount] = useState(0);
-  const { conversations } = useChat();
-  const wishlistRevision = useWishlistRevision();
-
-  useEffect(() => {
-    let alive = true;
-    fetchWishlistIds()
-      .then((ids) => {
-        if (alive) setMoviesCount(ids.length);
-      })
-      .catch(() => {
-        if (alive) setMoviesCount(0);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [token, wishlistRevision]);
+  const { moviesCount, chatsCount } = useSavedItemCounts();
 
   return (
     <div
@@ -62,7 +43,7 @@ export default function SettingsPage() {
       <div className="mt-4">
         <SettingsSavedCard
           moviesCount={moviesCount}
-          chatsCount={profile ? conversations.length : 0}
+          chatsCount={chatsCount}
           onChats={() => { if (profile) router.push('/saved-conversations'); else openAuthModal(); }}
           onMovies={() => {
             if (profile) router.push("/favorites");

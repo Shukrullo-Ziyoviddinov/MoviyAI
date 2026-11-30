@@ -15,6 +15,7 @@ type ProfileMenuRowProps = {
   right?: ReactNode;
   showChevron?: boolean;
   danger?: boolean;
+  value?: string;
 };
 
 export function ProfileMenuRow({
@@ -27,6 +28,7 @@ export function ProfileMenuRow({
   right,
   showChevron = true,
   danger = false,
+  value,
 }: ProfileMenuRowProps) {
   const { colors } = useTheme();
 
@@ -43,6 +45,7 @@ export function ProfileMenuRow({
         <Text style={[styles.subtitle, { color: colors.textMuted }]}>{subtitle}</Text>
       </View>
 
+      {value != null && <Text style={{ color: colors.text, fontSize: 14, fontWeight: '600', flexShrink: 0 }}>{value}</Text>}
       {right ? right : showChevron ? (
         <ChevronRightIcon size={18} color={colors.textMuted} />
       ) : null}

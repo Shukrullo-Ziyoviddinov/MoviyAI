@@ -7,12 +7,14 @@ import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ProfileMenuCard } from "@/components/profile/ProfileMenuCard";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
+import { useSavedItemCounts } from '@/hooks/useSavedItemCounts';
 
 export default function ProfilePage() {
   const router = useRouter();
   const { colors } = useTheme();
   const { profile, openAuthModal } = useAuth();
   const t = useT();
+  const { moviesCount, chatsCount } = useSavedItemCounts();
 
   return (
     <div
@@ -34,7 +36,10 @@ export default function ProfilePage() {
       />
       <div className="mt-7">
         <ProfileMenuCard
-          onSavedMovies={() => router.push("/favorites")}
+          moviesCount={moviesCount}
+          chatsCount={chatsCount}
+          onSavedMovies={() => { if (profile) router.push('/favorites'); else openAuthModal(); }}
+          onSavedChats={() => { if (profile) router.push('/saved-conversations'); else openAuthModal(); }}
           onSettings={() => router.push("/settings")}
         />
       </div>

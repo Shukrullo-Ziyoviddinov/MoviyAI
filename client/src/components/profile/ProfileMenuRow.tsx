@@ -16,6 +16,7 @@ export function ProfileMenuRow({
   right,
   showChevron = true,
   danger = false,
+  value,
 }: {
   title: string;
   subtitle: string;
@@ -26,6 +27,7 @@ export function ProfileMenuRow({
   right?: ReactNode;
   showChevron?: boolean;
   danger?: boolean;
+  value?: string;
 }) {
   const { colors, isDark } = useTheme();
   const dangerColor = isDark ? "#FCA5A5" : "#B91C1C";
@@ -44,6 +46,7 @@ export function ProfileMenuRow({
           {subtitle}
         </span>
       </span>
+      {value != null && <span className="shrink-0 text-sm font-semibold tabular-nums" style={{ color: colors.text }}>{value}</span>}
       {right ? right : showChevron ? <ChevronRightIcon size={18} color={colors.textMuted} /> : null}
     </>
   );
