@@ -15,8 +15,10 @@ function harness(native = false, width = 400, manage = false) {
     './SettingsHeader': { SettingsHeader: 'header' }, './DeleteConversationModal': { DeleteConversationModal: 'confirm' },
     '@/components/settings/SettingsHeader': { SettingsHeader: 'header' },
     '@/components/settings/DeleteConversationModal': { DeleteConversationModal: 'confirm' },
+    '@/components/settings/DataManageConfirmModal': { DataManageConfirmModal: 'confirm' },
     '@/components/settings/DataManageRow': { DataManageRow: 'data-row' },
     '@/api/media-search': { clearSearchHistory: async () => { deleted.push('search-history'); return { pending: true }; } },
+    '@/api/wishlist': { clearWishlistMovies: async () => { deleted.push('wishlist'); return { removedCount: 2 }; } },
     'react-native': { FlatList: 'list', Pressable: 'button', Text: 'text', View: 'view', useWindowDimensions: () => ({ width }) },
     'react-native-svg': { __esModule: true, default: 'svg', Path: 'path' },
     'expo-router': { router: { push: url => navigated.push(url) } },
@@ -88,4 +90,15 @@ test('uploaded files confirmation only clears user media and leaves chats and Se
   open(); modal=elements(h.render()).find(n=>n.type==='confirm'); modal.props.onConfirm();
   await new Promise(resolve=>setImmediate(resolve));
   assert.deepEqual(h.deleted,['user-media']); assert.equal(h.chat.conversations.length,2);
+});
+test('saved movies confirmation clears only wishlist after Yes, and cancelling preserves everything', async () => {
+  const h=harness(false,1200,true);
+  const open=()=>elements(h.render()).find(n=>n.type==='data-row'&&n.props.title==='dataManage.favoritesTitle').props.onPress();
+  open(); let modal=elements(h.render()).find(n=>n.type==='confirm');
+  assert.equal(modal.props.title,'dataManage.favoritesModalTitle'); assert.equal(modal.props.message,'dataManage.favoritesModalBody');
+  modal.props.onCancel(); assert.equal(h.deleted.length,0);
+  open(); modal=elements(h.render()).find(n=>n.type==='confirm'); modal.props.onConfirm();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(h.deleted,['wishlist']); assert.equal(h.chat.conversations.length,2);
+  assert.equal(elements(h.render()).some(n=>n.type==='confirm'),false);
 });

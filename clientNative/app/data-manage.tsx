@@ -1,4 +1,3 @@
-import { ConfirmModal } from '@/components/common/ConfirmModal';
 import {
   BookmarkIcon,
   ChatBubbleIcon,
@@ -10,7 +9,8 @@ import { DataManageRow } from '@/components/settings/DataManageRow';
 import { useTheme } from '@/src/stores/useThemeStore';
 import { useChatStore } from '@/src/stores/useChatStore';
 import { useAuthStore } from '@/src/stores/useAuthStore';
-import { DeleteConversationModal } from '@/components/settings/DeleteConversationModal';
+import { DataManageConfirmModal } from '@/components/settings/DataManageConfirmModal';
+import { useWishlistStore } from '@/src/stores/useWishlistStore';
 import { router } from 'expo-router';
 import { useRef, useState, type ComponentType } from 'react';
 import { clearSearchHistory } from '@/src/api/media-search';
@@ -29,7 +29,6 @@ const ACTIONS: {
   Icon: ComponentType<{ size?: number; color?: string }>;
   iconColor: string;
   iconBg: string;
-  danger: boolean;
 }[] = [
   {
     key: 'chats',
@@ -40,7 +39,6 @@ const ACTIONS: {
     Icon: ChatBubbleIcon,
     iconColor: '#F87171',
     iconBg: 'rgba(239, 68, 68, 0.16)',
-    danger: true,
   },
   {
     key: 'searches',
@@ -51,7 +49,6 @@ const ACTIONS: {
     Icon: SearchIcon,
     iconColor: '#FBBF24',
     iconBg: 'rgba(245, 158, 11, 0.16)',
-    danger: true,
   },
   {
     key: 'media',
@@ -62,7 +59,6 @@ const ACTIONS: {
     Icon: GalleryIcon,
     iconColor: '#A78BFA',
     iconBg: 'rgba(109, 40, 217, 0.18)',
-    danger: true,
   },
   {
     key: 'favorites',
@@ -73,7 +69,6 @@ const ACTIONS: {
     Icon: BookmarkIcon,
     iconColor: '#F472B6',
     iconBg: 'rgba(219, 39, 119, 0.16)',
-    danger: true,
   },
 ];
 
@@ -84,34 +79,38 @@ export default function DataManageScreen() {
   const [active, setActive] = useState<ActionKey | null>(null);
   const [failed, setFailed] = useState(false);
   const [askOwner, setAskOwner] = useState<string | null>(null);
-  const [clearingSearch, setClearingSearch] = useState(false);
-  const searchLock = useRef(false);
+  const [clearingRemote, setClearingRemote] = useState(false);
+  const remoteLock = useRef(false);
   const chat = useChatStore(state => state), profile = useAuthStore(state => state.profile), requireAuth = useAuthStore(state => state.requireAuth);
-  const busy = clearingSearch || chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
+  const clearWishlist = useWishlistStore(state => state.clearAll);
+  const busy = clearingRemote || chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
   async function clearChats() {
     if (busy || !profile || askOwner !== profile.id) return;
     setFailed(false);
     if (await chat.deleteAllConversations()) setActive(null); else setFailed(true);
   }
   async function clearSearches() {
-    if (busy || searchLock.current || !profile || askOwner !== profile.id) return;
-    searchLock.current = true; setClearingSearch(true); setFailed(false);
+    if (busy || remoteLock.current || !profile || askOwner !== profile.id) return;
+    remoteLock.current = true; setClearingRemote(true); setFailed(false);
     try { await clearSearchHistory(); setActive(null); }
     catch { setFailed(true); }
-    finally { searchLock.current = false; setClearingSearch(false); }
+    finally { remoteLock.current = false; setClearingRemote(false); }
   }
   async function clearMedia() {
     if (busy || !profile || askOwner !== profile.id) return;
     setFailed(false);
     if (await chat.deleteUserUploads()) setActive(null); else setFailed(true);
   }
+  async function clearFavorites() {
+    if (busy || remoteLock.current || !profile || askOwner !== profile.id) return;
+    remoteLock.current = true; setClearingRemote(true); setFailed(false);
+    try { await clearWishlist(); setActive(null); }
+    catch { setFailed(true); }
+    finally { remoteLock.current = false; setClearingRemote(false); }
+  }
 
   const current = ACTIONS.find((a) => a.key === active) ?? null;
 
-  const handleConfirm = () => {
-    // Keyin real delete/view logikasi ulanadi
-    setActive(null);
-  };
 
   return (
     <View style={[styles.root, { backgroundColor: colors.bg }]}>
@@ -153,25 +152,16 @@ export default function DataManageScreen() {
               Icon={action.Icon}
               iconColor={action.iconColor}
               iconBg={action.iconBg}
-              onPress={() => { if (busy) return; if ((action.key === 'chats' || action.key === 'searches' || action.key === 'media') && !requireAuth('profile')) return; setAskOwner(profile?.id ?? null); setFailed(false); setActive(action.key); }}
+              onPress={() => { if (busy) return; if (!requireAuth('profile')) return; setAskOwner(profile?.id ?? null); setFailed(false); setActive(action.key); }}
             />
           ))}
         </View>
       </ScrollView>
 
-      {current?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t(current.modalBodyKey)} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearChats()} />}
-      {current?.key === 'searches' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t(current.modalBodyKey)} errorMessage={t('mediaSearch.historyError')} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearSearches()} />}
-      {current?.key === 'media' && profile && askOwner === profile.id && <DeleteConversationModal title={t(current.modalTitleKey)} message={t('dataManage.userMediaModalBody')} errorMessage={t('dataManage.mediaError')} busy={busy} error={failed} onCancel={() => setActive(null)} onConfirm={() => void clearMedia()} />}
-      <ConfirmModal
-        visible={!!current && current.key !== 'chats' && current.key !== 'searches' && current.key !== 'media'}
-        title={current ? t(current.modalTitleKey) : ''}
-        message={current ? t(current.modalBodyKey) : ''}
-        confirmLabel={t('common.yes')}
-        cancelLabel={t('common.no')}
-        danger={current?.danger ?? true}
-        onConfirm={handleConfirm}
-        onCancel={() => setActive(null)}
-      />
+      {current && profile && askOwner === profile.id && <DataManageConfirmModal
+        title={t(current.modalTitleKey)} message={t(current.key === 'media' ? 'dataManage.userMediaModalBody' : current.modalBodyKey)}
+        busy={busy} error={failed ? t(current.key === 'media' ? 'dataManage.mediaError' : current.key === 'searches' ? 'mediaSearch.historyError' : current.key === 'favorites' ? 'dataManage.favoritesError' : 'savedConversations.error') : undefined}
+        onCancel={() => setActive(null)} onConfirm={() => { void (current.key === 'chats' ? clearChats() : current.key === 'searches' ? clearSearches() : current.key === 'media' ? clearMedia() : clearFavorites()); }} />}
     </View>
   );
 }

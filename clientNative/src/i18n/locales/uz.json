@@ -165,6 +165,7 @@
     "savedChatsSub": "Oldingi AI suhbatlaringiz"
   },
   "dataManage": {
+    "favoritesError": "Saqlangan kinolarni tozalab bo‘lmadi. Qayta urinib ko‘ring.",
     "userMediaModalBody": "Chatga o‘zingiz yuborgan barcha rasm va videolar o‘chiriladi. Suhbatlar, matnlar va AI yuborgan rasmlar saqlanadi. Davom etasizmi?",
     "mediaError": "Fayllarni to‘liq tozalab bo‘lmadi. Ishlayotgan so‘rov tugagach yoki birozdan so‘ng qayta urinib ko‘ring.",
     "title": "Ma'lumotlarni boshqarish",

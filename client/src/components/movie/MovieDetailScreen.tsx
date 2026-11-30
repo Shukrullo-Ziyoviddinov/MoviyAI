@@ -43,6 +43,7 @@ import { SimilarMovieCard } from "@/components/movie/SimilarMovieCard";
 import { TrailerModal } from "@/components/movie/TrailerModal";
 import { useTheme } from "@/components/theme/theme-state";
 import { movieCopy } from "@/data/movieCopy";
+import { useWishlistRevision } from '@/hooks/useWishlistRevision';
 
 const movieTitleFont = Orbitron({ subsets: ["latin"], weight: "600", display: "swap" });
 const SAVE_ACTIVE = "#1E4FD6";
@@ -84,6 +85,7 @@ export function MovieDetailScreen({
   const { colors, isDark } = useTheme();
   const { language } = useLanguage();
   const { token, requireAuth } = useAuth();
+  const wishlistRevision = useWishlistRevision();
   const copy = movieCopy(language);
   const router = useRouter();
   const [current, setCurrent] = useState(movie);
@@ -104,10 +106,12 @@ export function MovieDetailScreen({
 
   useEffect(() => {
     if (!movie) return;
+    let alive = true;
     fetchWishlistIds()
-      .then((ids) => setSaved(ids.includes(movie.id)))
-      .catch(() => setSaved(false));
-  }, [movie, token]);
+      .then((ids) => { if (alive) setSaved(ids.includes(movie.id)); })
+      .catch(() => { if (alive) setSaved(false); });
+    return () => { alive = false; };
+  }, [movie, token, wishlistRevision]);
 
   const lang = language === "en" ? "uz" : language;
   const title = current ? displayMovieTitle(current, lang) : "";

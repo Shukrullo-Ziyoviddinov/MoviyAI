@@ -9,6 +9,7 @@ import type { Actor } from "@/api/actors";
 import { actorImageUrl, moviePosterUrl, type HomeMovie } from "@/api/movies";
 import { fetchWishlistIds, toggleWishlistMovie } from "@/api/wishlist";
 import { useAuth } from "@/components/auth/auth-state";
+import { useWishlistRevision } from '@/hooks/useWishlistRevision';
 import { ActorInfoModal } from "@/components/actor/ActorInfoModal";
 import { useImageReady } from "@/components/common/useImageReady";
 import { BookmarkIcon, ChevronLeftIcon } from "@/components/icons";
@@ -40,24 +41,24 @@ function ActorMovieCard({
 }) {
   const { colors, isDark } = useTheme();
   const poster = moviePosterUrl(movie.homeImgPoster);
-  const image = useImageReady(poster);
+  const { ready: imageReady, ref: imageRef, onLoad: onImageLoad, onError: onImageError } = useImageReady(poster);
   const bone = isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.10)";
-  const showChrome = image.ready;
+  const showChrome = imageReady;
 
   return (
     <div className="min-w-0">
       <div className="relative">
         <Link href={`/movie/${movie.id}`} className="block">
           <div className="relative aspect-[10/13] overflow-hidden rounded-[14px]" style={{ backgroundColor: colors.panelSoft }}>
-            {poster && !image.ready ? <div className="absolute inset-0 z-0 animate-pulse" style={{ backgroundColor: bone }} /> : null}
+            {poster && !imageReady ? <div className="absolute inset-0 z-0 animate-pulse" style={{ backgroundColor: bone }} /> : null}
             {poster ? (
               <img
-                ref={image.ref}
+                ref={imageRef}
                 src={poster}
                 alt=""
                 className="relative z-[1] h-full w-full object-fill"
-                onLoad={image.onLoad}
-                onError={image.onError}
+                onLoad={onImageLoad}
+                onError={onImageError}
               />
             ) : null}
             {showChrome ? (
@@ -98,6 +99,7 @@ export function ActorScreen({
   const { colors, isDark } = useTheme();
   const { language } = useLanguage();
   const { token, requireAuth } = useAuth();
+  const wishlistRevision = useWishlistRevision();
   const copy = actorCopy(language);
   const router = useRouter();
   const [infoOpen, setInfoOpen] = useState(false);
@@ -105,15 +107,18 @@ export function ActorScreen({
   const bone = isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.10)";
 
   useEffect(() => {
-    setInfoOpen(false);
+    const frame = requestAnimationFrame(() => setInfoOpen(false));
+    return () => cancelAnimationFrame(frame);
   }, [actor?.id, actor?.actorImg]);
 
   useEffect(() => {
     if (!actor?.movies?.length) return;
+    let alive = true;
     fetchWishlistIds()
-      .then(setSavedIds)
-      .catch(() => setSavedIds([]));
-  }, [actor?.id, actor?.movies?.length, token]);
+      .then(ids => { if (alive) setSavedIds(ids); })
+      .catch(() => { if (alive) setSavedIds([]); });
+    return () => { alive = false; };
+  }, [actor?.id, actor?.movies?.length, token, wishlistRevision]);
 
   async function onToggleSave(movieId: number) {
     if (!requireAuth()) return;
@@ -131,7 +136,7 @@ export function ActorScreen({
   const lang = language === "en" ? "uz" : language;
   const aboutText = actor?.actorAbout ? (actor.actorAbout[lang] ?? actor.actorAbout.uz ?? "") : "";
   const photo = actor ? actorImageUrl(actor.actorImg) : "";
-  const photoImage = useImageReady(photo);
+  const { ready: photoReady, ref: photoRef, onLoad: onPhotoLoad, onError: onPhotoError } = useImageReady(photo);
   const movies = actor?.movies ?? [];
 
   return (
@@ -189,15 +194,15 @@ export function ActorScreen({
               className="relative h-[148px] w-[110px] shrink-0 overflow-hidden rounded-[14px] border"
               style={{ backgroundColor: colors.panelSoft, borderColor: colors.borderSoft }}
             >
-              {photo && !photoImage.ready ? <div className="absolute inset-0 z-0 animate-pulse" style={{ backgroundColor: bone }} /> : null}
+              {photo && !photoReady ? <div className="absolute inset-0 z-0 animate-pulse" style={{ backgroundColor: bone }} /> : null}
               {photo ? (
                 <img
-                  ref={photoImage.ref}
+                  ref={photoRef}
                   src={photo}
                   alt=""
                   className="relative z-[1] h-full w-full object-cover"
-                  onLoad={photoImage.onLoad}
-                  onError={photoImage.onError}
+                  onLoad={onPhotoLoad}
+                  onError={onPhotoError}
                 />
               ) : null}
             </div>

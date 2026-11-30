@@ -10,6 +10,9 @@ export async function listWishlist(req: Request, res: Response) {
   const movies = await wishlistService.getWishlistMovies(userIdOf(req));
   res.json({ ok: true, data: movies });
 }
+export async function clearWishlist(req: Request, res: Response) {
+  res.set('Cache-Control', 'no-store').json({ ok: true, data: await wishlistService.clearWishlist(userIdOf(req)) });
+}
 
 export async function listWishlistIds(req: Request, res: Response) {
   const ids = await wishlistService.getWishlistMovieIds(userIdOf(req));

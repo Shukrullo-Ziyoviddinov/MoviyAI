@@ -12,11 +12,13 @@ import { categoryTitle } from '@/data/homeMovies';
 import { translate } from '@/i18n';
 import { useMovieSection } from '@/hooks/useMovieSection';
 import { MovieSectionGrid } from './MovieSectionGrid';
+import { useWishlistRevision } from '@/hooks/useWishlistRevision';
 
 export function RecomendatPage({ category }: { category: MovieSection }) {
   const { language } = useLanguage();
   const { colors } = useTheme();
   const { token, requireAuth } = useAuth();
+  const wishlistRevision = useWishlistRevision();
   const { items, loading, loaded, hasMore, error, pager } = useMovieSection(category);
   const [savedIds, setSavedIds] = useState<number[]>([]);
   const busySaves = useRef(new Set<number>());
@@ -29,7 +31,7 @@ export function RecomendatPage({ category }: { category: MovieSection }) {
     let alive = true;
     fetchWishlistIds().then(ids => { if (alive) setSavedIds(ids); }).catch(() => { if (alive) setSavedIds([]); });
     return () => { alive = false; };
-  }, [token]);
+  }, [token, wishlistRevision]);
 
   useLayoutEffect(() => {
     if (loaded && !restored.current && root.current) {

@@ -36,3 +36,8 @@ export async function removeFromWishlist(userId: string, movieId: number) {
   const result = await Wishlist.deleteOne({ userId, movieId });
   return result.deletedCount > 0;
 }
+
+export async function clearWishlist(userId: string) {
+  const result = await Wishlist.deleteMany({ userId });
+  return { removedCount: result.deletedCount };
+}

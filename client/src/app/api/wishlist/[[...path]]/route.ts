@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 
 const ALLOWED = new Set(["", "ids", "toggle"]);
 
-async function forward(request: Request, method: "GET" | "POST", path: string[]) {
+async function forward(request: Request, method: "GET" | "POST" | "DELETE", path: string[]) {
   const suffix = path.join("/");
-  if (!ALLOWED.has(suffix) || (method === "POST" && suffix !== "toggle")) {
+  if (!ALLOWED.has(suffix) || (method === "POST" && suffix !== "toggle") || (method === "DELETE" && suffix !== "")) {
     return NextResponse.json({ ok: false, error: "Not found" }, { status: 404 });
   }
 
@@ -40,4 +40,8 @@ export async function GET(request: Request, context: { params: Promise<{ path?: 
 export async function POST(request: Request, context: { params: Promise<{ path?: string[] }> }) {
   const { path = [] } = await context.params;
   return forward(request, "POST", path);
+}
+export async function DELETE(request: Request, context: { params: Promise<{ path?: string[] }> }) {
+  const { path = [] } = await context.params;
+  return forward(request, 'DELETE', path);
 }

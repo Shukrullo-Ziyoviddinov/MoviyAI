@@ -9,6 +9,7 @@ import { MovieCardSkeleton } from "@/components/home/MovieCard";
 import { MovieCategoryRow } from "@/components/home/MovieCategoryRow";
 import { HomeEmptyState } from "@/components/home/HomeEmptyState";
 import { useAuth } from "@/components/auth/auth-state";
+import { useWishlistRevision } from '@/hooks/useWishlistRevision';
 import { useLanguage } from "@/components/language/language-state";
 import { useTheme } from "@/components/theme/theme-state";
 import { groupMoviesByCategory } from "@/data/homeMovies";
@@ -22,6 +23,7 @@ export function HomeMovies({ movies: initialMovies, moviesError = false, topSear
   const movies = retried?.source === initialMovies ? retried.movies : initialMovies;
   const loadError = moviesError && retried?.source !== initialMovies;
   const { token, requireAuth } = useAuth();
+  const wishlistRevision = useWishlistRevision();
   const bone = isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.10)";
   const [savedIds, setSavedIds] = useState<number[]>([]);
 
@@ -68,7 +70,7 @@ export function HomeMovies({ movies: initialMovies, moviesError = false, topSear
     return () => {
       alive = false;
     };
-  }, [movies, token]);
+  }, [movies, token, wishlistRevision]);
 
   async function onToggleSave(movieId: number) {
     if (!requireAuth()) return;

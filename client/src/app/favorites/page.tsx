@@ -12,11 +12,13 @@ import { BottomNav } from "@/components/nav/BottomNav";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
 import { WishlistCard, WishlistCardSkeleton } from "@/components/wishlist/WishlistCard";
+import { useWishlistRevision } from '@/hooks/useWishlistRevision';
 
 export default function FavoritesPage() {
   const router = useRouter();
   const { colors, isDark } = useTheme();
   const { token } = useAuth();
+  const wishlistRevision = useWishlistRevision();
   const { desktopOpen } = useSideMenu();
   const t = useT();
   const [movies, setMovies] = useState<WishlistMovie[] | null>(null);
@@ -33,7 +35,7 @@ export default function FavoritesPage() {
     return () => {
       alive = false;
     };
-  }, [token]);
+  }, [token, wishlistRevision]);
 
   const columns = desktopOpen ? "md:grid-cols-5" : "md:grid-cols-7";
   const gridClass = `grid content-start grid-cols-2 gap-x-3 gap-y-3.5 md:gap-x-2.5 md:gap-y-3 ${columns}`;

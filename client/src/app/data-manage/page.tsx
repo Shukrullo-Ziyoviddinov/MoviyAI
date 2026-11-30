@@ -8,8 +8,9 @@ import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
 import { useChat } from '@/components/chat/chat-state';
 import { useAuth } from '@/components/auth/auth-state';
-import { DeleteConversationModal } from '@/components/settings/DeleteConversationModal';
+import { DataManageConfirmModal } from '@/components/settings/DataManageConfirmModal';
 import { clearSearchHistory } from '@/api/media-search';
+import { clearWishlistMovies } from '@/api/wishlist';
 
 const ACTION_META = [
   {
@@ -60,26 +61,33 @@ export default function DataManagePage() {
   const [ask, setAsk] = useState<(typeof ACTION_META)[number] | null>(null);
   const [failed, setFailed] = useState(false);
   const [askOwner, setAskOwner] = useState<string | null>(null);
-  const [clearingSearch, setClearingSearch] = useState(false);
-  const searchLock = useRef(false);
+  const [clearingRemote, setClearingRemote] = useState(false);
+  const remoteLock = useRef(false);
   const chat = useChat(), { profile, openAuthModal } = useAuth();
-  const busy = clearingSearch || chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
+  const busy = clearingRemote || chat.sending || chat.loading || !!chat.deletingId || !!chat.pinningId;
   async function clearChats() {
     if (busy || !profile || askOwner !== profile.id) return;
     setFailed(false);
     if (await chat.deleteAllConversations()) setAsk(null); else setFailed(true);
   }
   async function clearSearches() {
-    if (busy || searchLock.current || !profile || askOwner !== profile.id) return;
-    searchLock.current = true; setClearingSearch(true); setFailed(false);
+    if (busy || remoteLock.current || !profile || askOwner !== profile.id) return;
+    remoteLock.current = true; setClearingRemote(true); setFailed(false);
     try { await clearSearchHistory(); setAsk(null); }
     catch { setFailed(true); }
-    finally { searchLock.current = false; setClearingSearch(false); }
+    finally { remoteLock.current = false; setClearingRemote(false); }
   }
   async function clearMedia() {
     if (busy || !profile || askOwner !== profile.id) return;
     setFailed(false);
     if (await chat.deleteUserUploads()) setAsk(null); else setFailed(true);
+  }
+  async function clearFavorites() {
+    if (busy || remoteLock.current || !profile || askOwner !== profile.id) return;
+    remoteLock.current = true; setClearingRemote(true); setFailed(false);
+    try { await clearWishlistMovies(); setAsk(null); }
+    catch { setFailed(true); }
+    finally { remoteLock.current = false; setClearingRemote(false); }
   }
 
   return (
@@ -101,39 +109,14 @@ export default function DataManagePage() {
             Icon={item.Icon}
             iconColor={item.iconColor}
             iconBg={item.iconBg}
-            onPress={() => { if (busy) return; if ((item.key === 'chats' || item.key === 'searches' || item.key === 'media') && !profile) { openAuthModal(); return; } setAskOwner(profile?.id ?? null); setFailed(false); setAsk(item); }}
+            onPress={() => { if (busy) return; if (!profile) { openAuthModal(); return; } setAskOwner(profile.id); setFailed(false); setAsk(item); }}
           />
         ))}
       </div>
-      {ask?.key === 'chats' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearChats()} />}
-      {ask?.key === 'searches' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t(ask.modalBodyKey)} errorMessage={t('mediaSearch.historyError')} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearSearches()} />}
-      {ask?.key === 'media' && profile && askOwner === profile.id && <DeleteConversationModal title={t(ask.modalTitleKey)} message={t('dataManage.userMediaModalBody')} errorMessage={t('dataManage.mediaError')} busy={busy} error={failed} onCancel={() => setAsk(null)} onConfirm={() => void clearMedia()} />}
-      {ask && ask.key !== 'chats' && ask.key !== 'searches' && ask.key !== 'media' ? (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center px-6">
-          <button type="button" className="absolute inset-0 border-0 bg-black/55" onClick={() => setAsk(null)} />
-          <div className="relative w-full max-w-[360px] rounded-2xl border p-5" style={{ backgroundColor: colors.panel, borderColor: colors.borderSoft }}>
-            <p className="text-[16px] font-bold" style={{ color: colors.text }}>
-              {t(ask.modalTitleKey)}
-            </p>
-            <p className="mt-2 text-[14px] leading-5" style={{ color: colors.textMuted }}>
-              {t(ask.modalBodyKey)}
-            </p>
-            <div className="mt-4 flex justify-end gap-2">
-              <button type="button" onClick={() => setAsk(null)} className="rounded-xl px-4 py-2 text-[14px] font-semibold" style={{ color: colors.text }}>
-                {t("common.no")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setAsk(null)}
-                className="rounded-xl px-4 py-2 text-[14px] font-semibold"
-                style={{ backgroundColor: colors.accent, color: colors.textOnAccent }}
-              >
-                {t("common.yes")}
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {ask && profile && askOwner === profile.id && <DataManageConfirmModal
+        title={t(ask.modalTitleKey)} message={t(ask.key === 'media' ? 'dataManage.userMediaModalBody' : ask.modalBodyKey)}
+        busy={busy} error={failed ? t(ask.key === 'media' ? 'dataManage.mediaError' : ask.key === 'searches' ? 'mediaSearch.historyError' : ask.key === 'favorites' ? 'dataManage.favoritesError' : 'savedConversations.error') : undefined}
+        onCancel={() => setAsk(null)} onConfirm={() => { void (ask.key === 'chats' ? clearChats() : ask.key === 'searches' ? clearSearches() : ask.key === 'media' ? clearMedia() : clearFavorites()); }} />}
     </div>
   );
 }

@@ -9,6 +9,7 @@ router.use(requireAuth);
 
 router.get('/', asyncHandler(wishlistController.listWishlist));
 router.get('/ids', asyncHandler(wishlistController.listWishlistIds));
+router.delete('/', asyncHandler(wishlistController.clearWishlist));
 router.post('/toggle', asyncHandler(wishlistController.toggleWishlist));
 router.delete('/:movieId', asyncHandler(wishlistController.removeWishlistItem));
 

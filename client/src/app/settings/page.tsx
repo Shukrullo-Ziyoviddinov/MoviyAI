@@ -13,6 +13,7 @@ import { SettingsSavedCard } from "@/components/settings/SettingsSavedCard";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
 import { useChat } from '@/components/chat/chat-state';
+import { useWishlistRevision } from '@/hooks/useWishlistRevision';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export default function SettingsPage() {
   const t = useT();
   const [moviesCount, setMoviesCount] = useState(0);
   const { conversations } = useChat();
+  const wishlistRevision = useWishlistRevision();
 
   useEffect(() => {
     let alive = true;
@@ -34,7 +36,7 @@ export default function SettingsPage() {
     return () => {
       alive = false;
     };
-  }, [token]);
+  }, [token, wishlistRevision]);
 
   return (
     <div

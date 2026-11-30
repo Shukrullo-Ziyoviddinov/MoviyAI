@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const ts = require('typescript');
 
 function load(file, mocks = {}) {
+  mocks = { '@/hooks/useWishlistRevision': { useWishlistRevision: () => 0 }, ...mocks };
   const module = { exports: {} };
   const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   new Function('require', 'exports', 'module', code)(name => Object.hasOwn(mocks, name) ? mocks[name] : require(name), module.exports, module);

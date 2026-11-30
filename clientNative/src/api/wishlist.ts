@@ -32,3 +32,9 @@ export async function toggleWishlistMovie(movieId: number) {
   }
   return data.data;
 }
+
+export async function clearWishlistMovies() {
+  const { data } = await api.delete<ApiResponse<{ removedCount: number }>>('/api/wishlist');
+  if (!data.ok || !data.data) throw new Error(data.error || 'Wishlist clear failed');
+  return data.data;
+}

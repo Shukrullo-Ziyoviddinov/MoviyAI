@@ -35,6 +35,12 @@ function AppNavigator() {
 
   useEffect(() => {
     if (!hydrated) return;
+    // Ignore old wishlist loads/clears after the account changes.
+    useWishlistStore.getState().clear();
+  }, [hydrated, profile?.id]);
+
+  useEffect(() => {
+    if (!hydrated) return;
     if (!profile) {
       openAuthModal('splash');
       return;
