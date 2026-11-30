@@ -10,6 +10,14 @@ import { createVideoImportProcessor } from '../dist/ai/video-import/services/vid
 
 const metadata={durationSeconds:1,sizeBytes:32,width:320,height:240,mimeType:'video/mp4',hasAudio:false};
 const job=()=>({id:'a'.repeat(64),canonicalUrl:'https://www.instagram.com/reel/fixture/',platform:'instagram',videoId:'fixture',metadata:{...metadata},r2Key:null});
+
+test('import deletion transfers to Shorts cleanup while held, without blocking the chat deletion response', async () => {
+ let held=true, deleted=0;
+ const storage=createVideoImportStorage({bucket:()=> 'test',client:()=>({send:async()=>{deleted++;return{};}}),deferDeletion:async()=>held});
+ const key=videoImportObjectKey('a'.repeat(64),'b'.repeat(64));
+ await storage.remove(key,new AbortController().signal); assert.equal(deleted,0);
+ held=false;await storage.remove(key,new AbortController().signal);assert.equal(deleted,1);
+});
 test('WebM keys preserve the hash and enforce matching R2 content type', async () => {
  const hash='b'.repeat(64), key=videoImportObjectKey('a'.repeat(64),hash,'video/webm');
  assert.ok(key.endsWith('.webm'));

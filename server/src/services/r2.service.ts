@@ -1,4 +1,5 @@
 import {operationSignal} from '../ai/utils/chat-operation.js';
+import { deferShortsSourceDeletion } from '../shorts/shorts-source-retention.js';
 import {
   DeleteObjectCommand,
   GetObjectCommand,
@@ -135,6 +136,9 @@ export async function getChatImage(key: string) {
 }
 export async function deleteChatImage(key: string) {
   validateChatKey(key);
+  // A protected video is logically deleted now; its durable source-deletion
+  // record owns the later physical DELETE after independent Shorts publication.
+  if (key.startsWith('chatvideo/') && await deferShortsSourceDeletion(key)) return;
   await r2().send(new DeleteObjectCommand({ Bucket: requireR2('R2_BUCKET', env.r2Bucket), Key: key }), { abortSignal: operationSignal(20000) });
 }
 export async function signChatImage(key: string, method: 'GET' | 'PUT', mimeType?: string, size?: number, expiresIn?: number) {

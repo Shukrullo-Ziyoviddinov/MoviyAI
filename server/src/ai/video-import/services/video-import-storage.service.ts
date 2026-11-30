@@ -5,6 +5,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { getR2Client } from '../../../services/r2.service.js';
 import { env } from '../../../config/env.js';
 import { CHAT_VIDEO } from '../../config/chat-video.config.js';
+import { deferShortsSourceDeletion } from '../../../shorts/shorts-source-retention.js';
 
 export class VideoImportStorageError extends Error {
   constructor(public readonly code: 'R2_UNAVAILABLE' | 'INVALID_R2_OBJECT') { super(code); this.name = 'VideoImportStorageError'; }
@@ -17,8 +18,8 @@ function validateKey(key: string) {
   if (!/^videoimport\/[a-f0-9]{64}\/[a-f0-9]{64}\.(?:mp4|webm)$/.test(key)) throw new VideoImportStorageError('INVALID_R2_OBJECT');
   return key.slice(key.lastIndexOf('/') + 1, key.lastIndexOf('.'));
 }
-const defaults = { client: getR2Client, bucket: () => env.r2Bucket };
-export function createVideoImportStorage(deps = defaults) {
+const defaults = { client: getR2Client, bucket: () => env.r2Bucket, deferDeletion: deferShortsSourceDeletion };
+export function createVideoImportStorage(deps: Pick<typeof defaults, 'client' | 'bucket'> & Partial<Pick<typeof defaults, 'deferDeletion'>> = defaults) {
   function input(key: string) {
     validateKey(key);
     const Bucket = deps.bucket();
@@ -74,6 +75,8 @@ export function createVideoImportStorage(deps = defaults) {
       } finally { await file.close(); }
     },
     async remove(key: string, signal: AbortSignal) {
+      input(key); signal.throwIfAborted();
+      if (await deps.deferDeletion?.(key)) return;
       await send(new DeleteObjectCommand(input(key)), AbortSignal.any([signal, AbortSignal.timeout(20000)]));
     },
   };

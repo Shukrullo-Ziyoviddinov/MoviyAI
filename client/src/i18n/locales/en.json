@@ -284,5 +284,12 @@
     "empty": "The movie or content you searched for was not found",
     "error": "Could not search. Please try again.",
     "suggestion": "Perhaps you were looking for one of these movies?"
+  },
+  "shorts": {
+    "title": "Shorts",
+    "empty": "No Shorts videos yet",
+    "previous": "Previous video",
+    "next": "Next video",
+    "playError": "Could not play this video. Please reopen the page."
   }
 }

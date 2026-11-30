@@ -64,7 +64,8 @@ export async function cleanupConversationImages(userId: string, conversationId: 
     if (image.key && image.key !== key) throw new Error('INVALID_CHAT_IMAGE_KEY');
     await deleteChatImage(key);
   }
-  // Keep references until every R2 deletion succeeds, so retries cannot lose keys.
+  // Keep references until deletion succeeds or its ownership is durably
+  // transferred to Shorts source cleanup, so retries cannot lose keys.
   operation='remove-turns';
   await ChatTurn.deleteMany({ userId, conversationId });
   operation='complete';

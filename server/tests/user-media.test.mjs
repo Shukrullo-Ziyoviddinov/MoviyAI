@@ -5,6 +5,8 @@ import { chatImageKey, chatVideoKey } from '../dist/services/r2.service.js';
 import { Conversation, ChatTurn } from '../dist/ai/models/conversation.model.js';
 import { reserveImages } from '../dist/ai/services/direct-image.service.js';
 import { reserveVideo } from '../dist/ai/services/direct-video.service.js';
+import { createShortsSourceRetention } from '../dist/shorts/shorts-source-retention.js';
+import { createShortsSourceDeletion } from '../dist/shorts/shorts-source-deletion.js';
 
 const imageHash = 'a'.repeat(64), videoHash = 'b'.repeat(64);
 function harness() {
@@ -39,6 +41,32 @@ test('only user upload fields are cleared; conversation text, AI posters, portra
   for (const field of ['text', 'answer', 'movie', 'characterImages', 'recommendations']) assert.deepEqual(h.row[field], before[field]);
   assert.deepEqual(h.calls.slice(0, 2), [before.images[0].key, before.videos[0].key]);
   assert.equal(h.calls[2], 'db'); assert.equal(h.calls.at(-1), 'unlock');
+});
+
+test('a Shorts namespace can never be deleted as a chat attachment', async () => {
+  const h=harness(); h.row.videos[0].key=`shorts/${videoHash}/video.mp4`;
+  await cleanupUserMedia(h.row,h.deps);
+  assert.equal(h.calls.some(value=>value.startsWith('shorts/')),false);
+  assert.equal(h.row.mediaCleanupPending,true);
+  assert.equal(h.row.answer,'The movie answer');
+});
+
+test('settings media cleanup clears UI references immediately; durable cleanup deletes the held video after Shorts completion', async () => {
+  const h=harness(), videoKey=h.row.videos[0].key, deletions=new Map(); let completed=false;
+  const now=new Date();
+  const retention=createShortsSourceRetention({jobs:async()=>completed?[]:[{_id:'short-job',status:'pending',createdAt:now}],
+    expire:async()=>false,defer:async key=>{deletions.set(key,{_id:key});},now:()=>now});
+  const remove=h.deps.remove;
+  h.deps.remove=async key=>{if(key===videoKey&&await retention.deferDeletion(key))return;await remove(key);};
+  await cleanupUserMedia(h.row,h.deps);
+  assert.deepEqual(h.row.videos,[]);assert.equal(h.row.mediaCleanupPending,false);assert.equal(h.row.answer,'The movie answer');
+  assert.ok(deletions.has(videoKey));assert.equal(h.calls.includes(videoKey),false);
+  completed=true;
+  const drain=createShortsSourceDeletion({rows:async()=>[...deletions.values()],held:retention.held,
+    remove,complete:async key=>{deletions.delete(key);},retry:async()=>{},now:()=>now});
+  await drain(videoKey);
+  assert.ok(h.calls.includes(videoKey));assert.equal(deletions.size,0);
+  assert.equal(h.calls.some(key=>key.startsWith('shorts/')),false);
 });
 test('R2 failure retains keys and pending cleanup, backs off, and retry completes without losing answers', async () => {
   const h = harness(); h.fail(true); await cleanupUserMedia(h.row, h.deps);

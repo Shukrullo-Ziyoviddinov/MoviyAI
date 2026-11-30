@@ -37,6 +37,15 @@ test('foreign owners, incomplete imports and changed text cannot start recogniti
  h.row.status='processing';await assert.rejects(()=>h.run(),{code:'IMPORT_NOT_READY'});assert.equal(h.events.includes('sign'),false);
  h.row.status='completed';await h.run();await assert.rejects(()=>h.run({text:'Changed prompt'}),{code:'ANALYSIS_CONFLICT'});
 });
+
+test('a saved result remains readable without fetching a released Telegram URL preparation object', async () => {
+ const h=harness();
+ await h.run(); const key=h.row.r2Key;
+ h.deps.storage.inspect=async()=>{throw Error('temporary source already released');};
+ h.deps.storage.signForAnalysis=async()=>{throw Error('must not sign a released source');};
+ assert.deepEqual(await h.run(),h.answer); assert.equal(h.row.r2Key,key);
+ assert.equal(h.events.filter(event=>event==='find').length,1);
+});
 test('native YouTube recognition uses the same result/outbox flow without R2 and caches its completed result', async () => {
  const h=harness();
  Object.assign(h.row,{platform:'youtube',transport:'youtube',canonicalUrl:'https://www.youtube.com/watch?v=pt4zDSv4ZoY',videoId:'pt4zDSv4ZoY',

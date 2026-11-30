@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../dist/services/r2.service.js', import.meta.url), 'utf8')
   .replace(/^import[\s\S]*?from ['"][^'"]+['"];\r?\n/gm, '').replace(/\bexport /g, '');
-function harness() {
+function harness(defer = async () => false) {
   const commands = []; let missing = false, ignoredRange = false;
   class Command { constructor(input) { this.input = input; } }
   class HeadCommand extends Command {}
@@ -17,11 +17,17 @@ function harness() {
       ContentRange: ignoredRange ? undefined : 'bytes 0-11/68', Body: {destroy(){},transformToByteArray:async()=>new Uint8Array(12)} };
     return { Body: { transformToByteArray: async () => new Uint8Array([1,2,3]) } };
   } }
-  const api = serviceFunction('S3Client','PutObjectCommand','GetObjectCommand','DeleteObjectCommand','HeadObjectCommand','env',source+
+  const api = serviceFunction('deferShortsSourceDeletion','S3Client','PutObjectCommand','GetObjectCommand','DeleteObjectCommand','HeadObjectCommand','env',source+
     '\nreturn {chatImageKey,putChatImage,getChatImage,deleteChatImage,isImageFolder,inspectChatImage};')
-    (S3Client,Command,Command,Command,HeadCommand,{r2Endpoint:'https://example.com',r2AccessKeyId:'test',r2SecretAccessKey:'test',r2Bucket:'test'});
+    (defer,S3Client,Command,Command,Command,HeadCommand,{r2Endpoint:'https://example.com',r2AccessKeyId:'test',r2SecretAccessKey:'test',r2Bucket:'test'});
   return {...api,commands,ignoreRange:()=>{ignoredRange=true;},missing:()=>{missing=true;}};
 }
+
+test('chat video deletion succeeds logically while a Shorts source is held; ready sources delete immediately', async () => {
+  let held=true; const h=harness(async()=>held), key=`chatvideo/chat/request/0-${'a'.repeat(64)}`;
+  await h.deleteChatImage(key); assert.equal(h.commands.length,0);
+  held=false; await h.deleteChatImage(key); assert.equal(h.commands.length,1); assert.equal(h.commands[0].Key,key);
+});
 test('chat R2 keys are isolated from public folders and reject path traversal',async()=>{
   const h=harness(),hash='a'.repeat(64),key=h.chatImageKey('chat','request',0,hash);
   assert.equal(h.isImageFolder('chatimg'),false);

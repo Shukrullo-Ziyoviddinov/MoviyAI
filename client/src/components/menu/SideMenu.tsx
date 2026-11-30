@@ -7,6 +7,7 @@ import {
   ChevronRightIcon,
   CloseIcon,
   HomeIcon,
+  FilmIcon,
   LogoutIcon,
   PersonIcon,
   PlusIcon,
@@ -22,7 +23,7 @@ import { ChatHistoryItem } from './ChatHistoryItem';
 
 const SLIDE = "260ms cubic-bezier(0.33, 1, 0.68, 1)";
 
-type NavKey = "home" | "kino" | "profile" | "settings" | "newChat";
+type NavKey = "home" | "kino" | "profile" | "settings" | "newChat" | "shorts";
 
 function KinoIcon({ size = 22 }: { size?: number }) {
   return (
@@ -38,6 +39,7 @@ function KinoIcon({ size = 22 }: { size?: number }) {
 
 const NAV_ITEMS: { key: NavKey; labelKey?: string; Icon: typeof HomeIcon }[] = [
   { key: "home", labelKey: "menu.home", Icon: HomeIcon },
+  { key: "shorts", labelKey: "shorts.title", Icon: FilmIcon },
   { key: "kino", Icon: KinoIcon },
   { key: "profile", labelKey: "menu.profile", Icon: PersonIcon },
   { key: "settings", labelKey: "menu.settings", Icon: SettingsIcon },
@@ -281,6 +283,7 @@ function MenuBody({
       return;
     }
     if (key === "home") go("/home");
+    else if (key === "shorts") go("/shorts");
     else if (key === "profile") go("/profile");
     else if (key === "settings") go("/settings");
     else { if (!sending && !loading) { newChat(); go('/'); } }
@@ -367,6 +370,7 @@ function MenuBody({
           const label = labelKey ? t(labelKey) : "Kino olami";
           const active =
             (key === "home" && pathname === "/home") ||
+            (key === "shorts" && pathname.startsWith("/shorts")) ||
             (key === "kino" && pathname === "/kino-olami") ||
             (key === "profile" && pathname === "/profile") ||
             (key === "settings" && pathname === "/settings");

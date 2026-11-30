@@ -284,5 +284,12 @@
     "empty": "Siz izlagan kino yoki kontent topilmadi",
     "error": "Qidiruvni bajarib bo‘lmadi. Qayta urinib ko‘ring.",
     "suggestion": "Balki shu kinoni izlagandirsiz?"
+  },
+  "shorts": {
+    "title": "Shorts",
+    "empty": "Hozircha Shorts videolar yo‘q",
+    "previous": "Oldingi video",
+    "next": "Keyingi video",
+    "playError": "Videoni ochib bo‘lmadi. Sahifani qayta oching."
   }
 }

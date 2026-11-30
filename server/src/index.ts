@@ -1,4 +1,6 @@
 import { startPopularityWorker } from './movie-popularity/worker.js';
+import { startShortsWorker } from './shorts/shorts-worker.js';
+import { startShortsSourceDeletionWorker } from './shorts/shorts-source-deletion.js';
 import { startMediaSearchMaintenance } from './media-search/media-search.maintenance.js';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
@@ -67,6 +69,8 @@ async function bootstrap() {
     startUserMediaCleanup();
     startCatalogWorker();
     startPopularityWorker();
+    startShortsWorker();
+    startShortsSourceDeletionWorker();
     startMediaSearchMaintenance();
     startVideoImportWorker();
     startVideoImportCleanup();
