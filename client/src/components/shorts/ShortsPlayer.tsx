@@ -19,12 +19,13 @@ export function ShortsPlayer({ id }: { id: string }) {
   const [gesture] = useState(() => createShortsGesture());
   const [memory] = useState(() => new Map<string, ClipPosition>());
   const viewport = useRef<HTMLDivElement>(null), targets = useRef<{ pointer: number; previous?: string; next?: string } | null>(null);
+  const suppressClick = useRef(false);
   const [drag] = useState(() => createShortsDrag()), [dragging, setDragging] = useState(false);
   const index = Math.max(0, items.findIndex(item => item.id === activeId));
   function finishDrag(event: PointerEvent<HTMLDivElement>, cancelled = false) {
     const current = targets.current;
     if (!current || current.pointer !== event.pointerId) return;
-    if (!cancelled) drag.move(event.clientX, event.clientY);
+    if (!cancelled) drag.move(event.clientX, event.clientY, performance.now());
     const result = drag.end(performance.now(), cancelled);
     targets.current = null;
     setDragging(false);
@@ -33,7 +34,7 @@ export function ShortsPlayer({ id }: { id: string }) {
       const next = result.direction > 0 ? current.next : current.previous;
       if (next) setActiveId(next);
     }
-    if (result.dragged && !cancelled) { event.preventDefault(); event.stopPropagation(); }
+    if (result.dragged && !cancelled) { suppressClick.current = true; event.preventDefault(); event.stopPropagation(); }
   }
   useEffect(() => {
     const media = window.matchMedia('(min-width: 768px)');
@@ -69,16 +70,18 @@ export function ShortsPlayer({ id }: { id: string }) {
     <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60"><CloseIcon size={23} color="#fff" /></Link>
     <div ref={viewport} className="relative h-full w-full overflow-hidden bg-black md:my-3 md:aspect-[9/16] md:h-[min(90%,850px)] md:w-auto md:max-w-[calc(100%-160px)] md:rounded-2xl"
       onPointerDownCapture={event => {
-        if (desktop || !event.isPrimary || event.button !== 0 || !(event.target as Element).closest('[data-shorts-surface]')) return;
+        suppressClick.current = false;
+        if (desktop || !event.isPrimary || event.button !== 0 || !(event.target as Element).closest('[data-shorts-surface],[data-shorts-swipe]')) return;
         if (!drag.begin(event.clientX, event.clientY, event.currentTarget.clientHeight, !!items[index - 1], !!items[index + 1], performance.now())) { event.stopPropagation(); return; }
         targets.current = { pointer: event.pointerId, previous: items[index - 1]?.id, next: items[index + 1]?.id };
       }}
       onPointerMove={event => {
         if (targets.current?.pointer !== event.pointerId) return;
-        const state = drag.move(event.clientX, event.clientY);
+        const state = drag.move(event.clientX, event.clientY, performance.now());
         if (state.dragging) { setDragging(true); event.currentTarget.style.setProperty('--shorts-drag', `${state.offset}px`); }
       }}
       onPointerUpCapture={event => finishDrag(event)} onPointerCancelCapture={event => finishDrag(event, true)}
+      onClickCapture={event => { if (suppressClick.current && event.detail !== 0) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}
       onLostPointerCapture={event => { if (targets.current?.pointer === event.pointerId) finishDrag(event, true); }}
       onTouchStart={event => { if (!desktop || (event.target as Element).closest('button,a,input,[data-shorts-control]') || event.touches.length !== 1) { touch.current = null; return; } touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
       onTouchEnd={event => { const start = touch.current; touch.current = null; if (start && event.changedTouches[0]) gesture.swipe(event.changedTouches[0].clientX - start.x, event.changedTouches[0].clientY - start.y, performance.now()); }} onTouchCancel={() => { touch.current = null; }}>

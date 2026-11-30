@@ -92,8 +92,9 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
           data-shorts-scroll={expanded ? '' : undefined}
           style={{ height: expanded ? `min(${descriptionHeight || 40}px, 50vh)` : Math.min(descriptionHeight || 40, 40) }}
           onClick={event => { if (expanded) event.currentTarget.scrollTop = 0; setExpanded(value => !value); }}
-          className={`shorts-modal-description block w-full text-left text-sm leading-5 text-white/90 transition-[height] duration-300 ease-in-out motion-reduce:transition-none disabled:cursor-default ${expanded ? 'overflow-y-auto overscroll-contain' : 'overflow-hidden'}`}>
+          className={`shorts-modal-description relative block w-full text-left text-sm leading-5 text-white/90 transition-[height] duration-300 ease-in-out motion-reduce:transition-none disabled:cursor-default ${expanded ? 'overflow-y-auto overscroll-contain' : 'overflow-hidden'}`}>
           <span ref={descriptionRef} className="block whitespace-pre-line">{item.description}</span>
+          {!expanded && descriptionHeight > 40 && <span aria-hidden="true" className="absolute top-5 right-0 bg-gradient-to-r from-transparent via-black/85 to-black/85 pl-6 font-semibold text-white">{t('shorts.more')}</span>}
         </button>
       </div>}
       <ShortProgress videoRef={ref} active={active} />

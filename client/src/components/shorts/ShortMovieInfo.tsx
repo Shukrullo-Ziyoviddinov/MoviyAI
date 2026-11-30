@@ -11,7 +11,7 @@ export function ShortMovieInfo({ item }: { item: ShortVideo }) {
   const poster = moviePosterUrl(movie?.homeImgPoster) || item.thumbnailUrl;
   const genres = movie?.genre?.[language === 'ru' ? 'ru' : 'uz'] ?? [];
   const rating = displayMovieRating(movie ?? {});
-  return <div className="flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-black/45 p-2.5 backdrop-blur-md">
+  return <div data-shorts-swipe className="flex min-w-0 items-center gap-3" style={{ touchAction: 'none', userSelect: 'none' }}>
     <Link href={`/movie/${item.movieId}`} className="flex min-w-0 flex-1 items-center gap-2.5">
       {poster && <img src={poster} alt="" draggable={false} className="h-[62px] w-[43px] shrink-0 rounded-md object-cover" />}
       <div className="min-w-0">
@@ -22,6 +22,6 @@ export function ShortMovieInfo({ item }: { item: ShortVideo }) {
         </div>
       </div>
     </Link>
-    <Link href={`/movie/${item.movieId}`} className="shrink-0 rounded-lg bg-[#1E4FD6] px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2b60ea]">{t('movie.watch')}</Link>
+    <Link href={`/movie/${item.movieId}`} className="shrink-0 rounded-full bg-[#1E4FD6] px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#2b60ea]">{t('movie.watch')}</Link>
   </div>;
 }

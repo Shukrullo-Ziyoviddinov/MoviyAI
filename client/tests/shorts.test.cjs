@@ -26,6 +26,14 @@ test('first/last clip edges resist dragging and never navigate to a missing neig
  assert.ok(drag.move(100,700).offset<100);assert.equal(drag.end(200).direction,0);
  drag.begin(100,400,800,false,false,600);assert.ok(drag.move(100,100).offset>-100);assert.equal(drag.end(800).direction,0);
 });
+test('quick short flicks advance one clip while slow pulls, held fingers and tiny taps snap back',()=>{
+ const flick=createShortsDrag();flick.begin(100,400,800,true,true,0);flick.move(100,345,60);flick.move(100,345,70);assert.equal(flick.end(70).direction,1);
+ const down=createShortsDrag();down.begin(100,400,800,true,true,0);down.move(100,450,50);assert.equal(down.end(55).direction,-1);
+ const slow=createShortsDrag();slow.begin(100,400,800,true,true,0);slow.move(100,345,500);assert.equal(slow.end(510).direction,0);
+ const held=createShortsDrag();held.begin(100,400,800,true,true,0);held.move(100,345,50);held.move(100,345,700);assert.equal(held.end(710).direction,0);
+ const tiny=createShortsDrag();tiny.begin(100,400,800,true,true,0);tiny.move(100,390,10);assert.equal(tiny.end(15).direction,0);
+ const cancelled=createShortsDrag();cancelled.begin(100,400,800,true,true,0);cancelled.move(100,345,50);assert.equal(cancelled.end(55,true).direction,0);
+});
 
 test('wheel momentum advances exactly one video and a new gesture advances the next', () => {
   const moves = [], gesture = createShortsGesture(direction => moves.push(direction));
@@ -96,11 +104,13 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
  const dom={clientHeight:800,style:{setProperty(_name,value){offset=value;}}};view.props.ref.current=dom;
  const event={isPrimary:true,button:0,pointerId:1,clientX:100,clientY:400,currentTarget:dom,target:{closest:()=>null},preventDefault(){},stopPropagation(){}};
  view.props.onPointerDownCapture(event);view.props.onPointerMove({...event,clientY:100});assert.equal(offset,'0px'); // progress/control is not a video surface
- event.target={closest:()=>({})};view.props.onPointerDownCapture(event);view.props.onPointerMove({...event,clientY:300});assert.equal(offset,'-100px');
+ event.target={closest:selector=>selector.includes('[data-shorts-swipe]')?{}:null};view.props.onPointerDownCapture(event);view.props.onPointerMove({...event,clientY:300});assert.equal(offset,'-100px');
  view=findNode(render(),node=>!!node.props?.onPointerDownCapture);
  assert.ok(findNode(render(),node=>node.props?.className?.includes('transition-none')&&node.props?.style?.transform));
  let consumed=false;view.props.onPointerUpCapture({...event,clientY:180,stopPropagation(){consumed=true;}});
  assert.equal(consumed,true);assert.equal(offset,'0px');tree=render();activeClip=findNode(tree,node=>node.type==='clip'&&node.props.active);assert.equal(activeClip.props.item.id,'c');assert.equal(activeClip.props.muted,true);
+ let prevented=false;view.props.onClickCapture({detail:1,preventDefault(){prevented=true;},stopPropagation(){}});assert.equal(prevented,true);
+ prevented=false;view.props.onClickCapture({detail:1,preventDefault(){prevented=true;},stopPropagation(){}});assert.equal(prevented,false);
  activeClip.props.onMutedChange(false);tree=render();assert.equal(findNode(tree,node=>node.type==='clip'&&node.props.active).props.muted,false);
 });
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
