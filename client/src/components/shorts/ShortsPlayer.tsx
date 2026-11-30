@@ -14,6 +14,7 @@ export function ShortsPlayer({ id }: { id: string }) {
   const router = useRouter(), t = useT();
   const { items, loading, loaded, error, hasMore, hasPrevious, feed } = useShortsFeed(id);
   const [activeId, setActiveId] = useState(id), [desktop, setDesktop] = useState(false);
+  const [muted, setMuted] = useState(false);
   const root = useRef<HTMLDivElement>(null), touch = useRef<{ x: number; y: number } | null>(null);
   const [gesture] = useState(() => createShortsGesture());
   const [memory] = useState(() => new Map<string, ClipPosition>());
@@ -81,7 +82,7 @@ export function ShortsPlayer({ id }: { id: string }) {
       onLostPointerCapture={event => { if (targets.current?.pointer === event.pointerId) finishDrag(event, true); }}
       onTouchStart={event => { if (!desktop || (event.target as Element).closest('button,a,input,[data-shorts-control]') || event.touches.length !== 1) { touch.current = null; return; } touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
       onTouchEnd={event => { const start = touch.current; touch.current = null; if (start && event.changedTouches[0]) gesture.swipe(event.changedTouches[0].clientX - start.x, event.changedTouches[0].clientY - start.y, performance.now()); }} onTouchCancel={() => { touch.current = null; }}>
-      {items.map((item, position) => Math.abs(position - index) <= 1 && <div key={item.id} aria-hidden={position !== index} inert={position !== index} className={`absolute inset-0 ease-out motion-reduce:transition-none ${dragging ? 'transition-none' : desktop ? 'transition-transform duration-[450ms]' : 'transition-transform duration-[350ms]'}`} style={{ transform: `translate3d(0,calc(${(position - index) * 100}% + var(--shorts-drag, 0px)),0)` }}><ShortClip item={item} active={position === index} memory={memory} /></div>)}
+      {items.map((item, position) => Math.abs(position - index) <= 1 && <div key={item.id} aria-hidden={position !== index} inert={position !== index} className={`absolute inset-0 ease-out motion-reduce:transition-none ${dragging ? 'transition-none' : desktop ? 'transition-transform duration-[450ms]' : 'transition-transform duration-[350ms]'}`} style={{ transform: `translate3d(0,calc(${(position - index) * 100}% + var(--shorts-drag, 0px)),0)` }}><ShortClip item={item} active={position === index} memory={memory} muted={muted} onMutedChange={setMuted} /></div>)}
       {!items.length && loading && <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-white/5"><PlayIcon size={42} /></div>}
       {error && <button onClick={feed.retry} className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 rounded-xl bg-white/15 px-5 py-3">{t('listing.retry')}</button>}
       {loaded && !items.length && !error && <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-white/60">{t('shorts.empty')}</p>}

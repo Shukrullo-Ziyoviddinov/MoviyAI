@@ -91,6 +91,8 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
  const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./ShortClip':{ShortClip:'clip'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
  const render=()=>{h.reset();return ShortsPlayer({id:'b'});};
  let tree=render(),view=findNode(tree,node=>!!node.props?.onPointerDownCapture),offset='0px';
+ let activeClip=findNode(tree,node=>node.type==='clip'&&node.props.active);assert.equal(activeClip.props.muted,false);
+ activeClip.props.onMutedChange(true);tree=render();assert.equal(findNode(tree,node=>node.type==='clip'&&node.props.active).props.muted,true);
  const dom={clientHeight:800,style:{setProperty(_name,value){offset=value;}}};view.props.ref.current=dom;
  const event={isPrimary:true,button:0,pointerId:1,clientX:100,clientY:400,currentTarget:dom,target:{closest:()=>null},preventDefault(){},stopPropagation(){}};
  view.props.onPointerDownCapture(event);view.props.onPointerMove({...event,clientY:100});assert.equal(offset,'0px'); // progress/control is not a video surface
@@ -98,13 +100,14 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
  view=findNode(render(),node=>!!node.props?.onPointerDownCapture);
  assert.ok(findNode(render(),node=>node.props?.className?.includes('transition-none')&&node.props?.style?.transform));
  let consumed=false;view.props.onPointerUpCapture({...event,clientY:180,stopPropagation(){consumed=true;}});
- assert.equal(consumed,true);assert.equal(offset,'0px');tree=render();assert.equal(findNode(tree,node=>node.type==='clip'&&node.props.active).props.item.id,'c');
+ assert.equal(consumed,true);assert.equal(offset,'0px');tree=render();activeClip=findNode(tree,node=>node.type==='clip'&&node.props.active);assert.equal(activeClip.props.item.id,'c');assert.equal(activeClip.props.muted,true);
+ activeClip.props.onMutedChange(false);tree=render();assert.equal(findNode(tree,node=>node.type==='clip'&&node.props.active).props.muted,false);
 });
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
  const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
  const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./shorts-playback':{isShortTap,seekShort,toggleShort}});
  const item={id:'one',movieId:42,videoUrl:'video',thumbnailUrl:'poster',description:'Long description. '.repeat(30)},memory=new Map();
- const render=()=>{h.reset();return ShortClip({item,active:true,memory});};
+ const render=()=>{h.reset();return ShortClip({item,active:true,memory,muted:false,onMutedChange(){}});};
  let tree=render();h.refs[0].current=video;
  const pointer={isPrimary:true,button:0,clientX:20,clientY:80,pointerId:1,currentTarget:{setPointerCapture(){}}};
  let surface=findNode(tree,node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerMove({...pointer,clientY:5});surface.props.onPointerUp({...pointer,clientY:5});assert.equal(video.paused,false);
