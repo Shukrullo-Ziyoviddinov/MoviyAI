@@ -1,5 +1,7 @@
 import { apiBaseUrl } from './client';
-export interface ShortVideo { id: string; movieId: number; title: string; description: string; videoUrl: string; thumbnailUrl: string; duration: number }
+import type { Movie } from './movies';
+export type ShortMovie = Pick<Movie, 'id' | 'title' | 'catalogIdentity' | 'homeImgPoster' | 'genre' | 'ratingImdb' | 'ratingKinopoisk'>;
+export interface ShortVideo { id: string; movieId: number; title: string; description: string; videoUrl: string; thumbnailUrl: string; duration: number; movie?: ShortMovie | null }
 export interface ShortsPage { items: ShortVideo[]; hasMore: boolean; hasPrevious: boolean; nextCursor: string | null; previousCursor: string | null }
 export async function fetchShorts(params: { cursor?: string; around?: string; direction?: 'next' | 'previous' }, signal: AbortSignal): Promise<ShortsPage> {
   const response = await fetch(`${apiBaseUrl}/api/shorts?${new URLSearchParams(params)}`, { signal, cache: 'no-store' });

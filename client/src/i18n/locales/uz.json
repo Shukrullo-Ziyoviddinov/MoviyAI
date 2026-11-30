@@ -286,6 +286,13 @@
     "suggestion": "Balki shu kinoni izlagandirsiz?"
   },
   "shorts": {
+    "play": "Videoni davom ettirish",
+    "pause": "Videoni pauza qilish",
+    "seek": "Video vaqtini o‘zgartirish",
+    "mute": "Ovozni o‘chirish",
+    "unmute": "Ovozni yoqish",
+    "expandDescription": "Tavsifni to‘liq ochish",
+    "collapseDescription": "Tavsifni qisqartirish",
     "title": "Shorts",
     "empty": "Hozircha Shorts videolar yo‘q",
     "previous": "Oldingi video",

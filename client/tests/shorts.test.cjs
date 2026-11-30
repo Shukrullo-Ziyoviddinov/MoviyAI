@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), ts = require('typescript');
-function load(file) { const module = { exports: {} }; new Function('exports', 'module', ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(module.exports, module); return module.exports; }
+function load(file,mocks={}) { const module = { exports: {} }; new Function('require','exports', 'module', ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX } }).outputText)(name=>Object.hasOwn(mocks,name)?mocks[name]:require(name),module.exports, module); return module.exports; }
 const { createShortsGesture } = load('src/components/shorts/shorts-gesture.ts');
 const { createShortsFeed } = load('src/components/shorts/shorts-feed.ts');
 
@@ -41,4 +41,67 @@ test('cancelled feed responses cannot publish stale clips', async () => {
   const pending = feed.load(); feed.cancel();
   resolve({ items: [{ id: 'late' }], hasMore: false, hasPrevious: false, nextCursor: null, previousCursor: null });
   await pending; assert.deepEqual(feed.getSnapshot().items, []);
+});
+
+const {isShortTap,seekShort,toggleShort}=load('src/components/shorts/shorts-playback.ts');
+test('pause/resume keeps the same playback time; seeking never starts a paused video',async()=>{
+ const video={duration:100,currentTime:25,paused:false,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
+ await toggleShort(video);assert.equal(video.paused,true);assert.equal(video.currentTime,25);
+ seekShort(video,60);assert.equal(video.currentTime,60);assert.equal(video.paused,true);
+ await toggleShort(video);assert.equal(video.paused,false);assert.equal(video.currentTime,60);
+ seekShort(video,1000);assert.equal(video.currentTime,100);assert.equal(video.paused,false);
+ seekShort(video,-10);assert.equal(video.currentTime,0);
+ seekShort(video,NaN);assert.equal(video.currentTime,0);
+});
+test('only a brief stationary tap pauses; swipes and long presses do not',()=>{
+ const start={x:20,y:80,time:0};
+ assert.equal(isShortTap(start,24,83,180),true);
+ assert.equal(isShortTap(start,20,10,180),false);
+ assert.equal(isShortTap(start,20,80,700),false);
+ assert.equal(isShortTap(null,20,80,180),false);
+});
+function hookHarness(){const state=[],refs=[];let si=0,ri=0;return {state,refs,reset(){si=ri=0;},react:{useState(initial){const i=si++;if(!(i in state))state[i]=typeof initial==='function'?initial():initial;return[state[i],next=>{state[i]=typeof next==='function'?next(state[i]):next;}];},useRef(initial){return refs[ri++]??={current:initial};},useEffect(){}}};}
+function findNode(tree,predicate){if(!tree||typeof tree!=='object')return null;if(predicate(tree))return tree;for(const child of [tree.props?.children].flat(Infinity)){const found=findNode(child,predicate);if(found)return found;}return null;}
+test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
+ const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
+ const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./shorts-playback':{isShortTap,seekShort,toggleShort}});
+ const item={id:'one',movieId:42,videoUrl:'video',thumbnailUrl:'poster',description:'Long description. '.repeat(30)},memory=new Map();
+ const render=()=>{h.reset();return ShortClip({item,active:true,memory});};
+ let tree=render();h.refs[0].current=video;
+ const pointer={isPrimary:true,button:0,clientX:20,clientY:80,pointerId:1,currentTarget:{setPointerCapture(){}}};
+ let surface=findNode(tree,node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerMove({...pointer,clientY:5});surface.props.onPointerUp({...pointer,clientY:5});assert.equal(video.paused,false);
+ surface.props.onPointerDown(pointer);surface.props.onPointerUp(pointer);assert.equal(video.paused,true);assert.equal(video.currentTime,12);
+ tree=render();let description=findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-description '));
+ assert.equal(description.props['aria-expanded'],false);description.props.onClick();tree=render();description=findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-description '));assert.equal(description.props['aria-expanded'],true);assert.equal(video.paused,true);
+ description.props.onClick();surface=findNode(render(),node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerUp(pointer);assert.equal(video.paused,false);assert.equal(video.currentTime,12);
+});
+test('movie card uses the linked movie ID, poster and Kinopoisk fallback',()=>{
+ const display=load('src/utils/movieDisplay.ts');
+ const {ShortMovieInfo}=load('src/components/shorts/ShortMovieInfo.tsx',{'next/link':{default:'link'},'@/api/wishlist':{moviePosterUrl:value=>value},'@/components/language/language-state':{useLanguage:()=>({language:'uz'})},'@/utils/movieDisplay':display,'@/i18n/useT':{useT:()=>key=>key}});
+ const item={movieId:42,title:'Clip title',thumbnailUrl:'clip-poster',movie:{title:{uz:'Linked movie'},homeImgPoster:'film-poster',genre:{uz:['Drama']},ratingImdb:null,ratingKinopoisk:7.4}};
+ let tree=ShortMovieInfo({item});
+ assert.equal(findNode(tree,node=>node.type==='link').props.href,'/movie/42');
+ assert.equal(findNode(tree,node=>node.type==='img').props.src,'film-poster');
+ assert.ok(findNode(tree,node=>node.type==='img'&&node.props.alt==='Kinopoisk'));
+ item.movie.ratingImdb=8.1;tree=ShortMovieInfo({item});assert.ok(findNode(tree,node=>node.type==='img'&&node.props.alt==='IMDb'));
+});
+
+test('progress updates from the video, seeks on range changes, and preserves pause through keyboard seeking',()=>{
+ const h=hookHarness(),effects=[],listeners=new Map(),frames=new Map();let frameId=0;
+ const video={duration:100,currentTime:20,paused:true,addEventListener(name,fn){listeners.set(name,fn);},removeEventListener(name){listeners.delete(name);}};
+ const previousRAF=global.requestAnimationFrame,previousCancel=global.cancelAnimationFrame;
+ global.requestAnimationFrame=callback=>{frames.set(++frameId,callback);return frameId;};global.cancelAnimationFrame=id=>frames.delete(id);
+ let first=true;
+ const react={...h.react,useEffect(fn){if(first)effects.push(fn);}};
+ const {ShortProgress}=load('src/components/shorts/ShortProgress.tsx',{'react':react,'@/i18n/useT':{useT:()=>key=>key},'./shorts-playback':{seekShort}});
+ const render=()=>{h.reset();const tree=ShortProgress({videoRef:{current:video},active:true});first=false;return tree;};
+ let cleanup;
+ try{
+  render();cleanup=effects[0]();for(const [id,fn] of frames){frames.delete(id);fn();}
+  let tree=render(),range=findNode(tree,node=>node.type==='input');assert.equal(range.props.max,100);assert.equal(range.props.value,20);
+  range.props.onChange({target:{value:'65'}});assert.equal(video.currentTime,65);assert.equal(video.paused,true);
+  range=findNode(render(),node=>node.type==='input');assert.equal(range.props.value,65);
+  range.props.onKeyDown({key:'ArrowRight',preventDefault(){},stopPropagation(){}});assert.equal(video.currentTime,70);assert.equal(video.paused,true);
+  video.currentTime=12;listeners.get('timeupdate')();range=findNode(render(),node=>node.type==='input');assert.equal(range.props.value,12);
+ }finally{cleanup?.();global.requestAnimationFrame=previousRAF;global.cancelAnimationFrame=previousCancel;}
 });

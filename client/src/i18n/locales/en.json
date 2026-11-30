@@ -286,6 +286,13 @@
     "suggestion": "Perhaps you were looking for one of these movies?"
   },
   "shorts": {
+    "play": "Resume video",
+    "pause": "Pause video",
+    "seek": "Seek video",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "expandDescription": "Expand description",
+    "collapseDescription": "Collapse description",
     "title": "Shorts",
     "empty": "No Shorts videos yet",
     "previous": "Previous video",

@@ -1,15 +1,11 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { Short } from './shorts.model.js';
-import { signShort } from './shorts-storage.js';
+import { presentShorts } from './shorts-presenter.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 const router = Router();
 const hash = z.string().regex(/^[a-f0-9]{24}$/);
 const querySchema = z.object({ cursor: hash.optional(), around: hash.optional(), direction: z.enum(['next', 'previous']).default('next'), limit: z.coerce.number().int().min(1).max(24).default(12) }).strict().refine(value => !value.around || !value.cursor);
-async function present(row: { _id: string; movieId: number; title: string; description: string; duration: number; videoKey: string; thumbnailKey: string; manualPoster?: string }) {
-  return { id: row._id, movieId: row.movieId, title: row.title, description: row.description, duration: row.duration,
-    videoUrl: await signShort(row.videoKey), thumbnailUrl: row.thumbnailKey ? await signShort(row.thumbnailKey) : row.manualPoster ?? '' };
-}
 router.get('/', asyncHandler(async (req, res) => {
   const parsed = querySchema.safeParse(req.query);
   if (!parsed.success) { res.status(400).json({ ok: false, error: 'Invalid Shorts query' }); return; }
@@ -27,7 +23,7 @@ router.get('/', asyncHandler(async (req, res) => {
     rows = found.slice(0, limit); if (previous) rows.reverse();
     hasMore = previous ? !!cursor : found.length > limit; hasPrevious = previous ? found.length > limit : !!cursor;
   }
-  const items = await Promise.all(rows.map(present));
+  const items = await presentShorts(rows);
   res.set('Cache-Control', 'no-store').json({ ok: true, data: { items, hasMore, hasPrevious, nextCursor: hasMore ? items.at(-1)?.id ?? null : null, previousCursor: hasPrevious ? items[0]?.id ?? null : null } });
 }));
 router.get('/:id', asyncHandler(async (req, res) => {
@@ -35,6 +31,6 @@ router.get('/:id', asyncHandler(async (req, res) => {
   if (!parsed.success) { res.sendStatus(400); return; }
   const row = await Short.findOne({ _id: parsed.data, status: 'ready' }).select('_id movieId title description duration videoKey thumbnailKey manualPoster').lean();
   if (!row) { res.sendStatus(404); return; }
-  res.set('Cache-Control', 'no-store').json({ ok: true, data: await present(row) });
+  res.set('Cache-Control', 'no-store').json({ ok: true, data: (await presentShorts([row]))[0] });
 }));
 export default router;
