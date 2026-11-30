@@ -28,11 +28,11 @@ export async function refreshShortPreview(id: string): Promise<Pick<AdminShort, 
   const body = await response.json(); if (!body.ok) throw Error('Video yuklanmadi.'); return body.data;
 }
 export async function searchShortMovies(query: string, signal: AbortSignal): Promise<Movie[]> {
-  const numeric = /^\d+$/.test(query);
-  const path = numeric ? `/api/movies/${encodeURIComponent(query)}` : `/api/catalog-search?${new URLSearchParams({ q: query })}`;
+  const text = query.trim(), numeric = /^\d+$/.test(text);
+  const path = !text ? '/api/movies' : numeric ? `/api/movies/${encodeURIComponent(text)}` : `/api/catalog-search?${new URLSearchParams({ q: text })}`;
   const response = await fetch(`${apiBaseUrl}${path}`, { signal, cache: 'no-store' });
   if (response.status === 404) return [];
   if (!response.ok) throw Error('Kinolarni yuklab bo‘lmadi.');
   const body = await response.json();
-  return numeric ? body.data ? [body.data] : [] : body.data?.items ?? [];
+  return !text ? Array.isArray(body.data) ? body.data : [] : numeric ? body.data ? [body.data] : [] : body.data?.items ?? [];
 }

@@ -1,6 +1,17 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
 function load(file,mocks={}){const module={exports:{}};new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText)(name=>Object.hasOwn(mocks,name)?mocks[name]:require(name),module.exports,module);return module.exports;}
 
+test('movie picker loads all catalogue cards when blank and searches names or an exact ID',async()=>{
+ const oldFetch=global.fetch,calls=[],movie={id:42,title:{uz:'Film'}};
+ global.fetch=async url=>{calls.push(url);return {ok:true,status:200,json:async()=>({ok:true,data:url.endsWith('/api/movies')?[movie]:url.endsWith('/42')?movie:{items:[movie]}})};};
+ try{
+  const api=load('src/lib/shorts.ts',{'./movies':{apiBaseUrl:'https://api.example'}}),signal=new AbortController().signal;
+  assert.deepEqual(await api.searchShortMovies('',signal),[movie]);assert.equal(calls[0],'https://api.example/api/movies');
+  assert.deepEqual(await api.searchShortMovies('Film',signal),[movie]);assert.equal(calls[1],'https://api.example/api/catalog-search?q=Film');
+  assert.deepEqual(await api.searchShortMovies('42',signal),[movie]);assert.equal(calls[2],'https://api.example/api/movies/42');
+ }finally{global.fetch=oldFetch;}
+});
+
 test('manual Shorts upload goes directly to the signed R2 URL without leaking the admin token',async()=>{
  const oldWindow=global.window,oldFetch=global.fetch,calls=[];
  global.window={localStorage:{getItem:()=> 'admin-token'}};

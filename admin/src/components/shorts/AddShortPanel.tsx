@@ -9,7 +9,7 @@ import { ShortMoviePicker } from './ShortMoviePicker';
 const field = 'w-full rounded-lg border border-[rgba(40,70,130,0.35)] bg-[#101624] px-3 py-2 text-sm text-[#F3F4F6] outline-none';
 export function AddShortPanel() {
   const [open, setOpen] = useState(false);
-  return <><button type="button" onClick={() => setOpen(true)} className="rounded-lg bg-[#1E4FD6] px-4 py-2 text-sm font-medium text-white">+ Shorts qo‘shish</button>{open && <AddShortForm onClose={() => setOpen(false)} />}</>;
+  return <><button type="button" onClick={() => setOpen(true)} className="flex items-center gap-3 rounded-xl border border-[rgba(40,70,130,0.35)] bg-[#070A12] px-4 py-3 text-sm font-medium text-[#F3F4F6]"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E4FD6] text-lg">+</span>Shorts qo‘shish</button>{open && <AddShortForm onClose={() => setOpen(false)} />}</>;
 }
 function AddShortForm({ onClose }: { onClose: () => void }) {
   const formId = useId();

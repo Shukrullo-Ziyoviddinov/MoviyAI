@@ -3,6 +3,26 @@ function load(file,mocks={}) { const module = { exports: {} }; new Function('req
 const { createShortsGesture } = load('src/components/shorts/shorts-gesture.ts');
 const { createShortsFeed } = load('src/components/shorts/shorts-feed.ts');
 const { createShortsDrag } = load('src/components/shorts/shorts-drag.ts');
+const {fitShortDescription}=load('src/components/shorts/shorts-description.ts');
+const shortsReturn=load('src/components/shorts/shorts-return.ts');
+
+test('returning from a movie restores the active clip on its own history entry without adding back steps',()=>{
+ const entry='a'.repeat(24),active='b'.repeat(24),oldWindow=global.window;
+ const originalState={__NA:true,tree:{route:'shorts'},idx:5};let replaces=0;
+ global.window={location:{pathname:`/shorts/${entry}`},history:{state:originalState,replaceState(state){this.state=state;replaces++;}}};
+ try{
+  shortsReturn.rememberShortsReturn(entry,active);
+  assert.equal(shortsReturn.readShortsReturn(entry),active);assert.equal(window.history.state.idx,5);assert.deepEqual(window.history.state.tree,originalState.tree);
+  assert.equal(shortsReturn.readShortsReturn('c'.repeat(24)),'c'.repeat(24));
+  shortsReturn.rememberShortsReturn(entry,active);assert.equal(replaces,1);
+  window.location.pathname='/movie/42';shortsReturn.rememberShortsReturn(entry,'d'.repeat(24));assert.equal(replaces,1);
+  assert.equal(shortsReturn.shortFromHistory(entry,{moviyShorts:{entry,active:'bad-id'}}),entry);
+ }finally{global.window=oldWindow;}
+});
+test('inline more label reserves measured space and never cuts a word or Unicode character in half',()=>{
+ assert.equal(fitShortDescription('One two three four five',prefix=>(prefix+' More...').length<=20),'One two');
+ assert.equal(fitShortDescription('😀😀😀😀',prefix=>Array.from(prefix).length<=3),'😀😀😀');
+});
 
 test('mobile clips follow the finger in both directions and settle at most one clip away',()=>{
  const drag=createShortsDrag();assert.equal(drag.begin(100,400,800,true,true,0),true);
@@ -96,7 +116,7 @@ function hookHarness(){const state=[],refs=[];let si=0,ri=0;return {state,refs,r
 function findNode(tree,predicate){if(!tree||typeof tree!=='object')return null;if(predicate(tree))return tree;for(const child of [tree.props?.children].flat(Infinity)){const found=findNode(child,predicate);if(found)return found;}return null;}
 test('mobile player routes video drags to a live offset, excludes progress, and consumes a swipe before pause handling',()=>{
  const h=hookHarness(),items=['a','b','c'].map(id=>({id}));
- const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./ShortClip':{ShortClip:'clip'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
+ const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
  const render=()=>{h.reset();return ShortsPlayer({id:'b'});};
  let tree=render(),view=findNode(tree,node=>!!node.props?.onPointerDownCapture),offset='0px';
  let activeClip=findNode(tree,node=>node.type==='clip'&&node.props.active);assert.equal(activeClip.props.muted,false);
@@ -115,10 +135,18 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
 });
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
  const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
- const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./shorts-playback':{isShortTap,seekShort,toggleShort}});
+ let telegram=false;
+ const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
  const item={id:'one',movieId:42,videoUrl:'video',thumbnailUrl:'poster',description:'Long description. '.repeat(30)},memory=new Map();
  const render=()=>{h.reset();return ShortClip({item,active:true,memory,muted:false,onMutedChange(){}});};
  let tree=render();h.refs[0].current=video;
+ assert.ok(findNode(tree,node=>node.type==='loader'));
+ let media=findNode(tree,node=>node.type==='video');media.props.onCanPlay();tree=render();assert.equal(findNode(tree,node=>node.type==='loader'),null);
+ media=findNode(tree,node=>node.type==='video');media.props.onWaiting();tree=render();assert.ok(findNode(tree,node=>node.type==='loader'));
+ media=findNode(tree,node=>node.type==='video');media.props.onPlaying();tree=render();assert.equal(findNode(tree,node=>node.type==='loader'),null);
+ media.props.onStalled({currentTarget:{paused:false,readyState:4}});assert.equal(findNode(render(),node=>node.type==='loader'),null);
+ assert.ok(findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-details')).props.className.includes('bottom-[env(safe-area-inset-bottom,0px)]'));
+ telegram=true;tree=render();assert.ok(findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-details')).props.className.includes('bottom-[calc(64px+env(safe-area-inset-bottom,0px))]'));telegram=false;
  const pointer={isPrimary:true,button:0,clientX:20,clientY:80,pointerId:1,currentTarget:{setPointerCapture(){}}};
  let surface=findNode(tree,node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerMove({...pointer,clientY:5});surface.props.onPointerUp({...pointer,clientY:5});assert.equal(video.paused,false);
  surface.props.onPointerDown(pointer);surface.props.onPointerUp(pointer);assert.equal(video.paused,true);assert.equal(video.currentTime,12);

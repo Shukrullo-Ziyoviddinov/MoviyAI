@@ -64,6 +64,12 @@ textarea::placeholder {
 @keyframes ai-dots-pulse { 50% { opacity: .25; } }
 .ai-film-reel { animation: ai-reel-turn 2.4s linear infinite; }
 .ai-waiting-dots { animation: ai-dots-pulse 1.4s ease-in-out infinite; }
+@keyframes shorts-buffer-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .55; }
+  30% { transform: translateY(-7px); opacity: 1; }
+}
+.shorts-buffer-dot { animation: shorts-buffer-bounce .84s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .ai-film-reel, .ai-waiting-dots { animation: none; }
+  .shorts-buffer-dot { animation: none; }
 }

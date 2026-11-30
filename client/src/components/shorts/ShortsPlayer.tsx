@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useShortsFeed } from '@/hooks/useShortsFeed';
 import { createShortsGesture } from './shorts-gesture';
 import { createShortsDrag } from './shorts-drag';
+import { readShortsReturn, rememberShortsReturn } from './shorts-return';
 import { ShortClip } from './ShortClip';
 import type { ClipPosition } from './shorts-playback';
 import { ChevronDownIcon, CloseIcon, PlayIcon } from '@/components/icons';
@@ -12,8 +13,9 @@ import { useT } from '@/i18n/useT';
 
 export function ShortsPlayer({ id }: { id: string }) {
   const router = useRouter(), t = useT();
-  const { items, loading, loaded, error, hasMore, hasPrevious, feed } = useShortsFeed(id);
-  const [activeId, setActiveId] = useState(id), [desktop, setDesktop] = useState(false);
+  const [initialId] = useState(() => readShortsReturn(id));
+  const { items, loading, loaded, error, hasMore, hasPrevious, feed } = useShortsFeed(initialId);
+  const [activeId, setActiveId] = useState(initialId), [desktop, setDesktop] = useState(false);
   const [muted, setMuted] = useState(false);
   const root = useRef<HTMLDivElement>(null), touch = useRef<{ x: number; y: number } | null>(null);
   const [gesture] = useState(() => createShortsGesture());
@@ -22,6 +24,7 @@ export function ShortsPlayer({ id }: { id: string }) {
   const suppressClick = useRef(false);
   const [drag] = useState(() => createShortsDrag()), [dragging, setDragging] = useState(false);
   const index = Math.max(0, items.findIndex(item => item.id === activeId));
+  useEffect(() => { if (items.some(item => item.id === activeId)) rememberShortsReturn(id, activeId); }, [id, activeId, items]);
   function finishDrag(event: PointerEvent<HTMLDivElement>, cancelled = false) {
     const current = targets.current;
     if (!current || current.pointer !== event.pointerId) return;
