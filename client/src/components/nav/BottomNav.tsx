@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth/auth-state";
 import { UserAvatar } from "@/components/common/UserAvatar";
-import { HeartIcon, HomeIcon, MenuIcon, PersonIcon, FilmIcon } from "@/components/icons";
+import { HeartIcon, HomeIcon, MenuIcon, PersonIcon, FilmIcon, ChatBubbleIcon } from "@/components/icons";
 import { useSideMenu } from "@/components/menu/SideMenu";
 import { useTheme } from "@/components/theme/theme-state";
 import { useT } from "@/i18n/useT";
@@ -13,7 +13,7 @@ import { useT } from "@/i18n/useT";
 export const BOTTOM_NAV_BAR = 60;
 export const BOTTOM_NAV_LIFT = 10;
 
-type TabKey = "home" | "favorites" | "kino" | "menu" | "profile" | "shorts";
+type TabKey = "home" | "favorites" | "kino" | "menu" | "profile" | "shorts" | "chat";
 type IconComp = (props: { size?: number; color?: string }) => ReactNode;
 
 function KinoLogo() {
@@ -33,6 +33,7 @@ const TABS: { key: TabKey; labelKey: string; Icon: IconComp; href?: string }[] =
   { key: "shorts", labelKey: "shorts.title", Icon: FilmIcon, href: "/shorts" },
   { key: "favorites", labelKey: "menu.favorites", Icon: HeartIcon, href: "/favorites" },
   { key: "kino", labelKey: "", Icon: KinoLogo, href: "/kino-olami" },
+  { key: "chat", labelKey: "menu.aiChat", Icon: ChatBubbleIcon, href: "/" },
   { key: "menu", labelKey: "menu.menyu", Icon: MenuIcon },
   { key: "profile", labelKey: "menu.profile", Icon: PersonIcon, href: "/profile" },
 ];

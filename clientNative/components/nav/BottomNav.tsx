@@ -2,6 +2,7 @@ import { KinoDrawerNavbarContext } from '@/components/menu/MenuDrawer';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import {
   HeartIcon,
+  ChatBubbleIcon,
   HomeIcon,
   MenuIcon,
   PersonIcon,
@@ -36,7 +37,7 @@ export function useBottomNavOffset(enabled = true) {
   return BOTTOM_NAV_BAR + Math.max(insets.bottom, 0) + BOTTOM_NAV_LIFT;
 }
 
-type TabKey = 'home' | 'favorites' | 'kino' | 'menu' | 'profile';
+type TabKey = 'home' | 'favorites' | 'kino' | 'menu' | 'profile' | 'chat';
 type IconComp = ComponentType<{ size?: number; color?: string }>;
 
 const KINO_LOGO = require('../../assets/images/Kino-olami logo_preview_rev_1.png');
@@ -123,6 +124,12 @@ export function BottomNav() {
         if (pathname === '/kino-olami') requestKinoPage('catalog');
         else router.push('/kino-olami');
       },
+    },
+    {
+      key: 'chat',
+      label: t('menu.aiChat'),
+      Icon: ChatBubbleIcon,
+      onPress: () => router.push('/'),
     },
     {
       key: 'menu',
