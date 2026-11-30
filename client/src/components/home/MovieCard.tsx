@@ -13,14 +13,14 @@ import { movieTitle } from "@/data/homeMovies";
 export const movieCardWidth = "w-[39cqw] md:w-[clamp(168px,18cqw,200px)]";
 export const moviePosterHeight = "h-[calc(39cqw*1.3)] md:h-[calc(clamp(168px,18cqw,200px)*1.3)]";
 
-export function MovieCardSkeleton({ grid = false }: { grid?: boolean } = {}) {
+export function MovieCardSkeleton({ grid = false, posterOnly = false, posterClassName }: { grid?: boolean; posterOnly?: boolean; posterClassName?: string } = {}) {
   const { isDark } = useTheme();
   const bone = isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.10)";
 
   return (
-    <div className={`${grid ? 'w-full min-w-0' : movieCardWidth} shrink-0`}>
-      <div className={`${grid ? 'aspect-[10/13]' : moviePosterHeight} animate-pulse rounded-[14px] md:rounded-[16px]`} style={{ backgroundColor: bone }} />
-      <div className="mt-2 h-[22px] animate-pulse rounded-lg md:h-6" style={{ backgroundColor: bone }} />
+    <div className={`${grid ? 'w-full min-w-0' : movieCardWidth} ${posterOnly ? 'h-full' : ''} shrink-0`}>
+      <div className={`${posterClassName ?? (grid ? 'aspect-[10/13]' : moviePosterHeight)} animate-pulse rounded-[14px] md:rounded-[16px]`} style={{ backgroundColor: bone }} />
+      {!posterOnly && <div className="mt-2 h-[22px] animate-pulse rounded-lg md:h-6" style={{ backgroundColor: bone }} />}
     </div>
   );
 }

@@ -53,7 +53,7 @@ export function ShortShareButton({ id, title }: { id: string; title: string }) {
     catch { setFallback(url); }
   }
   return <div className="relative">
-    <button type="button" aria-label={t('shorts.shareLabel')} onClick={() => void share()} className="flex items-center justify-center text-white transition-transform active:scale-90"><SendIcon size={29} color="#fff" /></button>
+    <button type="button" aria-label={t('shorts.shareLabel')} onClick={() => void share()} className="flex items-center justify-center text-white transition-transform active:scale-90"><span className="flex h-[30px] w-[30px] items-center justify-center [&>svg]:scale-[0.8]"><SendIcon size={30} color="#fff" /></span></button>
     {(fallback || copied || error) && <div role="status" className="absolute right-0 top-full z-30 mt-2 w-64 rounded-xl bg-black/90 p-3 text-xs text-white">
       {fallback ? <><input aria-label={t('shorts.shareLabel')} value={fallback} readOnly onFocus={event => event.currentTarget.select()} className="w-full rounded border border-white/30 bg-transparent p-2" /><button type="button" onClick={() => { void navigator.clipboard?.writeText(fallback).then(() => { setFallback(''); setCopied(true); }).catch(() => {}); }} className="mt-2 underline">{t('shorts.shareCopy')}</button></> : copied ? t('shorts.shareCopied') : t('shorts.shareError')}
       <button type="button" aria-label={t('common.close')} onClick={() => { setFallback(''); setCopied(false); setError(false); }} className="float-right px-2 py-1">×</button>

@@ -38,7 +38,7 @@ export function ShortWishlistButton({ movieId }: { movieId: number }) {
   return <div className="relative">
     <button type="button" onClick={() => void toggle()} disabled={pending && !!current} aria-pressed={saved} aria-label={t(saved ? 'shorts.unsaveMovie' : 'movie.save')}
       className="flex items-center justify-center transition-transform active:scale-90 disabled:cursor-wait">
-      <BookmarkIcon size={29} color={saved ? '#1e4fd6' : '#fff'} filled={saved} />
+      <BookmarkIcon size={30} color={saved ? '#1e4fd6' : '#fff'} filled={saved} />
     </button>
     {current?.error && <p role="alert" className="absolute top-full right-0 mt-2 w-40 rounded-lg bg-black/80 p-2 text-xs text-white">{t('shorts.saveError')}</p>}
   </div>;

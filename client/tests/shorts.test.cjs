@@ -195,7 +195,7 @@ test('clip taps pause, swipes never pause, and description expansion does not al
  let tree=render();h.refs[0].current=video;
  assert.equal(findNode(tree,node=>node.type==='wishlist').props.movieId,42);
  assert.ok(findNode(tree,node=>node.type==='loader'));
- let media=findNode(tree,node=>node.type==='video');media.props.onCanPlay();tree=render();assert.equal(findNode(tree,node=>node.type==='loader'),null);
+ let media=findNode(tree,node=>node.type==='video');media.props.onCanPlay({currentTarget:video});tree=render();assert.equal(findNode(tree,node=>node.type==='loader'),null);
  media=findNode(tree,node=>node.type==='video');media.props.onWaiting();tree=render();assert.ok(findNode(tree,node=>node.type==='loader'));
  media=findNode(tree,node=>node.type==='video');media.props.onPlaying();tree=render();assert.equal(findNode(tree,node=>node.type==='loader'),null);
  media.props.onStalled({currentTarget:{paused:false,readyState:4}});assert.equal(findNode(render(),node=>node.type==='loader'),null);

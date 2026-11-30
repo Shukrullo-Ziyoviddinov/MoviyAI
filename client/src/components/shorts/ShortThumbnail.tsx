@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { refreshShort, type ShortVideo } from '@/api/shorts';
+import { MovieCardSkeleton } from '@/components/home/MovieCard';
 
 /** Refresh expired signed covers once; keep the linked movie poster as a fallback. */
 export function ShortThumbnail({ item, className = '' }: { item: ShortVideo; className?: string }) {
@@ -12,10 +13,10 @@ export function ShortThumbnail({ item, className = '' }: { item: ShortVideo; cla
     refreshed.current = true;
     try { const next = await refreshShort(item.id, AbortSignal.timeout(10000)); setUrl(next.thumbnailUrl && next.thumbnailUrl !== url ? next.thumbnailUrl : poster); }
     catch { setUrl(poster); }
-    finally { setLoaded(true); }
+    // The replacement still needs its own image load event before hiding the skeleton.
   }
   return <>
-    {!loaded && <span aria-hidden="true" className="absolute inset-0 animate-pulse bg-white/10" />}
-    {url && <img src={url} alt={item.title} loading="lazy" draggable={false} onLoad={() => setLoaded(true)} onError={() => void recover()} className={className} />}
+    {!loaded && url && <div aria-hidden="true" className="absolute inset-0"><MovieCardSkeleton grid posterOnly posterClassName="h-full" /></div>}
+    {url && <img ref={node => { if (node?.complete && node.naturalWidth > 0) setLoaded(true); }} src={url} alt={item.title} loading="lazy" draggable={false} onLoad={() => setLoaded(true)} onError={() => void recover()} className={className} />}
   </>;
 }

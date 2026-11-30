@@ -35,6 +35,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       refreshed.current = true; recovering = true; setBuffering(true);
       void refreshShort(item.id, AbortSignal.any([controller.signal, AbortSignal.timeout(15000)])).then(next => {
         if (!alive) return;
+        recovering = false;
         lastProgress = Date.now();
         if (next.videoUrl === source) video.load();
         else setSource(next.videoUrl);
@@ -46,7 +47,9 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       if (Date.now() - lastProgress >= 15000) recover();
     }, 3000);
     video.addEventListener('error', recover);
-    return () => { alive = false; controller.abort(); window.clearInterval(timer); video.removeEventListener('error', recover); };
+    // A prefetched video may already have failed before it becomes active.
+    if (video.error) recover();
+    return () => { alive = false; if (recovering) refreshed.current = false; controller.abort(); window.clearInterval(timer); video.removeEventListener('error', recover); };
   }, [active, item.id, source]);
   useEffect(() => {
     const text = descriptionRef.current;
@@ -105,12 +108,17 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
   return <>
     <video ref={ref} src={source} poster={item.thumbnailUrl} muted={muted} playsInline loop preload={active ? 'auto' : 'none'} className="h-full w-full object-contain object-center"
       onLoadStart={() => setBuffering(true)}
-      onLoadedData={() => setBuffering(false)} onCanPlay={() => setBuffering(false)}
+      onLoadedData={() => setBuffering(false)} onCanPlay={event => {
+        setBuffering(false);
+        // load() on an unchanged signed URL resets playback without re-running effects.
+        // Resume here too, rather than leaving a successfully reloaded clip paused/black.
+        if (active && !userPaused.current && event.currentTarget.paused && !document.hidden) void event.currentTarget.play().catch(() => setPaused(true));
+      }}
       onWaiting={() => { if (!userPaused.current) setBuffering(true); }}
       onStalled={event => { if (!event.currentTarget.paused && event.currentTarget.readyState < 3) setBuffering(true); }}
       onSeeking={event => { if (!userPaused.current && event.currentTarget.readyState < 3) setBuffering(true); }}
       onSeeked={event => { if (event.currentTarget.readyState >= 3) setBuffering(false); }}
-      onPlaying={() => { setPaused(false); setBuffering(false); }}
+      onPlaying={() => { setFailed(false); setPaused(false); setBuffering(false); }}
       onPlay={() => setPaused(false)} onPause={() => { setPaused(true); setBuffering(false); }}
       />
     <div role="button" data-shorts-surface tabIndex={active ? 0 : -1} aria-label={t(paused ? 'shorts.play' : 'shorts.pause')} style={{ touchAction: 'none' }}
@@ -140,7 +148,9 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       }
       onMutedChange(!muted);
     }} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+16px)] right-4 z-20 flex h-10 w-10 md:hidden" />
-    {failed && <p role="alert" className="pointer-events-none absolute inset-x-4 top-1/2 z-20 rounded-xl bg-black/80 p-4 text-center text-sm">{t('shorts.playError')}</p>}
+    {failed && active && <div role="alert" className="absolute inset-x-4 top-1/2 z-20 rounded-xl bg-black/80 p-4 text-center text-sm"><p>{t('shorts.playError')}</p><button type="button" className="mt-3 rounded-lg bg-white/15 px-4 py-2" onClick={() => {
+      refreshed.current = false; userPaused.current = false; setFailed(false); setBuffering(true); ref.current?.load();
+    }}>{t('listing.retry')}</button></div>}
     <div className={`shorts-modal-details pointer-events-none absolute inset-x-0 z-20 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-4 pt-12 pb-2 ${telegram ? 'bottom-[calc(64px+env(safe-area-inset-bottom,0px))] md:bottom-12' : 'bottom-[env(safe-area-inset-bottom,0px)] md:bottom-2'}`}>
       <div className="pointer-events-auto"><ShortMovieInfo item={item} /></div>
       {item.description && <div className="shorts-modal-description-row pointer-events-auto mt-3">
