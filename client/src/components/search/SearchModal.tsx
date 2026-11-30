@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from 'next/navigation';
 import { dismissSearchGuide } from "@/api/auth";
 import { useAuth } from "@/components/auth/auth-state";
 import { useMobileBackClose } from "@/components/common/useMobileBackClose";
@@ -56,6 +57,7 @@ export function SearchModal({
   onClose: () => void;
 }) {
   const { colors } = useTheme();
+  const router = useRouter();
   const { language } = useLanguage();
   const { profile, requireAuth, replaceProfile } = useAuth();
   const copy = searchCopy(language);
@@ -112,7 +114,13 @@ export function SearchModal({
     };
   }, [open, origin]);
 
-  useMobileBackClose(open && !desktop, onClose);
+  const takeHistoryEntry = useMobileBackClose(open && !desktop, onClose);
+  function openMovie(id: number) {
+    const replace = takeHistoryEntry();
+    onClose();
+    if (replace) router.replace(`/movie/${id}`);
+    else router.push(`/movie/${id}`);
+  }
 
   useEffect(() => {
     if (!shown || !desktop) return;
@@ -240,7 +248,7 @@ export function SearchModal({
         }} />
         {fileError && !textSearching && <p role="alert" className="px-5 pt-3 text-sm" style={{ color: colors.text }}>{t('mediaSearch.invalid')}</p>}
 
-        {textSearching && <CatalogSearchResults query={query} active={open} onNavigate={onClose} />}
+        {textSearching && <CatalogSearchResults query={query} active={open} onNavigate={openMovie} />}
         <div className={textSearching ? 'hidden' : 'flex min-h-0 flex-1 flex-col'}>
         <SearchHistory active={open && !textSearching} version={historyVersion} onOpen={id => { setHistoryId(id); setGuideOn(false); }} onHasItems={setHasHistory} />
         {!hasHistory && <div className="flex flex-1 flex-col items-center justify-center px-8 pb-12">

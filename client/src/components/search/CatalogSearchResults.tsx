@@ -8,8 +8,9 @@ import { useAuth } from '@/components/auth/auth-state';
 import { useT } from '@/i18n/useT';
 import { fetchWishlistIds, toggleWishlistMovie } from '@/api/wishlist';
 import { useWishlistRevision } from '@/hooks/useWishlistRevision';
+import { SearchIcon } from '@/components/icons';
 
-export function CatalogSearchResults({ query, active, onNavigate }: { query: string; active: boolean; onNavigate: () => void }) {
+export function CatalogSearchResults({ query, active, onNavigate }: { query: string; active: boolean; onNavigate: (id: number) => void }) {
   const { items, loading, loaded, error, hasMore, approximate, search } = useCatalogSearch(query, active);
   const { language } = useLanguage(), { colors } = useTheme(), { token, requireAuth } = useAuth(), t = useT();
   const revision = useWishlistRevision();
@@ -36,16 +37,14 @@ export function CatalogSearchResults({ query, active, onNavigate }: { query: str
     } catch { /* Preserve the saved state on failure. */ }
     finally { saving.current.delete(id); }
   }
-  return <section ref={root} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pt-2.5 pb-8" aria-label={t('catalogSearch.results')}>
+  return <section ref={root} className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-2.5 pb-8" aria-label={t('catalogSearch.results')}>
     <h2 className="mb-3 text-lg font-bold" style={{ color: colors.text }}>{t('catalogSearch.results')}</h2>
     {approximate && items.length > 0 && <p className="mb-3 text-sm" style={{ color: colors.textMuted }}>{t('catalogSearch.suggestion')}</p>}
-    <div className="grid grid-cols-3 gap-x-3 gap-y-2 md:grid-cols-4" aria-busy={loading} onClick={event => {
-      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.target instanceof Element && event.target.closest('a')) onNavigate();
-    }}>
-      {items.map(movie => <MovieCard key={movie.id} movie={movie} grid language={language} saved={savedIds.includes(movie.id)} onToggleSave={id => void toggle(id)} />)}
+    <div className="grid grid-cols-3 gap-x-3 gap-y-2 md:grid-cols-4" aria-busy={loading}>
+      {items.map(movie => <MovieCard key={movie.id} movie={movie} grid language={language} saved={savedIds.includes(movie.id)} onNavigate={onNavigate} onToggleSave={id => void toggle(id)} />)}
       {loading && Array.from({ length: 12 }, (_, index) => <MovieCardSkeleton key={`search-skeleton-${index}`} grid />)}
     </div>
-    {loaded && !items.length && !error && <p className="py-8 text-center text-sm" style={{ color: colors.textMuted }}>{t('catalogSearch.empty')}</p>}
+    {loaded && !loading && !items.length && !error && <div role="status" className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-8 text-center"><SearchIcon size={52} color={colors.textMuted} /><p className="max-w-[280px] text-[15px] leading-6 font-medium" style={{ color: colors.textMuted }}>{t('catalogSearch.empty')}</p></div>}
     {error && <p role="alert" className="mt-3 text-center text-sm" style={{ color: colors.textMuted }}>{t('catalogSearch.error')}</p>}
     {error && <button type="button" onClick={search.retry} className="mx-auto mt-3 block rounded-xl px-4 py-3" style={{ backgroundColor: colors.panelSoft, color: colors.text }}>{t('listing.retry')}</button>}
     {loaded && hasMore && !error && <div ref={sentinel} className="py-2"><button type="button" disabled={loading} onClick={search.loadMore} className="mx-auto block rounded-xl px-4 py-3" style={{ backgroundColor: colors.panelSoft, color: colors.text }}>{t(loading ? 'common.loading' : 'listing.more')}</button></div>}

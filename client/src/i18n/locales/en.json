@@ -281,7 +281,7 @@
   },
   "catalogSearch": {
     "results": "Search results",
-    "empty": "No movies found.",
+    "empty": "The movie or content you searched for was not found",
     "error": "Could not search. Please try again.",
     "suggestion": "Perhaps you were looking for one of these movies?"
   }

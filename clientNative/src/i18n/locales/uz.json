@@ -285,7 +285,7 @@
   },
   "catalogSearch": {
     "results": "Qidiruv natijalari",
-    "empty": "Kino topilmadi.",
+    "empty": "Siz izlagan kino yoki kontent topilmadi",
     "error": "Qidiruvni bajarib bo‘lmadi. Qayta urinib ko‘ring.",
     "suggestion": "Balki shu kinoni izlagandirsiz?"
   }

@@ -33,6 +33,7 @@ export function MovieCard({
   language,
   saved,
   onToggleSave,
+  onNavigate,
   grid = false,
 }: {
   movie: HomeMovie;
@@ -40,6 +41,7 @@ export function MovieCard({
   language: AppLanguage;
   saved: boolean;
   onToggleSave: (movieId: number) => void;
+  onNavigate?: (movieId: number) => void;
   grid?: boolean;
 }) {
   const { colors, isDark } = useTheme();
@@ -51,7 +53,7 @@ export function MovieCard({
 
   return (
     <div className={`${grid ? 'w-full min-w-0' : movieCardWidth} relative mb-[14px] shrink-0 md:mb-4`}>
-      <Link href={`/movie/${movie.id}`} className="block">
+      <Link href={`/movie/${movie.id}`} className="block" onNavigate={onNavigate ? event => { event.preventDefault(); onNavigate(movie.id); } : undefined}>
         <div
           className={`relative overflow-hidden rounded-[14px] md:rounded-[16px] ${grid ? 'aspect-[10/13]' : moviePosterHeight}`}
           style={{ backgroundColor: colors.panelSoft }}
