@@ -21,6 +21,7 @@ type TelegramBackButton = {
 };
 
 type TelegramWebApp = TelegramViewport & {
+  openTelegramLink?: (url: string) => void;
   initData?: string;
   platform?: string;
   isFullscreen?: boolean;
