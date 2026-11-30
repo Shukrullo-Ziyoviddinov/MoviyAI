@@ -2,6 +2,30 @@ const test = require('node:test'), assert = require('node:assert/strict'), fs = 
 function load(file,mocks={}) { const module = { exports: {} }; new Function('require','exports', 'module', ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX } }).outputText)(name=>Object.hasOwn(mocks,name)?mocks[name]:require(name),module.exports, module); return module.exports; }
 const { createShortsGesture } = load('src/components/shorts/shorts-gesture.ts');
 const { createShortsFeed } = load('src/components/shorts/shorts-feed.ts');
+const { createShortsDrag } = load('src/components/shorts/shorts-drag.ts');
+
+test('mobile clips follow the finger in both directions and settle at most one clip away',()=>{
+ const drag=createShortsDrag();assert.equal(drag.begin(100,400,800,true,true,0),true);
+ assert.deepEqual(drag.move(103,280),{offset:-120,dragging:true});
+ assert.deepEqual(drag.move(100,-2000),{offset:-800,dragging:true});
+ assert.deepEqual(drag.end(200),{direction:1,dragged:true});
+ assert.equal(drag.begin(100,400,800,true,true,300),false);
+ assert.equal(drag.begin(100,400,800,true,true,600),true);
+ assert.deepEqual(drag.move(100,580),{offset:180,dragging:true});
+ assert.deepEqual(drag.end(800),{direction:-1,dragged:true});
+});
+test('short pulls snap back; taps, horizontal seeking and cancelled drags do not change clips',()=>{
+ const drag=createShortsDrag();drag.begin(100,400,800,true,true,0);
+ assert.equal(drag.move(100,340).offset,-60);assert.deepEqual(drag.end(200),{direction:0,dragged:true});
+ drag.begin(100,400,800,true,true,600);assert.deepEqual(drag.move(102,402),{offset:0,dragging:false});assert.deepEqual(drag.end(700),{direction:0,dragged:false});
+ drag.begin(100,400,800,true,true,800);assert.deepEqual(drag.move(250,405),{offset:0,dragging:false});assert.equal(drag.end(1000).direction,0);
+ drag.begin(100,400,800,true,true,1100);drag.move(100,100);assert.deepEqual(drag.end(1200,true),{direction:0,dragged:true});
+});
+test('first/last clip edges resist dragging and never navigate to a missing neighbor',()=>{
+ const drag=createShortsDrag();drag.begin(100,400,800,false,false,0);
+ assert.ok(drag.move(100,700).offset<100);assert.equal(drag.end(200).direction,0);
+ drag.begin(100,400,800,false,false,600);assert.ok(drag.move(100,100).offset>-100);assert.equal(drag.end(800).direction,0);
+});
 
 test('wheel momentum advances exactly one video and a new gesture advances the next', () => {
   const moves = [], gesture = createShortsGesture(direction => moves.push(direction));
@@ -62,6 +86,20 @@ test('only a brief stationary tap pauses; swipes and long presses do not',()=>{
 });
 function hookHarness(){const state=[],refs=[];let si=0,ri=0;return {state,refs,reset(){si=ri=0;},react:{useState(initial){const i=si++;if(!(i in state))state[i]=typeof initial==='function'?initial():initial;return[state[i],next=>{state[i]=typeof next==='function'?next(state[i]):next;}];},useRef(initial){return refs[ri++]??={current:initial};},useEffect(){}}};}
 function findNode(tree,predicate){if(!tree||typeof tree!=='object')return null;if(predicate(tree))return tree;for(const child of [tree.props?.children].flat(Infinity)){const found=findNode(child,predicate);if(found)return found;}return null;}
+test('mobile player routes video drags to a live offset, excludes progress, and consumes a swipe before pause handling',()=>{
+ const h=hookHarness(),items=['a','b','c'].map(id=>({id}));
+ const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./ShortClip':{ShortClip:'clip'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
+ const render=()=>{h.reset();return ShortsPlayer({id:'b'});};
+ let tree=render(),view=findNode(tree,node=>!!node.props?.onPointerDownCapture),offset='0px';
+ const dom={clientHeight:800,style:{setProperty(_name,value){offset=value;}}};view.props.ref.current=dom;
+ const event={isPrimary:true,button:0,pointerId:1,clientX:100,clientY:400,currentTarget:dom,target:{closest:()=>null},preventDefault(){},stopPropagation(){}};
+ view.props.onPointerDownCapture(event);view.props.onPointerMove({...event,clientY:100});assert.equal(offset,'0px'); // progress/control is not a video surface
+ event.target={closest:()=>({})};view.props.onPointerDownCapture(event);view.props.onPointerMove({...event,clientY:300});assert.equal(offset,'-100px');
+ view=findNode(render(),node=>!!node.props?.onPointerDownCapture);
+ assert.ok(findNode(render(),node=>node.props?.className?.includes('transition-none')&&node.props?.style?.transform));
+ let consumed=false;view.props.onPointerUpCapture({...event,clientY:180,stopPropagation(){consumed=true;}});
+ assert.equal(consumed,true);assert.equal(offset,'0px');tree=render();assert.equal(findNode(tree,node=>node.type==='clip'&&node.props.active).props.item.id,'c');
+});
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
  const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
  const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./shorts-playback':{isShortTap,seekShort,toggleShort}});
@@ -72,8 +110,8 @@ test('clip taps pause, swipes never pause, and description expansion does not al
  let surface=findNode(tree,node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerMove({...pointer,clientY:5});surface.props.onPointerUp({...pointer,clientY:5});assert.equal(video.paused,false);
  surface.props.onPointerDown(pointer);surface.props.onPointerUp(pointer);assert.equal(video.paused,true);assert.equal(video.currentTime,12);
  tree=render();let description=findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-description '));
- assert.equal(description.props['aria-expanded'],false);description.props.onClick();tree=render();description=findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-description '));assert.equal(description.props['aria-expanded'],true);assert.equal(video.paused,true);
- description.props.onClick();surface=findNode(render(),node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerUp(pointer);assert.equal(video.paused,false);assert.equal(video.currentTime,12);
+ assert.equal(description.props['aria-expanded'],false);description.props.onClick({currentTarget:{scrollTop:0}});tree=render();description=findNode(tree,node=>node.props?.className?.startsWith('shorts-modal-description '));assert.equal(description.props['aria-expanded'],true);assert.equal(video.paused,true);
+ description.props.onClick({currentTarget:{scrollTop:0}});surface=findNode(render(),node=>node.props?.role==='button');surface.props.onPointerDown(pointer);surface.props.onPointerUp(pointer);assert.equal(video.paused,false);assert.equal(video.currentTime,12);
 });
 test('movie card uses the linked movie ID, poster and Kinopoisk fallback',()=>{
  const display=load('src/utils/movieDisplay.ts');

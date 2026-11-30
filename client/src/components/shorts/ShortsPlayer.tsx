@@ -1,9 +1,10 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useShortsFeed } from '@/hooks/useShortsFeed';
 import { createShortsGesture } from './shorts-gesture';
+import { createShortsDrag } from './shorts-drag';
 import { ShortClip } from './ShortClip';
 import type { ClipPosition } from './shorts-playback';
 import { ChevronDownIcon, CloseIcon, PlayIcon } from '@/components/icons';
@@ -16,7 +17,23 @@ export function ShortsPlayer({ id }: { id: string }) {
   const root = useRef<HTMLDivElement>(null), touch = useRef<{ x: number; y: number } | null>(null);
   const [gesture] = useState(() => createShortsGesture());
   const [memory] = useState(() => new Map<string, ClipPosition>());
+  const viewport = useRef<HTMLDivElement>(null), targets = useRef<{ pointer: number; previous?: string; next?: string } | null>(null);
+  const [drag] = useState(() => createShortsDrag()), [dragging, setDragging] = useState(false);
   const index = Math.max(0, items.findIndex(item => item.id === activeId));
+  function finishDrag(event: PointerEvent<HTMLDivElement>, cancelled = false) {
+    const current = targets.current;
+    if (!current || current.pointer !== event.pointerId) return;
+    if (!cancelled) drag.move(event.clientX, event.clientY);
+    const result = drag.end(performance.now(), cancelled);
+    targets.current = null;
+    setDragging(false);
+    viewport.current?.style.setProperty('--shorts-drag', '0px');
+    if (result.direction) {
+      const next = result.direction > 0 ? current.next : current.previous;
+      if (next) setActiveId(next);
+    }
+    if (result.dragged && !cancelled) { event.preventDefault(); event.stopPropagation(); }
+  }
   useEffect(() => {
     const media = window.matchMedia('(min-width: 768px)');
     const update = () => setDesktop(media.matches), frame = requestAnimationFrame(update);
@@ -37,10 +54,10 @@ export function ShortsPlayer({ id }: { id: string }) {
   }, [index, items.length, hasMore, hasPrevious, loading, loaded, error, feed]);
   useEffect(() => {
     const element = root.current;
-    const wheel = (event: WheelEvent) => { if ((event.target as Element).closest('[data-shorts-scroll],[data-shorts-control]')) return; event.preventDefault(); gesture.wheel(event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element?.clientHeight ?? 600 : 1), performance.now()); };
+    const wheel = (event: WheelEvent) => { if (targets.current || (event.target as Element).closest('[data-shorts-scroll],[data-shorts-control]')) return; event.preventDefault(); gesture.wheel(event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element?.clientHeight ?? 600 : 1), performance.now()); };
     element?.addEventListener('wheel', wheel, { passive: false });
     const key = (event: KeyboardEvent) => {
-      if ((event.target as Element).closest('input,textarea,[data-shorts-scroll],[data-shorts-control]')) return;
+      if (targets.current || (event.target as Element).closest('input,textarea,[data-shorts-scroll],[data-shorts-control]')) return;
       if (event.key === 'Escape') router.push('/shorts');
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (!event.repeat) gesture.press(event.key === 'ArrowDown' ? 1 : -1, performance.now()); }
     };
@@ -48,11 +65,23 @@ export function ShortsPlayer({ id }: { id: string }) {
     return () => { element?.removeEventListener('wheel', wheel); window.removeEventListener('keydown', key); };
   }, [gesture, router]);
   return <main ref={root} data-media-strip="" className={`${desktop ? 'shorts-modal-desktop' : 'shorts-modal-mobile'} relative flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#050609] text-white`} style={{ paddingTop: 'calc(var(--tg-chrome, 0px) + var(--tg-safe-pad, env(safe-area-inset-top, 0px)))', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
-    <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] right-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60"><CloseIcon size={23} color="#fff" /></Link>
-    <div className="relative h-full w-full overflow-hidden bg-black md:my-3 md:aspect-[9/16] md:h-[min(90%,850px)] md:w-auto md:max-w-[calc(100%-160px)] md:rounded-2xl" style={{ touchAction: 'pan-x' }}
-      onTouchStart={event => { if ((event.target as Element).closest('button,a,input,[data-shorts-control]') || event.touches.length !== 1) { touch.current = null; return; } touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
+    <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60"><CloseIcon size={23} color="#fff" /></Link>
+    <div ref={viewport} className="relative h-full w-full overflow-hidden bg-black md:my-3 md:aspect-[9/16] md:h-[min(90%,850px)] md:w-auto md:max-w-[calc(100%-160px)] md:rounded-2xl"
+      onPointerDownCapture={event => {
+        if (desktop || !event.isPrimary || event.button !== 0 || !(event.target as Element).closest('[data-shorts-surface]')) return;
+        if (!drag.begin(event.clientX, event.clientY, event.currentTarget.clientHeight, !!items[index - 1], !!items[index + 1], performance.now())) { event.stopPropagation(); return; }
+        targets.current = { pointer: event.pointerId, previous: items[index - 1]?.id, next: items[index + 1]?.id };
+      }}
+      onPointerMove={event => {
+        if (targets.current?.pointer !== event.pointerId) return;
+        const state = drag.move(event.clientX, event.clientY);
+        if (state.dragging) { setDragging(true); event.currentTarget.style.setProperty('--shorts-drag', `${state.offset}px`); }
+      }}
+      onPointerUpCapture={event => finishDrag(event)} onPointerCancelCapture={event => finishDrag(event, true)}
+      onLostPointerCapture={event => { if (targets.current?.pointer === event.pointerId) finishDrag(event, true); }}
+      onTouchStart={event => { if (!desktop || (event.target as Element).closest('button,a,input,[data-shorts-control]') || event.touches.length !== 1) { touch.current = null; return; } touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
       onTouchEnd={event => { const start = touch.current; touch.current = null; if (start && event.changedTouches[0]) gesture.swipe(event.changedTouches[0].clientX - start.x, event.changedTouches[0].clientY - start.y, performance.now()); }} onTouchCancel={() => { touch.current = null; }}>
-      {items.map((item, position) => Math.abs(position - index) <= 1 && <div key={item.id} aria-hidden={position !== index} inert={position !== index} className="absolute inset-0 transition-transform duration-[450ms] ease-out motion-reduce:transition-none" style={{ transform: `translate3d(0,${(position - index) * 100}%,0)` }}><ShortClip item={item} active={position === index} memory={memory} /></div>)}
+      {items.map((item, position) => Math.abs(position - index) <= 1 && <div key={item.id} aria-hidden={position !== index} inert={position !== index} className={`absolute inset-0 ease-out motion-reduce:transition-none ${dragging ? 'transition-none' : desktop ? 'transition-transform duration-[450ms]' : 'transition-transform duration-[350ms]'}`} style={{ transform: `translate3d(0,calc(${(position - index) * 100}% + var(--shorts-drag, 0px)),0)` }}><ShortClip item={item} active={position === index} memory={memory} /></div>)}
       {!items.length && loading && <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-white/5"><PlayIcon size={42} /></div>}
       {error && <button onClick={feed.retry} className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 rounded-xl bg-white/15 px-5 py-3">{t('listing.retry')}</button>}
       {loaded && !items.length && !error && <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-white/60">{t('shorts.empty')}</p>}
@@ -61,6 +90,6 @@ export function ShortsPlayer({ id }: { id: string }) {
       <button aria-label={t('shorts.previous')} disabled={index === 0 && !hasPrevious} onClick={() => gesture.press(-1, performance.now())} className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-25"><span className="rotate-180"><ChevronDownIcon size={27} color="#fff" /></span></button>
       <button aria-label={t('shorts.next')} disabled={index === items.length - 1 && !hasMore} onClick={() => gesture.press(1, performance.now())} className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-25"><ChevronDownIcon size={27} color="#fff" /></button>
     </div>}
-    {loading && items.length > 0 && <span role="status" className="absolute top-4 left-4 z-10 rounded-xl bg-black/60 px-3 py-2 text-xs">{t('common.loading')}</span>}
+    {loading && items.length > 0 && <span role="status" className="absolute top-4 left-1/2 z-10 -translate-x-1/2 rounded-xl bg-black/60 px-3 py-2 text-xs">{t('common.loading')}</span>}
   </main>;
 }
