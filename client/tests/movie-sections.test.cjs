@@ -88,12 +88,14 @@ test('Home uses section endpoint rather than downloading the full movie collecti
     '@/api/banners': { fetchBanners: async () => [] },
     '@/api/movies': { fetchTopSearchedMovies: async () => [], fetchWeeklyTopSearchedMovies: async () => [] },
     '@/api/movie-sections': { fetchHomeSections: async () => { sections++; return [{ categoryName: 'dramaMovies', movies: [{ id: 1 }] }]; } },
+    '@/api/shorts': { fetchLatestShorts: async () => [{ id: 'new-short' }] },
     '@/components/home/HomeScreen': { HomeScreen: 'home' },
   });
   const content = HomePage().props.children;
   const screen = await content.type();
   assert.equal(sections, 1);
   assert.deepEqual(screen.props.movies, [{ id: 1 }]);
+  assert.deepEqual(screen.props.shorts, [{ id: 'new-short' }]);
 });
 
 test('empty results stop loading, while an initial failure can retry without skipping the first page', async () => {
@@ -190,20 +192,28 @@ test('Home distinguishes a listing failure from an empty catalogue and can reloa
     '@/components/home/MovieCard': { MovieCardSkeleton: 'bone' },
     '@/components/home/MovieCategoryRow': { MovieCategoryRow: 'row' },
     '@/components/home/HomeEmptyState': { HomeEmptyState: 'empty' },
+    './HomeShortsRow': { HomeShortsRow: 'shorts-row' },
     '@/components/auth/auth-state': { useAuth: () => ({}) },
     '@/components/language/language-state': { useLanguage: () => ({ language: 'uz' }) },
     '@/components/theme/theme-state': { useTheme: () => ({ colors: {} }) },
-    '@/data/homeMovies': { groupMoviesByCategory: movies => movies.length ? [{ categoryName: 'dramaMovies', movies }] : [] },
+    '@/data/homeMovies': { groupMoviesByCategory: movies => [...new Set(movies.map(movie => movie.categoryName ?? 'dramaMovies'))].map(categoryName => ({categoryName,movies:movies.filter(movie=>(movie.categoryName??'dramaMovies')===categoryName)})) },
   });
   const props = { movies: [], moviesError: true };
   const render = () => { index = 0; return HomeMovies(props); };
   const failed = render();
-  assert.equal(failed.props.children[2].props.role, 'alert');
-  const retry = failed.props.children[2].props.children[1].props.onClick;
+  assert.equal(failed.props.children[3].props.role, 'alert');
+  const retry = failed.props.children[3].props.children[1].props.onClick;
   retry(); retry();
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(calls, 1);
   const success = render();
-  assert.equal(success.props.children[2], false);
-  assert.equal(success.props.children[1][0].props.movies[0].id, 1);
+  assert.equal(success.props.children[3], false);
+  assert.equal(success.props.children[2][0].props.children[0].props.movies[0].id, 1);
+  props.movies=[{id:2,categoryName:'actionMovies'},{id:3,categoryName:'dramaMovies'}];props.shorts=[{id:'latest'}];
+  const home=render(),groups=home.props.children[2];
+  assert.equal(home.props.children[1],false);
+  assert.equal(groups[0].props.children[0].props.categoryName,'actionMovies');
+  assert.equal(groups[0].props.children[1].type,'shorts-row');
+  assert.deepEqual(groups[0].props.children[1].props.initialItems,[{id:'latest'}]);
+  assert.equal(groups[1].props.children[0].props.categoryName,'dramaMovies');assert.equal(groups[1].props.children[1],false);
 });

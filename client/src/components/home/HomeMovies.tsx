@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import type { ShortVideo } from '@/api/shorts';
+import { HomeShortsRow } from './HomeShortsRow';
 import { fetchHomeSections } from '@/api/movie-sections';
 import { translate } from '@/i18n';
 import { fetchTopSearchedMovies, fetchWeeklyTopSearchedMovies, type HomeMovie } from "@/api/movies";
@@ -14,7 +16,7 @@ import { useLanguage } from "@/components/language/language-state";
 import { useTheme } from "@/components/theme/theme-state";
 import { groupMoviesByCategory } from "@/data/homeMovies";
 
-export function HomeMovies({ movies: initialMovies, moviesError = false, topSearched = [], weeklySearched = [] }: { movies: HomeMovie[] | null; moviesError?: boolean; topSearched?: HomeMovie[]; weeklySearched?: HomeMovie[] }) {
+export function HomeMovies({ movies: initialMovies, moviesError = false, topSearched = [], weeklySearched = [], shorts = [] }: { movies: HomeMovie[] | null; moviesError?: boolean; topSearched?: HomeMovie[]; weeklySearched?: HomeMovie[]; shorts?: ShortVideo[] | null }) {
   const { language } = useLanguage();
   const { isDark, colors } = useTheme();
   const [retried, setRetried] = useState<{ source: HomeMovie[] | null; movies: HomeMovie[] } | null>(null);
@@ -115,9 +117,10 @@ export function HomeMovies({ movies: initialMovies, moviesError = false, topSear
     orderedCategories.splice(dramaIndex >= 0 ? dramaIndex + 1 : orderedCategories.length, 0, { categoryName: 'weeklyTopSearchedMovies', movies: displayedWeekly });
   }
 
-  if (categories.length === 0 && !displayedTop.length && !displayedWeekly.length && !loadError) {
+  if (categories.length === 0 && !displayedTop.length && !displayedWeekly.length && !shorts?.length && !loadError) {
     return (
-      <div className="mt-4 flex min-h-[320px]">
+      <div className="mt-4 min-h-[320px]">
+        <HomeShortsRow initialItems={shorts} />
         <HomeEmptyState />
       </div>
     );
@@ -126,16 +129,19 @@ export function HomeMovies({ movies: initialMovies, moviesError = false, topSear
   return (
     <div className="mt-4">
       {displayedTop.length > 0 && <MovieCategoryRow categoryName="topSearchedMovies" ranked movies={displayedTop} language={language} savedIds={savedIds} onToggleSave={(id) => void onToggleSave(id)} />}
+      {!orderedCategories.some(group => group.categoryName === 'actionMovies') && <HomeShortsRow initialItems={shorts} />}
       {orderedCategories.map((group) => (
-        <MovieCategoryRow
-          key={group.categoryName}
-          categoryName={group.categoryName}
-          ranked={group.categoryName === 'weeklyTopSearchedMovies'}
-          movies={group.movies}
-          language={language}
-          savedIds={savedIds}
-          onToggleSave={(id) => void onToggleSave(id)}
-        />
+        <Fragment key={group.categoryName}>
+          <MovieCategoryRow
+            categoryName={group.categoryName}
+            ranked={group.categoryName === 'weeklyTopSearchedMovies'}
+            movies={group.movies}
+            language={language}
+            savedIds={savedIds}
+            onToggleSave={(id) => void onToggleSave(id)}
+          />
+          {group.categoryName === 'actionMovies' && <HomeShortsRow initialItems={shorts} />}
+        </Fragment>
       ))}
       {loadError && <div role="alert" className="flex flex-col items-center gap-3 px-4 py-8" style={{ color: colors.text }}>
         <p>{translate(language, 'listing.error')}</p>

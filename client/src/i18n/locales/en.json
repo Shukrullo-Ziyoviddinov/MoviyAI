@@ -286,6 +286,9 @@
     "suggestion": "Perhaps you were looking for one of these movies?"
   },
   "shorts": {
+    "like": "Like",
+    "unlike": "Unlike",
+    "likeError": "Could not save your like. Please try again.",
     "play": "Resume video",
     "pause": "Pause video",
     "seek": "Seek video",

@@ -100,7 +100,20 @@ from republishing an intentionally deleted clip. Publication recovery and source
 cleanup also recognize this prior publication; deleting a Short does not leave
 its original-source deletion stuck. Chat media and catalogue movies are untouched.
 
-## Deployment and verification
+## Shorts likes
+
+`shorts.likeCount` stores each clip's own count, independently of `movieId`.
+`shorts_likes` has a unique `(shortId, userId)` index; authenticated users can
+like/unlike once per clip. `GET /api/shorts/:id/like` returns the count and the
+optional authenticated viewer's state. `PUT` to the same route accepts only
+`{ liked: boolean }`, deriving user identity from the existing auth session.
+An idempotent MongoDB transaction updates the user record and clip counter
+together, using the same replica-set transaction support as the catalogue.
+Deleted Shorts reject mutations. No counter or other user's ID is client-writable.
+The active player refreshes counts on focus/every 30 seconds, keeps optimistic
+changes separate from stale reads, and retries safely after network failures.
+
+## Manual uploads and deployment
 
 Manual creation is available in admin Home → Amallar → Shorts qo‘shish.
 Protected `POST /api/admin/shorts/uploads` reserves a random private staging key

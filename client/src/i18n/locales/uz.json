@@ -286,6 +286,9 @@
     "suggestion": "Balki shu kinoni izlagandirsiz?"
   },
   "shorts": {
+    "like": "Yoqtirish",
+    "unlike": "Like’ni olib tashlash",
+    "likeError": "Like saqlanmadi. Qayta urinib ko‘ring.",
     "play": "Videoni davom ettirish",
     "pause": "Videoni pauza qilish",
     "seek": "Video vaqtini o‘zgartirish",

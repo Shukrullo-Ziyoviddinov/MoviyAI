@@ -10,6 +10,7 @@ import { isShortTap, toggleShort, type ClipPosition, type TapStart } from './sho
 import { fitShortDescription } from './shorts-description';
 import { ShortsLoader } from './ShortsLoader';
 import { ShortSoundButton } from './ShortSoundButton';
+import { ShortLikeButton } from './ShortLikeButton';
 
 export function ShortClip({ item, active, memory, muted, onMutedChange }: { item: ShortVideo; active: boolean; memory: Map<string, ClipPosition>; muted: boolean; onMutedChange: (muted: boolean) => void }) {
   const ref = useRef<HTMLVideoElement>(null), tap = useRef<TapStart | null>(null);
@@ -104,6 +105,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       {paused && active && !failed && !buffering && <span className="pointer-events-none absolute top-1/2 left-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm"><PlayIcon size={34} color="#fff" /></span>}
     </div>
     {active && buffering && !failed && <ShortsLoader />}
+    {active && <ShortLikeButton key={item.id} id={item.id} initialCount={item.likeCount ?? 0} />}
     <ShortSoundButton muted={muted} onClick={() => {
       const video = ref.current;
       if (video) {

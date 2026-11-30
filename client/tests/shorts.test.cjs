@@ -6,6 +6,23 @@ const { createShortsDrag } = load('src/components/shorts/shorts-drag.ts');
 const {fitShortDescription}=load('src/components/shorts/shorts-description.ts');
 const shortsReturn=load('src/components/shorts/shorts-return.ts');
 
+test('Home requests only the newest seven Shorts from the existing server feed',async()=>{
+ const oldFetch=global.fetch,calls=[];
+ global.fetch=async url=>{calls.push(String(url));return {ok:true,json:async()=>({ok:true,data:{items:[{id:'newest'},{id:'older'}]}})};};
+ try{
+  const api=load('src/api/shorts.ts',{'./client':{apiBaseUrl:'https://api.example'}});
+  assert.deepEqual(await api.fetchLatestShorts(),[{id:'newest'},{id:'older'}]);
+  assert.equal(calls[0],'https://api.example/api/shorts?limit=7');
+ }finally{global.fetch=oldFetch;}
+});
+
+test('Home Shorts uses the same width/height classes as movie cards and links to its player',()=>{
+ const {HomeShortsRow}=load('src/components/home/HomeShortsRow.tsx',{'react':{useEffect(){},useState:value=>[value,()=>{}]},'next/link':{default:'link'},'@/api/shorts':{},'@/components/common/HorizontalScroll':{HorizontalScroll:'scroll'},'./MovieCard':{movieCardWidth:'movie-width',moviePosterHeight:'movie-height',MovieCardSkeleton:'bone'},'@/components/icons':{ChevronRightIcon:'arrow',PlayIcon:'play'},'@/components/theme/theme-state':{useTheme:()=>({colors:{}})},'@/i18n/useT':{useT:()=>key=>key}});
+ const tree=HomeShortsRow({initialItems:[{id:'newest',title:'Clip',thumbnailUrl:'poster'}]});
+ assert.equal(tree.props.children[0].props.children.props.href,'/shorts');
+ const card=tree.props.children[1].props.children[0][0];assert.equal(card.props.href,'/shorts/newest');assert.ok(card.props.className.includes('movie-width'));assert.ok(card.props.children[0].props.className.includes('movie-height'));
+});
+
 test('returning from a movie restores the active clip on its own history entry without adding back steps',()=>{
  const entry='a'.repeat(24),active='b'.repeat(24),oldWindow=global.window;
  const originalState={__NA:true,tree:{route:'shorts'},idx:5};let replaces=0;
@@ -114,6 +131,42 @@ test('only a brief stationary tap pauses; swipes and long presses do not',()=>{
 });
 function hookHarness(){const state=[],refs=[];let si=0,ri=0;return {state,refs,reset(){si=ri=0;},react:{useState(initial){const i=si++;if(!(i in state))state[i]=typeof initial==='function'?initial():initial;return[state[i],next=>{state[i]=typeof next==='function'?next(state[i]):next;}];},useRef(initial){return refs[ri++]??={current:initial};},useEffect(){}}};}
 function findNode(tree,predicate){if(!tree||typeof tree!=='object')return null;if(predicate(tree))return tree;for(const child of [tree.props?.children].flat(Infinity)){const found=findNode(child,predicate);if(found)return found;}return null;}
+test('like button updates only its Shorts ID, coalesces rapid clicks and restores the count on failure',async()=>{
+ const h=hookHarness(),calls=[];let finish,allow=true,fail=false;
+ const {ShortLikeButton}=load('src/components/shorts/ShortLikeButton.tsx',{'react':h.react,'@/components/auth/auth-state':{useAuth:()=>({token:'session',requireAuth:()=>allow})},'@/i18n/useT':{useT:()=>key=>key},'@/api/shorts':{setShortLike:(id,liked)=>{calls.push({id,liked});return fail?Promise.reject(Error('offline')):new Promise(resolve=>{finish=resolve;});}}});
+ const render=()=>{h.reset();return ShortLikeButton({id:'short-id',initialCount:2});};
+ let tree=render(),button=findNode(tree,node=>node.type==='button');allow=false;button.props.onClick();assert.equal(calls.length,0);allow=true;
+ button.props.onClick();button.props.onClick();assert.deepEqual(calls,[{id:'short-id',liked:true}]);tree=render();assert.equal(findNode(tree,node=>node.type==='button').props['aria-pressed'],true);assert.equal(findNode(tree,node=>node.props?.['aria-live']==='polite').props.children,'3');
+ finish({shortId:'short-id',liked:true,likeCount:3});await new Promise(resolve=>setImmediate(resolve));
+ fail=true;findNode(render(),node=>node.type==='button').props.onClick();await new Promise(resolve=>setImmediate(resolve));tree=render();assert.equal(findNode(tree,node=>node.type==='button').props['aria-pressed'],true);assert.equal(findNode(tree,node=>node.props?.['aria-live']==='polite').props.children,'3');assert.ok(findNode(tree,node=>node.props?.role==='alert'));
+});
+
+test('like API sends an authenticated idempotent request for a Shorts ID without accepting a movie ID',async()=>{
+ const oldFetch=global.fetch,calls=[];let token='user-token';
+ global.fetch=async(url,init)=>{calls.push({url,init});return {ok:true,json:async()=>({ok:true,data:{shortId:'clip',liked:true,likeCount:1}})};};
+ try{
+  const api=load('src/api/shorts.ts',{'./client':{apiBaseUrl:'https://api.example',readAuthToken:()=>token}});
+  await api.setShortLike('clip',true,new AbortController().signal);
+  assert.equal(calls[0].url,'https://api.example/api/shorts/clip/like');assert.equal(calls[0].init.method,'PUT');assert.equal(calls[0].init.keepalive,true);assert.equal(calls[0].init.headers.get('Authorization'),'Bearer user-token');assert.deepEqual(JSON.parse(calls[0].init.body),{liked:true});
+  token='';await assert.rejects(api.setShortLike('clip',true,new AbortController().signal));assert.equal(calls.length,1);
+ }finally{global.fetch=oldFetch;}
+});
+
+test('leaving the active Short aborts only its read; an already clicked like still finishes saving',async()=>{
+ const h=hookHarness(),effects=[],oldDocument=global.document,oldWindow=global.window;let complete,writeSignal,readSignal,saved=null;
+ global.document={hidden:false};global.window={setInterval:()=>1,clearInterval(){},addEventListener(){},removeEventListener(){}};
+ const react={...h.react,useEffect:effect=>effects.push(effect)};
+ const {ShortLikeButton}=load('src/components/shorts/ShortLikeButton.tsx',{'react':react,'@/components/auth/auth-state':{useAuth:()=>({token:'session',requireAuth:()=>true})},'@/i18n/useT':{useT:()=>key=>key},'@/api/shorts':{
+  fetchShortLike:(_id,signal)=>{readSignal=signal;return new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('aborted')),{once:true}));},
+  setShortLike:(id,liked,signal)=>{writeSignal=signal;return new Promise(resolve=>{complete=()=>{saved={id,liked};resolve({shortId:id,liked,likeCount:1});};});}
+ }});
+ try{
+  h.reset();const tree=ShortLikeButton({id:'short-leaving',initialCount:0}),cleanup=effects[0]();
+  findNode(tree,node=>node.type==='button').props.onClick();cleanup();
+  assert.equal(readSignal.aborted,true);assert.equal(writeSignal.aborted,false);
+  complete();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(saved,{id:'short-leaving',liked:true});
+ }finally{global.document=oldDocument;global.window=oldWindow;}
+});
 test('mobile player routes video drags to a live offset, excludes progress, and consumes a swipe before pause handling',()=>{
  const h=hookHarness(),items=['a','b','c'].map(id=>({id}));
  const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'./ShortSoundButton':{ShortSoundButton:'sound'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
@@ -136,7 +189,7 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
  const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
  let telegram=false;
- const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
+ const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./ShortLikeButton':{ShortLikeButton:'like'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
  const item={id:'one',movieId:42,videoUrl:'video',thumbnailUrl:'poster',description:'Long description. '.repeat(30)},memory=new Map();
  const render=()=>{h.reset();return ShortClip({item,active:true,memory,muted:false,onMutedChange(){}});};
  let tree=render();h.refs[0].current=video;

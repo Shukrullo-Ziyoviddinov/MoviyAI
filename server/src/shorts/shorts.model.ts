@@ -2,6 +2,7 @@ import { Schema, model } from 'mongoose';
 const schema = new Schema({
   _id: { type: String, required: true },
   movieId: { type: Number, required: true },
+  likeCount: { type: Number, default: 0, min: 0 },
   title: { type: String, required: true }, description: { type: String, default: '' },
   videoKey: { type: String, required: true }, thumbnailKey: { type: String, default: '' },
   manual: { type: Boolean, default: false }, manualPoster: { type: String, default: '' },
