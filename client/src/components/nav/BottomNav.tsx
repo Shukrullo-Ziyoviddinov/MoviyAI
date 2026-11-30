@@ -83,7 +83,7 @@ function BottomNavBar({ kino }: { kino?: KinoNav }) {
   return (
     <nav
       data-bottom-nav=""
-      className="absolute inset-x-3 z-50 flex h-[60px] items-center justify-around overflow-hidden rounded-[30px] border md:hidden"
+      className="absolute inset-x-3 z-50 flex h-[60px] items-center justify-center overflow-hidden rounded-[30px] px-2 border md:hidden"
       style={{
         bottom: `calc(${BOTTOM_NAV_LIFT}px + var(--app-bottom-inset, env(safe-area-inset-bottom)))`,
         backgroundColor: colors.panel,
@@ -99,10 +99,10 @@ function BottomNavBar({ kino }: { kino?: KinoNav }) {
             type="button"
             aria-label={key === "kino" ? "Kino olami" : undefined}
             onClick={() => onTab(key, href)}
-            className="flex h-full min-w-0 flex-1 items-center justify-center px-[3px] py-[5px]"
+            className="flex h-full min-w-0 flex-1 items-center justify-center px-px py-[5px]"
           >
             <span
-              className="flex h-full w-full flex-col items-center justify-center gap-0.5 overflow-hidden rounded-[18px] px-1"
+              className="flex h-full w-full flex-col items-center justify-center gap-px overflow-hidden rounded-[18px] px-0.5"
               style={
                 isActive
                   ? { backgroundColor: isDark ? "rgba(30, 79, 214, 0.22)" : "rgba(30, 79, 214, 0.1)" }
