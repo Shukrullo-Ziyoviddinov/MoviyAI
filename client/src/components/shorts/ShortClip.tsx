@@ -53,7 +53,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
     void toggleShort(video).catch(() => { userPaused.current = true; setPaused(true); });
   }
   return <>
-    <video ref={ref} src={source} poster={item.thumbnailUrl} muted={muted} playsInline loop preload={active ? 'auto' : 'none'} className="h-full w-full object-contain"
+    <video ref={ref} src={source} poster={item.thumbnailUrl} muted={muted} playsInline loop preload={active ? 'auto' : 'none'} className="h-full w-full object-contain object-center"
       onPlay={() => setPaused(false)} onPause={() => setPaused(true)}
       onError={() => {
         if (refreshed.current) { setFailed(true); return; }
@@ -80,7 +80,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
         if (active && video.paused && !userPaused.current) void video.play().catch(() => {});
       }
       onMutedChange(!muted);
-    }} className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white">
+    }} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+16px)] right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" />{muted ? <path d="m16 9 5 6m0-6-5 6" /> : <><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></>}</svg>
     </button>
     {failed && <p role="alert" className="pointer-events-none absolute inset-x-4 top-1/2 z-20 rounded-xl bg-black/80 p-4 text-center text-sm">{t('shorts.playError')}</p>}

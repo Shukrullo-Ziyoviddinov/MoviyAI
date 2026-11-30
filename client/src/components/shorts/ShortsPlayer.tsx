@@ -66,7 +66,7 @@ export function ShortsPlayer({ id }: { id: string }) {
     window.addEventListener('keydown', key);
     return () => { element?.removeEventListener('wheel', wheel); window.removeEventListener('keydown', key); };
   }, [gesture, router]);
-  return <main ref={root} data-media-strip="" className={`${desktop ? 'shorts-modal-desktop' : 'shorts-modal-mobile'} relative flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#050609] text-white`} style={{ paddingTop: 'calc(var(--tg-chrome, 0px) + var(--tg-safe-pad, env(safe-area-inset-top, 0px)))', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+  return <main ref={root} data-media-strip="" className={`${desktop ? 'shorts-modal-desktop' : 'shorts-modal-mobile'} relative flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#050609] text-white`}>
     <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60"><CloseIcon size={23} color="#fff" /></Link>
     <div ref={viewport} className="relative h-full w-full overflow-hidden bg-black md:my-3 md:aspect-[9/16] md:h-[min(90%,850px)] md:w-auto md:max-w-[calc(100%-160px)] md:rounded-2xl"
       onPointerDownCapture={event => {
