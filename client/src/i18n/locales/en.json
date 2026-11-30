@@ -286,6 +286,8 @@
     "suggestion": "Perhaps you were looking for one of these movies?"
   },
   "shorts": {
+    "unsaveMovie": "Remove movie from saved",
+    "saveError": "Could not save this movie. Please try again.",
     "like": "Like",
     "unlike": "Unlike",
     "likeError": "Could not save your like. Please try again.",

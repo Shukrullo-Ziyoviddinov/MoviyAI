@@ -32,6 +32,19 @@ export async function toggleWishlist(userId: string, movieId: number) {
   return { saved: true as const, movieId };
 }
 
+/** Explicit state makes a repeated Shorts save safe after a slow response. */
+export async function setWishlistMovie(userId: string, movieId: number, saved: boolean) {
+  if (!saved) {
+    await Wishlist.deleteOne({ userId, movieId });
+    return { saved: false, movieId };
+  }
+  if (!await Movie.exists({ id: movieId })) throw Object.assign(new Error('Movie not found'), { status: 404 });
+  await Wishlist.init();
+  try { await Wishlist.updateOne({ userId, movieId }, { $setOnInsert: { userId, movieId } }, { upsert: true }); }
+  catch (error) { if ((error as { code?: number }).code !== 11000) throw error; }
+  return { saved: true, movieId };
+}
+
 export async function removeFromWishlist(userId: string, movieId: number) {
   const result = await Wishlist.deleteOne({ userId, movieId });
   return result.deletedCount > 0;

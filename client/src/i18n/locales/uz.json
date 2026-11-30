@@ -286,6 +286,8 @@
     "suggestion": "Balki shu kinoni izlagandirsiz?"
   },
   "shorts": {
+    "unsaveMovie": "Kinoni saqlanganlardan olib tashlash",
+    "saveError": "Kinoni saqlab bo‘lmadi. Qayta urinib ko‘ring.",
     "like": "Yoqtirish",
     "unlike": "Like’ni olib tashlash",
     "likeError": "Like saqlanmadi. Qayta urinib ko‘ring.",

@@ -115,6 +115,13 @@ changes separate from stale reads, and retries safely after network failures.
 
 ## Manual uploads and deployment
 
+The player bookmark uses the existing movie wishlist, keyed by authenticated
+`userId` and the clip's numeric `movieId`, never by `shortId`. An already saved
+movie activates the bookmark on every clip linked to that film. Authenticated
+`PUT /api/wishlist/:movieId` accepts `{ saved: boolean }`; repeat saves are
+idempotent and keep one wishlist row. The Next proxy forwards only numeric
+movie PUT paths. Successful changes notify mounted wishlist/count views.
+
 Manual creation is available in admin Home → Amallar → Shorts qo‘shish.
 Protected `POST /api/admin/shorts/uploads` reserves a random private staging key
 for an existing catalogue movie, title and description (MP4/WebM/MOV, <=80 MB).

@@ -11,6 +11,7 @@ router.get('/', asyncHandler(wishlistController.listWishlist));
 router.get('/ids', asyncHandler(wishlistController.listWishlistIds));
 router.delete('/', asyncHandler(wishlistController.clearWishlist));
 router.post('/toggle', asyncHandler(wishlistController.toggleWishlist));
+router.put('/:movieId', asyncHandler(wishlistController.setWishlistItem));
 router.delete('/:movieId', asyncHandler(wishlistController.removeWishlistItem));
 
 export default router;

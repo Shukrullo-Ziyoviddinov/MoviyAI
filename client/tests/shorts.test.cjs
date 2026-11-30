@@ -189,10 +189,11 @@ test('mobile player routes video drags to a live offset, excludes progress, and 
 test('clip taps pause, swipes never pause, and description expansion does not alter playback',async()=>{
  const h=hookHarness(),video={paused:false,currentTime:12,duration:100,play(){this.paused=false;return Promise.resolve();},pause(){this.paused=true;}};
  let telegram=false;
- const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./ShortLikeButton':{ShortLikeButton:'like'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
+ const {ShortClip}=load('src/components/shorts/ShortClip.tsx',{'react':h.react,'@/api/shorts':{},'@/components/icons':{PlayIcon:'play'},'@/i18n/useT':{useT:()=>key=>key},'@/components/telegram/TelegramFullscreen':{useTelegramChrome:()=>({active:telegram})},'./ShortMovieInfo':{ShortMovieInfo:'movie'},'./ShortProgress':{ShortProgress:'progress'},'./ShortsLoader':{ShortsLoader:'loader'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./ShortLikeButton':{ShortLikeButton:'like'},'./ShortWishlistButton':{ShortWishlistButton:'wishlist'},'./shorts-playback':{isShortTap,seekShort,toggleShort},'./shorts-description':{fitShortDescription}});
  const item={id:'one',movieId:42,videoUrl:'video',thumbnailUrl:'poster',description:'Long description. '.repeat(30)},memory=new Map();
  const render=()=>{h.reset();return ShortClip({item,active:true,memory,muted:false,onMutedChange(){}});};
  let tree=render();h.refs[0].current=video;
+ assert.equal(findNode(tree,node=>node.type==='wishlist').props.movieId,42);
  assert.ok(findNode(tree,node=>node.type==='loader'));
  let media=findNode(tree,node=>node.type==='video');media.props.onCanPlay();tree=render();assert.equal(findNode(tree,node=>node.type==='loader'),null);
  media=findNode(tree,node=>node.type==='video');media.props.onWaiting();tree=render();assert.ok(findNode(tree,node=>node.type==='loader'));

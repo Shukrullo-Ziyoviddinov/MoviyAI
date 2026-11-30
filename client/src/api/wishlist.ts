@@ -1,5 +1,5 @@
 import { apiBaseUrl, readAuthToken } from "@/api/client";
-import { notifyWishlistCleared } from '@/stores/wishlist-events';
+import { notifyWishlistCleared, notifyWishlistChanged } from '@/stores/wishlist-events';
 
 type ApiResponse<T> = {
   ok: boolean;
@@ -25,9 +25,9 @@ export type WishlistMovie = {
   ratingImdb: number | null;
 };
 
-export async function fetchWishlistIds(): Promise<number[]> {
+export async function fetchWishlistIds(signal?: AbortSignal): Promise<number[]> {
   if (!readAuthToken()) return [];
-  const data = await wishlistFetch<ApiResponse<number[]>>("/api/wishlist/ids");
+  const data = await wishlistFetch<ApiResponse<number[]>>("/api/wishlist/ids", { signal });
   if (!data.ok || !data.data) {
     throw new Error(data.error || "Wishlist ids failed");
   }
@@ -42,6 +42,17 @@ export async function toggleWishlistMovie(movieId: number) {
   if (!data.ok || !data.data) {
     throw new Error(data.error || "Wishlist toggle failed");
   }
+  notifyWishlistChanged();
+  return data.data;
+}
+export async function setWishlistMovie(movieId: number, saved: boolean) {
+  if (!readAuthToken()) throw Error('Login required');
+  if (!Number.isSafeInteger(movieId) || movieId <= 0) throw Error('Invalid movie ID');
+  const data = await wishlistFetch<ApiResponse<{ saved: boolean; movieId: number }>>(`/api/wishlist/${movieId}`, {
+    method: 'PUT', body: JSON.stringify({ saved }), keepalive: true,
+  });
+  if (!data.ok || data.data?.movieId !== movieId || data.data.saved !== saved) throw Error(data.error || 'Wishlist save failed');
+  notifyWishlistChanged();
   return data.data;
 }
 

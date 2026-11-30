@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import type { AuthRequest } from '../middleware/requireAuth.js';
 import * as wishlistService from '../services/wishlist.service.js';
+import { z } from 'zod';
 
 function userIdOf(req: Request) {
   return (req as AuthRequest).userId;
@@ -47,4 +48,12 @@ export async function removeWishlistItem(req: Request, res: Response) {
   }
 
   res.json({ ok: true, data: { saved: false, movieId } });
+}
+export async function setWishlistItem(req: Request, res: Response) {
+  const movieId = Number(req.params.movieId);
+  const body = z.object({ saved: z.boolean() }).strict().safeParse(req.body);
+  if (!Number.isSafeInteger(movieId) || movieId <= 0 || !body.success) {
+    res.status(400).json({ ok: false, error: 'Invalid wishlist request' }); return;
+  }
+  res.set('Cache-Control', 'no-store').json({ ok: true, data: await wishlistService.setWishlistMovie(userIdOf(req), movieId, body.data.saved) });
 }
