@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { ShortThumbnail } from '@/components/shorts/ShortThumbnail';
 import { useEffect, useRef } from 'react';
 import { useShortsFeed } from '@/hooks/useShortsFeed';
 import { useTheme } from '@/components/theme/theme-state';
@@ -18,7 +19,7 @@ export function ShortsPage() {
     <div ref={root} className="no-scrollbar h-full overflow-y-auto px-4 pb-[100px] md:px-8 md:pb-8" style={{ paddingTop: 'calc(var(--tg-chrome, 0px) + var(--tg-safe-pad, env(safe-area-inset-top, 0px)) + 12px)' }}>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {items.map(item => <Link key={item.id} href={`/shorts/${item.id}`} className="group relative aspect-[2/3] overflow-hidden rounded-2xl border bg-black" style={{ borderColor: colors.borderSoft }}>
-          <img src={item.thumbnailUrl} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          <ShortThumbnail item={item} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-3 pt-12 pb-4"><span className="mb-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/15"><PlayIcon size={14} /></span><p className="truncate text-sm font-semibold text-white">{item.title}</p></div>
         </Link>)}
         {loading && Array.from({ length: 8 }, (_, i) => <div key={`skeleton-${i}`} className="aspect-[2/3] animate-pulse rounded-2xl" style={{ backgroundColor: colors.panelSoft }} />)}

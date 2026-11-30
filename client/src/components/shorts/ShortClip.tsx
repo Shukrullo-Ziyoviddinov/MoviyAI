@@ -25,6 +25,30 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
   const { active: telegram } = useTelegramChrome();
   const more = t('shorts.more');
   useEffect(() => {
+    const video = ref.current;
+    if (!video || !active) return;
+    let alive = true, recovering = false, lastProgress = Date.now(), previousTime = video.currentTime;
+    const controller = new AbortController();
+    const recover = () => {
+      if (recovering || !alive) return;
+      if (refreshed.current) { setFailed(true); setBuffering(false); return; }
+      refreshed.current = true; recovering = true; setBuffering(true);
+      void refreshShort(item.id, AbortSignal.any([controller.signal, AbortSignal.timeout(15000)])).then(next => {
+        if (!alive) return;
+        lastProgress = Date.now();
+        if (next.videoUrl === source) video.load();
+        else setSource(next.videoUrl);
+      }).catch(() => { if (alive) { setFailed(true); setBuffering(false); } }).finally(() => { recovering = false; });
+    };
+    const timer = window.setInterval(() => {
+      if (document.hidden || userPaused.current || video.readyState >= 3) { lastProgress = Date.now(); return; }
+      if (video.currentTime !== previousTime) { previousTime = video.currentTime; lastProgress = Date.now(); }
+      if (Date.now() - lastProgress >= 15000) recover();
+    }, 3000);
+    video.addEventListener('error', recover);
+    return () => { alive = false; controller.abort(); window.clearInterval(timer); video.removeEventListener('error', recover); };
+  }, [active, item.id, source]);
+  useEffect(() => {
     const text = descriptionRef.current;
     if (!text) return;
     const measure = () => {
@@ -88,11 +112,7 @@ export function ShortClip({ item, active, memory, muted, onMutedChange }: { item
       onSeeked={event => { if (event.currentTarget.readyState >= 3) setBuffering(false); }}
       onPlaying={() => { setPaused(false); setBuffering(false); }}
       onPlay={() => setPaused(false)} onPause={() => { setPaused(true); setBuffering(false); }}
-      onError={() => {
-        if (refreshed.current) { setFailed(true); return; }
-        refreshed.current = true;
-        void refreshShort(item.id, AbortSignal.timeout(15000)).then(next => setSource(next.videoUrl)).catch(() => setFailed(true));
-      }} />
+      />
     <div role="button" data-shorts-surface tabIndex={active ? 0 : -1} aria-label={t(paused ? 'shorts.play' : 'shorts.pause')} style={{ touchAction: 'none' }}
       className="absolute inset-0 z-10 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
       onPointerDown={event => {

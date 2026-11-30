@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { ShortThumbnail } from '@/components/shorts/ShortThumbnail';
 import { useEffect, useState } from 'react';
 import { fetchLatestShorts, type ShortVideo } from '@/api/shorts';
 import { HorizontalScroll } from '@/components/common/HorizontalScroll';
@@ -35,9 +36,9 @@ export function HomeShortsRow({ initialItems }: { initialItems: ShortVideo[] | n
       <Link href="/shorts" prefetch={false} className="flex w-full items-center justify-between gap-3">{t('shorts.title')}<ChevronRightIcon size={22} color={colors.text} /></Link>
     </h2>
     <HorizontalScroll className="gap-3 px-4 md:gap-3.5">
-      {items?.map(item => <Link key={item.id} href={`/shorts/${item.id}`} prefetch={false} className={`${movieCardWidth} mb-[14px] min-w-0 shrink-0 md:mb-4`}>
+      {items?.map(item => <Link key={item.id} href={`/shorts/${item.id}?from=home`} prefetch={false} className={`${movieCardWidth} mb-[14px] min-w-0 shrink-0 md:mb-4`}>
         <div className={`${moviePosterHeight} relative overflow-hidden rounded-[14px] md:rounded-[16px]`} style={{ backgroundColor: colors.panelSoft }}>
-          <img src={item.thumbnailUrl} alt="" loading="lazy" draggable={false} className="h-full w-full object-cover" />
+          <ShortThumbnail item={item} className="h-full w-full object-cover" />
           <span className="absolute inset-0 flex items-center justify-center bg-black/10"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-black/45"><PlayIcon size={21} color="#fff" /></span></span>
         </div>
         <div className="mt-2 h-[22px] md:h-6"><p className="truncate text-[15px] leading-[18px] font-semibold md:text-[16px] md:leading-5" style={{ color: colors.text }}>{item.title}</p></div>

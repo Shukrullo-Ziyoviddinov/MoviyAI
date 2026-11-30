@@ -9,10 +9,11 @@ import { readShortsReturn, rememberShortsReturn } from './shorts-return';
 import { ShortClip } from './ShortClip';
 import { ShortSoundButton } from './ShortSoundButton';
 import type { ClipPosition } from './shorts-playback';
-import { ChevronDownIcon, CloseIcon, PlayIcon } from '@/components/icons';
+import { ChevronDownIcon, CloseIcon } from '@/components/icons';
+import { ShortsLoader } from './ShortsLoader';
 import { useT } from '@/i18n/useT';
 
-export function ShortsPlayer({ id }: { id: string }) {
+export function ShortsPlayer({ id, returnTo = '/shorts' }: { id: string; returnTo?: '/home' | '/shorts' }) {
   const router = useRouter(), t = useT();
   const [initialId] = useState(() => readShortsReturn(id));
   const { items, loading, loaded, error, hasMore, hasPrevious, feed } = useShortsFeed(initialId);
@@ -64,12 +65,12 @@ export function ShortsPlayer({ id }: { id: string }) {
     element?.addEventListener('wheel', wheel, { passive: false });
     const key = (event: KeyboardEvent) => {
       if (targets.current || (event.target as Element).closest('input,textarea,[data-shorts-scroll],[data-shorts-control]')) return;
-      if (event.key === 'Escape') router.push('/shorts');
+      if (event.key === 'Escape') router.replace(returnTo);
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (!event.repeat) gesture.press(event.key === 'ArrowDown' ? 1 : -1, performance.now()); }
     };
     window.addEventListener('keydown', key);
     return () => { element?.removeEventListener('wheel', wheel); window.removeEventListener('keydown', key); };
-  }, [gesture, router]);
+  }, [gesture, router, returnTo]);
   return <main ref={root} data-media-strip="" className={`${desktop ? 'shorts-modal-desktop' : 'shorts-modal-mobile'} relative flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#050609] text-white`}>
     <div className="contents md:absolute md:top-3 md:right-5 md:z-30 md:flex md:items-center md:gap-2">
       <ShortSoundButton muted={muted} onClick={() => {
@@ -77,7 +78,7 @@ export function ShortsPlayer({ id }: { id: string }) {
         if (video) video.muted = !muted;
         setMuted(value => !value);
       }} className="hidden h-11 w-11 md:flex" />
-      <Link href="/shorts" aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 md:static"><CloseIcon size={23} color="#fff" /></Link>
+      <Link href={returnTo} replace aria-label={t('common.close')} className="absolute top-[calc(var(--tg-chrome,0px)+var(--tg-safe-pad,env(safe-area-inset-top,0px))+12px)] left-3 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 md:static"><CloseIcon size={23} color="#fff" /></Link>
     </div>
     <div ref={viewport} className="relative h-full w-full overflow-hidden bg-black md:my-3 md:aspect-[9/16] md:h-[min(90%,850px)] md:w-auto md:max-w-[calc(100%-160px)] md:rounded-2xl"
       onPointerDownCapture={event => {
@@ -97,7 +98,7 @@ export function ShortsPlayer({ id }: { id: string }) {
       onTouchStart={event => { if (!desktop || (event.target as Element).closest('button,a,input,[data-shorts-control]') || event.touches.length !== 1) { touch.current = null; return; } touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }}
       onTouchEnd={event => { const start = touch.current; touch.current = null; if (start && event.changedTouches[0]) gesture.swipe(event.changedTouches[0].clientX - start.x, event.changedTouches[0].clientY - start.y, performance.now()); }} onTouchCancel={() => { touch.current = null; }}>
       {items.map((item, position) => Math.abs(position - index) <= 1 && <div key={item.id} aria-hidden={position !== index} inert={position !== index} className={`absolute inset-0 ease-out motion-reduce:transition-none ${dragging ? 'transition-none' : desktop ? 'transition-transform duration-[450ms]' : 'transition-transform duration-[350ms]'}`} style={{ transform: `translate3d(0,calc(${(position - index) * 100}% + var(--shorts-drag, 0px)),0)` }}><ShortClip item={item} active={position === index} memory={memory} muted={muted} onMutedChange={setMuted} /></div>)}
-      {!items.length && loading && <div className="absolute inset-0 flex animate-pulse items-center justify-center bg-white/5"><PlayIcon size={42} /></div>}
+      {!items.length && loading && <ShortsLoader />}
       {error && <button onClick={feed.retry} className="absolute top-1/2 left-1/2 z-20 -translate-x-1/2 rounded-xl bg-white/15 px-5 py-3">{t('listing.retry')}</button>}
       {loaded && !items.length && !error && <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-white/60">{t('shorts.empty')}</p>}
     </div>

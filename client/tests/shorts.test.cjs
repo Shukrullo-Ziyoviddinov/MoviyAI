@@ -17,10 +17,10 @@ test('Home requests only the newest seven Shorts from the existing server feed',
 });
 
 test('Home Shorts uses the same width/height classes as movie cards and links to its player',()=>{
- const {HomeShortsRow}=load('src/components/home/HomeShortsRow.tsx',{'react':{useEffect(){},useState:value=>[value,()=>{}]},'next/link':{default:'link'},'@/api/shorts':{},'@/components/common/HorizontalScroll':{HorizontalScroll:'scroll'},'./MovieCard':{movieCardWidth:'movie-width',moviePosterHeight:'movie-height',MovieCardSkeleton:'bone'},'@/components/icons':{ChevronRightIcon:'arrow',PlayIcon:'play'},'@/components/theme/theme-state':{useTheme:()=>({colors:{}})},'@/i18n/useT':{useT:()=>key=>key}});
+ const {HomeShortsRow}=load('src/components/home/HomeShortsRow.tsx',{'react':{useEffect(){},useState:value=>[value,()=>{}]},'next/link':{default:'link'},'@/api/shorts':{},'@/components/shorts/ShortThumbnail':{ShortThumbnail:'thumbnail'},'@/components/common/HorizontalScroll':{HorizontalScroll:'scroll'},'./MovieCard':{movieCardWidth:'movie-width',moviePosterHeight:'movie-height',MovieCardSkeleton:'bone'},'@/components/icons':{ChevronRightIcon:'arrow',PlayIcon:'play'},'@/components/theme/theme-state':{useTheme:()=>({colors:{}})},'@/i18n/useT':{useT:()=>key=>key}});
  const tree=HomeShortsRow({initialItems:[{id:'newest',title:'Clip',thumbnailUrl:'poster'}]});
  assert.equal(tree.props.children[0].props.children.props.href,'/shorts');
- const card=tree.props.children[1].props.children[0][0];assert.equal(card.props.href,'/shorts/newest');assert.ok(card.props.className.includes('movie-width'));assert.ok(card.props.children[0].props.className.includes('movie-height'));
+ const card=tree.props.children[1].props.children[0][0];assert.equal(card.props.href,'/shorts/newest?from=home');assert.ok(card.props.className.includes('movie-width'));assert.ok(card.props.children[0].props.className.includes('movie-height'));
 });
 
 test('returning from a movie restores the active clip on its own history entry without adding back steps',()=>{
@@ -169,7 +169,7 @@ test('leaving the active Short aborts only its read; an already clicked like sti
 });
 test('mobile player routes video drags to a live offset, excludes progress, and consumes a swipe before pause handling',()=>{
  const h=hookHarness(),items=['a','b','c'].map(id=>({id}));
- const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'./ShortSoundButton':{ShortSoundButton:'sound'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
+ const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({push(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items,loading:false,loaded:true,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./ShortsLoader':{ShortsLoader:'loader'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
  const render=()=>{h.reset();return ShortsPlayer({id:'b'});};
  let tree=render(),view=findNode(tree,node=>!!node.props?.onPointerDownCapture),offset='0px';
  let activeClip=findNode(tree,node=>node.type==='clip'&&node.props.active);assert.equal(activeClip.props.muted,false);
@@ -237,4 +237,12 @@ test('progress updates from the video, seeks on range changes, and preserves pau
   range.props.onKeyDown({key:'ArrowRight',preventDefault(){},stopPropagation(){}});assert.equal(video.currentTime,70);assert.equal(video.paused,true);
   video.currentTime=12;listeners.get('timeupdate')();range=findNode(render(),node=>node.type==='input');assert.equal(range.props.value,12);
  }finally{cleanup?.();global.requestAnimationFrame=previousRAF;global.cancelAnimationFrame=previousCancel;}
+});
+
+test('player closes to its origin and uses dots while the initial feed loads',()=>{
+ const h=hookHarness();
+ const {ShortsPlayer}=load('src/components/shorts/ShortsPlayer.tsx',{'react':h.react,'next/link':{default:'link'},'next/navigation':{useRouter:()=>({replace(){}})},'@/hooks/useShortsFeed':{useShortsFeed:()=>({items:[],loading:true,loaded:false,error:null,hasMore:false,hasPrevious:false,feed:{}})},'./shorts-gesture':{createShortsGesture},'./shorts-drag':{createShortsDrag},'./shorts-return':shortsReturn,'./ShortClip':{ShortClip:'clip'},'./ShortSoundButton':{ShortSoundButton:'sound'},'./ShortsLoader':{ShortsLoader:'dots'},'@/components/icons':{},'@/i18n/useT':{useT:()=>key=>key}});
+ h.reset();let tree=ShortsPlayer({id:'a'.repeat(24),returnTo:'/home'});
+ assert.equal(findNode(tree,n=>n.type==='link').props.href,'/home');assert.ok(findNode(tree,n=>n.type==='dots'));assert.equal(findNode(tree,n=>n.props?.className?.includes('animate-pulse')),null);
+ h.reset();tree=ShortsPlayer({id:'a'.repeat(24)});assert.equal(findNode(tree,n=>n.type==='link').props.href,'/shorts');
 });
