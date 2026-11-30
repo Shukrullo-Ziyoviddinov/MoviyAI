@@ -6,7 +6,7 @@ import type { ShortsSource } from './shorts-source.js';
 type Import = { _id: string; ownerKind: string; status: string; r2Key?: string | null; reservedKeys?: string[]; deletedAt?: Date | null; purgedAt?: Date | null; leaseToken?: string; leaseUntil?: Date; shortsMediaReleasedAt?: Date | null };
 type Recognition = { status: string; result?: unknown; deletedAt?: Date | null; leaseToken?: string; leaseUntil?: Date };
 const defaults = {
-  published: (id: string) => Short.exists({ _id: id, status: 'ready' }).then(Boolean),
+  published: (id: string) => Short.exists({ _id: id, status: { $in: ['ready', 'deleted'] } }).then(Boolean),
   getImport: (id: string) => VideoImportJobModel.findById(id).lean() as Promise<Import | null>,
   getRecognition: (id: string) => VideoRecognitionModel.findById(id).select('status result deletedAt leaseToken leaseUntil').lean() as Promise<Recognition | null>,
   remove: (key: string, signal: AbortSignal) => videoImportStorage.remove(key, signal),

@@ -33,6 +33,8 @@ export function Navbar() {
   const current = navItems.find((item) => isNavActive(pathname, item.href));
   const searchPlaceholder = isNavActive(pathname, "/movies")
     ? "Kino qidirish"
+    : isNavActive(pathname, "/shorts")
+      ? "Shorts qidirish"
     : isNavActive(pathname, "/actors")
       ? "Aktyor qidirish"
       : "";

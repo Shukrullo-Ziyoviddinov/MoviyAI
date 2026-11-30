@@ -5,7 +5,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { getR2Client } from '../services/r2.service.js';
 import { env } from '../config/env.js';
 export async function signShort(key: string) {
-  if (!/^shorts\/[a-f0-9]{64}\/(video\.(mp4|webm)|poster\.jpg)$/.test(key)) throw Error('SHORTS_KEY');
+  if (!/^shorts\/[a-f0-9]{64}\/(video\.(mp4|webm|mov)|poster\.jpg)$/.test(key)) throw Error('SHORTS_KEY');
   return getSignedUrl(getR2Client(), new GetObjectCommand({ Bucket: env.r2Bucket, Key: key }), { expiresIn: 3600 });
 }
 export async function uploadShort(key: string, path: string, size: number, type: string, signal: AbortSignal) {

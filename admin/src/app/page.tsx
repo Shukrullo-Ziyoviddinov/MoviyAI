@@ -1,6 +1,7 @@
 import { AddActorPanel } from "@/components/home/AddActorPanel";
 import { AddBannerPanel } from "@/components/home/AddBannerPanel";
 import { AddMoviePanel } from "@/components/home/AddMoviePanel";
+import { AddShortPanel } from "@/components/shorts/AddShortPanel";
 
 export default function HomePage() {
   return (
@@ -11,6 +12,7 @@ export default function HomePage() {
           <AddMoviePanel />
           <AddActorPanel />
           <AddBannerPanel />
+          <AddShortPanel />
         </div>
       </div>
     </section>

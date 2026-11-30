@@ -48,6 +48,10 @@ function MovieIcon() {
   );
 }
 
+function ShortsIcon() {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3" stroke="currentColor" strokeWidth="2" /><path d="m10 8 5 4-5 4V8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>;
+}
+
 function CountryIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -100,6 +104,7 @@ function BannerIcon() {
 const icons = {
   "/": HomeIcon,
   "/movies": MovieIcon,
+  "/shorts": ShortsIcon,
   "/actors": ActorIcon,
   "/banners": BannerIcon,
 } as const;

@@ -47,7 +47,7 @@ export async function runShortsOnce() {
       }
     }
     controller.signal.throwIfAborted();
-    const job = await ShortsJob.findOneAndUpdate({ status: { $in: ['pending', 'retry', 'processing'] }, nextAttemptAt: { $lte: new Date() }, leaseUntil: { $lte: new Date() } },
+    const job = await ShortsJob.findOneAndUpdate({ manualDirect: { $ne: true }, status: { $in: ['pending', 'retry', 'processing'] }, nextAttemptAt: { $lte: new Date() }, leaseUntil: { $lte: new Date() } },
       { $set: { status: 'processing', token, leaseUntil: new Date(Date.now() + 360000) }, $inc: { attempts: 1 } }, { sort: { createdAt: 1 }, returnDocument: 'after' }).lean();
     if (!job) return;
     const own = { _id: job._id, token }, signal = controller.signal;
@@ -56,7 +56,7 @@ export async function runShortsOnce() {
       // second download or hold a source that the user already deleted.
       const published = await findPublishedReservation(job);
       if (published) {
-        await ShortsJob.updateOne(own, { $set: { status: 'completed', shortId: published._id, error: '', sourceCleanupPending: true, sourceCleanupReviewedAt: new Date() } });
+        await ShortsJob.updateOne(own, { $set: { status: 'completed', shortId: published._id, error: '', sourceCleanupPending: !job.manual, sourceCleanupReviewedAt: new Date() } });
         if (job.source.kind === 'r2') await drainShortsSourceDeletions(job.source.key).catch(() => {});
         console.info('[SHORTS]', { event: 'publication-recovered', jobId: job._id, shortId: published._id });
         return;
@@ -64,7 +64,7 @@ export async function runShortsOnce() {
       // A crashed upload is reserved in MongoDB, so its independent keys can be recovered.
       await cleanReserved(job, signal);
       const movie = job.movie as MovieSearchResult;
-      const movieId = await resolveShortMovie(movie);
+      const movieId = job.manual ? job.manualMovieId : await resolveShortMovie(movie);
       if (!movieId) {
         await ShortsJob.updateOne(own, { $set: { status: 'retry', leaseUntil: new Date(0), nextAttemptAt: new Date(Date.now() + 60000), error: 'CATALOG_PENDING' }, $inc: { attempts: -1 } });
         console.info('[SHORTS]', { event: 'catalog-pending', jobId: job._id });
@@ -90,13 +90,13 @@ export async function runShortsOnce() {
             await uploadShort(key, video.filePath, video.metadata.sizeBytes, video.metadata.mimeType, signal);
             await uploadShort(posterKey, print.poster, print.posterSize, 'image/jpeg', signal);
             signal.throwIfAborted();
-            await Short.updateOne({ fileHash: video.sha256 }, { $setOnInsert: { _id: shortId, fileHash: video.sha256, movieId, title: catalogue.title.uz ?? movie.titleUz ?? movie.title,
-              description: catalogue.description?.uz?.text ?? movie.details?.synopsis.value ?? '', videoKey: key, thumbnailKey: posterKey, duration: video.metadata.durationSeconds,
+            await Short.updateOne({ fileHash: video.sha256 }, { $setOnInsert: { _id: shortId, fileHash: video.sha256, movieId, title: job.manual ? job.presentation!.title : catalogue.title.uz ?? movie.titleUz ?? movie.title,
+              description: job.manual ? job.presentation?.description ?? '' : catalogue.description?.uz?.text ?? movie.details?.synopsis.value ?? '', videoKey: key, thumbnailKey: posterKey, duration: video.metadata.durationSeconds,
               width: video.metadata.width, height: video.metadata.height, frames, fingerprintVersion: 1, status: 'ready' } }, { upsert: true });
             return shortId;
           },
         });
-        await ShortsJob.updateOne(own, { $set: { status: result.status === 'created' ? 'completed' : 'duplicate', shortId: result.id, error: '', sourceCleanupPending: true, sourceCleanupReviewedAt: new Date() } });
+        await ShortsJob.updateOne(own, { $set: { status: result.status === 'created' ? 'completed' : 'duplicate', shortId: result.id, error: '', sourceCleanupPending: !job.manual, sourceCleanupReviewedAt: new Date() } });
         console.info('[SHORTS]', { event: result.status, movieId, shortId: result.id });
         if (job.source.kind === 'r2') await drainShortsSourceDeletions(job.source.key).catch(() => {});
       });
@@ -104,7 +104,8 @@ export async function runShortsOnce() {
       const code = (error as { code?: string }).code;
       let cleaned = false;
       try { const current = await ShortsJob.findOne(own).lean(); if (current) await cleanReserved(current, AbortSignal.timeout(30000)); cleaned = true; } catch { /* Durable reservation will be retried. */ }
-      await ShortsJob.updateOne(own, { $set: { status: job.attempts >= 8 && cleaned ? 'failed' : 'retry', leaseUntil: new Date(0), nextAttemptAt: new Date(Date.now() + Math.min(3600000, 30000 * 2 ** job.attempts)), error: typeof code === 'string' ? code.slice(0, 80) : 'SHORTS_PROCESSING_FAILED' } });
+      const permanent = job.manual && ['VIDEO_TOO_LONG', 'VIDEO_TOO_LARGE', 'INVALID_ARTIFACT', 'INVALID_METADATA', 'SHORTS_SIZE_LIMIT'].includes(code ?? (error as Error).message);
+      await ShortsJob.updateOne(own, { $set: { status: (job.attempts >= 8 || permanent) && cleaned ? 'failed' : 'retry', leaseUntil: new Date(0), nextAttemptAt: new Date(Date.now() + Math.min(3600000, 30000 * 2 ** job.attempts)), error: typeof code === 'string' ? code.slice(0, 80) : 'SHORTS_PROCESSING_FAILED' } });
       console.warn('[SHORTS]', { event: 'retry', jobId: job._id, attempt: job.attempts, code: code ?? 'SHORTS_PROCESSING_FAILED' });
       if (job.source.kind === 'r2') await drainShortsSourceDeletions(job.source.key).catch(() => {});
     }

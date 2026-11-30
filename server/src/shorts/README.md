@@ -83,7 +83,43 @@ User-owned UI chat uploads/imports are excluded and retain their old lifecycle.
 - Wheel momentum/swipe/arrow input advances one clip per gesture. Only the active
   player plays; adjacent clips are paused and the view settles on a whole clip.
 
+## Admin management
+
+The admin app exposes `/shorts` through its sidebar. Protected
+`GET /api/admin/shorts`, `PATCH /api/admin/shorts/:id` and
+`DELETE /api/admin/shorts/:id` require an existing admin-gate Bearer session.
+Listing is bounded/cursor-based and includes the linked movie card. Edit accepts
+only title, description and an existing catalogue `movieId`; users cannot supply
+storage keys, replace fingerprints or alter the original chat file.
+
+Confirmed deletion tombstones the Short immediately, hiding it from public and
+admin lists. A dedicated cleanup worker removes only the matching
+`shorts/<fileHash>/video.*` and `poster.jpg`, retrying partial R2/DB failures.
+Keep the private tombstone/fingerprint to prevent automatic recognition retries
+from republishing an intentionally deleted clip. Publication recovery and source
+cleanup also recognize this prior publication; deleting a Short does not leave
+its original-source deletion stuck. Chat media and catalogue movies are untouched.
+
 ## Deployment and verification
+
+Manual creation is available in admin Home → Amallar → Shorts qo‘shish.
+Protected `POST /api/admin/shorts/uploads` reserves a random private staging key
+for an existing catalogue movie, title and description (MP4/WebM/MOV, <=80 MB).
+The browser PUTs directly to its final random `shorts/<reservation>/video.*`
+R2 key with a five-minute signed URL. `POST /uploads/:id/complete` confirms the
+PUT arrived and publishes immediately, without downloading, copying, decoding,
+frame extraction, duplicate queries, AI or the background recognition queue.
+The same video can be manually added multiple times; retrying the same upload
+completion still creates only one Short. Manual fingerprints have version 0
+and empty frames; the selected movie poster is used as its cover. Browser
+metadata supplies duration without rejecting the video on its duration.
+Only abandoned unpublished uploads are cleaned after the reservation expires,
+with durable retry/backoff; published video objects remain until admin deletion.
+Legacy staging jobs retain their existing recovery/cleanup compatibility.
+AI-created Shorts retain their original analysis, duplicate checks and limits.
+Chat/Telegram sources and public Shorts have independent lifetimes.
+R2 CORS must allow the admin origin and PUT/Content-Type,
+as for the existing direct chat uploads. No new environment key is needed.
 
 Reuse existing MongoDB, R2 bucket/credentials, FFmpeg/ffprobe and video downloader
 configuration. `VIDEO_FFMPEG_PATH` / `VIDEO_FFPROBE_PATH` must refer to executables

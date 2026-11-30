@@ -1,6 +1,8 @@
 import { startPopularityWorker } from './movie-popularity/worker.js';
 import { startShortsWorker } from './shorts/shorts-worker.js';
 import { startShortsSourceDeletionWorker } from './shorts/shorts-source-deletion.js';
+import { startShortsAssetCleanup } from './shorts/shorts-asset-cleanup.js';
+import { startShortUploadCleanup } from './shorts/admin/shorts-upload.service.js';
 import { startMediaSearchMaintenance } from './media-search/media-search.maintenance.js';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
@@ -71,6 +73,8 @@ async function bootstrap() {
     startPopularityWorker();
     startShortsWorker();
     startShortsSourceDeletionWorker();
+    startShortsAssetCleanup();
+    startShortUploadCleanup();
     startMediaSearchMaintenance();
     startVideoImportWorker();
     startVideoImportCleanup();
