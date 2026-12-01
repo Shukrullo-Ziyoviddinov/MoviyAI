@@ -33,7 +33,7 @@ export function HomeShortsRow({ initialItems }: { initialItems: ShortVideo[] | n
   if (items?.length === 0) return null;
   return <section className="mb-[18px] md:mb-5">
     <h2 className="mb-3 px-4 text-[18px] font-bold md:mb-3.5 md:text-[20px]" style={{ color: colors.text }}>
-      <Link href="/shorts" prefetch={false} className="flex w-full items-center justify-between gap-3">{t('shorts.title')}<ChevronRightIcon size={22} color={colors.text} /></Link>
+      <Link href="/shorts" className="flex w-full items-center justify-between gap-3">{t('shorts.title')}<ChevronRightIcon size={22} color={colors.text} /></Link>
     </h2>
     <HorizontalScroll className="gap-3 px-4 md:gap-3.5">
       {items?.map(item => <Link key={item.id} href={`/shorts/${item.id}?from=home`} prefetch={false} className={`${movieCardWidth} mb-[14px] min-w-0 shrink-0 md:mb-4`}>

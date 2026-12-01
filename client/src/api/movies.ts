@@ -75,9 +75,9 @@ type ApiResponse<T> = {
   error?: string;
 };
 
-async function read<T>(path: string, fresh = false): Promise<T> {
+async function read<T>(path: string, fresh = false, signal?: AbortSignal): Promise<T> {
   const data = await apiFetch<ApiResponse<T>>(path, {
-    signal: AbortSignal.timeout(15000),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
     ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: 60 } }),
   });
   if (!data.ok || data.data == null) {
@@ -100,16 +100,16 @@ export async function fetchMovieById(id: number): Promise<Movie | null> {
   return result.data;
 }
 
-export async function fetchMovieComments(id: number, limit = 50): Promise<MovieCommentsResult> {
-  return read<MovieCommentsResult>(`/api/movies/${id}/comments?limit=${limit}`, true);
+export async function fetchMovieComments(id: number, limit = 50, signal?: AbortSignal): Promise<MovieCommentsResult> {
+  return read<MovieCommentsResult>(`/api/movies/${id}/comments?limit=${limit}`, true, signal);
 }
 
-export async function fetchSimilarMovies(id: number, limit = 16): Promise<Movie[]> {
-  return read<Movie[]>(`/api/movies/${id}/similar-movies?limit=${limit}`);
+export async function fetchSimilarMovies(id: number, limit = 16, signal?: AbortSignal): Promise<Movie[]> {
+  return read<Movie[]>(`/api/movies/${id}/similar-movies?limit=${limit}`, false, signal);
 }
 
-export async function fetchSimilarTrailers(id: number, limit = 12): Promise<Movie[]> {
-  return read<Movie[]>(`/api/movies/${id}/similar-trailers?limit=${limit}`);
+export async function fetchSimilarTrailers(id: number, limit = 12, signal?: AbortSignal): Promise<Movie[]> {
+  return read<Movie[]>(`/api/movies/${id}/similar-trailers?limit=${limit}`, false, signal);
 }
 
 export async function fetchCommentReplies(movieId: number, commentId: string, skip = 0, limit = 5) {

@@ -5,7 +5,9 @@ import { WatchButton } from "@/components/movie/WatchOptionModal";
 import { displayMovieTitle } from "@/utils/movieDisplay";
 
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useMovieExtras } from '@/hooks/useMovieExtras';
+import { MovieCardSkeleton } from '@/components/home/MovieCard';
 import { Orbitron } from "next/font/google";
 import { useRouter } from "next/navigation";
 import {
@@ -74,6 +76,7 @@ export function MovieDetailScreen({
   similar = EMPTY_MOVIES,
   trailers = EMPTY_MOVIES,
   error = null,
+  loadExtras = false,
 }: {
   movieId: number;
   loading?: boolean;
@@ -82,6 +85,7 @@ export function MovieDetailScreen({
   similar?: Movie[];
   trailers?: Movie[];
   error?: string | null;
+  loadExtras?: boolean;
 }) {
   const { colors, isDark } = useTheme();
   const { language } = useLanguage();
@@ -98,6 +102,16 @@ export function MovieDetailScreen({
   const [replyToId, setReplyToId] = useState<string | null>(null);
   const [loadingMoreId, setLoadingMoreId] = useState<string | null>(null);
   const bone = isDark ? "rgba(255,255,255,0.14)" : "rgba(17,24,39,0.10)";
+  const receiveComments = useCallback((incoming: MovieComment[], count: number) => {
+    setThread(existing => {
+      const seen = new Set<string>();
+      return [...existing, ...incoming].filter(comment => { if (seen.has(comment.id)) return false; seen.add(comment.id); return true; });
+    });
+    if (Number.isFinite(count)) setCurrent(previous => previous ? { ...previous, commentCount: Math.max(previous.commentCount ?? 0, count) } : previous);
+  }, []);
+  const extras = useMovieExtras(movieId, loadExtras && !loading && !!movie, trailerOpen, receiveComments);
+  const visibleSimilar = loadExtras ? extras.similar ?? EMPTY_MOVIES : similar;
+  const visibleTrailers = loadExtras ? extras.trailers ?? EMPTY_MOVIES : trailers;
 
   useEffect(() => {
     if (loading) return;
@@ -416,7 +430,7 @@ export function MovieDetailScreen({
                 <SendIcon size={16} color={colors.textOnAccent} />
               </span>
             </button>
-            {thread.length === 0 ? (
+            {extras.commentsLoading && thread.length === 0 ? <div role="status" className="space-y-3 py-4">{[0, 1].map(row => <div key={row} className="h-12 animate-pulse rounded-xl" style={{ backgroundColor: bone }} />)}</div> : thread.length === 0 ? (
               <p className="mt-2 text-[13px] font-medium" style={{ color: colors.textMuted }}>
                 {copy.noComments}
               </p>
@@ -487,13 +501,14 @@ export function MovieDetailScreen({
           </div>
         </section>
 
-        {similar.length > 0 ? (
+        {extras.similarLoading && <section className="pt-3"><div className="mx-4 mb-3 h-6 w-36 animate-pulse rounded-lg" style={{ backgroundColor: bone }} /><HorizontalScroll className="gap-3 px-4">{[0, 1, 2].map(row => <MovieCardSkeleton key={row} />)}</HorizontalScroll></section>}
+        {visibleSimilar.length > 0 ? (
           <section className="pt-2 pb-6" data-media-strip>
             <h2 className="px-4 text-[17px] font-bold" style={{ color: colors.text }}>
               {copy.similarMovies}
             </h2>
             <HorizontalScroll className="mt-3 px-4">
-              {similar.map((item) => (
+              {visibleSimilar.map((item) => (
                 <SimilarMovieCard key={item.id} movie={item} language={language} />
               ))}
             </HorizontalScroll>
@@ -529,7 +544,7 @@ export function MovieDetailScreen({
         open={trailerOpen}
         onClose={() => setTrailerOpen(false)}
         movie={current}
-        trailers={trailers}
+        trailers={visibleTrailers}
         description={description}
         copy={copy}
         language={language}

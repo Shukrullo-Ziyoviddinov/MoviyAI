@@ -3,12 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import {
   fetchMovieById,
-  fetchMovieComments,
-  fetchSimilarMovies,
-  fetchSimilarTrailers,
   moviePosterUrl,
-  type Movie,
-  type MovieComment,
 } from "@/api/movies";
 import { MovieDetailScreen } from "@/components/movie/MovieDetailScreen";
 import { displayMovieTitle } from "@/utils/movieDisplay";
@@ -59,27 +54,5 @@ export async function generateMetadata({ params }: MoviePageProps): Promise<Meta
 
 export default async function MoviePage({ params }: MoviePageProps) {
   const movie = await loadMovie((await params).id);
-  const movieId = movie.id;
-  let comments: MovieComment[] = [];
-  let similar: Movie[] = [];
-  let trailers: Movie[] = [];
-
-  const [commentResult, similarResult, trailerResult] = await Promise.allSettled([
-    fetchMovieComments(movieId, 50),
-    fetchSimilarMovies(movieId, 16),
-    fetchSimilarTrailers(movieId, 12),
-  ]);
-  if (commentResult.status === "fulfilled") comments = commentResult.value.comments ?? [];
-  if (similarResult.status === "fulfilled") similar = similarResult.value ?? [];
-  if (trailerResult.status === "fulfilled") trailers = trailerResult.value ?? [];
-
-  return (
-    <MovieDetailScreen
-      movieId={movieId}
-      movie={movie}
-      comments={comments}
-      similar={similar}
-      trailers={trailers}
-    />
-  );
+  return <MovieDetailScreen key={movie.id} movieId={movie.id} movie={movie} loadExtras />;
 }
