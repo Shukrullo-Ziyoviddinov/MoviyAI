@@ -1,4 +1,5 @@
 import { SkeletonGroup } from '@/components/common/SkeletonPulse';
+import { HomeShortsRow } from '@/components/shorts/HomeShortsRow';
 import { SkeletonLoader } from '@/components/common/SkeletonLoader';
 import { FloatingAiButton } from '@/components/home/FloatingAiButton';
 import { HomeEmptyState } from '@/components/home/HomeEmptyState';
@@ -58,6 +59,8 @@ export default function HomeScreen() {
   const regularCategories = useMemo(() => groupMoviesByCategory(movies), [movies]);
   const categories = useMemo(() => {
     const ordered = [...regularCategories];
+    const actionIndex = ordered.findIndex(group => group.categoryName === 'actionMovies');
+    if (ordered.length) ordered.splice(actionIndex >= 0 ? actionIndex + 1 : ordered.length, 0, { categoryName: 'shorts', movies: [] });
     if (weeklySearched.length) {
       const dramaIndex = ordered.findIndex(group => group.categoryName === 'dramaMovies');
       ordered.splice(dramaIndex >= 0 ? dramaIndex + 1 : ordered.length, 0, { categoryName: 'weeklyTopSearchedMovies', movies: weeklySearched });
@@ -86,7 +89,7 @@ export default function HomeScreen() {
   ), [bannerSlot]);
   const renderCategory = useCallback(({ item: group, index }: {
     item: (typeof categories)[number]; index: number;
-  }) => (
+  }) => group.categoryName === 'shorts' ? <HomeShortsRow /> : (
     <View style={index === 0 ? styles.afterBanner : undefined}>
       <MovieCategoryRow
         title={t(`home.categories.${group.categoryName}`)}

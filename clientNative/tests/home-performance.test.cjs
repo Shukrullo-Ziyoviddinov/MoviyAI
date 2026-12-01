@@ -94,6 +94,7 @@ test('home preserves its list and banner identity across loading, success and er
     '@/components/common/SkeletonLoader': { SkeletonLoader: 'skeleton' },
     '@/components/common/SkeletonPulse': { SkeletonGroup: 'skeleton-group' },
     '@/components/home/FloatingAiButton': { FloatingAiButton: 'ai-button' },
+    '@/components/shorts/HomeShortsRow': { HomeShortsRow: 'shorts-row' },
     '@/components/home/HomeEmptyState': { HomeEmptyState: 'empty' },
     '@/components/home/HomeBanner': { HomeBanner: 'banner', homeBannerHeight: width => width },
     '@/components/home/HomeHeader': { HomeHeader: 'header' },
@@ -112,17 +113,18 @@ test('home preserves its list and banner identity across loading, success and er
   const loaded = Home().props.children[0];
   state.topSearched = [{ id: 42 }];
   const rankedList = Home().props.children[0];
-  assert.equal(rankedList.props.data.length, 2);
+  assert.equal(rankedList.props.data.length, 3);
+  assert.equal(rankedList.props.data[2].categoryName, 'shorts');
   assert.equal(rankedList.props.data[0].categoryName, 'topSearchedMovies');
   assert.equal(rankedList.props.data[1].movies[0].id, 42);
   const rankedRow = rankedList.props.renderItem({ item: rankedList.props.data[0], index: 0 });
   assert.equal(rankedRow.props.children.props.ranked, true);
   state.weeklySearched = [{ id: 99 }];
   const weeklyList = Home().props.children[0];
-  assert.equal(weeklyList.props.data.length, 3);
-  assert.equal(weeklyList.props.data[2].categoryName, 'weeklyTopSearchedMovies');
+  assert.equal(weeklyList.props.data.length, 4);
+  assert.equal(weeklyList.props.data[3].categoryName, 'weeklyTopSearchedMovies');
   assert.equal(weeklyList.props.data[1].movies[0].id, 42);
-  assert.equal(weeklyList.props.renderItem({ item: weeklyList.props.data[2], index: 2 }).props.children.props.ranked, true);
+  assert.equal(weeklyList.props.renderItem({ item: weeklyList.props.data[3], index: 3 }).props.children.props.ranked, true);
   state.error = 'offline';
   const error = Home().props.children[0];
   assert.ok(error.props.data.some(group => group.categoryName === 'actionMovies'));
@@ -136,5 +138,5 @@ test('home preserves its list and banner identity across loading, success and er
   }
   assert.equal(loading.props.scrollEnabled, true);
   assert.equal(loaded.props.scrollEnabled, true);
-  assert.equal(loaded.props.data.length, 1);
+  assert.equal(loaded.props.data.length, 2);
 });

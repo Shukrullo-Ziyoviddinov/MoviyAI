@@ -66,6 +66,8 @@ function AppNavigator() {
           >
             <Stack.Screen name="index" options={{ animation: 'none' }} />
             <Stack.Screen name="home" />
+            <Stack.Screen name="shorts/index" />
+            <Stack.Screen name="shorts/[id]" />
             <Stack.Screen name="kino-olami" />
             <Stack.Screen name="recommendations/[categoryName]" />
             <Stack.Screen name="favorites" />

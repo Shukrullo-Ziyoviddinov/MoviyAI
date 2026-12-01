@@ -33,6 +33,12 @@ export async function toggleWishlistMovie(movieId: number) {
   return data.data;
 }
 
+export async function setWishlistMovie(movieId: number, saved: boolean) {
+  const { data } = await api.put<ApiResponse<{ saved: boolean; movieId: number }>>(`/api/wishlist/${movieId}`, { saved });
+  if (!data.ok || data.data?.movieId !== movieId) throw Error('Wishlist update failed');
+  return data.data;
+}
+
 export async function clearWishlistMovies() {
   const { data } = await api.delete<ApiResponse<{ removedCount: number }>>('/api/wishlist');
   if (!data.ok || !data.data) throw new Error(data.error || 'Wishlist clear failed');

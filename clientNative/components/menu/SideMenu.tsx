@@ -3,6 +3,7 @@ import { UserAvatar } from '@/components/common/UserAvatar';
 import {
   ChevronRightIcon,
   HomeIcon,
+  FilmIcon,
   LogoutIcon,
   PersonIcon,
   PlusIcon,
@@ -31,7 +32,7 @@ import {
 const GOOGLE_LOGO = require('../../assets/images/google-logo.png');
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-type NavKey = 'home' | 'kino' | 'profile' | 'settings' | 'newChat';
+type NavKey = 'home' | 'kino' | 'profile' | 'settings' | 'newChat' | 'shorts';
 type IconComp = ComponentType<{ size?: number; color?: string }>;
 
 const KINO_LOGO = require('../../assets/images/Kino-olami logo_preview_rev_1.png');
@@ -46,6 +47,7 @@ const NAV_ITEMS: {
   Icon: IconComp;
 }[] = [
   { key: 'home', labelKey: 'menu.home', Icon: HomeIcon },
+  { key: 'shorts', labelKey: 'shorts.title', Icon: FilmIcon },
   { key: 'kino', Icon: KinoIcon },
   { key: 'profile', labelKey: 'menu.profile', Icon: PersonIcon },
   { key: 'settings', labelKey: 'menu.settings', Icon: SettingsIcon },
@@ -59,6 +61,7 @@ type SideMenuProps = {
 
 function isNavActive(key: NavKey, pathname: string) {
   if (key === 'home') return pathname === '/home';
+  if (key === 'shorts') return pathname === '/shorts' || pathname.startsWith('/shorts/');
   if (key === 'kino') return pathname === '/kino-olami';
   if (key === 'profile') return pathname === '/profile';
   if (key === 'settings') return pathname === '/settings';
@@ -131,6 +134,7 @@ export function SideMenu({ children, footer }: SideMenuProps) {
 
   const handleNav = (key: NavKey) => {
     setHistoryMenuId(null);
+    if (key === 'shorts') { closeMenu(); if (pathname !== '/shorts') router.push('/shorts'); return; }
     if (key === 'home') {
       goHome();
       return;

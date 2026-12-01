@@ -3,6 +3,7 @@ import { UserAvatar } from '@/components/common/UserAvatar';
 import {
   HeartIcon,
   ChatBubbleIcon,
+  FilmIcon,
   HomeIcon,
   MenuIcon,
   PersonIcon,
@@ -37,7 +38,7 @@ export function useBottomNavOffset(enabled = true) {
   return BOTTOM_NAV_BAR + Math.max(insets.bottom, 0) + BOTTOM_NAV_LIFT;
 }
 
-type TabKey = 'home' | 'favorites' | 'kino' | 'menu' | 'profile' | 'chat';
+type TabKey = 'home' | 'favorites' | 'kino' | 'menu' | 'profile' | 'chat' | 'shorts';
 type IconComp = ComponentType<{ size?: number; color?: string }>;
 
 const KINO_LOGO = require('../../assets/images/Kino-olami logo_preview_rev_1.png');
@@ -47,7 +48,7 @@ function KinoLogo() {
 }
 
 function shouldShowNav(pathname: string) {
-  return pathname === '/home' || pathname === '/favorites' || pathname === '/kino-olami';
+  return pathname === '/home' || pathname === '/favorites' || pathname === '/kino-olami' || pathname === '/shorts';
 }
 
 export function BottomNav() {
@@ -111,6 +112,12 @@ export function BottomNav() {
       onPress: goHome,
     },
     {
+      key: 'shorts',
+      label: t('shorts.title'),
+      Icon: FilmIcon,
+      onPress: () => { if (pathname !== '/shorts') router.push('/shorts'); },
+    },
+    {
       key: 'favorites',
       label: t('menu.favorites'),
       Icon: HeartIcon,
@@ -146,7 +153,7 @@ export function BottomNav() {
   ];
 
   const active: TabKey | null =
-    pathname === '/kino-olami' ? (kinoWishlist ? 'favorites' : 'kino') : pathname === '/favorites' ? 'favorites' : 'home';
+    pathname === '/kino-olami' ? (kinoWishlist ? 'favorites' : 'kino') : pathname === '/shorts' ? 'shorts' : pathname === '/favorites' ? 'favorites' : 'home';
 
   return (
     <View
