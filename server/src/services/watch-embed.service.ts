@@ -19,6 +19,7 @@ export async function resolveWatchEmbed(value: string, fetcher: typeof fetch = f
     const page = await html(source.url, signal, fetcher, true).catch(() => null);
     // Use the provider's exported URL. OK documents the deterministic videoembed route.
     const candidates: string[] = page?.text.replace(/\\\//g, '/').replace(/&amp;/g, '&').match(/https:\/\/[^\s"'<>\\]+/g) ?? [];
+    if (source.provider === 'mover') candidates.unshift(`https://mover.uz/video/embed/${source.id}`);
     if (source.provider === 'ok') candidates.push(`https://ok.ru/videoembed/${source.id}`);
     if (source.provider === 'vk') candidates.push(`https://vkvideo.ru/video_ext.php?oid=${source.owner}&id=${source.id}`);
     for (const candidate of candidates.slice(0, 500)) {

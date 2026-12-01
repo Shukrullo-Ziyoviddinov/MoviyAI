@@ -10,6 +10,19 @@ test('provider policy rejects hostile hosts, credentials, ports and unrelated pa
   for (const url of ['https://ok.ru.evil.com/video/12', 'http://ok.ru/video/12', 'https://user@ok.ru/video/12', 'https://ok.ru:444/video/12', 'https://ok.ru/profile/12', 'https://127.0.0.1/video/12']) assert.equal(watchProvider(url), null);
   assert.equal(watchProvider('https://vk.com/video-12_34?list=abc').url, 'https://vkvideo.ru/video-12_34');
 });
+
+test('Mover watch and embed inputs resolve even when page discovery is unavailable', async () => {
+  for (const id of ['vf7FYl0Z', 'yGmdXwsB']) {
+    for (const input of [`https://mover.uz/watch/${id}`, `https://mover.uz/video/embed/${id}`]) {
+      assert.equal(watchProvider(input)?.url, `https://mover.uz/watch/${id}/`);
+      const result = await resolveWatchEmbed(input, async url => url.includes('/watch/')
+        ? new Response('Unavailable', { status: 503 })
+        : new Response('<div class="player"></div>', { headers: { 'content-type': 'text/html' } }));
+      assert.equal(result?.embedUrl, `https://mover.uz/video/embed/${id}`);
+      assert.equal(verifiedEmbed(input, 'https://mover.uz/video/embed/other'), null);
+    }
+  }
+});
 test('embed must match provider and exact video identity', () => {
   assert.equal(verifiedEmbed('https://ok.ru/video/123', 'https://ok.ru/videoembed/124'), null);
   assert.equal(verifiedEmbed('https://vkvideo.ru/video-12_34', 'https://vk.com/video_ext.php?oid=-12&id=35'), null);
