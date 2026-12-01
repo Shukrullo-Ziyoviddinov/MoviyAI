@@ -1,3 +1,4 @@
+import { MovieShareButton } from '@/components/movie/MovieShareButton';
 import { SkeletonGroup } from '@/components/common/SkeletonPulse';
 import { DeferredSection } from '@/components/common/DeferredSection';
 import { createDeferredViewport } from '@/src/utils/deferred-viewport';
@@ -15,7 +16,6 @@ import {
   LikeIcon,
   PlayIcon,
   SendIcon,
-  ShareIcon,
   VideoIcon,
 } from '@/components/icons';
 import { HorizontalScroll } from '@/components/common/HorizontalScroll';
@@ -658,17 +658,7 @@ export default function MovieDetailScreen() {
                 </Text>
               </Pressable>
 
-              <View
-                style={[
-                  styles.reactionItem,
-                  {
-                    backgroundColor: colors.panelSoft,
-                    borderColor: colors.borderSoft,
-                  },
-                ]}
-              >
-                <ShareIcon size={18} color={colors.icon} />
-              </View>
+              <MovieShareButton id={movie.id} title={title} style={styles.reactionItem} />
             </View>
 
             {description?.text ? (

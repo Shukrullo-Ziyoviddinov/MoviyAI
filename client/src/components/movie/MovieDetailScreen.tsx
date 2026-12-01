@@ -1,4 +1,5 @@
 "use client";
+import { ContentShareButton } from '@/components/common/ContentShareButton';
 import { useTelegramChrome } from "@/components/telegram/TelegramFullscreen";
 import { WatchButton } from "@/components/movie/WatchOptionModal";
 import { displayMovieTitle } from "@/utils/movieDisplay";
@@ -365,12 +366,10 @@ export function MovieDetailScreen({
             <ReactionButton label={String(current.commentCount ?? thread.length)} onClick={() => setCommentsOpen(true)}>
               <ChatBubbleIcon size={18} color={colors.icon} />
             </ReactionButton>
-            <span
+            <ContentShareButton kind="movie" id={current.id} title={title}
               className="inline-flex items-center rounded-full border px-3 py-1.5"
               style={{ backgroundColor: colors.panelSoft, borderColor: colors.borderSoft }}
-            >
-              <ShareIcon size={18} color={colors.icon} />
-            </span>
+            ><ShareIcon size={18} color={colors.icon} /></ContentShareButton>
           </div>
           </MovieHeroInfo>
           {description?.text ? (

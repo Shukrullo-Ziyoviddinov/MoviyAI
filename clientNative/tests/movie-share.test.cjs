@@ -1,0 +1,8 @@
+﻿const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
+function load(file,mocks){const m={exports:{}};new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText)(n=>Object.hasOwn(mocks,n)?mocks[n]:require(n),m.exports,m);return m.exports;}
+test('movie button opens the native system sheet once and shares the selected movie on Android and iOS',async()=>{
+ let finish;const payloads=[],platform={OS:'android'};
+ const {MovieShareButton}=load('components/movie/MovieShareButton.tsx',{'react':{useRef:v=>({current:v})},'react-native':{Alert:{alert(){throw Error('unexpected failure');}},Platform:platform,Pressable:'button',Share:{share:payload=>{payloads.push(payload);return new Promise(r=>finish=r);}}},'react-i18next':{useTranslation:()=>({t:k=>k})},'@/components/icons':{ShareIcon:'share'},'@/src/stores/useThemeStore':{useTheme:()=>({colors:{}})}});
+ let button=MovieShareButton({id:8001,title:'Film'});button.props.onPress();button.props.onPress();assert.equal(payloads.length,1);assert.deepEqual(payloads[0],{title:'Film',message:'Film\nhttps://www.moviyai.uz/movie/8001'});finish({action:'sharedAction'});await new Promise(setImmediate);
+ platform.OS='ios';button=MovieShareButton({id:8001,title:'Film'});button.props.onPress();assert.equal(payloads.length,2);assert.deepEqual(payloads[1],{title:'Film',message:'Film',url:'https://www.moviyai.uz/movie/8001'});finish({action:'dismissedAction'});await new Promise(setImmediate);
+});
