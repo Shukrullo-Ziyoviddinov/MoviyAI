@@ -284,6 +284,13 @@ longer block movie insertion. A supported movie identity is still required;
 missing optional facts/posters use null. The saver stages only verified actors and inserts the film
 with their IDs, including `actorIds: []` if none can be resolved safely.
 
+Director credits are optional for both films and series: unavailable credits remain
+`description.uz.director: null` and `description.ru.director: null`, recorded in
+`catalogResearch.missingFields`. They do not block initial insertion or refresh.
+The worker requeues old director-only failures once (`directorRecoveryVersion: 1`)
+without discarding checkpoints, touching active leases, or retrying unrelated failures.
+Shorts waiting on `CATALOG_PENDING` can then resolve the newly saved movie ID.
+
 Unresolved cast is preserved privately in `catalogResearch.pendingActors` and
 atomically queued in `ai_actor_enrichment_jobs` with the movie insert. This is
 independent of the completed movie-save job. The first backfill is due after 15

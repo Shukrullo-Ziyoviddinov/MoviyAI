@@ -1,10 +1,12 @@
 import { CatalogSaveJob } from '../models/catalog-job.model.js';
 import type { CatalogDraft } from '../types/catalog.types.js';
 import type { CatalogChatInput, CatalogJobRepository } from '../types/catalog-job.types.js';
+import { recoverDirectorJobs } from './catalog-director-recovery.js';
 
 export const catalogJobRepository: CatalogJobRepository = {
   async claim(now, token, leaseUntil) {
     await CatalogSaveJob.updateMany({ status: 'processing', leaseUntil: { $lte: now }, attempts: { $gte: 5 } }, { $set: { status: 'failed', leaseToken: '', leaseUntil: new Date(0) } });
+    await recoverDirectorJobs(now);
     const job = await CatalogSaveJob.findOneAndUpdate({ attempts: { $lt: 5 }, $or: [
       { status: { $in: ['pending', 'retry', 'needs-enrichment'] }, nextAttemptAt: { $lte: now } },
       { status: 'processing', leaseUntil: { $lte: now } },

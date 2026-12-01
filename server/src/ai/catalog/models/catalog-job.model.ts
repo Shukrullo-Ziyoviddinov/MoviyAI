@@ -6,6 +6,7 @@ const schema = new Schema({
   draft: { type: Schema.Types.Mixed, default: null },
   status: { type: String, enum: ['pending', 'processing', 'retry', 'needs-enrichment', 'failed', 'completed'], default: 'pending', required: true },
   attempts: { type: Number, default: 0 },
+  directorRecoveryVersion: { type: Number, default: 0 },
   nextAttemptAt: { type: Date, default: Date.now },
   leaseToken: { type: String, default: '' },
   leaseUntil: { type: Date, default: new Date(0) },

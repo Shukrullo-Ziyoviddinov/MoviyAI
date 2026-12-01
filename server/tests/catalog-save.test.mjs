@@ -207,3 +207,13 @@ test('movie insertion persists every verified watch alternative in its public fi
  assert.deepEqual(h.state().movies[0].watchUrls,urls);
  const document=new Movie(h.state().movies[0]);await document.validate();assert.deepEqual([...document.watchUrls],urls);
 });
+
+test('unknown director does not block either a movie or a series and persists null credits',async()=>{
+ for(const mediaType of ['movie','series']){
+  const h=harness(),input=draft();input.research.mediaType=mediaType;input.research.details.directors={value:null,sources:[]};
+  input.movie.description.uz.director=null;input.movie.description.ru.director=null;
+  const result=await h.save(input);assert.equal(result.status,'created');const stored=h.state().movies[0];
+  assert.equal(stored.description.uz.director,null);assert.equal(stored.description.ru.director,null);
+  assert.ok(stored.research.missingFields.includes('description.uz.director'));assert.ok(stored.research.missingFields.includes('description.ru.director'));
+ }
+});
