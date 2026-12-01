@@ -1,4 +1,5 @@
 import { MovieShareButton } from '@/components/movie/MovieShareButton';
+import { backOrHome } from '@/src/utils/back-or-home';
 import { SkeletonGroup } from '@/components/common/SkeletonPulse';
 import { DeferredSection } from '@/components/common/DeferredSection';
 import { createDeferredViewport } from '@/src/utils/deferred-viewport';
@@ -1027,7 +1028,7 @@ export default function MovieDetailScreen() {
             styles.circleBtn,
             { backgroundColor: colors.panelSoft, borderColor: colors.borderSoft },
           ]}
-          onPress={() => router.back()}
+          onPress={() => backOrHome(router)}
         >
           <ChevronLeftIcon size={20} color={colors.icon} />
         </Pressable>

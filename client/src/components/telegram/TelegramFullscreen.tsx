@@ -1,6 +1,7 @@
 "use client";
+import { backOrHome } from '@/utils/app-history';
 
-import { Suspense, createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "@/components/theme/theme-state";
 import { telegramViewportLayout, type TelegramViewport } from './telegram-viewport';
@@ -117,7 +118,6 @@ function TelegramBackControl() {
   const { active } = useTelegramChrome();
   const pathname = usePathname();
   const router = useRouter();
-  const entry = useRef<string | null>(null);
 
   useEffect(() => {
     const button = window.Telegram?.WebApp?.BackButton;
@@ -126,14 +126,9 @@ function TelegramBackControl() {
       button.hide();
       return;
     }
-    if (entry.current == null) entry.current = pathname;
-    const onBack = () => {
-      const index = window.history.state?.idx;
-      if (typeof index === "number" && index > 0) router.back();
-      else if (entry.current) router.push(entry.current);
-    };
+    const onBack = () => backOrHome(router);
     button.onClick(onBack);
-    if (pathname === entry.current) button.hide();
+    if (pathname === '/home' || pathname === '/') button.hide();
     else button.show();
     return () => button.offClick(onBack);
   }, [active, pathname, router]);

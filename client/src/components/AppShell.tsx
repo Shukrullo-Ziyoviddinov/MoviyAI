@@ -10,11 +10,13 @@ import { TelegramBackButton, TelegramChromeProvider } from "@/components/telegra
 import { ThemeProvider } from "@/components/theme/theme-state";
 import { TelegramResult } from '@/components/telegram/TelegramResult';
 import { TelegramContentLink } from '@/components/telegram/TelegramContentLink';
+import { AppNavigationHistory } from '@/components/common/AppNavigationHistory';
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
       <TelegramChromeProvider>
+        <AppNavigationHistory />
         <TelegramBackButton />
         <LanguageProvider>
           <AuthProvider>

@@ -1,6 +1,7 @@
 "use client";
 import { ContentShareButton } from '@/components/common/ContentShareButton';
 import { useTelegramChrome } from "@/components/telegram/TelegramFullscreen";
+import { backOrHome } from '@/utils/app-history';
 import { WatchButton } from "@/components/movie/WatchOptionModal";
 import { displayMovieTitle } from "@/utils/movieDisplay";
 
@@ -525,7 +526,7 @@ export function MovieDetailScreen({
           type="button"
           className="flex h-10 w-10 items-center justify-center rounded-full border"
           style={{ backgroundColor: colors.panelSoft, borderColor: colors.borderSoft }}
-          onClick={() => router.back()}
+          onClick={() => backOrHome(router)}
         >
           <ChevronLeftIcon size={20} color={colors.icon} />
         </button>
