@@ -1,0 +1,326 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3788,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A tense-looking male driver in a blue polo shirt looks in his rearview mirror.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "An actor resembling Owen Wilson sitting in the back passenger seat of a car, talking.",
+            "dialogue": null
+          },
+          {
+            "seconds": 15,
+            "observation": "A view through a rearview mirror showing a dark SUV trailing closely behind.",
+            "dialogue": null
+          },
+          {
+            "seconds": 23,
+            "observation": "The driver reaches into a storage compartment and pulls out a handgun.",
+            "dialogue": null
+          },
+          {
+            "seconds": 32,
+            "observation": "The passenger in the back uses his smartphone to photograph the SUV following them.",
+            "dialogue": null
+          },
+          {
+            "seconds": 40,
+            "observation": "Two identical dark SUVs drive side by side on a city street.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Two men in a moving car being pursued by multiple dark SUVs",
+          "An actor resembling Owen Wilson in the passenger seat",
+          "The driver preparing firearms in the center console",
+          "Filmed in a city with right-hand drive vehicles"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Owen Wilson",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Owen Wilson action movie car chase pursuers SUVs gun",
+        "recoveryQuery": "two men in car being chased by SUV thriller movie scene",
+        "titleIsGuess": false,
+        "titles": [
+          "Secret Headquarters"
+        ],
+        "year": 2022,
+        "query": "Secret Headquarters 2022 car chase scene Owen Wilson",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3430,
+      "result": {
+        "matched": false,
+        "title": "Runner",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kanalimizda ushbu film haqida to'liq ma'lumot topilmadi, iltimos boshqa lavha yoki sahna taqdim eting.",
+        "sourceIndexes": [
+          0,
+          3
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "Alan Ritchson and Owen Wilson in the same movie was already a W but this scene took it to another level",
+            "explanation": "Video sahnalarida Alan Ritchson va Owen Wilson ishtirokidagi harakat sahifasi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 3102,
+      "result": {
+        "matched": true,
+        "title": "Runner",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 2026-yilda chiqarilgan \"Runner\" filmi hisoblanadi. Unda bosh rollarni Alan Ritchson va Owen Wilson ijro etgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          3
+        ],
+        "language": "uz",
+        "summary": "Sobiq harbiy va uning kutilmagan sherigi shiddatli taqib va xavfli vaziyatga duch kelishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "Owen Wilson and Alan Ritchson in Runner (2026).",
+            "explanation": "Videoda Alan Ritchson va Owen Wilson ishtirokidagi mashina ichidagi sahna tasvirlangan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Owen Wilson action movie car chase pursuers SUVs gun",
+      "organic": [
+        {
+          "title": "Alan Ritchson and Owen Wilson in the same movie was already a W but this scene took it to another level 🏆🔥 RUNNER is giving everything we wanted and more Watch the rest on Angel Guild 🎬 Who",
+          "link": "https://www.facebook.com/61594712442611/videos/alan-ritchson-and-owen-wilson-in-the-same-movie-was-already-a-w-but-this-scene-t/1181452091079548/",
+          "displayedLink": "https://www.facebook.com › 61594712442611 › ... › 1181452091079548",
+          "snippet": "Inside the SUV, two armed men, one with extensive head and arm tattoos, open fire with a shotgun, shattering the ambulance's windshield.",
+          "position": 1
+        },
+        {
+          "title": "No Escape (2015)",
+          "link": "https://m.imdb.com/title/tt1781922/",
+          "displayedLink": "https://m.imdb.com › title › tt1781922",
+          "snippet": "In their new overseas home, an American family soon finds themselves caught in the middle of a coup, and they frantically look for a safe escape from an ...",
+          "position": 2
+        },
+        {
+          "title": "No Escape (2015 film)",
+          "link": "https://en.wikipedia.org/wiki/No_Escape_(2015_film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › No_Escape_(2015_film)",
+          "snippet": "The film stars Owen Wilson, Lake Bell, and Pierce Brosnan, and tells the story of an American expat engineer trapped with his family in Cambodia during a ...",
+          "position": 3
+        },
+        {
+          "title": "Alan Ritchson and Owen Wilson in an action comedy movie?!  I went into Runner not ...",
+          "link": "https://www.instagram.com/reel/DdVZxe7C_d0/",
+          "displayedLink": "https://www.instagram.com › reel › DdVZxe7C_d0",
+          "position": 4
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Runner\" Owen Wilson movie plot synopsis",
+      "organic": [
+        {
+          "title": "Runner (2026)",
+          "link": "https://m.imdb.com/title/tt31349844/",
+          "displayedLink": "https://m.imdb.com › title › tt31349844",
+          "snippet": "Owen Wilson and Alan Ritchson in Runner (2026). A former soldier and his unlikely partner become the targets of a ruthless cartel while racing. Play trailer1:59.",
+          "position": 1
+        },
+        {
+          "title": "Runner (2026 American film)",
+          "link": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Runner_(2026_American_film)",
+          "snippet": "In Brisbane, Australia former Army Special Forces operative Hank Malone works as a \"runner\", who transports legal and illegal items for clients. After acquiring ...",
+          "position": 2
+        },
+        {
+          "title": "Runner (2026)",
+          "link": "https://www.rottentomatoes.com/m/runner_2026",
+          "displayedLink": "https://www.rottentomatoes.com › m › runner_2026",
+          "snippet": "With a winning duo at its heart, Runner may stumble over a few plot holes, but its steady stride and affable energy keep this action ride entertaining. Read ...",
+          "position": 3
+        },
+        {
+          "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
+          "link": "https://www.youtube.com/watch?v=m8JUmBgHejI",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Recommend For Ages 16+ Now Streaming: https://www.angel.com/runner A former soldier is thrown into a race against time as a medical delivery ...",
+          "position": 4
+        },
+        {
+          "title": "Runner (2026) | Official Website | Now Streaming on Angel",
+          "link": "https://www.angel.com/movies/runner",
+          "displayedLink": "https://www.angel.com › movies › runner",
+          "snippet": "About the Film. Runner Movie Poster. Runner. PG-13. 2026. 1h 38m. Angel Guild score. 80. Film synopsis. A former soldier (Alan ...",
+          "date": "Sep 11, 2026",
+          "position": 5
+        },
+        {
+          "title": "Runner review: Alan Ritchson, Owen Wilson deliver the goods",
+          "link": "https://www.rogerebert.com/reviews/runner-alan-ritchson-owen-wilson-angel-studios-movie-review-2026",
+          "displayedLink": "https://www.rogerebert.com › reviews › runner-alan-ritchson-owen-w...",
+          "snippet": "In other words, “Runner” is more or less an Americanized version of Jason Statham's “Transporter” franchise, albeit with a ham-fisted redemption ...",
+          "date": "Sep 11, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-03T23:51:40.755Z",
+  "metadata": {
+    "durationSeconds": 41.271,
+    "sizeBytes": 1567767,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Runner",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2026,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Runner (2026)",
+        "url": "https://m.imdb.com/title/tt31349844/"
+      },
+      {
+        "title": "Runner (2026 American film)",
+        "url": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)"
+      },
+      {
+        "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
+        "url": "https://www.youtube.com/watch?v=m8JUmBgHejI"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Runner (2026)",
+        "url": "https://m.imdb.com/title/tt31349844/"
+      },
+      {
+        "title": "Runner (2026 American film)",
+        "url": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)"
+      },
+      {
+        "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
+        "url": "https://www.youtube.com/watch?v=m8JUmBgHejI"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Sobiq harbiy va uning kutilmagan sherigi shiddatli taqib va xavfli vaziyatga duch kelishadi.",
+        "sources": [
+          {
+            "title": "Runner (2026)",
+            "url": "https://m.imdb.com/title/tt31349844/"
+          },
+          {
+            "title": "Runner (2026 American film)",
+            "url": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)"
+          },
+          {
+            "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
+            "url": "https://www.youtube.com/watch?v=m8JUmBgHejI"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-03T23:52:16.464Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated"
+}

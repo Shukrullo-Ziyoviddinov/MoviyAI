@@ -201,7 +201,30 @@ resemblance and generic genre from distinctive visible objects/actions. Candidat
 verification (including the catalogue shortcut) inspects the video independently
 of search rank/title guesses. There is no fixed film-specific rule or extra
 mandatory recognition/search call. Denser sampling can increase Gemini media
-tokens; Serper cache, grouping, query limits and fallback structure are unchanged.
+tokens; Serper cache and grouped enrichment are unchanged.
+
+Video web discovery now starts with a title-free scene/dialogue query even when
+the model marks an old title as certain. Separately reported medium/high actor
+hypotheses can assist this query, but never establish identity. A second search
+uses the plot of a source-supported web candidate, or an independent actor-free
+semantic scene query when no candidate is supported, only when first verification
+lacks support. Generic dubbed questions are not preferred over meaningful scene
+concepts; successful first-pass recognition still needs one recognition search.
+Verification must connect an in-range observed moment to a selected source's
+verbatim snippet and explain a distinctive scene/plot relationship. Missing,
+invented, actor-only or out-of-range evidence cannot publish a movie/Short.
+The catalogue shortcut applies the same evidence rule to its stored synopsis.
+Rechecks and interrupted operations use a new video checkpoint namespace so an
+old unsupported verification cannot bypass these checks. Image/text flows retain
+their existing contract. Real external accuracy still requires live video tests;
+mock tests validate routing, evidence fences and the bounded search count only.
+
+Use `node scripts/recognition-case-trial.mjs HTTPS_VIDEO_URL` for an opt-in live
+recognition-only check. It runs the real clue/search/verification/recovery code,
+records the external responses in `.qa-lens/recognition-case-latest.json`, and
+bypasses presentation enrichment and all DB/R2/Shorts writes. Its temporary
+Google Files upload and local downloader workspace are cleaned afterwards.
+`--observe-only` stops before Serper and does not establish a movie identity.
 
 ## Rechecking a rejected recognition
 

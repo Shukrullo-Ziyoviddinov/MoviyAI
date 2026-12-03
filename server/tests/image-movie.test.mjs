@@ -37,12 +37,12 @@ import { dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier } from
 
 const source = readFileSync(new URL('../dist/ai/services/image-movie.service.js', import.meta.url), 'utf8')
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
-function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, clueOverride = {}, matchOverride = {}, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
+function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
   const answers = [
-    { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'], searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
-    ...(cachedMovie && !fresh ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low'}] : []),
+    { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
+    ...(cachedMovie && !fresh ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low',...cacheOverride}] : []),
     { matched: searchable, title: 'Interstellar', titleUz: null, titleRu: null, year: 2014, confidence: 'high',
-      answer: searchable ? 'Interstellar (2014). Siz izlagan kino shumi?' : 'Boshqa kadr yuboring.', sourceIndexes: badSource ? [9] : [0], language:'uz',...matchOverride },
+      answer: searchable ? 'Interstellar (2014). Siz izlagan kino shumi?' : 'Boshqa kadr yuboring.', sourceIndexes: badSource ? [9] : [0], language:'uz',visualFit:'consistent',evidence:[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'The observed wormhole mission matches this plot.',distinctive:true}],...matchOverride },
     ...(recoveryMatch?[recoveryMatch]:[]),
     {productionYears:{value:'2013',sourceIndexes:[1]},countries:{value:['AQSH'],sourceIndexes:[1]},genres:{value:['Ilmiy fantastika'],sourceIndexes:[1]},runtimeMinutes:{value:169,sourceIndexes:[1]},ageRating:{value:'PG-13 (US)',sourceIndexes:[1]},synopsis:{value:'Kosmik sayohat haqida film.',sourceIndexes:[1]},directors:{value:['Christopher Nolan'],sourceIndexes:[0]},budget:{value:'USD 165 million',sourceIndexes:[2]},boxOffice:{value:'USD 700 million',sourceIndexes:[2]},imdb:{value:8.7,sourceIndexes:[0]},kinopoisk:{value:8.6,sourceIndexes:wrongRatingSource?[0]:[3]},characters:[],cast:['Matthew McConaughey','Anne Hathaway','Jessica Chastain','Michael Caine','Mackenzie Foy'].map(name=>({name,originalName:name,role:'Role',sourceIndexes:[0]}))},
   ];
@@ -51,12 +51,12 @@ function harness({ fresh=false, searchable = true, badSource = false, posterErro
   class AiServiceError extends Error {}
   const searchWeb = async query => {
     searches++;searchQueries.push(query);
-    if(query==='Korean organ transplant recipients superpowers movie'){if(recoveryError)throw Error('search failed');return {organic:[{title:'Hi-Five (2025)',link:'https://example.com/hi-five',snippet:'Organ recipients develop superpowers in a Korean film.'}]};}
+    if(query==='Korean organ transplant recipients superpowers movie'||query==='Korean organ transplant recipients superpowers movie film'){if(recoveryError)throw Error('search failed');return {organic:[{title:'Hi-Five (2025)',link:'https://example.com/hi-five',snippet:'Organ recipients develop superpowers in a Korean film.'}]};}
     if(evidenceError&&searches>2)throw Error('search unavailable');
     if(query.includes('site:kinopoisk'))return {organic:[{title:'Interstellar (2014)',link:'https://www.kinopoisk.ru/film/258687/',snippet:'Rating 8.6/10'}]};
     if(query.includes('production budget'))return {organic:[{title:'Interstellar finances',link:'https://www.the-numbers.com/movie/Interstellar',snippet:'Production budget USD 165 million, worldwide box office USD 700 million.'}]};
     if(query.includes('film production')||query.includes('director plot'))return {organic:[{title:'Interstellar (2014)',link:'https://en.wikipedia.org/wiki/Interstellar_(film)',snippet:'2013 production, 169 minutes, USA, Science fiction. PG-13. Space journey.'}]};
-    return {organic:[{title:'Interstellar (2014)',link:'https://www.imdb.com/title/tt0816692/',snippet:query.includes('IMDb rating')?'IMDb RATING 8.7/10':query.includes('top 5 cast')?'Matthew McConaughey, Anne Hathaway, Jessica Chastain, Michael Caine, Mackenzie Foy.':'Directed by Christopher Nolan.'}]};
+    return {organic:[{title:'Interstellar (2014)',link:'https://www.imdb.com/title/tt0816692/',snippet:query.includes('IMDb rating')?'IMDb RATING 8.7/10':query.includes('top 5 cast')?'Matthew McConaughey, Anne Hathaway, Jessica Chastain, Michael Caine, Mackenzie Foy.':'Directed by Christopher Nolan. Astronauts travel through a wormhole to save humanity.'}]};
   };
   const searchImages = async (_query, options) => { posters++; if(options.num===15)throw Object.assign(Error('Unsupported Serper image result count'),{status:400}); if (posterError) throw Error('unavailable'); return { images: manyPosters ? [{imageUrl:'https://example.com/tiny.jpg',imageWidth:80,imageHeight:100},{imageUrl:'https://example.com/wrong.jpg',title:'Interstellar 2025'},...Array.from({length:10},(_,index)=>({imageUrl:'https://example.com/poster-'+index+'.jpg',title:'Interstellar 2014',imageWidth:1000,imageHeight:1500})),{imageUrl:'https://example.com/poster-0.jpg'}] : [
     { imageUrl: 'https://example.com/poster.jpg', link: 'https://example.com/movie' }, { imageUrl: 'http://127.0.0.1/private' },
@@ -227,27 +227,56 @@ test('poster search returns up to two unique images and skips small images or wr
 
 const video=[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:60}];
 const sceneQuery='Korean organ transplant recipients superpowers movie';
-const correctedMatch={matched:true,title:'Hi-Five',titleUz:null,titleRu:null,year:2025,confidence:'high',answer:'Hi-Five (2025)',sourceIndexes:[0],language:'uz',visualFit:'consistent',mediaType:'movie'};
+const correctedMatch={matched:true,title:'Hi-Five',titleUz:null,titleRu:null,year:2025,confidence:'high',answer:'Hi-Five (2025)',sourceIndexes:[0],language:'uz',visualFit:'consistent',mediaType:'movie',evidence:[{momentIndex:0,sourceIndex:0,sourceQuote:'Organ recipients develop superpowers in a Korean film.',explanation:'The organ recipients and their powers match the observed scene.',distinctive:true}]};
 test('a tentative actor-based guess uses scene discovery instead of repeating the guessed title in a localized query',async()=>{
  const h=harness({clueOverride:{titleIsGuess:true,sceneQuery},matchOverride:correctedMatch});
  const result=await h.findMovieFromImages('Find',video,undefined,undefined,'brief');
  assert.equal(result.movie.title,'Hi-Five');assert.equal(result.movie.identitySources[0].url,'https://example.com/hi-five');
- assert.equal(h.calls.length,2);assert.equal(h.searchQueries.length,2);assert.equal(h.searchQueries[1],sceneQuery);
+ assert.equal(h.calls.length,2);assert.equal(h.searchQueries.length,1);assert.equal(h.searchQueries[0],sceneQuery);
 });
 test('a rejected actor-based title gets one scene search and can recover the correct film',async()=>{
- const h=harness({clueOverride:{sceneQuery},matchOverride:{title:'He Is Psychometric',year:2019,mediaType:'series',visualFit:'conflicting'},recoveryMatch:correctedMatch});
+ const h=harness({clueOverride:{sceneQuery:'people receiving organs gain strange powers film',moments:[{seconds:2,observation:'Korean organ transplant recipients superpowers',dialogue:null}]},matchOverride:{title:'He Is Psychometric',year:2019,mediaType:'series',visualFit:'conflicting'},recoveryMatch:correctedMatch});
  const result=await h.findMovieFromImages('Find',video,undefined,undefined,'brief');
  assert.equal(result.movie.title,'Hi-Five');assert.equal(result.movie.year,2025);
  assert.equal(result.movie.identitySources[0].url,'https://example.com/hi-five');
- assert.equal(h.searchQueries.filter(query=>query===sceneQuery).length,1);assert.equal(h.calls.length,3);
+ assert.equal(h.searchQueries.filter(query=>query===sceneQuery+' film').length,1);assert.equal(h.calls.length,3);
 });
-test('an immediately clear video keeps its two-call fast path without mandatory evidence counts',async()=>{
- const h=harness({clueOverride:{sceneQuery},matchOverride:{visualFit:'consistent'}});
+test('an immediately clear video keeps its two-call fast path with one supported scene connection',async()=>{
+ const h=harness({matchOverride:{visualFit:'consistent'}});
  assert.equal((await h.findMovieFromImages('Find',video,undefined,undefined,'brief')).movie.title,'Interstellar');
  assert.equal(h.calls.length,2);assert.equal(h.searchQueries.includes(sceneQuery),false);
 });
 test('a failed scene recovery cannot publish an explicitly conflicting identification',async()=>{
- const h=harness({clueOverride:{sceneQuery},matchOverride:{visualFit:'conflicting'},recoveryError:true});
+ const h=harness({clueOverride:{sceneQuery:'people receiving organs gain strange powers film',moments:[{seconds:2,observation:'Korean organ transplant recipients superpowers',dialogue:null}]},matchOverride:{visualFit:'conflicting'},recoveryError:true});
  await assert.rejects(()=>h.findMovieFromImages('Find',video,undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
  assert.equal(h.posters(),0);
+});
+
+test('a confident actor guess still searches the scene and is not included as verification evidence',async()=>{
+ const h=harness({clueOverride:{query:'Wrong old film 2022 Owen Wilson',titles:['Wrong old film'],titleIsGuess:false,
+  sceneQuery:'Owen Wilson car chase movie'},matchOverride:{visualFit:'consistent'}});
+ await h.findMovieFromImages('Find',video,undefined,undefined,'brief');
+ assert.equal(h.searchQueries[0],'Owen Wilson car chase movie');assert.equal(h.searches(),1);
+ const payload=JSON.parse(h.calls[1].contents[0].parts.at(-1).text);
+ assert.equal(payload.initialTitleHypotheses,undefined);assert.equal(payload.clues,undefined);
+});
+test('an ungrounded confident video match never reaches poster/link enrichment',async()=>{
+ const h=harness({matchOverride:{evidence:[],visualFit:'consistent'},
+  recoveryMatch:{...correctedMatch,evidence:[]}});
+ await assert.rejects(()=>h.findMovieFromImages('Find',video,undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
+ assert.equal(h.searches(),2);assert.equal(h.posters(),0);
+});
+test('a video matched to the stored synopsis needs no Serper discovery call',async()=>{
+ const details=completeDossier();details.synopsis.value='Astronauts travel through a wormhole to save humanity.';
+ const cachedMovie={catalogId:8001,title:'Interstellar',titleUz:'Interstellar',year:2014,details,sources:[],posters:[]};
+ const h=harness({cachedMovie,cacheOverride:{visualFit:'consistent',evidence:[{momentIndex:0,sourceIndex:0,
+  sourceQuote:details.synopsis.value,explanation:'The wormhole journey to save humanity matches the clip.',distinctive:true}]}});
+ const result=await h.findMovieFromImages('Find',video);
+ assert.equal(result.movie,cachedMovie);assert.equal(h.searches(),0);assert.equal(h.calls.length,2);
+});
+test('a confident database actor resemblance cannot skip independent scene discovery',async()=>{
+ const cachedMovie={catalogId:8001,title:'Interstellar',year:2014,details:completeDossier(),sources:[],posters:[]};
+ const h=harness({cachedMovie,cacheOverride:{visualFit:'consistent',evidence:[]}});
+ await h.findMovieFromImages('Find',video,undefined,undefined,'brief');
+ assert.ok(h.searches()>0);assert.equal(h.searchQueries[0],'astronauts wormhole save humanity movie');
 });

@@ -1,0 +1,64 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+
+test('a confident but wrong title cannot control video discovery',()=>{
+ const plan=videoSearchPlan({query:'Wrong film 2022 actor car chase',titles:['Wrong film'],
+  sceneQuery:'Actor passenger pursued in a car movie',moments:[{seconds:2,observation:'Passenger and driver escape a pursuing SUV',dialogue:null}]},40);
+ assert.equal(plan.primary,'Actor passenger pursued in a car movie');
+ assert.doesNotMatch(plan.primary,/Wrong film|2022/);
+ assert.equal(plan.recovery,'Passenger and driver escape a pursuing SUV movie film');
+});
+test('title contamination is removed literally and an out-of-range moment is not searched',()=>{
+ const plan=videoSearchPlan({query:'Guess',titles:['Film (Part 2)'],sceneQuery:'Film (Part 2) car chase',moments:[
+  {seconds:55,observation:'Not in this clip',dialogue:'Not in this clip either'}]},40);
+ assert.equal(plan.primary,'car chase');assert.equal(plan.recovery,undefined);assert.equal(plan.moments.length,0);
+});
+test('unknown title uses original dialogue and then later observed actions',()=>{
+ const plan=videoSearchPlan({query:'',titles:[],moments:[{seconds:1,observation:'Door opens',dialogue:null},
+  {seconds:8,observation:'Driver hides a medical container',dialogue:'We must get this to the hospital.'}]},20);
+ assert.equal(plan.primary,'"We must get this to the hospital." movie film');
+ assert.match(plan.recovery,/medical container/);
+});
+test('actor hypotheses aid discovery without carrying over an old film title',()=>{
+ const plan=videoSearchPlan({query:'Wrong movie 2022',titles:['Wrong movie'],sceneQuery:'two couriers pursued in a car movie',
+  actorHypotheses:[{name:'Actor One',confidence:'high'},{name:'Uncertain Actor',confidence:'low'}]},30);
+ assert.equal(plan.primary,'Actor One two couriers pursued in a car movie');
+ assert.doesNotMatch(plan.primary,/Wrong movie|Uncertain Actor/);
+});
+test('removing a guessed title does not corrupt a longer observation word',()=>{
+ const plan=videoSearchPlan({query:'Drive',titles:['Drive'],sceneQuery:'driver and passenger fleeing in car'},30);
+ assert.equal(plan.primary,'driver and passenger fleeing in car');
+});
+test('recovery researches a web-discovered candidate rather than quoting generic dubbed dialogue',()=>{
+ const match={title:'New Film',year:2026,sourceIndexes:[0]};
+ const sources=[{title:'Actor talks about New Film',snippet:'Two couriers are chased during a medical delivery.'}];
+ assert.equal(videoRecoveryQuery(match,sources,[{name:'Actor One',confidence:'high'}],'"Why are you asking?" movie'),
+  '"New Film" 2026 Actor One movie plot synopsis');
+ assert.equal(videoRecoveryQuery({...match,title:'Invented Film'},sources,[],'actual scene movie'),'actual scene movie');
+ assert.equal(videoRecoveryQuery({...match,sourceIndexes:[9]},sources,[],'actual scene movie'),'actual scene movie');
+});
+test('a mistaken actor does not contaminate the independent semantic recovery query',()=>{
+ const plan=videoSearchPlan({query:'Wrong title',titles:['Wrong title'],sceneQuery:'Actor car chase',
+ recoveryQuery:'movie courier valuable medical delivery pursued by cartel',
+ actorHypotheses:[{name:'Wrong Actor',confidence:'high'}],
+ moments:[{seconds:1,observation:'Two men driving',dialogue:'Why are you asking me that?'}]},30);
+ assert.equal(plan.recovery,'movie courier valuable medical delivery pursued by cartel');
+ assert.doesNotMatch(plan.recovery,/Wrong Actor|Why are you/);
+});
+const moments=[{seconds:2,observation:'Driver and courier flee a cartel with a medical delivery',dialogue:null}];
+const sources=[{title:'Verified film',snippet:'A former soldier and his unlikely partner deliver medical cargo while pursued by a cartel.'}];
+const supported={visualFit:'consistent',sourceIndexes:[0],evidence:[{momentIndex:0,sourceIndex:0,
+ sourceQuote:'deliver medical cargo while pursued by a cartel',explanation:'The medical cargo, pair of couriers and pursuit match the observed action.',distinctive:true}]};
+test('one actual scene/source connection is sufficient without adding a search',()=>{
+ assert.equal(hasVideoMatchEvidence(supported,moments,sources),true);
+});
+test('actor-only resemblance, invented quotes and invalid references cannot authorize publication',()=>{
+ for(const change of [{distinctive:false},{sourceQuote:'Invented exact plot about this clip'},
+  {momentIndex:9},{sourceIndex:9},{explanation:''}]){
+  assert.equal(hasVideoMatchEvidence({...supported,evidence:[{...supported.evidence[0],...change}]},moments,sources),false);
+ }
+ assert.equal(hasVideoMatchEvidence({...supported,evidence:[]},moments,sources),false);
+ assert.equal(hasVideoMatchEvidence({...supported,visualFit:'uncertain'},moments,sources),false);
+ assert.equal(hasVideoMatchEvidence({...supported,sourceIndexes:[1]},moments,sources),false);
+});
