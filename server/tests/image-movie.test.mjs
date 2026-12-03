@@ -1,6 +1,28 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
-const serviceFunction=(...args)=>new Function('moviePosterQuery',...Object.keys(operationHelpers),...args).bind(null,moviePosterQuery,...Object.values(operationHelpers));
+import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
+const serviceFunction=(...args)=>new Function('moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(operationHelpers),...args).bind(null,moviePosterQuery,...Object.values(videoPolicy),...Object.values(operationHelpers));
+
+test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
+ const h=harness({matchOverride:{visualFit:'consistent'}});
+ await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/short',durationSeconds:46.122}],undefined,undefined,'brief');
+ assert.equal(h.calls.length,2);assert.equal(h.searches(),1);
+ for(const call of h.calls)assert.equal(call.contents[0].parts[0].videoMetadata.fps,2);
+ assert.equal(Object.keys(h.calls[0].config.responseJsonSchema.properties)[0],'moments');
+ assert.match(h.calls[0].config.systemInstruction,/Observations must be literal/);
+ assert.match(h.calls[1].config.systemInstruction,/inspect the video independently/);
+ assert.doesNotMatch(h.calls[0].config.systemInstruction,/Shang.Chi|Ten Rings|Creation of the Gods/);
+});
+
+test('fresh recheck does not return the stored database match or publish the rejected identity',async()=>{
+ const cached={catalogId:8001,title:'Old film',year:2014,details:{countries:{value:['USA']},genres:{value:['Drama']},runtimeMinutes:{value:100},synopsis:{value:'plot'},directors:{value:['Director']},cast:[]},posters:[]};
+ const h=harness({cachedMovie:cached,fresh:true});
+ await operationHelpers.runChatOperation({signal:AbortSignal.timeout(1000),checkpoints:{},save:async()=>{},freshRecognition:true},async()=>{
+  const answer=await h.findMovieFromImages('Find',[]);assert.ok(h.searches()>0);assert.notEqual(answer.movie?.catalogId,8001);
+ });
+ const blocked=harness();
+ await assert.rejects(()=>operationHelpers.runChatOperation({signal:AbortSignal.timeout(1000),checkpoints:{},save:async()=>{},freshRecognition:true,rejectedMovie:{title:'Interstellar',year:2014}},()=>blocked.findMovieFromImages('Find',[])),error=>chatFailureCode(error)==='identity_unconfirmed');
+});
 import {PROVIDER_RETRY_DELAYS,waitForProviderRetry} from '../dist/ai/utils/provider-retry.js';
 import {hasCoreMovieFacts} from '../dist/ai/services/movie-source-research.service.js';
 import {briefMovieResponse} from '../dist/ai/services/movie-brief.service.js';
@@ -15,10 +37,10 @@ import { dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier } from
 
 const source = readFileSync(new URL('../dist/ai/services/image-movie.service.js', import.meta.url), 'utf8')
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
-function harness({ searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, clueOverride = {}, matchOverride = {}, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
+function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, clueOverride = {}, matchOverride = {}, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
   const answers = [
     { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'], searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
-    ...(cachedMovie ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low'}] : []),
+    ...(cachedMovie && !fresh ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low'}] : []),
     { matched: searchable, title: 'Interstellar', titleUz: null, titleRu: null, year: 2014, confidence: 'high',
       answer: searchable ? 'Interstellar (2014). Siz izlagan kino shumi?' : 'Boshqa kadr yuboring.', sourceIndexes: badSource ? [9] : [0], language:'uz',...matchOverride },
     ...(recoveryMatch?[recoveryMatch]:[]),

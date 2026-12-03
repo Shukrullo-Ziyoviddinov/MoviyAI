@@ -3,6 +3,7 @@ import * as api from '../api/chat';
 import type { ChatMessage, ChatMediaItem } from '../types/chat';
 import type {ChatStage,ChatFailureCode} from '../types/chat-progress';
 type Pending = {
+    recheckOf?:string;
     lastMessageId?:string;
     needsAttachment?:boolean;
     resume?:boolean;
@@ -75,7 +76,7 @@ export function createChatSession(storage: Storage) {
                     messages.push({id:turn.requestId+'-recommendation-'+index,kind:'text',role:'model',text:item.text,movie:item.movie,characterImages:item.characterImages,createdAt:answerTime});
                 return messages;
             }).sort((a,b)=>a.createdAt-b.createdAt), sending: chat.turns.some(turn => turn.status === 'processing'),
-            pending: failed ? { conversationId: chat.id, requestId: failed.requestId, text: failed.text,resume:!!failed.resumeEvents?.length,resumeEvent:failed.resumeEvents?.at(-1), media: [...(failed.images??[]),...(failed.videos??[])].map(image => ({ id: image.id, type: image.type, uri: api.chatMediaUrl(image.path), stored: true })) } : null,
+            pending: failed ? { conversationId: chat.id, requestId: failed.requestId, text: failed.text,recheckOf:failed.recheckOf,resume:!!failed.resumeEvents?.length,resumeEvent:failed.resumeEvents?.at(-1), media: [...(failed.images??[]),...(failed.videos??[])].map(image => ({ id: image.id, type: image.type, uri: api.chatMediaUrl(image.path), stored: true })) } : null,
             error: failed ? 'Javob olinmadi. Qayta urinib ko\'ring.' : null });
     }
     async function refreshList(version: number) {
@@ -186,7 +187,7 @@ export function createChatSession(storage: Storage) {
                 return;
             if (!state.conversations.some(chat => chat.id === payload.conversationId))
                 emit({ conversations: [{ id: payload.conversationId, pinned: false, title: 'Yangi chat', updatedAt: new Date().toISOString() }, ...state.conversations] });
-            const chat = await api.sendChat(payload.conversationId, payload.requestId, payload.text, delta => reveal.push(delta), payload.media,stage=>{if(version===revision)emit({progressStage:stage});},{signal,resume:payload.resume,resumeEvent:payload.resumeEvent});
+            const chat = await api.sendChat(payload.conversationId, payload.requestId, payload.text, delta => reveal.push(delta), payload.media,stage=>{if(version===revision)emit({progressStage:stage});},{signal,resume:payload.resume,resumeEvent:payload.resumeEvent,recheckOf:payload.recheckOf});
             await reveal.finish();
             if (version !== revision)
                 return;
@@ -221,7 +222,8 @@ export function createChatSession(storage: Storage) {
             if (version === revision && !timer){inFlight=null;controller=undefined;emit({ sending: false });}
         }
     }
-    function sendMessage({ text, media = [] }: {
+    function sendMessage({ text, media = [], recheckOf }: {
+        recheckOf?:string;
         text?: string;
         media?: ChatMediaItem[];
     }): boolean {
@@ -251,7 +253,7 @@ export function createChatSession(storage: Storage) {
         const value = text?.trim() || (media.length ? video?'Videodagi kinoni toping.':'Rasmdagi kinoni toping.' : '');
         if (!value)
             return false;
-        const payload = { conversationId: state.activeId ?? storage.uuid(), requestId: storage.uuid(), text: value, media };
+        const payload = { conversationId: state.activeId ?? storage.uuid(), requestId: storage.uuid(), text: value, media, recheckOf };
         const next: ChatMessage[] = [];
         if (media.length)
             next.push({ id: payload.requestId + '-media', kind: 'media', items: media, createdAt: Date.now() });

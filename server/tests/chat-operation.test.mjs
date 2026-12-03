@@ -1,6 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {runChatOperation,chatCheckpoint,checkpointKey,operationSignal,isContinueRequest,withoutChatOperation} from '../dist/ai/utils/chat-operation.js';
+import {isFreshRecognition,isRejectedRecognition} from '../dist/ai/utils/chat-operation.js';
+
+test('fresh recognition and rejected identity propagate into nested imports without leaking to other operations',async()=>{
+ const context={signal:new AbortController().signal,checkpoints:{},save:async()=>{}};
+ await runChatOperation({...context,freshRecognition:true,rejectedMovie:{title:'Wrong film',year:2023}},async()=>{
+  await runChatOperation(context,async()=>{assert.equal(isFreshRecognition(),true);assert.equal(isRejectedRecognition('Wrong film',2023),true);assert.equal(isRejectedRecognition('Correct film',2021),false);});
+ });
+ assert.equal(isFreshRecognition(),false);assert.equal(isRejectedRecognition('Wrong film',2023),false);
+});
 
 test('resume reuses completed checkpoints and retries only unfinished work',async()=>{
  const saved={},first=new AbortController();let analysis=0,search=0;

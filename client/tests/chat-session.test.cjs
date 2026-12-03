@@ -9,6 +9,16 @@ const source = fs.readFileSync(path.join(__dirname, '../src/stores/chat-session.
 const nativeSource = fs.readFileSync(path.join(__dirname, '../../clientNative/src/stores/chat-session.ts'), 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
+test('a rejected result starts a new request and forwards its source without uploading media again',async()=>{
+ const h=harness(),session=h.create();await session.actions.initialize('alice');
+ session.actions.sendMessage({text:'Find movie'});await tick();await tick();
+ const previous=[...h.db.values()][0].turns[0].requestId;let received;
+ const original=h.api.sendChat;h.api.sendChat=async(...args)=>{received=args;return original(...args);};
+ assert.equal(session.actions.sendMessage({text:'Bu kino emas. Qayta tekshir.',recheckOf:previous}),true);await tick();await tick();
+ assert.notEqual(received[1],previous);assert.equal(received[6].recheckOf,previous);assert.equal(received[4].length,0);
+ assert.equal([...h.db.values()][0].turns.length,2);
+});
+
 test('a result is acknowledged as opened only after a successful load and a failed load remains retryable', async () => {
  const h=harness(), session=h.create();await session.actions.initialize('alice');
  assert.equal(await session.actions.openChat('later-result'),false);

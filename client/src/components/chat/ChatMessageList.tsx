@@ -11,7 +11,7 @@ import { useChat } from '@/components/chat/chat-state';
 
 export function ChatMessageList({topInset,bottomInset,followResize=false}:{topInset:number;bottomInset:number;followResize?:boolean}) {
  const t=useT();
- const {needsAttachment,paused,messages,sending,streamingText,activeId,error,retry,loading,refreshMedia,progressStage,failureCode}=useChat();
+ const {recheck,needsAttachment,paused,messages,sending,streamingText,activeId,error,retry,loading,refreshMedia,progressStage,failureCode}=useChat();
  useEffect(()=>{const timer=setInterval(()=>{void refreshMedia();},60000);return()=>clearInterval(timer);},[refreshMedia]);
  const root=useRef<HTMLDivElement>(null);
  const following=useRef(true);
@@ -44,7 +44,7 @@ export function ChatMessageList({topInset,bottomInset,followResize=false}:{topIn
  },[followResize,loading]);
  if(loading) return <div ref={root} aria-busy="true" className="min-h-full w-full" style={{paddingTop:topInset+8,paddingBottom:bottomInset}}><ChatSkeleton/></div>;
  return <div ref={root} aria-busy={sending} className="flex min-h-full w-full flex-col justify-start" style={{paddingTop:topInset+8,paddingBottom:bottomInset}}>
-  {messages.map(item=>item.kind==='text'?<TextMessageBubble key={item.id} text={item.text} role={item.role} movie={item.movie} characterImages={item.characterImages}/>:<MediaGridBlock key={item.id} items={item.items}/>)}
+  {messages.map(item=>item.kind==='text'?<TextMessageBubble key={item.id} onReject={!sending&&!loading&&item.id.endsWith("-ai")&&(/^telegram-\d+-ai$/.test(item.id)||messages.some(source=>source.kind==='text'&&source.role==='user'&&source.id===item.id.slice(0,-3)&&!!source.text.trim()))?()=>{recheck(item.id.slice(0,-3),t('chat.movieReject'));}:undefined} text={item.text} role={item.role} movie={item.movie} characterImages={item.characterImages}/>:<MediaGridBlock key={item.id} items={item.items}/>)}
   {sending && (streamingText ? <TextMessageBubble text={streamingText} role="model"/> : <AiWaiting stage={progressStage}/>)}
   {!sending && paused && !error && <p role="status" className="px-4 py-3 text-sm text-neutral-500">{t(needsAttachment?"chat.attachmentRequired":"chat.stopped")}</p>}
   {!sending && error && <AiError message={error} failureCode={failureCode} onRetry={retry} disabled={loading}/>}

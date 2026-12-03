@@ -9,13 +9,13 @@ type TextMessageBubbleProps = {
   text: string;
   role?: 'user' | 'model';
   movie?: MovieSearchResult | null;
-  characterImages?: CharacterImage[];
+  onReject?:()=>void; characterImages?: CharacterImage[];
 };
 
-export function TextMessageBubble({ text, role = 'user', movie, characterImages }: TextMessageBubbleProps) {
+export function TextMessageBubble({ text, role = 'user', movie, characterImages, onReject }: TextMessageBubbleProps) {
   const { colors } = useTheme();
 
-  if (role === 'model') return <View style={styles.answer}>{movie ? <MovieAnswer text={text} movie={movie} characterImages={characterImages}/> : <FormattedAnswer text={text} characterImages={characterImages}/>}</View>;
+  if (role === 'model') return <View style={styles.answer}>{movie ? <MovieAnswer onReject={onReject} text={text} movie={movie} characterImages={characterImages}/> : <FormattedAnswer text={text} characterImages={characterImages}/>}</View>;
 
   return (
     <View style={styles.row}>

@@ -192,6 +192,45 @@ Errors use `{ "ok": false, "error": "..." }` with 400 (input), 401 (auth),
 Age classification: a dedicated Kinopoisk age search prioritizes explicit 0+/6+/12+/16+/18+ values from the identified film page. Verified numeric values retain country RU and system Kinopoisk (displayed as e.g. 12+ (RU)). Conflicting or unsupported values stay null. MPAA labels are never converted into numeric ages.
 # Serper result reuse
 
+## Grounding video recognition
+
+Short clips of at most 60 seconds request 2 fps; longer clips retain 1 fps.
+The video clue schema puts timestamped moments and literal observations before
+title hypotheses. The observation instruction separates scene period, actor
+resemblance and generic genre from distinctive visible objects/actions. Candidate
+verification (including the catalogue shortcut) inspects the video independently
+of search rank/title guesses. There is no fixed film-specific rule or extra
+mandatory recognition/search call. Denser sampling can increase Gemini media
+tokens; Serper cache, grouping, query limits and fallback structure are unchanged.
+
+## Rechecking a rejected recognition
+
+The conversation message API accepts `recheckOf` (an owned completed request in
+the same conversation). The new request stores that reference durably and appends
+a new chronological response; retries/resumes retain the source. Original UI
+uploads are signed for analysis without copying their R2 ownership to the new
+turn. Published Telegram results resolve their private original prompt/media only
+after matching both the profile and conversation; private input is not displayed
+in the UI. Expired/deleted sources are not silently replaced by another video.
+
+Rechecks start without the old model checkpoints or movie context and bypass the
+catalogue recognition shortcut. A nested URL import inherits this policy and uses
+the new request identity. The rejected title/year cannot be republished as a
+successful correction. Rejected answers remain in history for context of the
+user action but are excluded from subsequent AI conversation context. Existing catalogue movies remain. A source-fenced Shorts correction hides the
+associated Short during reanalysis. The new turn carries a durable correction
+outbox. A verified new identity waits for its catalogue ID, then updates that
+same Short's movieId/title/description while preserving its ID, files and likes.
+No independent correction copy is enqueued. An unconfirmed result soft-deletes
+the Short and schedules its independent R2 assets for the existing cleanup worker.
+Transient provider errors leave it hidden for retry; an abandoned analysis expires
+after 15 minutes rather than holding media indefinitely.
+
+Correction revisions and publication transactions fence older workers/results.
+Repeated rejections trace owner-fenced turn ancestry to the original media and
+remember rejected identities without including those titles in Gemini prompts.
+A chat/file deletion remains separate from the independent Shorts assets.
+
 Poster discovery uses `moviePosterQuery` in brief replies, full dossiers and
 catalogue enrichment. Equivalent first searches now share the same query and
 options so the bounded Serper result cache can reuse them. Existing poster

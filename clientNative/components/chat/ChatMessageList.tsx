@@ -18,6 +18,7 @@ export function ChatMessageList({messages,topInset=0,bottomInset=0}:Props){
  const menuOpen=useSideMenuStore(s=>s.open);
  const following=useRef(true);
  const needsAttachment=useChatStore(s=>!!s.paused?.needsAttachment);
+ const sendMessage=useChatStore(s=>s.sendMessage);
  const sending=useChatStore(s=>s.sending);
  const error=useChatStore(s=>s.error);
  const retry=useChatStore(s=>s.retry);
@@ -39,7 +40,7 @@ export function ChatMessageList({messages,topInset=0,bottomInset=0}:Props){
   onScroll={event=>{const {contentSize,contentOffset,layoutMeasurement}=event.nativeEvent;following.current=contentSize.height-contentOffset.y-layoutMeasurement.height<100;}}
   onContentSizeChange={()=>{if(!menuOpen&&following.current)list.current?.scrollToEnd({animated:false});}}
   ListFooterComponent={sending ? (streamingText ? <TextMessageBubble text={streamingText} role="model"/> : <AiWaiting stage={progressStage}/>) : error ? <AiError message={error} failureCode={failureCode} onRetry={retry} disabled={loading}/> : paused ? <Text accessibilityRole="text" style={{paddingHorizontal:16,paddingVertical:12,color:'#888',fontSize:13}}>{t(needsAttachment?'chat.attachmentRequired':'chat.stopped')}</Text> : null}
-  renderItem={({item})=>item.kind==='text'?<TextMessageBubble text={item.text} role={item.role} movie={item.movie} characterImages={item.characterImages}/>:<MediaGridBlock items={item.items}/>}
+  renderItem={({item})=>item.kind==='text'?<TextMessageBubble onReject={!sending&&!loading&&item.id.endsWith("-ai")&&(/^telegram-\d+-ai$/.test(item.id)||messages.some(source=>source.kind==='text'&&source.role==='user'&&source.id===item.id.slice(0,-3)&&!!source.text.trim()))?()=>{sendMessage({text:t('chat.movieReject'),recheckOf:item.id.slice(0,-3)});}:undefined} text={item.text} role={item.role} movie={item.movie} characterImages={item.characterImages}/>:<MediaGridBlock items={item.items}/>}
  />;
 }
 const styles=StyleSheet.create({list:{flex:1},content:{flexGrow:1,justifyContent:'flex-start'}});

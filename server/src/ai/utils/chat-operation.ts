@@ -3,10 +3,17 @@ import {withSerperUsage} from './serper-usage.js';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {createHash} from 'node:crypto';
 
-type Context={signal:AbortSignal;checkpoints:Record<string,unknown>;save:(key:string,value:unknown)=>Promise<void>;usageId?:string};
+type Context={signal:AbortSignal;checkpoints:Record<string,unknown>;save:(key:string,value:unknown)=>Promise<void>;usageId?:string;freshRecognition?:boolean;rejectedMovie?:{title:string;year:number|null};rejectedMovies?:Array<{title:string;year:number|null}>;shortsCorrection?:{jobId:string;revision:string}};
 const storage=new AsyncLocalStorage<Context>();
-export const runChatOperation=<T>(context:Context,work:()=>Promise<T>)=>storage.run(context,()=>withSerperUsage('chat',work,context.usageId));
+export const runChatOperation=<T>(context:Context,work:()=>Promise<T>)=>storage.run({...context,rejectedMovies:context.rejectedMovies??storage.getStore()?.rejectedMovies,shortsCorrection:context.shortsCorrection??storage.getStore()?.shortsCorrection,rejectedMovie:context.rejectedMovie??storage.getStore()?.rejectedMovie,freshRecognition:context.freshRecognition??storage.getStore()?.freshRecognition},()=>withSerperUsage('chat',work,context.usageId));
+export const currentShortsCorrection=()=>storage.getStore()?.shortsCorrection;
 export const withoutChatOperation=<T>(work:()=>T)=>storage.exit(work);
+export const isFreshRecognition=()=>storage.getStore()?.freshRecognition===true;
+export function isRejectedRecognition(title:string,year:number|null){
+ const context=storage.getStore(),rejected=[...(context?.rejectedMovies??[]),...(context?.rejectedMovie?[context.rejectedMovie]:[])];
+ const key=(value:string)=>value.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
+ return rejected.some(movie=>key(movie.title)===key(title)&&(movie.year===null||year===null||movie.year===year));
+}
 export function operationSignal(milliseconds:number):AbortSignal {
  const signal=storage.getStore()?.signal;
  return signal?AbortSignal.any([signal,AbortSignal.timeout(milliseconds)]):AbortSignal.timeout(milliseconds);

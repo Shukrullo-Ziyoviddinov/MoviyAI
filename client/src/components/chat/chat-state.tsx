@@ -35,6 +35,7 @@ type ChatContextValue = {
   sending: boolean;
   error: string | null;
   retry: () => void;
+  recheck:(requestId:string,text?:string)=>boolean;
   messages: ChatMessage[];
   selectedMedia: ChatMediaItem[];
   picking: boolean;
@@ -181,6 +182,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         sending,
         error,
         retry,
+        recheck:(requestId,text="Bu kino emas. Qayta tekshir.")=>session.actions.sendMessage({text,recheckOf:requestId}),
         messages,
         selectedMedia,
         picking,

@@ -15,7 +15,7 @@ export const shortsAdminRepository = {
   movie: (id: number) => Movie.findOne({ id }).select(movieFields).lean() as Promise<MovieRef | null>,
   update: (id: string, data: ReturnType<typeof editShortSchema.parse>) => Short.findOneAndUpdate({ _id: id, status: 'ready' }, { $set: data }, { returnDocument: 'after', runValidators: true }).select(cardFields).lean() as Promise<AdminShortRow | null>,
   async remove(id: string) {
-    const row = await Short.findOneAndUpdate({ _id: id, status: { $in: ['ready', 'deleted'] } }, { $set: { status: 'deleted', deletedAt: new Date(), cleanupPending: true, cleanupNextAt: new Date(0) } }, { returnDocument: 'after' }).select('_id').lean();
+    const row = await Short.findOneAndUpdate({ _id: id, status: { $in: ['ready', 'deleted'] } }, { $set: { status: 'deleted', recognitionRejected:false, deletedAt: new Date(), cleanupPending: true, cleanupNextAt: new Date(0) } }, { returnDocument: 'after' }).select('_id').lean();
     return !!row;
   },
 };

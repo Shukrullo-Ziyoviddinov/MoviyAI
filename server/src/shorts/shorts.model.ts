@@ -7,10 +7,13 @@ const schema = new Schema({
   videoKey: { type: String, required: true }, thumbnailKey: { type: String, default: '' },
   manual: { type: Boolean, default: false }, manualPoster: { type: String, default: '' },
   fileHash: { type: String, required: true, unique: true },
+  assetHash: { type: String, default: null },
   duration: { type: Number, required: true }, width: Number, height: Number,
   fingerprintVersion: { type: Number, default: 1 },
   frames: [{ _id: false, time: Number, hash: String }],
-  status: { type: String, enum: ['ready', 'deleted'], default: 'ready' },
+  status: { type: String, enum: ['ready', 'review', 'deleted'], default: 'ready' },
+  correctionToken: { type: String, default: '' },
+  recognitionRejected: { type: Boolean, default: false },
   deletedAt: { type: Date, default: null },
   cleanupPending: { type: Boolean, default: false }, cleanupAttempts: { type: Number, default: 0 },
   cleanupNextAt: { type: Date, default: new Date(0) },
@@ -21,6 +24,15 @@ schema.index({ cleanupPending: 1, cleanupNextAt: 1 });
 export const Short = model('Short', schema);
 
 const job = new Schema({
+  correctionRevision: { type: String, default: '' },
+  correctionState: { type: String, enum: ['', 'analyzing', 'verified', 'remove', 'settled', 'removed'], default: '' },
+  correctionHold: { type: Boolean, default: false },
+  correctionExpiresAt: { type: Date, default: new Date(0) },
+  correctionNextAt: { type: Date, default: new Date(0) },
+  correctionMovie: { type: Schema.Types.Mixed, default: null },
+  correctionSource: { type: Schema.Types.Mixed, default: null },
+  processingHash: { type: String, default: '' },
+  publicationFence: { type: Number, default: 0 },
   _id: { type: String, required: true }, movie: { type: Schema.Types.Mixed, required: true },
   source: { type: Schema.Types.Mixed, required: true },
   sourceRetainUntil: { type: Date, default: () => new Date(Date.now() + 86400000) },
@@ -39,6 +51,7 @@ const job = new Schema({
   sourceCleanupReviewedAt: { type: Date, default: null },
 }, { timestamps: true, collection: 'shorts_jobs' });
 job.index({ status: 1, nextAttemptAt: 1 });
+job.index({ correctionState: 1, correctionExpiresAt: 1 });
 job.index({ 'source.kind': 1, 'source.key': 1, status: 1 });
 job.index({ sourceCleanupPending: 1, status: 1, sourceCleanupNextAt: 1 });
 job.index({ manual: 1, uploadCleaned: 1, status: 1, uploadCleanupNextAt: 1, uploadExpiresAt: 1 });

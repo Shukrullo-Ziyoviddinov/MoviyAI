@@ -1,7 +1,7 @@
 import {isCountableMovieSearch} from '../dist/movie-popularity/policy.js';
 import {hasVideoPlatformLink} from '../dist/ai/video-import/services/video-import-chat.service.js';
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
-const serviceHelpers={...operationHelpers,isCountableMovieSearch,preserveConversationSearches:async()=>{}};
+const serviceHelpers={...operationHelpers,isCountableMovieSearch,preserveConversationSearches:async()=>{},preserveConversationShortCorrections:async()=>{}};
 const serviceFunction=(...args)=>new Function(...Object.keys(serviceHelpers),...args).bind(null,...Object.values(serviceHelpers));
 import {cleanupRetryDelay,cleanupErrorInfo} from '../dist/ai/utils/cleanup-retry.js';
 import {isMovieRecommendation} from '../dist/ai/services/movie-recommendation.service.js';
@@ -79,13 +79,14 @@ function repository(conversation = false) {
 function harness(movieOverrides = {}) {
   const Conversation = repository(true), ChatTurn = repository();
   let fail = false, calls = 0, captured, hold, wakes=0, wakeError=false;
-  const savedWatchLinks=[],textRequests=[];
+  const savedWatchLinks=[],textRequests=[],imageRequests=[];
   const chatWithGemma = async request => {
     calls++; captured = request; if (hold) await hold;
     if (fail) throw typeof fail==='string'?new ChatFailure(fail):Error('provider failure');
     return { text: 'Answer', model: 'gemma-4-26b-a4b-it' };
   };
   const findMovieFromImages = async (text, images) => {
+    imageRequests.push({text,images});
     if(fail)throw Error('image search failure');
     if(images.length)assert.ok(images[0].fileUri.startsWith('https://r2.example/'));
     return {text:'Found movie',model:'gemini-3.5-flash-lite',movie:{...movieOverrides,uzbekLinks:[{title:'Misol',site:'uzmovi.net',url:'https://uzmovi.net/123-example.html'}],title:'Example',titleUz:'Example',titleRu:null,year:2014,confidence:'high',sources:[{title:'Film',url:'https://example.com/film'}],posters:[],trailer:{videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Example trailer',channel:'Studio',kind:'trailer'}}};
@@ -97,11 +98,11 @@ function harness(movieOverrides = {}) {
   const getChatImage=async key=>objects.get(key)??null;
   const deleteChatImage=async key=>{if(storageFailure)throw Error('R2 unavailable');objects.delete(key);};
   const storage=serviceFunction('videoImportCleanup','cleanupRetryDelay','cleanupErrorInfo','cleanupConversationVideos','cleanupExpiredVideos','ChatTurn','Conversation','chatImageKey','putChatImage','getChatImage','deleteChatImage','signChatImage','cleanupReservedImages','catalogDispatcher',storageSource+'\nreturn {imageReferences,uploadChatImages,loadChatImages,cleanupConversationImages,chatImageUrls};')({conversation:async()=>true},cleanupRetryDelay,cleanupErrorInfo,async()=>{},async()=>{},ChatTurn,Conversation,chatImageKey,putChatImage,getChatImage,deleteChatImage,async key=>'https://r2.example/'+key,async()=>{},{preserveConversation:async()=>{}});
-  const service = serviceFunction('pauseVideoImport','hasVideoPlatformLink','findMovieFromVideoUrl','saveCatalogWatchLinks','conversationTitle','ChatFailure','chatFailureCode','isContextMovieFollowup','movieFollowup','resolveDirectVideo','chatVideoUrls','findMovieFromVideo','isMovieRecommendation','recommendMovies','isNamedMovieSearch','findMovieFromText','uzbekReleaseTitle', 'Conversation', 'ChatTurn', 'chatWithGemma', 'randomUUID', 'createHash', 'findMovieFromImages', 'imagePath', 'imageReferences', 'uploadChatImages', 'chatImageUrls', 'cleanupConversationImages', 'resolveDirectImages', 'findCharacterImages', 'findUzbekMovieLinks', 'isUzbekMovieRequest', 'uzbekLookupReply', 'isCatalogEligible', 'wakeCatalogWorker', source +
+  const service = serviceFunction('recheckOrigin','recheckShortJobId','beginShortCorrection','finishShortCorrection','pauseVideoImport','hasVideoPlatformLink','findMovieFromVideoUrl','saveCatalogWatchLinks','conversationTitle','ChatFailure','chatFailureCode','isContextMovieFollowup','movieFollowup','resolveDirectVideo','chatVideoUrls','findMovieFromVideo','isMovieRecommendation','recommendMovies','isNamedMovieSearch','findMovieFromText','uzbekReleaseTitle', 'Conversation', 'ChatTurn', 'chatWithGemma', 'randomUUID', 'createHash', 'findMovieFromImages', 'imagePath', 'imageReferences', 'uploadChatImages', 'chatImageUrls', 'cleanupConversationImages', 'resolveDirectImages', 'findCharacterImages', 'findUzbekMovieLinks', 'isUzbekMovieRequest', 'uzbekLookupReply', 'isCatalogEligible', 'wakeCatalogWorker', source +
     '\nreturn {createConversation,getConversation,listConversations,sendConversationMessage,stopConversationMessage,deleteConversation,pinConversation};')
-    (async()=>{},hasVideoPlatformLink,async(owner,id,request,text,options)=>{if(!hasVideoPlatformLink(text))return null;if(options.hasMedia)throw new ChatFailure('video_unreadable');await options.onImport?.('a'.repeat(64));return findMovieFromImages(text,[]);},async movie=>{savedWatchLinks.push(movie.uzbekLinks);},turns=>conversationTitle(turns,async()=>"Kino mavzusi"),ChatFailure,chatFailureCode,isContextMovieFollowup,async(text,movie)=>({text:"Requested movie section",movie:{...movie,presentation:"details"},model:"test"}),async()=>[{key:"video-key",hash:"v".repeat(64),mimeType:"video/mp4",size:200,duration:6}],async(_owner,_id,requestId,saved)=>{const videos=saved??ChatTurn.rows.find(turn=>turn.requestId===requestId)?.videos??[];return videos.map(video=>({fileUri:"https://r2.example/"+video.key,mimeType:video.mimeType,durationSeconds:video.duration}));},(text,videos)=>findMovieFromImages(text,videos),isMovieRecommendation,async()=>({text:'Recommendations',model:'gemma',recommendations:[{text:'Dossier 1',movie:(await findMovieFromImages('One',[])).movie},{text:'Dossier 2',movie:{...(await findMovieFromImages('Two',[])).movie,title:'Second'}}]}),isNamedMovieSearch,(text,onDelta,signal,history)=>{textRequests.push({text,history});return findMovieFromImages(text,[]);},uzbekReleaseTitle, Conversation, ChatTurn, chatWithGemma, randomUUID, createHash, findMovieFromImages, imagePath, storage.imageReferences, storage.uploadChatImages, storage.chatImageUrls, storage.cleanupConversationImages, async()=>{throw Error('not reserved');}, async()=>[{label:'Belle',imageUrl:'https://example.com/belle.jpg',sourceUrl:null}],async()=>[{title:'Misol',site:'uzmovi.net',url:'https://uzmovi.net/123-example.html'}],isUzbekMovieRequest,uzbekLookupReply,isCatalogEligible,()=>{wakes++;if(wakeError)throw Error('scheduler failure');});
+    (async(userId,conversationId,requestId)=>{let row;for(let depth=0;depth<20;depth++){row=ChatTurn.rows.find(turn=>turn.userId===userId&&turn.conversationId===conversationId&&turn.requestId===requestId);if(!row||!row.recheckOf)return row??null;requestId=row.recheckOf;}return null;},async()=>null,async()=>null,async()=>{},async()=>{},hasVideoPlatformLink,async(owner,id,request,text,options)=>{if(!hasVideoPlatformLink(text))return null;if(options.hasMedia)throw new ChatFailure('video_unreadable');await options.onImport?.('a'.repeat(64));return findMovieFromImages(text,[]);},async movie=>{savedWatchLinks.push(movie.uzbekLinks);},turns=>conversationTitle(turns,async()=>"Kino mavzusi"),ChatFailure,chatFailureCode,isContextMovieFollowup,async(text,movie)=>({text:"Requested movie section",movie:{...movie,presentation:"details"},model:"test"}),async()=>[{key:"video-key",hash:"v".repeat(64),mimeType:"video/mp4",size:200,duration:6}],async(_owner,_id,requestId,saved)=>{const videos=saved??ChatTurn.rows.find(turn=>turn.requestId===requestId)?.videos??[];return videos.map(video=>({fileUri:"https://r2.example/"+video.key,mimeType:video.mimeType,durationSeconds:video.duration}));},(text,videos)=>findMovieFromImages(text,videos),isMovieRecommendation,async()=>({text:'Recommendations',model:'gemma',recommendations:[{text:'Dossier 1',movie:(await findMovieFromImages('One',[])).movie},{text:'Dossier 2',movie:{...(await findMovieFromImages('Two',[])).movie,title:'Second'}}]}),isNamedMovieSearch,(text,onDelta,signal,history)=>{textRequests.push({text,history});return findMovieFromImages(text,[]);},uzbekReleaseTitle, Conversation, ChatTurn, chatWithGemma, randomUUID, createHash, findMovieFromImages, imagePath, storage.imageReferences, storage.uploadChatImages, storage.chatImageUrls, storage.cleanupConversationImages, async()=>{throw Error('not reserved');}, async()=>[{label:'Belle',imageUrl:'https://example.com/belle.jpg',sourceUrl:null}],async()=>[{title:'Misol',site:'uzmovi.net',url:'https://uzmovi.net/123-example.html'}],isUzbekMovieRequest,uzbekLookupReply,isCatalogEligible,()=>{wakes++;if(wakeError)throw Error('scheduler failure');});
   return { ...service, ...storage, objects, savedWatchLinks, storageFailure: value=>{storageFailure=value;}, Conversation, ChatTurn, fail: value => { fail = value; }, hold: value => { hold = value; },
-    textRequests,wakes:()=>wakes,wakeError:value=>{wakeError=value;},calls: () => calls, captured: () => captured };
+    textRequests,imageRequests,wakes:()=>wakes,wakeError:value=>{wakeError=value;},calls: () => calls, captured: () => captured };
 }
 test('a remembered scene and a later year clue use text lookup with their original conversation context',async()=>{
  const h=harness(),id=randomUUID();await h.createConversation('alice',id);
@@ -120,6 +121,34 @@ test('owners can list/reopen their chats; other accounts cannot read or write th
     () => h.sendConversationMessage('bob', id, randomUUID(), 'Private')]) {
     await assert.rejects(action, error => error.status === 404);
   }
+});
+
+test('recheck creates a fresh chronological turn from the original URL and preserves the original answer',async()=>{
+ const h=harness(),id=randomUUID(),first=randomUUID(),second=randomUUID();await h.createConversation('alice',id);
+ await h.sendConversationMessage('alice',id,first,'https://www.instagram.com/reel/fixture/');
+ h.ChatTurn.rows[0].movie.title='Rejected film';
+ const result=await h.sendConversationMessage('alice',id,second,'Bu kino emas. Qayta tekshir.',undefined,[],false,false,undefined,false,undefined,first);
+ assert.equal(result.turns.length,2);assert.equal(result.turns[0].movie.title,'Rejected film');assert.equal(result.turns[1].movie.title,'Example');
+ assert.equal(h.ChatTurn.rows[0].rejectedAt instanceof Date,true);assert.equal(h.ChatTurn.rows[1].recheckOf,first);
+ assert.equal(h.ChatTurn.rows[1].videoImportId,'a'.repeat(64));assert.equal(h.ChatTurn.rows[1].catalogDispatch,'none');
+ assert.deepEqual(result.turns[1].videos,[]);
+});
+
+test('recheck cannot use another account result or silently repeat the same rejected identity',async()=>{
+ const h=harness(),id=randomUUID(),first=randomUUID();await h.createConversation('alice',id);
+ await h.sendConversationMessage('alice',id,first,'https://www.instagram.com/reel/fixture/');
+ await assert.rejects(()=>h.sendConversationMessage('bob',id,randomUUID(),'Recheck',undefined,[],false,false,undefined,false,undefined,first),e=>e.status===409||e.status===404);
+ await assert.rejects(()=>h.sendConversationMessage('alice',id,randomUUID(),'Recheck',undefined,[],false,false,undefined,false,undefined,first),e=>chatFailureCode(e)==='identity_unconfirmed');
+ assert.equal(h.ChatTurn.rows.at(-1).status,'failed');
+});
+
+test('rechecking an image reuses original media for analysis without duplicating R2 ownership',async()=>{
+ const h=harness(),id=randomUUID(),first=randomUUID();await h.createConversation('alice',id);
+ await h.sendConversationMessage('alice',id,first,'Find',undefined,[{mimeType:'image/jpeg',data:Buffer.from([255,216,255])}]);
+ h.ChatTurn.rows[0].movie.title='Wrong film';const before=h.ChatTurn.rows[0].images.length;
+ const result=await h.sendConversationMessage('alice',id,randomUUID(),'Recheck',undefined,[],false,false,undefined,false,undefined,first);
+ assert.equal(result.turns.at(-1).movie.title,'Example');assert.deepEqual(result.turns.at(-1).images,[]);assert.equal(h.ChatTurn.rows[0].images.length,before);
+ assert.equal(h.imageRequests.at(-1).images.length,1);assert.equal(h.imageRequests.at(-1).text,'Find');assert.equal(h.textRequests.length,0);
 });
 
 test('a platform URL uses internal import and returns a movie without exposing a video attachment',async()=>{

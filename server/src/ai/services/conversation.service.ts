@@ -1,3 +1,6 @@
+import {recheckOrigin,recheckShortJobId} from './recheck-origin.service.js';
+import {beginShortCorrection,finishShortCorrection,type ShortsCorrectionRef} from '../../shorts/shorts-correction.js';
+import {loadTelegramRecheck} from './telegram-recheck.service.js';
 import { isCountableMovieSearch } from '../../movie-popularity/policy.js';
 import { randomUUID, createHash } from 'node:crypto';
 import { Conversation, ChatTurn } from '../models/conversation.model.js';
@@ -81,7 +84,7 @@ export async function getConversation(userId: string, id: string) {
     return {
         id: row._id, title: row.title, pinned: Boolean(row.pinned), updatedAt: row.updatedAt,
         turns: await Promise.all(turns.map(async turn => ({
-            requestId: turn.requestId, text: turn.text, answer: turn.answer,
+            requestId: turn.requestId, recheckOf:turn.recheckOf||undefined, text: turn.text, answer: turn.answer,
             answerAt:turn.answerAt??null,resumeEvents:turn.resumeEvents??[],
             uploadsDeleted: Boolean(turn.mediaDeletedAt),
             needsAttachment:!turn.mediaDeletedAt&&turn.status==='stopped'&&!!turn.attachmentKind&&!turn.images?.length&&!turn.videos?.length,
@@ -97,13 +100,25 @@ export async function getConversation(userId: string, id: string) {
         }))),
     };
 }
-export async function sendConversationMessage(userId: string, id: string, requestId: string, text: string, onDelta?: (text: string) => void, uploadedImages: ChatImageInput[] = [], directImages = false,directVideo=false,onProgress?:ChatProgress,resume=false,resumeEvent?:{id:string;text:string}) {
+export async function sendConversationMessage(userId: string, id: string, requestId: string, text: string, onDelta?: (text: string) => void, uploadedImages: ChatImageInput[] = [], directImages = false,directVideo=false,onProgress?:ChatProgress,resume=false,resumeEvent?:{id:string;text:string},recheckOf?:string) {
     if(!uploadedImages.length&&!directImages&&!directVideo&&isContinueRequest(text)){
         const paused=await ChatTurn.findOne({userId,conversationId:id,status:'stopped',mediaDeletedAt:null}).sort({createdAt:-1}).lean();
         if(paused){resumeEvent??={id:requestId,text};requestId=paused.requestId;text=paused.text;resume=true;}
     }
     if(directVideo&&(directImages||uploadedImages.length))throw new ConversationError('Send one video or images separately',400);
     const existing = await ChatTurn.findOne({ userId, conversationId: id, requestId }).select('+checkpoints').lean();
+    recheckOf ??= existing?.recheckOf || undefined;
+    if(existing&&(existing.recheckOf||undefined)!==recheckOf)throw new ConversationError('Request ID already used for another recheck source',409);
+    // A delivered correction remains idempotently readable even if its original
+    // attachment was deleted afterwards. Do not fetch Telegram media on replay.
+    if(existing?.status==='completed'&&recheckOf&&existing.text===text&&!uploadedImages.length&&!directImages&&!directVideo)return getConversation(userId,id);
+    if(recheckOf===requestId)throw new ConversationError('Invalid recheck source',400);
+    const recheckSource=recheckOf?await ChatTurn.findOne({userId,conversationId:id,requestId:recheckOf,status:'completed'}).lean():null;
+    if(recheckOf&&(!recheckSource?.movie||!recheckSource.text?.trim()&&recheckSource.origin!=='telegram'||recheckSource.mediaDeletedAt||directImages||directVideo||uploadedImages.length))throw new ConversationError('Original result or attachment is unavailable',409);
+    const origin=recheckSource?await recheckOrigin(userId,id,recheckSource.requestId):null;
+    if(recheckSource&&!origin)throw new ConversationError('Original source is unavailable',409);
+    const telegramRecheck=origin?.origin==='telegram'?await loadTelegramRecheck(origin.requestId,userId,id):null;
+    if(origin?.origin==='telegram'&&!telegramRecheck)throw new ConversationError('Original bot result is unavailable',409);
     if (existing?.mediaDeletedAt && existing.status !== 'completed') throw new ConversationError('Uploaded files were deleted. Send a new message with a new attachment.', 409);
     if(existing?.status==='stopped'&&!resume)throw new ChatFailure('stopped');
     if(resume&&existing?.status==='stopped')resumeEvent??={id:randomUUID(),text:'Davom et'};
@@ -116,11 +131,12 @@ export async function sendConversationMessage(userId: string, id: string, reques
     }
     if (existing?.status === 'completed') { notifyCatalogWorker(); return getConversation(userId, id); }
     const lockToken = randomUUID();
+    let shortsCorrection:ShortsCorrectionRef|null=null;
     let progressWrites=Promise.resolve();
     const progress=(stage:ChatStage)=>{onProgress?.(stage);progressWrites=progressWrites.then(async()=>{await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing'},{$set:{progressStage:stage}});}).catch(()=>{});};
     const locked = await Conversation.findOneAndUpdate({
         _id: id, userId, deletedAt: null, lockUntil: { $lte: new Date() },
-    }, { $set: { lockToken,activeRequestId:requestId, lockUntil: new Date(Date.now() + (hasVideoPlatformLink(text) ? 600000 : 240000)) } }, { returnDocument: 'after' });
+    }, { $set: { lockToken,activeRequestId:requestId, lockUntil: new Date(Date.now() + (hasVideoPlatformLink(telegramRecheck?.text??origin?.text??text) ? 600000 : 240000)) } }, { returnDocument: 'after' });
     if (!locked) {
         if (!await Conversation.exists({ _id: id, userId, deletedAt: null }))
             throw new ConversationError('Conversation not found', 404);
@@ -155,30 +171,34 @@ export async function sendConversationMessage(userId: string, id: string, reques
         if (replay && directImages && (!resume||(replay.images??[]).length) && JSON.stringify((replay.images??[]).map(image => image.hash)) !== JSON.stringify(references.map(image => image.hash))) throw new ConversationError('Attachments already selected', 409);
         controller.signal.throwIfAborted();
         await ChatTurn.updateOne({ conversationId: id, userId, requestId,mediaDeletedAt:null,...(!resume?{status:{$ne:'stopped'}}:{}) }, {
-            $set: { status: 'processing', attemptToken: lockToken,progressStage:null,failureCode:null,attachmentKind:directVideo?'video':directImages||images.length?'image':existing?.attachmentKind??null,...((directImages||images.length)?{images:references}:{}),...(directVideo?{videos:videoReferences}:{}) }, $setOnInsert: { text,...(!directImages&&!images.length?{images:references}:{}),...(!directVideo?{videos:videoReferences}:{}) },
+            $set: { status: 'processing', attemptToken: lockToken,progressStage:null,failureCode:null,recheckOf:recheckOf??'',attachmentKind:directVideo?'video':directImages||images.length?'image':existing?.attachmentKind??null,...((directImages||images.length)?{images:references}:{}),...(directVideo?{videos:videoReferences}:{}) }, $setOnInsert: { text,...(!directImages&&!images.length?{images:references}:{}),...(!directVideo?{videos:videoReferences}:{}) },
         }, { upsert: true });
+        if(origin){const jobId=await recheckShortJobId(origin,userId,id);if(jobId)shortsCorrection=await beginShortCorrection(jobId,requestId+':'+lockToken);}
+        if(shortsCorrection)await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken},{$set:{shortsCorrection,shortsCorrectionPending:true}});
         if(resume&&resumeEvent)await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing','resumeEvents.id':{$ne:resumeEvent.id}},{$push:{resumeEvents:{...resumeEvent,createdAt:new Date()}}});
-        await runChatOperation({usageId:id+':'+requestId,signal:controller.signal,checkpoints:existing?.checkpoints??{},save:async(key,value)=>{
+        if(recheckSource)await ChatTurn.updateOne({userId,conversationId:id,requestId:recheckSource.requestId},{$set:{rejectedAt:new Date(),catalogDispatch:'none',popularityPending:false}});
+        await runChatOperation({rejectedMovies:origin?.rejectedIdentities,shortsCorrection:shortsCorrection??undefined,freshRecognition:!!recheckSource,rejectedMovie:recheckSource?.movie?{title:recheckSource.movie.title,year:recheckSource.movie.year}:undefined,usageId:id+':'+requestId,signal:controller.signal,checkpoints:existing?.checkpoints??{},save:async(key,value)=>{
           const saved=await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing'},{$set:{[`checkpoints.${key}`]:value}});
           if(saved.matchedCount===0)throw new ChatFailure('stopped');
         }},async()=>{
-        const previous = await ChatTurn.find({ userId, conversationId: id, status: 'completed' })
+        const previous = await ChatTurn.find({ userId, conversationId: id, status: 'completed', rejectedAt:null })
             .sort({ answerAt:-1,createdAt: -1, _id: -1 }).limit(15).lean();
         let history: AiHistoryMessage[] = previous.reverse().flatMap(turn => [
             { role: 'user' as const, text: turn.text }, { role: 'model' as const, text: turn.movie?.title
                 ? `${turn.answer}\nIdentified film: ${turn.movie.title} (${turn.movie.year ?? ''})` : `${turn.answer}${turn.recommendations?.length?'\nRecommended films: '+turn.recommendations.map((item:MovieRecommendation)=>`${item.movie.title} (${item.movie.year??''})`).join('; '):''}` },
         ]).filter(message => message.text.trim());
         if (images.length) await uploadChatImages(id, requestId, images);
-        const searchImages = await chatImageUrls(userId, id, requestId);
-        const searchVideos=await chatVideoUrls(userId,id,requestId);
+        const searchImages = telegramRecheck?.images??await chatImageUrls(userId, id, origin?.requestId??requestId);
+        const searchVideos=telegramRecheck?.videos??await chatVideoUrls(userId,id,origin?.requestId??requestId);
         if(searchVideos.length&&searchImages.length)throw new ConversationError('Send one video or images separately',400);
         const contextTurn=[...previous].reverse().find(turn=>turn.movie?.title||turn.recommendations?.length);
         let previousMovie=(contextTurn?.movie??(contextTurn?.recommendations?.length===1?contextTurn.recommendations[0].movie:undefined)) as MovieSearchResult|undefined;
         const savedContext=await chatCheckpoint(checkpointKey('conversation-context-v1',requestId),async()=>({history,previousMovie}));
-        history=savedContext.history;previousMovie=savedContext.previousMovie;
+        history=recheckSource?[]:savedContext.history;previousMovie=recheckSource?undefined:savedContext.previousMovie;
         let result:AiResult&{movie?:MovieSearchResult;recommendations?:MovieRecommendation[]};
         const generateResult=async()=>{
-        const imported=await findMovieFromVideoUrl({kind:'user',id:userId},id,requestId,text,{
+        const analysisText=telegramRecheck?.text??origin?.text??text;
+        const imported=await findMovieFromVideoUrl({kind:'user',id:userId},id,requestId,analysisText,{
           signal:controller.signal,onDelta,onProgress:progress,hasMedia:!!(searchVideos.length||searchImages.length),
           onImport:async videoImportId=>{
             const saved=await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing'},{$set:{videoImportId}});
@@ -187,7 +207,9 @@ export async function sendConversationMessage(userId: string, id: string, reques
         });
         if(imported){result=imported;}
         else if(searchVideos.length){
-            result=await findMovieFromVideo(text,searchVideos,onDelta,progress);
+            result=await findMovieFromVideo(analysisText,searchVideos,onDelta,progress);
+        } else if(recheckSource&&!searchImages.length){
+            result=await findMovieFromText(analysisText,onDelta);
         } else if(!searchImages.length&&previousMovie&&isContextMovieFollowup(text,previousMovie)){
             result=await movieFollowup(text,previousMovie,onDelta);
         } else if(!searchImages.length&&isMovieRecommendation(text)) {
@@ -199,12 +221,16 @@ export async function sendConversationMessage(userId: string, id: string, reques
             result={text:uzbekLookupReply(text,uzbekLinks.length>0),model:'uzbek-movie-search',movie:{...previousMovie,titleUz:uzbekReleaseTitle(uzbekLinks)??previousMovie.titleUz,uzbekLinks,linksOnly:true}};
             onDelta?.(result.text);
         } else result = searchImages.length
-            ? await findMovieFromImages(text, searchImages, onDelta,undefined,undefined,progress)
+            ? await findMovieFromImages(analysisText, searchImages, onDelta,undefined,undefined,progress)
             : await chatWithGemma({ text, history }, onDelta);
         return result;
         };
         result=await chatCheckpoint(checkpointKey('conversation-result-v1',requestId),generateResult);
         controller.signal.throwIfAborted();
+        if(recheckSource?.movie&&result.movie){
+          const name=(value:string)=>value.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu,'');
+          if(name(recheckSource.movie.title)===name(result.movie.title)&&recheckSource.movie.year===result.movie.year)throw new ChatFailure('identity_unconfirmed');
+        }
         if(result.recommendations)await Promise.all(result.recommendations.map(async item=>{
             item.characterImages=await findCharacterImages(item.text,item.movie).catch(()=>[]);
         }));
@@ -226,9 +252,10 @@ export async function sendConversationMessage(userId: string, id: string, reques
           || (!(previousMovie && isContextMovieFollowup(text, previousMovie)) && !isMovieRecommendation(text) && isNamedMovieSearch(text, history)));
         const completed=await ChatTurn.updateOne({ conversationId: id, userId, requestId, attemptToken: lockToken,status:'processing' }, {
             $set: { status: 'completed',answerAt:new Date(), answer: result.text, model: result.model, movie: 'movie' in result ? result.movie ?? null : null, characterImages,recommendations:result.recommendations??[],
-                progressStage:null,failureCode:null,popularityPending:isCountableMovieSearch(result.movie, identificationPerformed),catalogDispatch: !hasVideoPlatformLink(text)&&(isCatalogEligible(result.movie)||result.recommendations?.some(item=>isCatalogEligible(item.movie))) ? 'pending' : 'none' },$unset:{checkpoints:''},
+                progressStage:null,failureCode:null,popularityPending:isCountableMovieSearch(result.movie, identificationPerformed),catalogDispatch: !hasVideoPlatformLink(telegramRecheck?.text??origin?.text??text)&&(isCatalogEligible(result.movie)||result.recommendations?.some(item=>isCatalogEligible(item.movie))) ? 'pending' : 'none' },$unset:{checkpoints:''},
         });
         if(completed.matchedCount===0)throw new ChatFailure('stopped');
+        if(shortsCorrection&&result.movie)try{await finishShortCorrection(shortsCorrection,result.movie);await ChatTurn.updateOne({conversationId:id,userId,requestId},{$set:{shortsCorrectionPending:false}});}catch{console.warn('[SHORTS]',{event:'correction-outbox-pending'});}
         await Conversation.updateOne({ _id: id, userId, deletedAt: null, lockToken }, { $set: { title, titleGenerated: true } })
             .catch(() => { console.warn('[CHAT_TITLE] Title update deferred; chat answer saved'); });
         if (result.movie?.linksOnly) await saveCatalogWatchLinks(result.movie)
@@ -243,6 +270,7 @@ export async function sendConversationMessage(userId: string, id: string, reques
         const stopped=await ChatTurn.exists({userId,conversationId:id,requestId,status:'stopped'});
         const failureCode=stopped?'stopped':controller.signal.aborted?chatFailureCode(controller.signal.reason):chatFailureCode(error);
         console.warn('[CHAT_FAILURE]',{failureCode});
+        if(shortsCorrection&&['identity_unconfirmed','insufficient_evidence'].includes(failureCode))try{await finishShortCorrection(shortsCorrection);}catch{console.warn('[SHORTS]',{event:'correction-removal-pending'});}
         await ChatTurn.updateOne({ conversationId: id, userId, requestId, attemptToken: lockToken, status: 'processing' }, { $set: { status:failureCode==='stopped'?'stopped':'failed',failureCode:failureCode==='stopped'?null:failureCode,progressStage:null } });
         if(failureCode==='stopped')return getConversation(userId,id);
         throw error;

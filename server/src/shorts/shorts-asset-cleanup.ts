@@ -1,6 +1,6 @@
 import { Short } from './shorts.model.js';
 import { removeShort } from './shorts-storage.js';
-type DeletedShort = { _id: string; fileHash: string; videoKey: string; thumbnailKey: string; manual?: boolean; cleanupAttempts?: number };
+type DeletedShort = { _id: string; fileHash: string; assetHash?:string|null; videoKey: string; thumbnailKey: string; manual?: boolean; cleanupAttempts?: number };
 const defaults = {
   rows: (id?: string) => Short.find({ status: 'deleted', cleanupPending: true, ...(id ? { _id: id } : { cleanupNextAt: { $lte: new Date() } }) }).sort({ cleanupNextAt: 1 }).limit(5).lean() as Promise<DeletedShort[]>,
   remove: (key: string) => removeShort(key, AbortSignal.timeout(20000)),
@@ -12,8 +12,9 @@ export function createShortsAssetCleanup(deps = defaults) {
   return async (id?: string) => {
     for (const row of await deps.rows(id)) {
       try {
-        if (!/^[a-f0-9]{64}$/.test(row.fileHash) || !new RegExp(`^shorts/${row.fileHash}/video\\.${row.manual ? '(mp4|webm|mov)' : '(mp4|webm)'}$`).test(row.videoKey)
-          || !(row.thumbnailKey === `shorts/${row.fileHash}/poster.jpg` || row.manual && !row.thumbnailKey)) throw Error('SHORTS_ASSET_KEY');
+        const assetHash=row.assetHash??row.fileHash;
+        if (!/^[a-f0-9]{64}$/.test(assetHash) || !new RegExp(`^shorts/${assetHash}/video\\.${row.manual ? '(mp4|webm|mov)' : '(mp4|webm)'}$`).test(row.videoKey)
+          || !(row.thumbnailKey === `shorts/${assetHash}/poster.jpg` || row.manual && !row.thumbnailKey)) throw Error('SHORTS_ASSET_KEY');
         await deps.remove(row.videoKey); if (row.thumbnailKey) await deps.remove(row.thumbnailKey);
         await deps.complete(row._id);
       } catch {
