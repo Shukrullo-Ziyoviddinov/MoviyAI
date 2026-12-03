@@ -19,6 +19,8 @@ import { actorProfileMatches, actorCreditMatches, actorIdentitySources } from '.
 import {verifiedActorCredit,actorProfileKey} from '../utils/catalog-actor-identity.js';
 import {setTimeout as delay} from 'node:timers/promises';
 import {uzbekDetailUrl} from '../../services/uzbek-movie.service.js';
+import { actorPageImages } from '../utils/catalog-actor-page-image.js';
+import {moviePosterQuery} from '../../utils/movie-poster-query.js';
 
 const indexes = z.array(z.number().int().min(0)).max(6);
 const sourcedText = z.object({ value: z.string().max(4000).nullable(), sourceIndexes: indexes });
@@ -134,7 +136,7 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
     if (!actorBackfill&&deps.references && !resolveCatalogReferences(draft, await deps.references(),{allowMissing:true}).ready) return draft;
     if (!actorBackfill&&!draft.posterCandidates.length) {
       signal.throwIfAborted();
-      const images = await catalogOperation({provider:'serper',stage:'poster-search'},()=>deps.searchImages(`${draft.identity.originalTitle} ${draft.identity.year ?? ''} official movie poster -fanart`, { num: 10 }));
+      const images = await catalogOperation({provider:'serper',stage:'poster-search'},()=>deps.searchImages(moviePosterQuery(draft.identity.originalTitle,draft.identity.year), { num: 10 }));
       draft.posterCandidates = (images.images ?? []).filter(image => {
         const years: string[] = image.title.match(/\b(?:19|20)\d{2}\b/g) ?? [];
         return isPublicHttpsUrl(image.imageUrl) && (!image.imageWidth || image.imageWidth >= 250) && (!image.imageHeight || image.imageHeight >= 350) &&
@@ -144,6 +146,8 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
       await checkpoint(draft);
     }
 
+    // Keep persisted/retried drafts on the same four-person enrichment budget.
+    draft.actors = draft.actors.slice(0, 4);
     for (const actor of draft.actors) {
       try {
       signal.throwIfAborted();
@@ -151,6 +155,7 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
       if (existing.status === 'existing') { actor.existingId = existing.id; continue; }
       if (existing.status === 'conflict') continue;
       const name = actor.originalName ?? actor.actorName;
+      const pageImages = new Map<string, string[]>();
       // Resolve a known person ID first; reusing an actor does not require
       // generating biographies/images again for every new film in their career.
       let profileEvidence:MovieSource[]=[];
@@ -169,25 +174,38 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
         const names = [actor.actorName, name].filter(Boolean);
         const titles = [draft.identity.originalTitle, draft.movie.title.uz, draft.movie.title.ru].filter((value): value is string => !!value);
         const creditsQuery = `"${name}" "${draft.identity.originalTitle}" ${draft.identity.year ?? ''} cast ${actor.role ?? ''}`;
-        let evidence = await webEvidence([`"${name}" actor actress biography born`, `site:imdb.com/name/ "${name}"`, creditsQuery,
-          `"${name}" "${draft.identity.originalTitle}" ${actor.role??''} role rollari`], 'actor-evidence');
+        let evidence = mergeSources(profileEvidence, actor.sources, draft.research.sources);
         // Reuse already verified cast evidence; never require a biography page
         // itself to repeat the full movie title and sequel number.
-        evidence = mergeSources(evidence,profileEvidence, actor.sources);
         const hasProfile=()=>evidence.some(source=>actorProfileMatches(source,names));
         const hasCredit=()=>evidence.some(source=>actorCreditMatches(source,names,titles,draft.identity.year));
+        // A single combined query can supply a profile, biography and film credit.
+        // Existing sourced profile/credit evidence needs no discovery query.
+        if (!hasProfile() || !hasCredit()) {
+          const discovered = await webEvidence([`"${name}" actor biography "${draft.identity.originalTitle}" ${draft.identity.year ?? ''} ${actor.role ?? ''}`], 'actor-evidence');
+          evidence = mergeSources(discovered, evidence);
+        }
         if(!hasProfile()||!hasCredit()) {
           const queries:string[]=[];
           if(!hasProfile())queries.push(`site:kinopoisk.ru/name/ "${name}"`);
-          if(!hasCredit())queries.push(`site:imdb.com/title/ "${draft.identity.originalTitle}" "${name}"`);
-          evidence=mergeSources(evidence,await webEvidence(queries,'actor-evidence'));
+          if(!hasCredit())queries.push(creditsQuery);
+          const extra = await webEvidence(queries,'actor-evidence');
+          // A film URL may already exist without its cast snippet. Preserve its
+          // position but enrich the evidence instead of discarding the new facts.
+          evidence = mergeSources(evidence.map(source => {
+            const fresh = extra.find(item => item.url === source.url);
+            return fresh ? { ...source, snippet: [source.snippet, fresh.title, fresh.snippet].filter(Boolean).join('\n') } : source;
+          }), extra);
         }
         // Search snippets can omit biography/role facts even when the actual
         // public profile and film pages contain them. Reuse those URLs first.
         {
           const read=deps.readSource??((source:MovieSource,signal:AbortSignal)=>readMovieSource(source,signal,fetch,true));
           const pages=evidence.filter(source=>actorProfileMatches(source,names)||/wikipedia\.org\/wiki\//.test(source.url)&&names.some(name=>catalogNameKey(source.title).includes(catalogNameKey(name)))).slice(0,2);
-          for(const source of pages){const full=await read(source,signal).catch(()=>null);if(full)evidence=evidence.map(item=>item.url===source.url?full:item);}
+          for(const source of pages){const full=await read(source,signal).catch(()=>null);if(full){
+            if (full.structuredHtml) pageImages.set(source.url, actorPageImages(full.structuredHtml, names));
+            evidence=evidence.map(item=>item.url===source.url?full:item);
+          }}
         }
         signal.throwIfAborted();
         const raw = actorSchema.parse(await deps.generate(actorSchema, { actor: { name: actor.actorName, originalName: name, role: actor.role }, film: draft.identity,
@@ -205,6 +223,8 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
           const uz = factFrom(raw.biographyUz, evidence), ru = factFrom(raw.biographyRu, evidence), born = factFrom(raw.birthDate, evidence);
           actor.sources = actorIdentitySources(mergeSources(actor.sources, [profile], creditSources, uz.sources, ru.sources, born.sources),profile);
           actor.profile=profile;if(proof)actor.credit=proof;
+          const portraits = pageImages.get(profile.url);
+          if (!actor.imageCandidates?.length && portraits?.length) actor.imageCandidates = portraits.map(url => ({ url, sourceUrl: profile.url }));
           actor.identity = { ...identityIds(actor.sources, 'actor'), birthDate: known(born) && validBirthDate(born.value) ? born : actor.identity.birthDate };
           if (known(uz)) actor.actorAbout.uz ??= uz.value;
           if (known(ru)) actor.actorAbout.ru ??= ru.value;

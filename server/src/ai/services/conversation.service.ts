@@ -158,7 +158,7 @@ export async function sendConversationMessage(userId: string, id: string, reques
             $set: { status: 'processing', attemptToken: lockToken,progressStage:null,failureCode:null,attachmentKind:directVideo?'video':directImages||images.length?'image':existing?.attachmentKind??null,...((directImages||images.length)?{images:references}:{}),...(directVideo?{videos:videoReferences}:{}) }, $setOnInsert: { text,...(!directImages&&!images.length?{images:references}:{}),...(!directVideo?{videos:videoReferences}:{}) },
         }, { upsert: true });
         if(resume&&resumeEvent)await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing','resumeEvents.id':{$ne:resumeEvent.id}},{$push:{resumeEvents:{...resumeEvent,createdAt:new Date()}}});
-        await runChatOperation({signal:controller.signal,checkpoints:existing?.checkpoints??{},save:async(key,value)=>{
+        await runChatOperation({usageId:id+':'+requestId,signal:controller.signal,checkpoints:existing?.checkpoints??{},save:async(key,value)=>{
           const saved=await ChatTurn.updateOne({conversationId:id,userId,requestId,attemptToken:lockToken,status:'processing'},{$set:{[`checkpoints.${key}`]:value}});
           if(saved.matchedCount===0)throw new ChatFailure('stopped');
         }},async()=>{

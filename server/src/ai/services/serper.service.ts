@@ -1,4 +1,6 @@
-import {operationSignal,chatCheckpoint,checkpointKey} from '../utils/chat-operation.js';
+import {recordSerperUsage} from '../utils/serper-usage.js';
+import {operationSignal,operationCheck,chatCheckpoint,checkpointKey} from '../utils/chat-operation.js';
+import { SerperResultCache } from '../utils/serper-result-cache.js';
 import { AI_CONFIG } from '../config/ai.config.js';
 import type {
   SerperImagesResponse,
@@ -9,6 +11,7 @@ import type {
 
 const SERPER_BASE_URL = 'https://google.serper.dev';
 const REQUEST_TIMEOUT_MS = 15_000;
+const resultCache = new SerperResultCache();
 
 export class SerperError extends Error {
   constructor(message: string, public readonly status?: number) {
@@ -40,6 +43,15 @@ async function requestFresh<T>(
     throw new SerperError('Sahifa raqami musbat butun son bo‘lishi kerak.');
   }
 
+  operationCheck(); signal?.throwIfAborted();
+  const cacheKey = checkpointKey('serper-public-result-v1', [apiKey, endpoint, q,
+    Object.entries(options).filter(([,value]) => value !== undefined).sort(([a],[b]) => a.localeCompare(b))]);
+  const cached = resultCache.get<T>(cacheKey);
+  if (cached !== undefined) {
+    recordSerperUsage('cache-hit',endpoint);
+    return cached;
+  }
+  recordSerperUsage('request',endpoint);
   let response: Response;
   try {
     response = await fetch(`${SERPER_BASE_URL}/${endpoint}`, {
@@ -61,7 +73,13 @@ async function requestFresh<T>(
   }
 
   try {
-    return await response.json() as T;
+    const data = await response.json() as T;
+    operationCheck(); signal?.throwIfAborted();
+    const payload = data as { organic?: unknown[]; images?: unknown[]; videos?: unknown[]; knowledgeGraph?: unknown; answerBox?: unknown; credits?: number };
+    const results = endpoint === 'search' ? payload.organic : endpoint === 'images' ? payload.images : payload.videos;
+    if (results?.length || endpoint === 'search' && (payload.knowledgeGraph || payload.answerBox)) resultCache.set(cacheKey, data);
+    recordSerperUsage('response',endpoint,payload.credits);
+    return data;
   } catch {
     throw new SerperError('Serper javobi JSON formatida emas.');
   }
@@ -69,7 +87,9 @@ async function requestFresh<T>(
 
 function request<T>(endpoint:'search'|'images'|'videos',query:string,options:SerperSearchOptions,signal?:AbortSignal):Promise<T>{
  signal?.throwIfAborted();
- return chatCheckpoint(checkpointKey('serper-v1',[endpoint,query,options]),()=>requestFresh<T>(endpoint,query,options,signal));
+ let started=false;
+ return chatCheckpoint(checkpointKey('serper-v1',[endpoint,query,options]),()=>{started=true;return requestFresh<T>(endpoint,query,options,signal);})
+  .then(value=>{if(!started)recordSerperUsage('cache-hit',endpoint);return value;});
 }
 export function searchWeb(
   query: string,

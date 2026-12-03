@@ -1,3 +1,5 @@
+import {serperStage} from '../utils/serper-usage.js';
+import {moviePosterQuery} from '../utils/movie-poster-query.js';
 import {operationSignal,chatCheckpoint,checkpointKey} from '../utils/chat-operation.js';
 import {researchMovieSources,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from './movie-source-research.service.js';
 import { GoogleGenAI, type Part } from '@google/genai';
@@ -54,6 +56,8 @@ export function publicHttpsUrl(value: string): string | null {
 }
 
 export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; searchImages: typeof searchImages; findCatalogChatCandidates?: typeof findCatalogChatCandidates;researchSources?:typeof researchMovieSources } = { searchWeb, searchImages, findCatalogChatCandidates }) {
+ const meteredSearch=(...args:Parameters<typeof searchWeb>)=>serperStage('recognition',()=>deps.searchWeb(...args));
+ const meteredsearchImages=(...args:Parameters<typeof searchImages>)=>serperStage('posters',()=>deps.searchImages(...args));
   return async function findMovieFromImages(text: string, images: (ChatImageInput | ChatImageUrl)[], onDelta?: (text: string) => void,signal?:AbortSignal,mode:'brief'|'full'=images.length?'brief':'full',onProgress?:ChatProgress) {
     const apiKey = AI_CONFIG.apiKey?.trim();
     if (!apiKey) throw new AiServiceError('GOOGLE_AI_API_KEY sozlanmagan.');
@@ -146,16 +150,16 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     if(images.length&&!canSearch)throw new ChatFailure('insufficient_evidence');
     if(canSearch)onProgress?.('searching');
     const search = canSearch
-      ? await deps.searchWeb(primaryQuery, { num: 6 }) : { organic: [] };
+      ? await meteredSearch(primaryQuery, { num: 6 }) : { organic: [] };
     let localizedResults: typeof search.organic = [];
     let sceneSearched=false;
     const sceneQuery=isVideo?[dialogueQuery,observedQuery].find(query=>query&&query!==primaryQuery):undefined;
     if(sceneQuery&&clues.titleIsGuess){
       sceneSearched=true;
-      try{localizedResults=(await deps.searchWeb(sceneQuery,{num:6})).organic;}
+      try{localizedResults=(await meteredSearch(sceneQuery,{num:6})).organic;}
       catch{/* Candidate verification can still use the original results. */}
     } else if (!isVideo && search.organic?.length && clues.searchable) {
-      try { localizedResults = (await deps.searchWeb(`${clues.query} o'zbek tilida kino nomi`, { num: 4, hl: 'uz', gl: 'uz' })).organic; }
+      try { localizedResults = (await meteredSearch(`${clues.query} o'zbek tilida kino nomi`, { num: 4, hl: 'uz', gl: 'uz' })).organic; }
       catch { /* Original sources remain usable if localized-name search fails. */ }
     }
     const primaryResults=sceneSearched?localizedResults??[]:search.organic??[];
@@ -172,7 +176,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       onProgress?.('searching');
       const previousSources=sources;
       try{
-        const recovery=await deps.searchWeb(sceneQuery,{num:6});
+        const recovery=await meteredSearch(sceneQuery,{num:6});
         const extra=(recovery.organic??[]).flatMap(item=>{const url=publicHttpsUrl(item.link);return url?[{title:item.title,url,snippet:(item.snippet??'').slice(0,900)}]:[];});
         if(extra.length){
           sources=[...extra,...sources].filter((item,index,all)=>all.findIndex(other=>other.url===item.url)===index).slice(0,10);
@@ -225,8 +229,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       let posters: MovieSearchResult['posters'] = [];
       try {
         for(let attempt=0;attempt<2&&!posters.length&&!deadline.aborted;attempt++){
-        const query=attempt?`"${match.titleRu??match.title}" ${match.year??''} theatrical film poster`:`${match.title} ${match.year ?? ''} movie official theatrical poster`;
-        const results = await deps.searchImages(`${query} -fanart -site:ebay.com -site:etsy.com -site:instagram.com -site:facebook.com`, { num: 10 });
+        const results = await meteredsearchImages(moviePosterQuery(match.title,match.year,match.titleRu,attempt), { num: 10 });
         const candidates = (results.images ?? []).flatMap(item => {
           const url = publicHttpsUrl(item.imageUrl);
           if ((item.imageWidth && item.imageWidth < 250) || (item.imageHeight && item.imageHeight < 350)) return [];

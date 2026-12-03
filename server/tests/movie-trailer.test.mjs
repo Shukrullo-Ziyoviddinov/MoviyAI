@@ -1,6 +1,7 @@
+import {serperStage} from '../dist/ai/utils/serper-usage.js';
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../dist/ai/services/movie-trailer.service.js',import.meta.url),'utf8').replace(/^import .*;$/gm,'').replace(/\bexport /g,'');
-function harness(results){let calls=0;const searchVideos=async()=>{const result=results[calls++];if(result instanceof Error)throw result;return {videos:result??[]};};const api=new Function('searchVideos',source+'\nreturn {findMovieTrailer,youtubeVideoId};')(searchVideos);return {...api,calls:()=>calls};}
+function harness(results){let calls=0;const searchVideos=async()=>{const result=results[calls++];if(result instanceof Error)throw result;return {videos:result??[]};};const api=new Function('serperStage','searchVideos',source+'\nreturn {findMovieTrailer,youtubeVideoId};')(serperStage,searchVideos);return {...api,calls:()=>calls};}
 const movie={title:'Interstellar',year:2014};const video=(title,channel='Film channel',id='zSWdZVtXT7E')=>({title,channel,link:'https://www.youtube.com/watch?v='+id});
 test('studio trailer outranks other videos and avoids unnecessary fallback searches',async()=>{
  const h=harness([[video('Interstellar 2014 clip'),video('Interstellar Official Trailer','Warner Bros. UK & Ireland')]]);const result=await h.findMovieTrailer(movie);assert.equal(result.kind,'trailer');assert.equal(result.channel,'Warner Bros. UK & Ireland');assert.equal(h.calls(),1);

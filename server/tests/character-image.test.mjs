@@ -1,3 +1,4 @@
+import {serperStage} from '../dist/ai/utils/serper-usage.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ function harness({fail=false}={}){
   {title:name+' 1991',imageUrl:'https://example.com/original.jpg',thumbnailUrl:'https://example.com/thumb.jpg',link:'https://example.com/source'},
  ]};};
  const publicHttpsUrl=value=>{try{const url=new URL(value);return url.protocol==='https:'?url.href:null;}catch{return null;}};
- const api=new Function('AI_CONFIG','searchImages','publicHttpsUrl',source+'\nreturn {mainCharacterLabels,findCharacterImages};')({serperApiKey:'test'},searchImages,publicHttpsUrl);
+ const api=new Function('serperStage','AI_CONFIG','searchImages','publicHttpsUrl',source+'\nreturn {mainCharacterLabels,findCharacterImages};')(serperStage,{serperApiKey:'test'},searchImages,publicHttpsUrl);
  return {...api,queries,calls:()=>0};
 }
 const answer='## Beauty and the Beast (1991)\n### Asosiy qahramonlar\n- **Bell (Belle):** Qahramon.\n- **Maxluq (Beast):** Shahzoda.\n### Musiqa\n- **Boshqa:** Tavsif.';

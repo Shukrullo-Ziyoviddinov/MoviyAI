@@ -1,3 +1,4 @@
+import {serperStage} from '../../utils/serper-usage.js';
 export type CatalogProvider = 'google' | 'serper' | 'r2' | 'image-source' | 'mongodb' | 'internal';
 export type CatalogStage = 'movie-evidence' | 'movie-facts' | 'translation' | 'poster-search' |
   'actor-evidence' | 'actor-facts' | 'actor-image-search' | 'franchise-search' | 'franchise-facts' |
@@ -34,6 +35,6 @@ export function catalogFailureDetails(error: unknown) {
     : { provider:'internal' as const, stage:null, providerStatus:httpStatus(error), errorKind:errorKind(error) };
 }
 export async function catalogOperation<T>(context: Context, work: () => Promise<T>): Promise<T> {
-  try { return await work(); }
+  try { return await serperStage(context.stage,work); }
   catch (error) { throw error instanceof CatalogOperationError ? error : new CatalogOperationError(context,error); }
 }

@@ -1,3 +1,4 @@
+import {serperStage} from '../utils/serper-usage.js';
 import { AI_CONFIG } from '../config/ai.config.js';
 import { searchImages } from './serper.service.js';
 import { publicHttpsUrl } from './image-movie.service.js';
@@ -20,6 +21,7 @@ export function mainCharacterLabels(answer: string) {
 }
 function normalized(value: string) { return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase(); }
 export function createCharacterImageSearch(deps = { searchImages }) {
+ const meteredSearch=(...args:Parameters<typeof searchImages>)=>serperStage('cast-images',()=>deps.searchImages(...args));
   return async function findCharacterImages(answer: string, movie?:MovieSearchResult): Promise<CharacterImage[]> {
     if (movie?.catalogId&&movie.presentation!=='characters'&&(movie.catalogPortraits?.length||!movie.presentation)) return movie.catalogPortraits ?? [];
     if(movie?.details && movie.year && AI_CONFIG.serperApiKey){
@@ -29,7 +31,7 @@ export function createCharacterImageSearch(deps = { searchImages }) {
       ];
       return (await Promise.all(requests.map(async item=>{
         try{
-          const result=await deps.searchImages(item.kind==='actor'?`"${item.name}" ${movie.title} actor portrait headshot`:`${movie.title} ${movie.year} ${item.name} character portrait -actor -cosplay -merchandise`,{num:5});
+          const result=await meteredSearch(item.kind==='actor'?`"${item.name}" ${movie.title} actor portrait headshot`:`${movie.title} ${movie.year} ${item.name} character portrait -actor -cosplay -merchandise`,{num:5});
           const name=normalized(item.name).replace(/^the\s+/,'').trim();
           const image=result.images?.find(image=>{
             const title=normalized(image.title??'');const years:string[]=title.match(/\b(?:19|20)\d{2}\b/g)??[];
@@ -54,7 +56,7 @@ export function createCharacterImageSearch(deps = { searchImages }) {
     try {
       return (await Promise.all(planned.map(async character => {
         try {
-          const result = await deps.searchImages(`${plan.filmTitle} ${plan.version} ${character.searchName} character portrait -actor -cosplay -merchandise`, { num: 5 });
+          const result = await meteredSearch(`${plan.filmTitle} ${plan.version} ${character.searchName} character portrait -actor -cosplay -merchandise`, { num: 5 });
           const name = normalized(character.searchName).replace(/\([^)]*\)/g, '').replace(/^the\s+/, '').trim();
           const year = /\b(?:19|20)\d{2}\b/.exec(plan.version)?.[0];
           const image = result.images?.find(item => {

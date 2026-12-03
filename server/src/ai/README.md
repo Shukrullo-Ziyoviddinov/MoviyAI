@@ -190,3 +190,39 @@ Errors use `{ "ok": false, "error": "..." }` with 400 (input), 401 (auth),
 413 (size), 415 (format), 429 (rate limit), or 502 (AI provider failure).
 
 Age classification: a dedicated Kinopoisk age search prioritizes explicit 0+/6+/12+/16+/18+ values from the identified film page. Verified numeric values retain country RU and system Kinopoisk (displayed as e.g. 12+ (RU)). Conflicting or unsupported values stay null. MPAA labels are never converted into numeric ages.
+# Serper result reuse
+
+Poster discovery uses `moviePosterQuery` in brief replies, full dossiers and
+catalogue enrichment. Equivalent first searches now share the same query and
+options so the bounded Serper result cache can reuse them. Existing poster
+payloads are retained; absent/failed posters still use the existing bounded
+fallback and image validation. This does not bypass poster probes or R2 storage
+checks, and cache reuse lasts only for its configured process-local lifetime.
+
+Usage summaries (`[SERPER_USAGE]`, `event: summary`) count outgoing requests,
+responses, reused results and provider-reported credits per stage and operation.
+`exactCredits` is null if a request has no valid credit response; `credits` then
+means only the known subtotal. Chat and asynchronous catalogue jobs emit separate
+summaries (catalogue scope ID is its job ID); sum the matching job attempts when
+comparing a chat plus its later catalogue work. These are process logs, not a
+durable billing ledger or a claim about charges for failed network requests.
+
+Movie fact research reads already discovered supported pages before searching for
+missing provider URLs. It extracts all supported missing fields together before
+considering an exact-page rating search. A complete first page incurs no extra
+rating search. Indexed fallback remains available for missing ratings or empty
+page text; sourced facts already present in the dossier are retained.
+
+The shared Serper service reuses successful, nonempty public search/image/video
+responses for ten minutes across chat and catalogue calls within one server process.
+Keys include the endpoint, exact trimmed query, all options and API key identity;
+queries, identity checks and provider payloads are unchanged. Empty results and
+errors are never cached. The cache is capped at 300 entries / 16 MB and resets on
+restart. Callers receive independent response objects; cancellation is checked
+before a cached result is returned. In-flight requests are not shared, so stopping
+one chat cannot cancel another user's search.
+
+`[SERPER_USAGE]` logs outgoing requests, cache hits and provider-reported response
+credits without logging search text, API keys or result URLs. Missing credit counts
+are logged as null, never estimated. This reduces repeated identical requests;
+distinct actor/image/dub searches still run under the existing search rules.

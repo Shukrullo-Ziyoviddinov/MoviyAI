@@ -1,3 +1,4 @@
+import {serperStage} from '../utils/serper-usage.js';
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 import { AI_CONFIG } from '../config/ai.config.js';
@@ -26,6 +27,7 @@ const defaults = { searchWeb, readPage: readWatchPage, searchProvider: searchPro
 /** Both discovery paths always pass the same identity and language verification. */
 export function createPriorityWatchSearch(overrides: Partial<typeof defaults> = {}) {
   const deps = { ...defaults, ...overrides };
+ const meteredSearch=(...args:Parameters<typeof searchWeb>)=>serperStage('priority-watch',()=>deps.searchWeb(...args));
   return async (film: WatchFilm) => {
     const budget = operationSignal(30_000), names = watchSearchNames(film), internalNames = internalSearchNames(film);
     const found = new Map<string, WatchCandidate>(), candidates = new Map<string, WatchCandidate>();
@@ -38,7 +40,7 @@ export function createPriorityWatchSearch(overrides: Partial<typeof defaults> = 
     };
     const collectGoogle = async (query: string, signal: AbortSignal) => {
       try {
-        const result = await deps.searchWeb(query, { num: 8 }, signal);
+        const result = await meteredSearch(query, { num: 8 }, signal);
         for (const item of result.organic ?? []) add({ title: item.title, url: item.link, site: '', snippet: item.snippet ?? '' });
       } catch (error) { operationCheck(); deps.log({ event: 'google-failed', status: providerStatus(error), timedOut: signal.aborted }); }
     };

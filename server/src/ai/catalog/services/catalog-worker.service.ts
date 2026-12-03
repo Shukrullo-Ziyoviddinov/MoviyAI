@@ -1,3 +1,4 @@
+import {withSerperUsage} from '../../utils/serper-usage.js';
 import { randomUUID } from 'node:crypto';
 import { catalogJobRepository } from '../repositories/catalog-job.repository.js';
 import { catalogDispatcher } from './catalog-dispatch.service.js';
@@ -32,10 +33,10 @@ export function createCatalogWorker(deps: { jobs: CatalogJobRepository; dispatch
       }, 30000);
       heartbeat.unref();
       try {
-        const result = await deps.process(job.input, job.draft, controller.signal, async draft => {
+        const result = await withSerperUsage('catalog',()=>deps.process(job.input, job.draft, controller.signal, async draft => {
           controller.signal.throwIfAborted();
           if (!await catalogOperation({provider:'mongodb',stage:'checkpoint'},()=>deps.jobs.checkpoint(job.id, token, draft))) { controller.abort(); throw new Error('CATALOG_LEASE_LOST'); }
-        });
+        }),job.id);
         controller.signal.throwIfAborted();
         if (result.status === 'created' || result.status === 'existing') {
           await deps.jobs.complete(job.id, token, result.movieId);

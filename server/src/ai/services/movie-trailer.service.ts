@@ -1,3 +1,4 @@
+import {serperStage} from '../utils/serper-usage.js';
 import {searchVideos} from './serper.service.js';
 import type {SerperVideoResult} from '../types/serper.types.js';
 import type {MovieTrailer} from '../types/movie-trailer.types.js';
@@ -12,6 +13,7 @@ export function youtubeVideoId(value:string){
 }
 const norm=(value:string)=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 export function createMovieTrailerSearch(deps={searchVideos}){
+ const meteredsearchVideos=(...args:Parameters<typeof searchVideos>)=>serperStage('trailer',()=>deps.searchVideos(...args));
  return async function findMovieTrailer(movie:{title:string;titleRu?:string|null;year:number|null}):Promise<MovieTrailer|null>{
   const titles=[movie.title,movie.titleRu].filter((value):value is string=>!!value).map(norm);
   function candidate(video:SerperVideoResult){
@@ -28,11 +30,11 @@ export function createMovieTrailerSearch(deps={searchVideos}){
   }
   try{
    let first:SerperVideoResult[]=[];
-   try{first=(await deps.searchVideos(`site:youtube.com ${movie.title} ${movie.year??''} official trailer -fanmade -concept`,{num:10})).videos??[];}catch{/* A broad fallback may still work. */}
+   try{first=(await meteredsearchVideos(`site:youtube.com ${movie.title} ${movie.year??''} official trailer -fanmade -concept`,{num:10})).videos??[];}catch{/* A broad fallback may still work. */}
    let candidates=first.map(candidate).filter((item):item is NonNullable<typeof item>=>!!item).sort((a,b)=>b.score-a.score);
    if(candidates[0]?.score===100)return candidates[0].video;
    try{
-    const second=(await deps.searchVideos(`site:youtube.com ${movie.title} ${movie.year??''} movie video`,{num:10})).videos??[];
+    const second=(await meteredsearchVideos(`site:youtube.com ${movie.title} ${movie.year??''} movie video`,{num:10})).videos??[];
     candidates=[...candidates,...second.map(candidate).filter((item):item is NonNullable<typeof item>=>!!item)].sort((a,b)=>b.score-a.score);
    }catch{/* Keep a valid first-search result. */}
    return candidates[0]?.video??null;

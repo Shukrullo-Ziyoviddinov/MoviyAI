@@ -1,9 +1,11 @@
+export {serperStage} from './serper-usage.js';
+import {withSerperUsage} from './serper-usage.js';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {createHash} from 'node:crypto';
 
-type Context={signal:AbortSignal;checkpoints:Record<string,unknown>;save:(key:string,value:unknown)=>Promise<void>};
+type Context={signal:AbortSignal;checkpoints:Record<string,unknown>;save:(key:string,value:unknown)=>Promise<void>;usageId?:string};
 const storage=new AsyncLocalStorage<Context>();
-export const runChatOperation=<T>(context:Context,work:()=>Promise<T>)=>storage.run(context,work);
+export const runChatOperation=<T>(context:Context,work:()=>Promise<T>)=>storage.run(context,()=>withSerperUsage('chat',work,context.usageId));
 export const withoutChatOperation=<T>(work:()=>T)=>storage.exit(work);
 export function operationSignal(milliseconds:number):AbortSignal {
  const signal=storage.getStore()?.signal;

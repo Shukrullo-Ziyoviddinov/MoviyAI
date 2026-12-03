@@ -5,6 +5,16 @@ import { emptyDossier } from '../dist/ai/services/movie-dossier.js';
 import { createCatalogEnricher } from '../dist/ai/catalog/services/catalog-enrichment.service.js';
 import { createCatalogChatProcessor } from '../dist/ai/catalog/services/catalog-chat-save.service.js';
 import { catalogFailureDetails } from '../dist/ai/catalog/utils/catalog-diagnostics.js';
+import { actorPageImages } from '../dist/ai/catalog/utils/catalog-actor-page-image.js';
+
+test('person portraits come only from matching named Person markup',()=>{
+ const html='<script type="application/ld+json">'+JSON.stringify({'@graph':[
+  {'@type':'Movie',name:'An Actor',image:'https://example.com/poster.jpg'},
+  {'@type':'Person',name:'Other Actor',image:'https://example.com/other.jpg'},
+  {'@type':'Person',name:'An Actor',image:{url:'https://example.com/person.jpg'}},
+ ]})+'</script>';
+ assert.deepEqual(actorPageImages(html,['An Actor']),['https://example.com/person.jpg']);
+});
 
 const source = { title: 'Example film', url: 'https://www.imdb.com/title/tt1234567/' };
 const fact = value => ({ value, sources: [source] });
@@ -26,7 +36,7 @@ test('background research retains every supported dossier field, including budge
  for(const key of ['budget','boxOffice','writers','premiere','productionYears','characters'])assert.deepEqual(result.research.details[key],found[key]);
 });
 function harness({ person = true, credit = true } = {}) {
-  let modelCalls = 0, imageCalls = 0, checkpoints = 0;
+  let modelCalls = 0, imageCalls = 0, checkpoints = 0, searchCalls = 0;
   const evidence = [
     { title: 'An Actor - IMDb', link: 'https://www.imdb.com/name/nm1234567/', snippet: 'An Actor starred in Example (2014). Born January 1, 1980.' },
     { title: 'Example (2014)', link: 'https://www.imdb.com/title/tt1234567/', snippet: 'An Actor played Hero in Example (2014).' },
@@ -37,8 +47,8 @@ function harness({ person = true, credit = true } = {}) {
       biographyUz: { value: 'An Actor Example filmida o‘ynagan.', sourceIndexes: [0] }, biographyRu: { value: 'An Actor starred in Example.', sourceIndexes: [1] }, birthDate: { value: '1980-01-01', sourceIndexes: [0] } };
     return translated;
   };
-  const enrich = createCatalogEnricher({readSource:async()=>null, generate, searchWeb: async () => ({ organic: evidence }), searchImages: async () => { imageCalls++; return { images: [] }; }, matcher: { actor: notFound, movie: notFound } });
-  return { enrich, checkpoint: async () => { checkpoints++; }, models: () => modelCalls, images: () => imageCalls, checkpoints: () => checkpoints };
+  const enrich = createCatalogEnricher({readSource:async()=>null, generate, searchWeb: async () => { searchCalls++; return { organic: evidence }; }, searchImages: async () => { imageCalls++; return { images: [] }; }, matcher: { actor: notFound, movie: notFound } });
+  return { enrich, checkpoint: async () => { checkpoints++; }, models: () => modelCalls, images: () => imageCalls, searches: () => searchCalls, checkpoints: () => checkpoints };
 }
 
 test('background enrichment adds sourced translations/person identity/biographies and reuses only actor portraits', async () => {
@@ -48,7 +58,29 @@ test('background enrichment adds sourced translations/person identity/biographie
   assert.equal(enriched.localizedFacts.ru.title.sources[0].url, source.url); assert.equal(enriched.actors[0].identity.imdbId, 'nm1234567');
   assert.equal(enriched.actors[0].identity.birthDate.value, '1980-01-01'); assert.ok(enriched.actors[0].actorAbout.uz);
   assert.equal(enriched.actors[0].imageCandidates[0].url, input.actorImages[0].imageUrl); assert.equal(h.images(), 0); assert.deepEqual(draft, before);
-  const paid = h.models(); await h.enrich(enriched, input, AbortSignal.timeout(1000), h.checkpoint); assert.equal(h.models(), paid);
+  assert.equal(h.searches(),1);
+  const paid = h.models(); await h.enrich(enriched, input, AbortSignal.timeout(1000), h.checkpoint); assert.equal(h.models(), paid);assert.equal(h.searches(),1);
+});
+
+test('new and resumed catalogue drafts enrich at most four cast members',async()=>{
+ const input=fixture();input.movie.details.cast=Array.from({length:7},(_,i)=>({...input.movie.details.cast[0],name:`Actor ${i}`}));
+ const draft=prepareCatalogDraft(input.movie,{language:'uz'});assert.equal(draft.actors.length,4);
+ draft.actors.push(...structuredClone(draft.actors));let calls=0;
+ const enrich=createCatalogEnricher({generate:async()=>translated,searchWeb:async()=>{throw Error('unnecessary');},searchImages:async()=>{throw Error('unnecessary');},matcher:{actor:async()=>{calls++;return {status:'existing',id:9001,method:'external-id'};},movie:notFound}});
+ const result=await enrich(draft,input,AbortSignal.timeout(1000),async()=>{});assert.equal(result.actors.length,4);assert.equal(calls,4);
+});
+
+test('complete actor evidence needs no Serper search and profile portraits avoid image search',async()=>{
+ const input=fixture();input.actorImages=[];
+ const profile={title:'An Actor - IMDb',url:'https://www.imdb.com/name/nm1234567/',snippet:'An Actor starred in Example (2014). Born 1980.'};
+ input.movie.details.cast[0].sources=[profile,source];
+ const enrich=createCatalogEnricher({
+  searchWeb:async()=>{throw Error('unnecessary paid search');},searchImages:async()=>{throw Error('unnecessary image search');},matcher:{actor:notFound,movie:notFound},
+  readSource:async s=>({...s,structuredHtml:'<script type="application/ld+json">{"@type":"Person","name":"An Actor","image":"https://example.com/person.jpg"}</script>'}),
+  generate:async(_schema,p)=>p.actor?{samePerson:true,personIndex:0,creditSourceIndexes:[0],biographyUz:{value:'Known biography',sourceIndexes:[0]},biographyRu:{value:'Known biography RU',sourceIndexes:[0]},birthDate:{value:null,sourceIndexes:[]}}:translated,
+ });
+ const result=await enrich(prepareCatalogDraft(input.movie,{language:'uz'}),input,AbortSignal.timeout(1000),async()=>{});
+ assert.equal(result.actors[0].identity.imdbId,'nm1234567');assert.equal(result.actors[0].imageCandidates[0].url,'https://example.com/person.jpg');
 });
 
 test('real actor enrichment boundaries distinguish Google 503 from Serper 503',async()=>{

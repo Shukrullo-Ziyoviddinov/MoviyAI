@@ -6,6 +6,12 @@ import {catalogChatInput,isCatalogEligible} from '../dist/ai/catalog/utils/catal
 import {createCatalogChatProcessor} from '../dist/ai/catalog/services/catalog-chat-save.service.js';
 const movie={title:'Example',titleUz:'Misol',titleRu:null,year:2005,confidence:'high',language:'uz',sources:[{title:'Film',url:'https://www.imdb.com/title/tt1234567/'}],posters:[],details:emptyDossier()};
 
+test('stored posters require no new image search and stay intact',async()=>{
+ const posters=[{url:'https://example.com/stored.jpg',sourceUrl:'https://example.com/movie'}];let searches=0;
+ const reply=await briefMovieResponse({...movie,posters},AbortSignal.timeout(1000),{searchImages:async()=>{searches++;return {images:[]};},select:async()=>[],findLinks:async()=>[]});
+ assert.deepEqual(reply.movie.posters,posters);assert.equal(searches,0);
+});
+
 test('a stalled optional provider cannot hold an identified movie beyond the shared deadline',{timeout:1000},async()=>{
  const controller=new AbortController();let lookups=0;
  const result=briefMovieResponse(movie,controller.signal,{

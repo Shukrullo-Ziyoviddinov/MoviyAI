@@ -61,6 +61,23 @@ function harness({badYear=false,wrongFilm=false,unavailable=false,imageError=fal
 }
 const film={title:'Interstellar',titleUz:null,titleRu:null,year:2014};
 
+for(const rejectCombined of [false,true])test(`combined discovery ${rejectCombined?'rejects a wrong film and preserves per-site fallback':'finds all five sites with one search'}`,async()=>{
+ const sites=['uzmovi.net','asilmedia.org','kinochilar.com','kino-olami.uz','playuz.net'];const queries=[];const reads=[];
+ class GoogleGenAI{models={generateContent:async request=>{
+  const data=JSON.parse(request.contents[0].parts.find(part=>part.text?.startsWith('{')).text);
+  return {text:JSON.stringify({matches:data.pages.map((page,index)=>({index,title:'Interstellar',sameFilm:!page.text.includes('Wrong film'),yearConfirmed:true,identityEvidence:'Interstellar 2014 Christopher Nolan'}))})};
+ }};}
+ const searchWeb=async query=>{
+  queries.push(query);const combined=query.startsWith('(');const site=sites.find(site=>query.startsWith('site:'+site+' '));
+  return {organic:(combined?sites:site?[site]:[]).map(site=>({title:'Film',link:`https://${site}/${combined&&rejectCombined?'wrong':'correct'}-film.html`}))};
+ };
+ const readPage=async url=>{reads.push(url);return {url,title:'Interstellar Uzbek tilida',text:url.includes('wrong')?'Wrong film':'Interstellar 2014 Christopher Nolan'};};
+ const api=serviceFunction('GoogleGenAI','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(GoogleGenAI,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
+ const links=await api({...film,titleUz:'Interstellar'});
+ assert.equal(links.length,5);assert.ok(links.every(link=>link.url.includes('correct')));
+ assert.equal(queries.length,rejectCombined?6:1);assert.equal(new Set(reads).size,reads.length);
+});
+
 test('a known allowed release page is verified directly without searching that site again',async()=>{
  const h=harness();const links=await h.api({...film,sources:[{title:'Interstellar Uzbek tilida',url:valid}]});
  assert.equal(links[0].url,valid);assert.equal(h.searchQueries.some(query=>query.startsWith('site:uzmovi.net ')),false);
@@ -73,7 +90,7 @@ test('series verification accepts a series landing page instead of applying movi
 test('known local movie title and year are searched without invented aliases',async()=>{
  const h=harness();await h.api({...film,titleUz:'Mahalliy nom 2'});
  assert.ok(h.searchQueries.some(query=>query.includes('Mahalliy nom 2 2014 uzbek tilida')));
- assert.equal(h.queries(),10);
+ assert.equal(h.queries(),9); // one combined request, two aliases only for four missing sites
 });
 test('temporary verification failure gets one text-only retry',async()=>{
  const h=harness({transientError:true});assert.equal((await h.api(film)).length,1);assert.equal(h.calls.length,2);

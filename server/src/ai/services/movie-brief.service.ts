@@ -1,3 +1,5 @@
+import {serperStage} from '../utils/serper-usage.js';
+import {moviePosterQuery} from '../utils/movie-poster-query.js';
 import {searchImages} from './serper.service.js';
 import {findUzbekMovieLinks,uzbekReleaseTitle} from './uzbek-movie.service.js';
 import {selectWorkingPosters} from './movie-poster-probe.js';
@@ -13,6 +15,7 @@ export function renderBriefMovie(movie:MovieSearchResult){
  return [`### ${labels.about}`,synopsis?synopsis.slice(0,600):`${movie.title}${movie.year?` (${movie.year})`:''}`,labels.confirm].join('\n\n');
 }
 export async function briefMovieResponse(input:MovieSearchResult,signal:AbortSignal,deps={searchImages,findLinks:findUzbekMovieLinks,select:selectWorkingPosters},onProgress?:ChatProgress){
+ const meteredsearchImages=(...args:Parameters<typeof searchImages>)=>serperStage('posters',()=>deps.searchImages(...args));
  const movie=structuredClone(input);movie.presentation='brief';movie.trailer=null;movie.catalogPortraits=[];
  let linksReady=!!movie.uzbekLinks?.length;
  if(!linksReady)onProgress?.('uzbek_links');
@@ -32,7 +35,7 @@ export async function briefMovieResponse(input:MovieSearchResult,signal:AbortSig
   onProgress?.('posters');
   try{
    for(let attempt=0;attempt<2&&!movie.posters.length&&!signal.aborted;attempt++){
-    const result=await optionalBeforeDeadline(deps.searchImages(`${attempt?'"'+movie.title+'"':movie.title} ${movie.year??''} ${attempt?'theatrical':'official'} movie poster -fanart -site:instagram.com -site:facebook.com`,{num:10}),signal,{images:[]});
+    const result=await optionalBeforeDeadline(meteredsearchImages(moviePosterQuery(movie.title,movie.year,movie.titleRu,attempt),{num:10}),signal,{images:[]});
     const candidates=(result.images??[]).filter(image=>{const years=image.title?.match(/\b(?:19|20)\d{2}\b/g)??[];return isPublicHttpsUrl(image.imageUrl)&&(!movie.year||!years.length||years.some(year=>Number(year)===movie.year))&&(!image.imageWidth||image.imageWidth>=250)&&(!image.imageHeight||image.imageHeight>=350);}).map(image=>({url:image.imageUrl,sourceUrl:image.link&&isPublicHttpsUrl(image.link)?image.link:null}));
     movie.posters=await deps.select(candidates,signal);
    }

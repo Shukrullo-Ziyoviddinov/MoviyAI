@@ -60,7 +60,7 @@ export function prepareCatalogDraft(result: MovieSearchResult, options: {
       specs: { duration: runtime, ageRating: sourced(details?.ageRating), year: result.year, countries: [...(references?.countries ?? [])] },
       franchiseMovieIds: [], actorIds: [],
     },
-    actors: (details?.cast ?? []).filter(actor => actor.sources.some(source => isPublicHttpsUrl(source.url))).slice(0, 5).map(actor => ({
+    actors: (details?.cast ?? []).filter(actor => actor.sources.some(source => isPublicHttpsUrl(source.url))).slice(0, 4).map(actor => ({
       identity: { ...identityIds(actor.sources, 'actor'), birthDate: null },
       existingId: null, actorName: actor.name.trim(), originalName: actor.originalName?.trim() || null,
       role: actor.role, actorImg: null, actorAbout: { uz: null, ru: null }, sources: structuredClone(actor.sources),

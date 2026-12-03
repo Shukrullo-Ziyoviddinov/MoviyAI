@@ -25,11 +25,25 @@ test('an explicit unique IMDb score survives an unavailable AI extractor',async(
  const result=await research({title:'Spider-Man 2',year:2004},[imdb],emptyDossier(),async()=>{throw Object.assign(Error('busy'),{status:503});},AbortSignal.timeout(1000));
  assert.equal(result.imdb.value,7.8);assert.equal(result.imdb.sources[0].url,imdb.url);
 });
-test('complete first source stops further reads after one bounded rating search',async()=>{
+test('complete first source stops further reads with no paid rating search',async()=>{
  const reads=[];let searches=0;
  const research=createMovieSourceResearch({searchWeb:async()=>{searches++;return {organic:[]};},read:async source=>{reads.push(source.url);return source;}});
  await research({title:'Spider-Man 2',year:2004},[imdb,wiki,tmdb],emptyDossier(),async()=>complete(),AbortSignal.timeout(1000));
- assert.deepEqual(reads,[imdb.url]);assert.equal(searches,1);
+ assert.deepEqual(reads,[imdb.url]);assert.equal(searches,0);
+});
+
+test('already discovered general source fills every missing fact before discovering another provider',async()=>{
+ const reads=[];let searches=0;
+ const research=createMovieSourceResearch({searchWeb:async()=>{searches++;return {organic:[]};},read:async source=>{reads.push(source.url);return source;}});
+ const result=await research({title:'Spider-Man 2',year:2004},[wiki],emptyDossier(),async()=>complete(),AbortSignal.timeout(1000));
+ assert.deepEqual(reads,[wiki.url]);assert.equal(searches,0);assert.equal(hasCoreMovieFacts(result),true);
+});
+
+test('a missing rating alone triggers one targeted query after general facts are extracted',async()=>{
+ const queries=[];let extracts=0;const initial=complete();initial.imdb={value:null,sources:[]};
+ const research=createMovieSourceResearch({searchWeb:async q=>{queries.push(q);return {organic:[{title:imdb.title,link:imdb.url,snippet:'IMDb RATING 7.8/10'}]};},read:async source=>source});
+ const result=await research({title:'Spider-Man 2',year:2004},[imdb],initial,async()=>{extracts++;return emptyDossier();},AbortSignal.timeout(1000));
+ assert.equal(result.imdb.value,7.8);assert.equal(queries.length,1);assert.match(queries[0],/tt0316654/);assert.equal(extracts,1);assert.equal(result.synopsis.value,'known');
 });
 test('sources run sequentially and later sources fill only missing fields',async()=>{
  const reads=[],initial=complete();initial.countries={value:null,sources:[]};

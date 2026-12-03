@@ -1,5 +1,6 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
-const serviceFunction=(...args)=>new Function(...Object.keys(operationHelpers),...args).bind(null,...Object.values(operationHelpers));
+import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
+const serviceFunction=(...args)=>new Function('moviePosterQuery',...Object.keys(operationHelpers),...args).bind(null,moviePosterQuery,...Object.values(operationHelpers));
 import {PROVIDER_RETRY_DELAYS,waitForProviderRetry} from '../dist/ai/utils/provider-retry.js';
 import {hasCoreMovieFacts} from '../dist/ai/services/movie-source-research.service.js';
 import {briefMovieResponse} from '../dist/ai/services/movie-brief.service.js';
