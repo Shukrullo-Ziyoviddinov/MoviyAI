@@ -1,7 +1,8 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
+import {createGoogleVideoTransport} from '../dist/ai/transport/google-video.transport.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
 import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
-const serviceFunction=(...args)=>new Function('moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(operationHelpers),...args).bind(null,moviePosterQuery,...Object.values(videoPolicy),...Object.values(operationHelpers));
+const serviceFunction=(...args)=>new Function('createGoogleVideoTransport','moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(operationHelpers),...args).bind(null,createGoogleVideoTransport,moviePosterQuery,...Object.values(videoPolicy),...Object.values(operationHelpers));
 
 test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
  const h=harness({matchOverride:{visualFit:'consistent'}});

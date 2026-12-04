@@ -18,6 +18,7 @@ import {briefMovieResponse} from './movie-brief.service.js';
 import {ChatFailure,chatFailureCode,type ChatProgress} from '../types/chat-progress.types.js';
 import {videoEndOffset} from '../utils/video-offset.js';
 import {PROVIDER_RETRY_DELAYS,waitForProviderRetry} from '../utils/provider-retry.js';
+import {createGoogleVideoTransport} from '../transport/google-video.transport.js';
 
 const clueSchema = z.object({
   query: z.string().max(350),
@@ -80,16 +81,19 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: callTimeout, retryOptions: { attempts: 1 } } });
     const deadline = signal?AbortSignal.any([signal,operationSignal(180_000)]):operationSignal(180_000);
     const mediaModel=isVideo?AI_CONFIG.models.video:AI_CONFIG.models.image;
+    const videoTransport=isVideo?createGoogleVideoTransport(ai,deadline):undefined;
+    try {
     async function structuredFresh<T>(schema: z.ZodType<T>, parts: Part[], instruction: string): Promise<T> {
       let callSignal:AbortSignal|undefined;
       for(let attempt=0;attempt<=PROVIDER_RETRY_DELAYS.length;attempt++)try {
         deadline.throwIfAborted();
         callSignal=AbortSignal.any([deadline,operationSignal(callTimeout)]);
-        const response = await ai.models.generateContent({ model: mediaModel,
+        const request={ model: mediaModel,
           contents: [{ role: 'user', parts }], config: {
             systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(schema),
             maxOutputTokens: (schema as unknown)===dossierSchema?8192:4096, abortSignal: callSignal,
-          } });
+          } };
+        const response=await (videoTransport?videoTransport.generate(request):ai.models.generateContent(request));
         return schema.parse(JSON.parse(response.text ?? ''));
       } catch (error) {
         const status = (error as { status?: number })?.status;
@@ -275,6 +279,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     if (!answer.trim()) throw new AiServiceError('Kino qidiruvi javob qaytarmadi.');
     onDelta?.(answer);
     return { text: answer, model: mediaModel, movie };
+    } finally { await videoTransport?.dispose(); }
   };
 }
 export const findMovieFromImages = createImageMovieSearch();

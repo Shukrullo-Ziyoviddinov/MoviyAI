@@ -1,118 +1,111 @@
 {
   "calls": [
     {
-      "elapsedMs": 3788,
+      "elapsedMs": 16227,
       "result": {
         "moments": [
           {
             "seconds": 1,
-            "observation": "A tense-looking male driver in a blue polo shirt looks in his rearview mirror.",
+            "observation": "A woman looks worried while working outdoors.",
             "dialogue": null
           },
           {
             "seconds": 5,
-            "observation": "An actor resembling Owen Wilson sitting in the back passenger seat of a car, talking.",
+            "observation": "A young man trains a brown horse in a field.",
             "dialogue": null
           },
           {
-            "seconds": 15,
-            "observation": "A view through a rearview mirror showing a dark SUV trailing closely behind.",
+            "seconds": 26,
+            "observation": "A soldier wearing a helmet runs through muddy trenches.",
             "dialogue": null
           },
           {
-            "seconds": 23,
-            "observation": "The driver reaches into a storage compartment and pulls out a handgun.",
+            "seconds": 33,
+            "observation": "A blinded soldier stands amidst military personnel at night.",
             "dialogue": null
           },
           {
-            "seconds": 32,
-            "observation": "The passenger in the back uses his smartphone to photograph the SUV following them.",
+            "seconds": 49,
+            "observation": "A blindfolded young soldier whistles a familiar tune in a crowd.",
             "dialogue": null
           },
           {
-            "seconds": 40,
-            "observation": "Two identical dark SUVs drive side by side on a city street.",
+            "seconds": 100,
+            "observation": "The soldier touches the horse while blindfolded, recognizing it.",
             "dialogue": null
           }
         ],
         "clues": [
-          "Two men in a moving car being pursued by multiple dark SUVs",
-          "An actor resembling Owen Wilson in the passenger seat",
-          "The driver preparing firearms in the center console",
-          "Filmed in a city with right-hand drive vehicles"
+          "A young man bonds with a horse named Joey in rural England.",
+          "The horse is sold to the army for World War I.",
+          "The young man enlists in the military to find his horse.",
+          "The soldier gets temporarily blinded by a gas attack.",
+          "A blindfolded soldier whistles to identify his beloved horse among rescued animals."
         ],
-        "actorHypotheses": [
-          {
-            "name": "Owen Wilson",
-            "confidence": "high"
-          }
-        ],
-        "sceneQuery": "Owen Wilson action movie car chase pursuers SUVs gun",
-        "recoveryQuery": "two men in car being chased by SUV thriller movie scene",
+        "actorHypotheses": [],
+        "sceneQuery": "boy whistles to find his horse in WWI trench rescue",
+        "recoveryQuery": "young man enlists to find his horse sold to army World War 1",
         "titleIsGuess": false,
         "titles": [
-          "Secret Headquarters"
+          "War Horse"
         ],
-        "year": 2022,
-        "query": "Secret Headquarters 2022 car chase scene Owen Wilson",
+        "year": 2011,
+        "query": "War Horse 2011 movie scene boy finds horse in military camp",
         "searchable": true,
         "language": "uz"
       }
     },
     {
-      "elapsedMs": 3430,
+      "elapsedMs": 6602,
       "result": {
         "matched": false,
-        "title": "Runner",
+        "title": "",
         "titleUz": null,
         "titleRu": null,
         "year": null,
         "confidence": "low",
-        "answer": "Kanalimizda ushbu film haqida to'liq ma'lumot topilmadi, iltimos boshqa lavha yoki sahna taqdim eting.",
-        "sourceIndexes": [
-          0,
-          3
-        ],
+        "answer": "Kechirasiz, taqdim etilgan manbalar orqali ushbu videodagi kinoni aniqlab bo'lmadi. Qo'shimcha ma'lumot yoki boshqa kadr taqdim etishingiz mumkin.",
+        "sourceIndexes": [],
         "language": "uz",
         "summary": null,
         "mediaType": "movie",
         "visualFit": "uncertain",
-        "evidence": [
-          {
-            "momentIndex": 1,
-            "sourceIndex": 0,
-            "sourceQuote": "Alan Ritchson and Owen Wilson in the same movie was already a W but this scene took it to another level",
-            "explanation": "Video sahnalarida Alan Ritchson va Owen Wilson ishtirokidagi harakat sahifasi ko'rsatilgan.",
-            "distinctive": true
-          }
-        ]
+        "evidence": []
       }
     },
     {
-      "elapsedMs": 3102,
+      "elapsedMs": 6279,
       "result": {
         "matched": true,
-        "title": "Runner",
+        "title": "War Horse",
         "titleUz": null,
-        "titleRu": null,
-        "year": 2026,
+        "titleRu": "Боевой конь",
+        "year": 2011,
         "confidence": "high",
-        "answer": "Ushbu videodagi kino 2026-yilda chiqarilgan \"Runner\" filmi hisoblanadi. Unda bosh rollarni Alan Ritchson va Owen Wilson ijro etgan.",
+        "answer": "Bu video Steven Spielbergning 2011 yilda suratga olingan «War Horse» (Боевой конь) filmi. Film Albert ismli yigit va uning Joie laqabli sevimli oti haqida hikoya qiladi.",
         "sourceIndexes": [
           0,
           1,
+          2,
           3
         ],
         "language": "uz",
-        "summary": "Sobiq harbiy va uning kutilmagan sherigi shiddatli taqib va xavfli vaziyatga duch kelishadi.",
+        "summary": "Albert yosh otni asrab, unga Joie deb nom beradi va ikkalasi o'rtasida mustahkam do'stlik bog'lanadi. Biroq Birinchi jahon urushi boshlangach, ot armiyaga sotib yuboriladi va Albert uni topish uchun urushga otlanadi.",
         "mediaType": "movie",
         "visualFit": "consistent",
         "evidence": [
           {
-            "momentIndex": 1,
+            "momentIndex": 5,
             "sourceIndex": 0,
-            "sourceQuote": "Owen Wilson and Alan Ritchson in Runner (2026).",
-            "explanation": "Videoda Alan Ritchson va Owen Wilson ishtirokidagi mashina ichidagi sahna tasvirlangan.",
+            "sourceQuote": "A young farm boy enlists to serve in World War I after his beloved horse is sold to the cavalry.",
+            "explanation": "Videoda yigitning o'z otini dalada yetaklab yurgani va keyinchalik armiyaga qo'shilgani aks etgan, bu film syujetiga to'liq mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 49,
+            "sourceIndex": 2,
+            "sourceQuote": "A young Devonshire farm boy, Albert, forges an unbreakable bond with his horse, Joey, who is sold to the cavalry and sent to the battlefields",
+            "explanation": "Videoda ko'rsatilgan voqealar va qahramonlarning o'zaro aloqasi film asosiy syujetiga mos keladi.",
             "distinctive": true
           }
         ]
@@ -121,206 +114,126 @@
   ],
   "searches": [
     {
-      "query": "Owen Wilson action movie car chase pursuers SUVs gun",
+      "query": "boy whistles to find his horse in WWI trench rescue",
       "organic": [
         {
-          "title": "Alan Ritchson and Owen Wilson in the same movie was already a W but this scene took it to another level 🏆🔥 RUNNER is giving everything we wanted and more Watch the rest on Angel Guild 🎬 Who",
-          "link": "https://www.facebook.com/61594712442611/videos/alan-ritchson-and-owen-wilson-in-the-same-movie-was-already-a-w-but-this-scene-t/1181452091079548/",
-          "displayedLink": "https://www.facebook.com › 61594712442611 › ... › 1181452091079548",
-          "snippet": "Inside the SUV, two armed men, one with extensive head and arm tattoos, open fire with a shotgun, shattering the ambulance's windshield.",
+          "title": "I thought I would share this with my facebook friends. This is Nelson, a real war horse ...",
+          "link": "https://www.facebook.com/FindersKey/photos/i-thought-i-would-share-this-with-my-facebook-friends-this-is-nelson-a-real-war-/181958885239112/",
+          "displayedLink": "https://www.facebook.com › FindersKey › ... › 181958885239112",
+          "snippet": "This is Nelson, a real war horse that fought in WW1 along side his human, Alfred Henn. Alfred kept a photograph of his war horse he had ...",
           "position": 1
         },
         {
-          "title": "No Escape (2015)",
-          "link": "https://m.imdb.com/title/tt1781922/",
-          "displayedLink": "https://m.imdb.com › title › tt1781922",
-          "snippet": "In their new overseas home, an American family soon finds themselves caught in the middle of a coup, and they frantically look for a safe escape from an ...",
+          "title": "Man Rescues Foal Stuck in Mud After Horse Stops Train",
+          "link": "https://www.facebook.com/100089341008531/posts/-he-thought-the-horse-was-attacking-him-but-the-truth-was-completely-different-w/1112671178387572/",
+          "displayedLink": "https://www.facebook.com › 100089341008531 › ... › 1112671178387572",
           "position": 2
         },
         {
-          "title": "No Escape (2015 film)",
-          "link": "https://en.wikipedia.org/wiki/No_Escape_(2015_film)",
-          "displayedLink": "https://en.wikipedia.org › wiki › No_Escape_(2015_film)",
-          "snippet": "The film stars Owen Wilson, Lake Bell, and Pierce Brosnan, and tells the story of an American expat engineer trapped with his family in Cambodia during a ...",
+          "title": "Grandfather's WW1 experience caring for injured horses",
+          "link": "https://www.facebook.com/groups/WeHeartHorses/posts/2487598604698673/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 2487598604698673",
+          "snippet": "My Grandfather was in WW1 because he was from Alberta an could ride a horse and knew what to do. Trying to carry it back to the trenches he ...",
           "position": 3
         },
         {
-          "title": "Alan Ritchson and Owen Wilson in an action comedy movie?!  I went into Runner not ...",
-          "link": "https://www.instagram.com/reel/DdVZxe7C_d0/",
-          "displayedLink": "https://www.instagram.com › reel › DdVZxe7C_d0",
+          "title": "A soldier shares a quiet moment with his trusty war horse, a bond forged in the crucible of battle. The",
+          "link": "https://www.facebook.com/groups/1238078724755877/posts/1429675502262864/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 1429675502262864",
+          "snippet": "A soldier shares a quiet moment with his trusty war horse, a bond forged in the crucible of battle. flooded trenches.",
           "position": 4
+        },
+        {
+          "title": "https://lccn.loc.gov/96525225",
+          "link": "https://lccn.loc.gov/96525225",
+          "displayedLink": "https://lccn.loc.gov › 96525225",
+          "snippet": "No information is available for this page.",
+          "sitelinks": [
+            {
+              "title": "Learn why",
+              "link": "https://support.google.com/webmasters/answer/7489871?hl=en"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "title": "\"\"\"When the rescue party reached the forward gun, every man around it was dead or dying. ...",
+          "link": "https://www.facebook.com/groups/1074810956909032/posts/1808826003507520/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 1808826003507520",
+          "snippet": "His name was John Travers Cornwell. The Navy rated him Boy, First Class. He was sixteen. He had been born in Leyton, in the east end of London, ...",
+          "position": 6
         }
       ],
       "credits": 1
     },
     {
-      "query": "\"Runner\" Owen Wilson movie plot synopsis",
+      "query": "young man enlists to find his horse sold to army World War 1",
       "organic": [
         {
-          "title": "Runner (2026)",
-          "link": "https://m.imdb.com/title/tt31349844/",
-          "displayedLink": "https://m.imdb.com › title › tt31349844",
-          "snippet": "Owen Wilson and Alan Ritchson in Runner (2026). A former soldier and his unlikely partner become the targets of a ruthless cartel while racing. Play trailer1:59.",
+          "title": "War Horse (2011)",
+          "link": "https://m.imdb.com/title/tt1568911/",
+          "displayedLink": "https://m.imdb.com › title › tt1568911",
+          "snippet": "A young farm boy enlists to serve in World War I after his beloved horse is sold to the cavalry. His hopeful journey takes him out of England and onto the front ...",
           "position": 1
         },
         {
-          "title": "Runner (2026 American film)",
-          "link": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)",
-          "displayedLink": "https://en.wikipedia.org › wiki › Runner_(2026_American_film)",
-          "snippet": "In Brisbane, Australia former Army Special Forces operative Hank Malone works as a \"runner\", who transports legal and illegal items for clients. After acquiring ...",
+          "title": "War Horse | Film Vault Wiki - Fandom",
+          "link": "https://film-vault.fandom.com/wiki/War_Horse",
+          "displayedLink": "https://film-vault.fandom.com › wiki › War_Horse",
+          "snippet": "War Horse is a 2011 American war drama film. Young Albert enlists to serve in World War I after his beloved horse is sold to the cavalry.",
           "position": 2
         },
         {
-          "title": "Runner (2026)",
-          "link": "https://www.rottentomatoes.com/m/runner_2026",
-          "displayedLink": "https://www.rottentomatoes.com › m › runner_2026",
-          "snippet": "With a winning duo at its heart, Runner may stumble over a few plot holes, but its steady stride and affable energy keep this action ride entertaining. Read ...",
+          "title": "War Horse (2011) Trailer 1",
+          "link": "https://www.youtube.com/watch?v=TPn85CM4bM4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "A young Devonshire farm boy, Albert, forges an unbreakable bond with his horse, Joey, who is sold to the cavalry and sent to the battlefields ...",
           "position": 3
         },
         {
-          "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
-          "link": "https://www.youtube.com/watch?v=m8JUmBgHejI",
-          "displayedLink": "https://www.youtube.com › watch",
-          "snippet": "Recommend For Ages 16+ Now Streaming: https://www.angel.com/runner A former soldier is thrown into a race against time as a medical delivery ...",
+          "title": "War Horse (2011) - Plot",
+          "link": "https://www.imdb.com/title/tt1568911/plotsummary/",
+          "displayedLink": "https://www.imdb.com › title › tt1568911 › plotsummary",
+          "snippet": "A young farm boy enlists to serve in World War I after his beloved horse is sold to the cavalry. His hopeful journey takes him out of England and onto the ...",
           "position": 4
         },
         {
-          "title": "Runner (2026) | Official Website | Now Streaming on Angel",
-          "link": "https://www.angel.com/movies/runner",
-          "displayedLink": "https://www.angel.com › movies › runner",
-          "snippet": "About the Film. Runner Movie Poster. Runner. PG-13. 2026. 1h 38m. Angel Guild score. 80. Film synopsis. A former soldier (Alan ...",
-          "date": "Sep 11, 2026",
+          "title": "War Horse (novel)",
+          "link": "https://en.wikipedia.org/wiki/War_Horse_(novel)",
+          "displayedLink": "https://en.wikipedia.org › wiki › War_Horse_(novel)",
+          "snippet": "The story recounts the experiences of Joey, a horse bought by the Army for service in World War I in France and the attempts of 15-year-old Albert, his previous ...",
           "position": 5
         },
         {
-          "title": "Runner review: Alan Ritchson, Owen Wilson deliver the goods",
-          "link": "https://www.rogerebert.com/reviews/runner-alan-ritchson-owen-wilson-angel-studios-movie-review-2026",
-          "displayedLink": "https://www.rogerebert.com › reviews › runner-alan-ritchson-owen-w...",
-          "snippet": "In other words, “Runner” is more or less an Americanized version of Jason Statham's “Transporter” franchise, albeit with a ham-fisted redemption ...",
-          "date": "Sep 11, 2026",
+          "title": "The Soldier Who Brought His Horse Home When World War I ended, thousands of horses that had carried soldiers, pulled artillery, and endured the worst of the trenches were left behind or sold off. But",
+          "link": "https://www.facebook.com/groups/270764112473385/posts/607350308814762/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 607350308814762",
+          "sitelinks": [
+            {
+              "title": "It's WARHORSE 2011 When Albert's horse Joey is bought by the British army to serve in the ...Facebook · Best Movies and TV · 120+ comments · 4y",
+              "link": "https://www.facebook.com/groups/924369711362969/posts/1518885088578092/"
+            }
+          ],
           "position": 6
         }
       ],
       "credits": 1
     }
   ],
-  "started": "2026-12-03T23:51:40.755Z",
+  "started": "2026-12-04T00:56:58.365Z",
   "metadata": {
-    "durationSeconds": 41.271,
-    "sizeBytes": 1567767,
-    "width": 360,
-    "height": 640,
+    "durationSeconds": 73.036,
+    "sizeBytes": 19336199,
+    "width": 960,
+    "height": 720,
     "mimeType": "video/webm",
     "hasAudio": true
   },
-  "result": {
-    "title": "Runner",
-    "titleUz": null,
-    "titleRu": null,
-    "year": 2026,
-    "confidence": "high",
-    "mediaType": "movie",
-    "language": "uz",
-    "sources": [
-      {
-        "title": "Runner (2026)",
-        "url": "https://m.imdb.com/title/tt31349844/"
-      },
-      {
-        "title": "Runner (2026 American film)",
-        "url": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)"
-      },
-      {
-        "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
-        "url": "https://www.youtube.com/watch?v=m8JUmBgHejI"
-      }
-    ],
-    "identitySources": [
-      {
-        "title": "Runner (2026)",
-        "url": "https://m.imdb.com/title/tt31349844/"
-      },
-      {
-        "title": "Runner (2026 American film)",
-        "url": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)"
-      },
-      {
-        "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
-        "url": "https://www.youtube.com/watch?v=m8JUmBgHejI"
-      }
-    ],
-    "details": {
-      "productionYears": {
-        "value": null,
-        "sources": []
-      },
-      "countries": {
-        "value": null,
-        "sources": []
-      },
-      "genres": {
-        "value": null,
-        "sources": []
-      },
-      "runtimeMinutes": {
-        "value": null,
-        "sources": []
-      },
-      "ageRating": {
-        "value": null,
-        "sources": []
-      },
-      "synopsis": {
-        "value": "Sobiq harbiy va uning kutilmagan sherigi shiddatli taqib va xavfli vaziyatga duch kelishadi.",
-        "sources": [
-          {
-            "title": "Runner (2026)",
-            "url": "https://m.imdb.com/title/tt31349844/"
-          },
-          {
-            "title": "Runner (2026 American film)",
-            "url": "https://en.wikipedia.org/wiki/Runner_(2026_American_film)"
-          },
-          {
-            "title": "Final Trailer | 16+ | Now Streaming | Alan Ritchson, Owen Wilson | Angel",
-            "url": "https://www.youtube.com/watch?v=m8JUmBgHejI"
-          }
-        ]
-      },
-      "directors": {
-        "value": null,
-        "sources": []
-      },
-      "budget": {
-        "value": null,
-        "sources": []
-      },
-      "boxOffice": {
-        "value": null,
-        "sources": []
-      },
-      "writers": {
-        "value": null,
-        "sources": []
-      },
-      "premiere": {
-        "value": null,
-        "sources": []
-      },
-      "imdb": {
-        "value": null,
-        "sources": []
-      },
-      "kinopoisk": {
-        "value": null,
-        "sources": []
-      },
-      "cast": [],
-      "characters": [],
-      "checkedAt": "2026-12-03T23:52:16.464Z"
-    },
-    "posters": [],
-    "sourceResearchComplete": false
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
   },
-  "outcome": "identity_validated"
+  "finished": "2026-12-04T00:58:10.910Z",
+  "reportedCredits": 2
 }
