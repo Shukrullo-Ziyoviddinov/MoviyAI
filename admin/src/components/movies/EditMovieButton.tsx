@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AddMoviePanel } from "@/components/home/AddMoviePanel";
 import { MiniModal } from "@/components/MiniModal";
@@ -34,20 +34,37 @@ function TrashIcon() {
   );
 }
 
-export function EditMovieButton({ movie }: { movie: Movie }) {
+export function EditMovieButton({ movie, loadMovie, onSaved, onDeleted }: { movie: Movie; loadMovie?: () => Promise<Movie>; onSaved?: () => void; onDeleted?: () => void }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [editMovie, setEditMovie] = useState(movie);
+  const [error, setError] = useState('');
+  const lock = useRef(false);
+
+  async function edit() {
+    if (lock.current) return;
+    lock.current = true; setBusy(true); setError('');
+    try { setEditMovie(loadMovie ? await loadMovie() : movie); setOpen(true); }
+    catch { setError('Kino ma’lumotlarini yuklab bo‘lmadi. Qayta urinib ko‘ring.'); }
+    finally { lock.current = false; setBusy(false); }
+  }
 
   async function removeMovie() {
+    if (lock.current) return;
+    lock.current = true; setError('');
     setBusy(true);
     try {
       const response = await fetch(`${apiBaseUrl}/api/movies/${movie.id}`, { method: "DELETE" });
-      if (!response.ok) return;
+      if (!response.ok) throw new Error('delete failed');
       setConfirmDelete(false);
+      onDeleted?.();
       router.refresh();
+    } catch {
+      setError('Kinoni o‘chirib bo‘lmadi. Qayta urinib ko‘ring.');
     } finally {
+      lock.current = false;
       setBusy(false);
     }
   }
@@ -58,7 +75,8 @@ export function EditMovieButton({ movie }: { movie: Movie }) {
         <button
           type="button"
           aria-label="Tahrirlash"
-          onClick={() => setOpen(true)}
+          disabled={busy}
+          onClick={() => void edit()}
           className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#16A34A] text-white"
         >
           <PencilIcon />
@@ -73,19 +91,22 @@ export function EditMovieButton({ movie }: { movie: Movie }) {
           <TrashIcon />
         </button>
       </span>
+      {error && !confirmDelete && <span role="alert" className="text-xs text-red-400">{error}</span>}
       <MiniModal
         open={confirmDelete}
+        busy={busy}
+        error={error}
         message="Chindan ham ushbu filimni o‘chirishni hohlaysizmi?"
-        onClose={() => setConfirmDelete(false)}
+        onClose={() => { if (!lock.current) setConfirmDelete(false); }}
         onConfirm={() => void removeMovie()}
       />
       {open ? (
         <AddMoviePanel
-          movie={movie}
+          movie={editMovie}
           open
           showButton={false}
           onClose={() => setOpen(false)}
-          onSaved={() => router.refresh()}
+          onSaved={() => { onSaved?.(); router.refresh(); }}
         />
       ) : null}
     </>

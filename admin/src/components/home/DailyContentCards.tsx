@@ -1,11 +1,20 @@
 'use client';
 import {MoviePoster} from '@/components/movies/MoviePoster';
+import {EditMovieButton} from '@/components/movies/EditMovieButton';
+import {ShortActions} from '@/components/shorts/ShortActions';
+import type {AdminShort} from '@/lib/shorts';
 import {ShortMovieCard} from '@/components/shorts/ShortMovieCard';
 import {ShortVideoPreview} from '@/components/shorts/ShortVideoPreview';
-import {moviePosterUrl,movieTitle} from '@/lib/movies';
+import {apiBaseUrl,moviePosterUrl,movieTitle,type Movie} from '@/lib/movies';
 import {addedTime,type DailyItem} from '@/lib/daily-content';
 
-export function DailyContentCards({items,loading}:{items:DailyItem[];loading:boolean}){
+async function loadMovie(id:number):Promise<Movie>{
+ const response=await fetch(`${apiBaseUrl}/api/movies/${id}`,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+ const body=await response.json();
+ if(!response.ok||!body.ok||body.data?.id!==id)throw Error('Kino yuklanmadi');
+ return body.data;
+}
+export function DailyContentCards({items,loading,onChanged,onDeleted,onShortSaved}:{items:DailyItem[];loading:boolean;onChanged:()=>void;onDeleted:(item:DailyItem)=>void;onShortSaved:(short:AdminShort)=>void}){
  return <ul className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,30rem),1fr))]">
   {items.map(item=><li key={`${item.kind}:${item.id}`} className="min-w-0">
    <article className="flex h-full gap-4 rounded-xl border border-[rgba(40,70,130,0.35)] bg-[#070A12] p-3">
@@ -17,6 +26,7 @@ export function DailyContentCards({items,loading}:{items:DailyItem[];loading:boo
       <p className="break-words text-sm text-[#6B7280]">{item.movie.genre?.uz?.join(', ')}</p>
       {(item.movie.ratingImdb!=null||item.movie.ratingKinopoisk!=null)&&<p className="text-sm text-[#F3F4F6]">{item.movie.ratingImdb!=null?`IMDb ${item.movie.ratingImdb}`:`Kinopoisk ${item.movie.ratingKinopoisk}`}</p>}
       <p className="mt-auto text-xs text-[#6B7280]">ID {item.id} · Qo‘shilgan: {addedTime(item.createdAt)}</p>
+      <div className="flex flex-wrap items-center gap-2 pt-2"><EditMovieButton movie={item.movie} loadMovie={()=>loadMovie(item.id)} onSaved={onChanged} onDeleted={()=>onDeleted(item)}/></div>
      </div>
     </>:<>
      <ShortVideoPreview short={item.short} className="w-28"/>
@@ -25,6 +35,7 @@ export function DailyContentCards({items,loading}:{items:DailyItem[];loading:boo
       <p className="line-clamp-3 break-words text-sm text-[#6B7280]">{item.short.description}</p>
       <ShortMovieCard movie={item.short.movie} movieId={item.short.movieId}/>
       <p className="mt-auto text-xs text-[#6B7280]">Qo‘shilgan: {addedTime(item.createdAt)}</p>
+      <ShortActions short={item.short} onSaved={onShortSaved} onDeleted={()=>onDeleted(item)}/>
      </div>
     </>}
    </article>

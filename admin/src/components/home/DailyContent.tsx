@@ -27,13 +27,14 @@ export function DailyContent(){
   <p className="mb-5 mt-3 text-xs text-[#6B7280]">Bazaga qo‘shilgan kun bo‘yicha · Toshkent vaqti</p>
   {!name?<p className="py-4 text-sm text-[#6B7280]">Ro‘yxatni ko‘rish uchun admin hisobiga kiring.</p>
    :!date?<p className="py-4 text-sm text-[#6B7280]">Kunni tanlang.</p>
-   :<DailyList key={`${name}:${kind}:${date}:${query.trim()}:${revision}`} kind={kind} date={date} query={query.trim()}/>}
+   :<DailyList key={`${name}:${kind}:${date}:${query.trim()}:${revision}`} kind={kind} date={date} query={query.trim()} onChanged={()=>setRevision(value=>value+1)}/>}
  </div>;
 }
-function DailyList({kind,date,query}:{kind:DailyKind;date:string;query:string}){
+function DailyList({kind,date,query,onChanged}:{kind:DailyKind;date:string;query:string;onChanged:()=>void}){
  const [items,setItems]=useState<DailyItem[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
  const [cursor,setCursor]=useState<string|null>(null),[hasMore,setHasMore]=useState(false);
  const controller=useRef<AbortController|null>(null),busy=useRef(false);
+ const removed=useRef(new Set<string>());
  useEffect(()=>{
   const abort=new AbortController();controller.current=abort;busy.current=true;
   const timer=setTimeout(()=>{void fetchDailyContent(kind,date,query,null,abort.signal).then(page=>{
@@ -47,12 +48,14 @@ function DailyList({kind,date,query}:{kind:DailyKind;date:string;query:string}){
   busy.current=true;setLoading(true);setError('');
   try{
    const page=await fetchDailyContent(kind,date,query,cursor,signal);
-   if(!signal.aborted){setItems(old=>[...old,...page.items.filter(item=>!old.some(existing=>existing.kind===item.kind&&existing.id===item.id))]);setCursor(page.nextCursor);setHasMore(page.hasMore);}
+   if(!signal.aborted){setItems(old=>[...old,...page.items.filter(item=>!removed.current.has(`${item.kind}:${item.id}`)&&!old.some(existing=>existing.kind===item.kind&&existing.id===item.id))]);setCursor(page.nextCursor);setHasMore(page.hasMore);}
   }catch(reason){if(!signal.aborted)setError(reason instanceof Error?reason.message:'Ro‘yxat yuklanmadi.');}
   finally{busy.current=false;if(!signal.aborted)setLoading(false);}
  }
  return <div aria-busy={loading}>
-  <DailyContentCards items={items} loading={loading}/>
+  <DailyContentCards items={items} loading={loading} onChanged={onChanged} onDeleted={item=>{
+   removed.current.add(`${item.kind}:${item.id}`);setItems(old=>old.filter(row=>row.kind!==item.kind||row.id!==item.id));
+  }} onShortSaved={short=>setItems(old=>old.map(row=>row.kind==='shorts'&&row.id===short.id?{...row,short}:row))}/>
   {!loading&&!items.length&&!error&&<p className="py-8 text-center text-sm text-[#6B7280]">{query?'Qidiruvga mos natija topilmadi.':`Tanlangan kunda ${kind==='movies'?'kino':'Shorts'} qo‘shilmagan.`}</p>}
   {error&&<p role="alert" className="mt-4 text-sm text-red-400">{error}</p>}
   {(hasMore||error)&&<button type="button" disabled={loading} onClick={()=>void more()} className="mx-auto mt-5 block rounded-xl bg-[#1E4FD6] px-5 py-2.5 text-sm text-white disabled:opacity-50">{loading?'Yuklanmoqda…':error?'Qayta urinish':'Yana yuklash'}</button>}
