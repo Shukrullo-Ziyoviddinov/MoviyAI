@@ -1,0 +1,254 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3997,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A dark-haired man in a black leather jacket turns around in a foggy forest at night and looks at a woman approaching him.",
+            "dialogue": null
+          },
+          {
+            "seconds": 6,
+            "observation": "The woman embraces the man tightly in the dark forest while he holds her and looks over her shoulder.",
+            "dialogue": "I know that you love me..."
+          }
+        ],
+        "clues": [
+          "A young man in a black leather jacket in a dark forest",
+          "A romantic embrace in a foggy night setting",
+          "The Vampire Diaries style and character resemblance"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev embrace in forest night scene",
+        "recoveryQuery": "vampire show couple embrace in dark woods",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries",
+          "Vampir kundaliklari"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest scene embrace Ian Somerhalder Nina Dobrev",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 6090,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Bu sahna \"Vampir kundaliklari\" (The Vampire Diaries) serialidan olingan bo'lib, unda Ian Somerhalder (Damon) va Nina Dobrev (Elena) tasvirlangan.",
+        "sourceIndexes": [
+          2,
+          3,
+          5
+        ],
+        "language": "uz",
+        "summary": "Mistik serial ikki vampir aka-uka va oddiy o'smir qiz o'rtasidagi murakkab munosabatlar va sirlar haqida hikoya qiladi.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 2,
+            "sourceQuote": "Ian Somerhalder and Nina Dobrev behind the scenes of “The Vampire Diaries”",
+            "explanation": "Videodagi qora charm kurtka kiygan qora sochli erkak Ian Somerhalder bo'lib, u seriyaldagi Damon qahramonini gavdalantirgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 1,
+            "sourceIndex": 3,
+            "sourceQuote": "Nina Dobrev & Ian Somerhalder celebrated filming their very last scene together on 'The Vampire Diaries'",
+            "explanation": "Qahramonlarning o'rmondagi quchoqlashish sahnasi Nina Dobrev va Ian Somerhalder ishtirokidagi \"The Vampire Diaries\" loyihasiga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev embrace in forest night scene",
+      "organic": [
+        {
+          "title": "if a man is in love you can see it in his eyes. | Only Yo'u",
+          "link": "https://www.facebook.com/61555360680262/videos/if-a-man-is-in-love-you-can-see-it-in-his-eyes/2992140951152040/",
+          "displayedLink": "https://www.facebook.com › 61555360680262 › ... › 2992140951152040",
+          "snippet": "' Scenes include a young man and woman facing each other in falling snow at night, a couple passionately embracing on the hood of a car in heavy ...",
+          "position": 1
+        },
+        {
+          "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+          "link": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/545477338037879/",
+          "displayedLink": "https://www.facebook.com › Originalsvatores › ... › 545477338037879",
+          "position": 2
+        },
+        {
+          "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+          "link": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en",
+          "displayedLink": "https://www.instagram.com › p › DeDSdy2FDXX",
+          "snippet": "Ian Somerhalder and Nina Dobrev behind the scenes of “The Vampire Diaries”, a supernatural romance that became the emotional core of the show ...",
+          "position": 3
+        },
+        {
+          "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+          "link": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/",
+          "displayedLink": "https://www.pinterest.com › pin › nina-dobrev-takes-silly-pho...",
+          "snippet": "Awkward exes? Not these two! Nina Dobrev & Ian Somerhalder celebrated filming their very last scene together on 'The Vampire Diaries' by taking ...",
+          "position": 4
+        },
+        {
+          "title": "Ian Somerhalder and Nina Dobrev Vampire Diaries Love Scenes",
+          "link": "https://www.tiktok.com/@popfeudhub/video/7681505275739737374",
+          "displayedLink": "https://www.tiktok.com › @popfeudhub › video › 7681505275739737374",
+          "position": 5
+        },
+        {
+          "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+          "link": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/",
+          "displayedLink": "https://people.com › tv › ian-somerhalder-nina-dobrev...",
+          "snippet": "Ian Somerhalder and Nina Dobrev dated for three years after meeting on the set of 'The Vampire Diaries.' Here's a look back at their ...",
+          "date": "Sep 1, 2022",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:20:09.849Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+        "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+      },
+      {
+        "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+        "url": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/"
+      },
+      {
+        "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+        "url": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+        "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+      },
+      {
+        "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+        "url": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/"
+      },
+      {
+        "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+        "url": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik serial ikki vampir aka-uka va oddiy o'smir qiz o'rtasidagi murakkab munosabatlar va sirlar haqida hikoya qiladi.",
+        "sources": [
+          {
+            "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+            "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+          },
+          {
+            "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+            "url": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/"
+          },
+          {
+            "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+            "url": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:20:45.325Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:20:46.436Z",
+  "reportedCredits": 1
+}

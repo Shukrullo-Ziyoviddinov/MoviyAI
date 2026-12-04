@@ -1,111 +1,80 @@
 {
   "calls": [
     {
-      "elapsedMs": 16227,
+      "elapsedMs": 3997,
       "result": {
         "moments": [
           {
             "seconds": 1,
-            "observation": "A woman looks worried while working outdoors.",
+            "observation": "A dark-haired man in a black leather jacket turns around in a foggy forest at night and looks at a woman approaching him.",
             "dialogue": null
           },
           {
-            "seconds": 5,
-            "observation": "A young man trains a brown horse in a field.",
-            "dialogue": null
-          },
-          {
-            "seconds": 26,
-            "observation": "A soldier wearing a helmet runs through muddy trenches.",
-            "dialogue": null
-          },
-          {
-            "seconds": 33,
-            "observation": "A blinded soldier stands amidst military personnel at night.",
-            "dialogue": null
-          },
-          {
-            "seconds": 49,
-            "observation": "A blindfolded young soldier whistles a familiar tune in a crowd.",
-            "dialogue": null
-          },
-          {
-            "seconds": 100,
-            "observation": "The soldier touches the horse while blindfolded, recognizing it.",
-            "dialogue": null
+            "seconds": 6,
+            "observation": "The woman embraces the man tightly in the dark forest while he holds her and looks over her shoulder.",
+            "dialogue": "I know that you love me..."
           }
         ],
         "clues": [
-          "A young man bonds with a horse named Joey in rural England.",
-          "The horse is sold to the army for World War I.",
-          "The young man enlists in the military to find his horse.",
-          "The soldier gets temporarily blinded by a gas attack.",
-          "A blindfolded soldier whistles to identify his beloved horse among rescued animals."
+          "A young man in a black leather jacket in a dark forest",
+          "A romantic embrace in a foggy night setting",
+          "The Vampire Diaries style and character resemblance"
         ],
-        "actorHypotheses": [],
-        "sceneQuery": "boy whistles to find his horse in WWI trench rescue",
-        "recoveryQuery": "young man enlists to find his horse sold to army World War 1",
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev embrace in forest night scene",
+        "recoveryQuery": "vampire show couple embrace in dark woods",
         "titleIsGuess": false,
         "titles": [
-          "War Horse"
+          "The Vampire Diaries",
+          "Vampir kundaliklari"
         ],
-        "year": 2011,
-        "query": "War Horse 2011 movie scene boy finds horse in military camp",
+        "year": 2009,
+        "query": "The Vampire Diaries forest scene embrace Ian Somerhalder Nina Dobrev",
         "searchable": true,
         "language": "uz"
       }
     },
     {
-      "elapsedMs": 6602,
-      "result": {
-        "matched": false,
-        "title": "",
-        "titleUz": null,
-        "titleRu": null,
-        "year": null,
-        "confidence": "low",
-        "answer": "Kechirasiz, taqdim etilgan manbalar orqali ushbu videodagi kinoni aniqlab bo'lmadi. Qo'shimcha ma'lumot yoki boshqa kadr taqdim etishingiz mumkin.",
-        "sourceIndexes": [],
-        "language": "uz",
-        "summary": null,
-        "mediaType": "movie",
-        "visualFit": "uncertain",
-        "evidence": []
-      }
-    },
-    {
-      "elapsedMs": 6279,
+      "elapsedMs": 6090,
       "result": {
         "matched": true,
-        "title": "War Horse",
-        "titleUz": null,
-        "titleRu": "Боевой конь",
-        "year": 2011,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
         "confidence": "high",
-        "answer": "Bu video Steven Spielbergning 2011 yilda suratga olingan «War Horse» (Боевой конь) filmi. Film Albert ismli yigit va uning Joie laqabli sevimli oti haqida hikoya qiladi.",
+        "answer": "Bu sahna \"Vampir kundaliklari\" (The Vampire Diaries) serialidan olingan bo'lib, unda Ian Somerhalder (Damon) va Nina Dobrev (Elena) tasvirlangan.",
         "sourceIndexes": [
-          0,
-          1,
           2,
-          3
+          3,
+          5
         ],
         "language": "uz",
-        "summary": "Albert yosh otni asrab, unga Joie deb nom beradi va ikkalasi o'rtasida mustahkam do'stlik bog'lanadi. Biroq Birinchi jahon urushi boshlangach, ot armiyaga sotib yuboriladi va Albert uni topish uchun urushga otlanadi.",
-        "mediaType": "movie",
+        "summary": "Mistik serial ikki vampir aka-uka va oddiy o'smir qiz o'rtasidagi murakkab munosabatlar va sirlar haqida hikoya qiladi.",
+        "mediaType": "series",
         "visualFit": "consistent",
         "evidence": [
           {
-            "momentIndex": 5,
-            "sourceIndex": 0,
-            "sourceQuote": "A young farm boy enlists to serve in World War I after his beloved horse is sold to the cavalry.",
-            "explanation": "Videoda yigitning o'z otini dalada yetaklab yurgani va keyinchalik armiyaga qo'shilgani aks etgan, bu film syujetiga to'liq mos keladi.",
+            "momentIndex": 0,
+            "sourceIndex": 2,
+            "sourceQuote": "Ian Somerhalder and Nina Dobrev behind the scenes of “The Vampire Diaries”",
+            "explanation": "Videodagi qora charm kurtka kiygan qora sochli erkak Ian Somerhalder bo'lib, u seriyaldagi Damon qahramonini gavdalantirgan.",
             "distinctive": true
           },
           {
-            "momentIndex": 49,
-            "sourceIndex": 2,
-            "sourceQuote": "A young Devonshire farm boy, Albert, forges an unbreakable bond with his horse, Joey, who is sold to the cavalry and sent to the battlefields",
-            "explanation": "Videoda ko'rsatilgan voqealar va qahramonlarning o'zaro aloqasi film asosiy syujetiga mos keladi.",
+            "momentIndex": 1,
+            "sourceIndex": 3,
+            "sourceQuote": "Nina Dobrev & Ian Somerhalder celebrated filming their very last scene together on 'The Vampire Diaries'",
+            "explanation": "Qahramonlarning o'rmondagi quchoqlashish sahnasi Nina Dobrev va Ian Somerhalder ishtirokidagi \"The Vampire Diaries\" loyihasiga mos keladi.",
             "distinctive": true
           }
         ]
@@ -114,126 +83,172 @@
   ],
   "searches": [
     {
-      "query": "boy whistles to find his horse in WWI trench rescue",
+      "query": "Ian Somerhalder and Nina Dobrev embrace in forest night scene",
       "organic": [
         {
-          "title": "I thought I would share this with my facebook friends. This is Nelson, a real war horse ...",
-          "link": "https://www.facebook.com/FindersKey/photos/i-thought-i-would-share-this-with-my-facebook-friends-this-is-nelson-a-real-war-/181958885239112/",
-          "displayedLink": "https://www.facebook.com › FindersKey › ... › 181958885239112",
-          "snippet": "This is Nelson, a real war horse that fought in WW1 along side his human, Alfred Henn. Alfred kept a photograph of his war horse he had ...",
+          "title": "if a man is in love you can see it in his eyes. | Only Yo'u",
+          "link": "https://www.facebook.com/61555360680262/videos/if-a-man-is-in-love-you-can-see-it-in-his-eyes/2992140951152040/",
+          "displayedLink": "https://www.facebook.com › 61555360680262 › ... › 2992140951152040",
+          "snippet": "' Scenes include a young man and woman facing each other in falling snow at night, a couple passionately embracing on the hood of a car in heavy ...",
           "position": 1
         },
         {
-          "title": "Man Rescues Foal Stuck in Mud After Horse Stops Train",
-          "link": "https://www.facebook.com/100089341008531/posts/-he-thought-the-horse-was-attacking-him-but-the-truth-was-completely-different-w/1112671178387572/",
-          "displayedLink": "https://www.facebook.com › 100089341008531 › ... › 1112671178387572",
+          "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+          "link": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/545477338037879/",
+          "displayedLink": "https://www.facebook.com › Originalsvatores › ... › 545477338037879",
           "position": 2
         },
         {
-          "title": "Grandfather's WW1 experience caring for injured horses",
-          "link": "https://www.facebook.com/groups/WeHeartHorses/posts/2487598604698673/",
-          "displayedLink": "https://www.facebook.com › groups › ... › 2487598604698673",
-          "snippet": "My Grandfather was in WW1 because he was from Alberta an could ride a horse and knew what to do. Trying to carry it back to the trenches he ...",
+          "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+          "link": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en",
+          "displayedLink": "https://www.instagram.com › p › DeDSdy2FDXX",
+          "snippet": "Ian Somerhalder and Nina Dobrev behind the scenes of “The Vampire Diaries”, a supernatural romance that became the emotional core of the show ...",
           "position": 3
         },
         {
-          "title": "A soldier shares a quiet moment with his trusty war horse, a bond forged in the crucible of battle. The",
-          "link": "https://www.facebook.com/groups/1238078724755877/posts/1429675502262864/",
-          "displayedLink": "https://www.facebook.com › groups › ... › 1429675502262864",
-          "snippet": "A soldier shares a quiet moment with his trusty war horse, a bond forged in the crucible of battle. flooded trenches.",
+          "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+          "link": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/",
+          "displayedLink": "https://www.pinterest.com › pin › nina-dobrev-takes-silly-pho...",
+          "snippet": "Awkward exes? Not these two! Nina Dobrev & Ian Somerhalder celebrated filming their very last scene together on 'The Vampire Diaries' by taking ...",
           "position": 4
         },
         {
-          "title": "https://lccn.loc.gov/96525225",
-          "link": "https://lccn.loc.gov/96525225",
-          "displayedLink": "https://lccn.loc.gov › 96525225",
-          "snippet": "No information is available for this page.",
-          "sitelinks": [
-            {
-              "title": "Learn why",
-              "link": "https://support.google.com/webmasters/answer/7489871?hl=en"
-            }
-          ],
+          "title": "Ian Somerhalder and Nina Dobrev Vampire Diaries Love Scenes",
+          "link": "https://www.tiktok.com/@popfeudhub/video/7681505275739737374",
+          "displayedLink": "https://www.tiktok.com › @popfeudhub › video › 7681505275739737374",
           "position": 5
         },
         {
-          "title": "\"\"\"When the rescue party reached the forward gun, every man around it was dead or dying. ...",
-          "link": "https://www.facebook.com/groups/1074810956909032/posts/1808826003507520/",
-          "displayedLink": "https://www.facebook.com › groups › ... › 1808826003507520",
-          "snippet": "His name was John Travers Cornwell. The Navy rated him Boy, First Class. He was sixteen. He had been born in Leyton, in the east end of London, ...",
-          "position": 6
-        }
-      ],
-      "credits": 1
-    },
-    {
-      "query": "young man enlists to find his horse sold to army World War 1",
-      "organic": [
-        {
-          "title": "War Horse (2011)",
-          "link": "https://m.imdb.com/title/tt1568911/",
-          "displayedLink": "https://m.imdb.com › title › tt1568911",
-          "snippet": "A young farm boy enlists to serve in World War I after his beloved horse is sold to the cavalry. His hopeful journey takes him out of England and onto the front ...",
-          "position": 1
-        },
-        {
-          "title": "War Horse | Film Vault Wiki - Fandom",
-          "link": "https://film-vault.fandom.com/wiki/War_Horse",
-          "displayedLink": "https://film-vault.fandom.com › wiki › War_Horse",
-          "snippet": "War Horse is a 2011 American war drama film. Young Albert enlists to serve in World War I after his beloved horse is sold to the cavalry.",
-          "position": 2
-        },
-        {
-          "title": "War Horse (2011) Trailer 1",
-          "link": "https://www.youtube.com/watch?v=TPn85CM4bM4",
-          "displayedLink": "https://www.youtube.com › watch",
-          "snippet": "A young Devonshire farm boy, Albert, forges an unbreakable bond with his horse, Joey, who is sold to the cavalry and sent to the battlefields ...",
-          "position": 3
-        },
-        {
-          "title": "War Horse (2011) - Plot",
-          "link": "https://www.imdb.com/title/tt1568911/plotsummary/",
-          "displayedLink": "https://www.imdb.com › title › tt1568911 › plotsummary",
-          "snippet": "A young farm boy enlists to serve in World War I after his beloved horse is sold to the cavalry. His hopeful journey takes him out of England and onto the ...",
-          "position": 4
-        },
-        {
-          "title": "War Horse (novel)",
-          "link": "https://en.wikipedia.org/wiki/War_Horse_(novel)",
-          "displayedLink": "https://en.wikipedia.org › wiki › War_Horse_(novel)",
-          "snippet": "The story recounts the experiences of Joey, a horse bought by the Army for service in World War I in France and the attempts of 15-year-old Albert, his previous ...",
-          "position": 5
-        },
-        {
-          "title": "The Soldier Who Brought His Horse Home When World War I ended, thousands of horses that had carried soldiers, pulled artillery, and endured the worst of the trenches were left behind or sold off. But",
-          "link": "https://www.facebook.com/groups/270764112473385/posts/607350308814762/",
-          "displayedLink": "https://www.facebook.com › groups › ... › 607350308814762",
-          "sitelinks": [
-            {
-              "title": "It's WARHORSE 2011 When Albert's horse Joey is bought by the British army to serve in the ...Facebook · Best Movies and TV · 120+ comments · 4y",
-              "link": "https://www.facebook.com/groups/924369711362969/posts/1518885088578092/"
-            }
-          ],
+          "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+          "link": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/",
+          "displayedLink": "https://people.com › tv › ian-somerhalder-nina-dobrev...",
+          "snippet": "Ian Somerhalder and Nina Dobrev dated for three years after meeting on the set of 'The Vampire Diaries.' Here's a look back at their ...",
+          "date": "Sep 1, 2022",
           "position": 6
         }
       ],
       "credits": 1
     }
   ],
-  "started": "2026-12-04T00:56:58.365Z",
+  "started": "2026-12-04T09:20:09.849Z",
   "metadata": {
-    "durationSeconds": 73.036,
-    "sizeBytes": 19336199,
-    "width": 960,
-    "height": 720,
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
     "mimeType": "video/webm",
     "hasAudio": true
   },
-  "failure": {
-    "name": "ChatFailure",
-    "code": "identity_unconfirmed",
-    "status": null
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+        "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+      },
+      {
+        "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+        "url": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/"
+      },
+      {
+        "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+        "url": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+        "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+      },
+      {
+        "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+        "url": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/"
+      },
+      {
+        "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+        "url": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik serial ikki vampir aka-uka va oddiy o'smir qiz o'rtasidagi murakkab munosabatlar va sirlar haqida hikoya qiladi.",
+        "sources": [
+          {
+            "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+            "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+          },
+          {
+            "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+            "url": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/"
+          },
+          {
+            "title": "Ian Somerhalder and Nina Dobrev's Relationship: A Look Back",
+            "url": "https://people.com/tv/ian-somerhalder-nina-dobrev-relationship-timeline/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:20:45.325Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
   },
-  "finished": "2026-12-04T00:58:10.910Z",
-  "reportedCredits": 2
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:20:46.436Z",
+  "reportedCredits": 1
 }

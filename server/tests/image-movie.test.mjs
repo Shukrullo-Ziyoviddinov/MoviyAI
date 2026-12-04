@@ -181,7 +181,7 @@ test('video dialogue query preserves original words and sends timed observations
  await assert.rejects(()=>h.findMovieFromImages('Find movie',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:44}]),error=>error.failureCode==='identity_unconfirmed');
  assert.equal(h.searchQueries[0],'"Why are you in my apartment?" movie film');
  const payload=JSON.parse(h.calls[1].contents[0].parts.at(-1).text);
- assert.deepEqual(payload.moments,moments);
+ assert.deepEqual(payload.moments,[{momentIndex:0,...moments[0]}]);
  assert.ok(h.calls[0].config.systemInstruction.includes('Never invent, paraphrase, translate or reconstruct dialogue'));
 });
 

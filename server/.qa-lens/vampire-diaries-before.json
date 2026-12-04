@@ -1,0 +1,227 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 6127,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A dark-haired man in a leather jacket stands alone in a forest at night, turning to look back.",
+            "dialogue": null
+          },
+          {
+            "seconds": 1,
+            "observation": "A woman with long dark hair approaches the man from behind in the dark forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The woman embraces the man tightly while he looks over her shoulder with a solemn expression.",
+            "dialogue": "I know that you love me..."
+          },
+          {
+            "seconds": 12,
+            "observation": "The man holds the woman closely in the dark forest, his gaze directed past her with a serious expression.",
+            "dialogue": "You don't need to remind me."
+          }
+        ],
+        "clues": [
+          "A man in a black leather jacket and a woman embracing in a dark misty forest at night",
+          "Melancholic dramatic dialogue about love and memory",
+          "Low-key cinematic lighting emphasizing silhouette and facial expressions"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev embrace in forest night scene",
+        "recoveryQuery": "couple embracing in dark forest dramatic scene dialogue love me",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries",
+          "Vampir kundaliklari"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest hug scene Ian Somerhalder Nina Dobrev",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2019,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Ushbu videoklavr \"The Vampire Diaries\" (Vampir kundaliklari) serialidan olingan bo'lib, unda Ian Somerhalder va Nina Dobrev tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          3
+        ],
+        "language": "uz",
+        "summary": "Vampirlar va boshqa supernatural mavjudotlar yashaydigan Mystic Falls shahridagi sirlar va sevgi hikoyalari haqidagi serial.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 0,
+            "sourceQuote": "The Vampires Diaries Ian Somerhalder Nina Dobrev",
+            "explanation": "Videoda Ian Somerhalder o'ynagan Damon Salvatore va Nina Dobrev o'ynagan Elena Gilbert qahramonlarining o'rmondagi sahnasi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 2325,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir Kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Ushbu videodagi sahna \"The Vampire Diaries\" (Vampir kundaliklari) serialidan olingan bo'lib, unda Ian Somerhalder (Damon Salvatore) va Nina Dobrev (Elena Gilbert) tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": "Mistik serial o'smirlar uchun mo'ljallangan bo'lib, ikkita vampir aka-uka va oddiy qiz o'rtasidagi munosabatlar haqida hikoya qiladi.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 6,
+            "sourceQuote": "This is a short, romantic clip from the TV show \"The Vampire Diaries,\" featuring a scene between the characters Ian Somerhalder and Nina Dobrev.",
+            "explanation": "Videodagi qorong'u o'rmonda quchoqlashib turgan aktyorlar Ian Somerhalder va Nina Dobrev \"The Vampire Diaries\" serialidagi qahramonlarni gavdalantirgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev embrace in forest night scene",
+      "organic": [
+        {
+          "title": "The love in his eyes 😘❤️ . . . . The Vampires Diaries Ian Somerhalder Nina Dobrev ❤️",
+          "link": "https://www.facebook.com/61573936290889/videos/the-love-in-his-eyes-%EF%B8%8Fthe-vampires-diaries-ian-somerhalder-nina-dobrev-%EF%B8%8F/909146365353502/",
+          "displayedLink": "https://www.facebook.com › 61573936290889 › ... › 909146365353502",
+          "snippet": "This is a short, romantic clip from the TV show \"The Vampire Diaries,\" featuring a scene between the characters Ian Somerhalder and Nina Dobrev.",
+          "position": 1
+        },
+        {
+          "title": "The Vampire Diaries Halloween Night: Damon Salvatore Obsession in Dhaka",
+          "link": "https://www.facebook.com/themeghlamukta/videos/halloween-night-and-my-heart-still-belongs-to-the-vampire-diaries-no-matter-how/3713026928850075/",
+          "displayedLink": "https://www.facebook.com › themeghlamukta › ... › 3713026928850075",
+          "position": 2
+        },
+        {
+          "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+          "link": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/545477338037879/",
+          "displayedLink": "https://www.facebook.com › Originalsvatores › ... › 545477338037879",
+          "position": 3
+        },
+        {
+          "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+          "link": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en",
+          "displayedLink": "https://www.instagram.com › p › DeDSdy2FDXX",
+          "snippet": "Ian Somerhalder and Nina Dobrev behind the scenes of “The Vampire Diaries”, a supernatural romance that became the emotional core of the show ...",
+          "position": 4
+        },
+        {
+          "title": "Nina Dobrev Takes Silly Photos With Ex Ian Somerhalder After Filming Last Vampire Diaries Scene Together",
+          "link": "https://www.pinterest.com/pin/nina-dobrev-takes-silly-photos-with-ex-ian-somerhalder-before-tvd-exit--2251868553791555/",
+          "displayedLink": "https://www.pinterest.com › pin › nina-dobrev-takes-silly-pho...",
+          "snippet": "Awkward exes? Not these two! Nina Dobrev & Ian Somerhalder celebrated filming their very last scene together on 'The Vampire Diaries' by taking ...",
+          "position": 5
+        },
+        {
+          "title": "Ian Somerhalder and Nina Dobrev Vampire Diaries Love Scenes",
+          "link": "https://www.tiktok.com/@popfeudhub/video/7681505275739737374",
+          "displayedLink": "https://www.tiktok.com › @popfeudhub › video › 7681505275739737374",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"The Vampire Diaries\" 2009 Ian Somerhalder Nina Dobrev movie plot synopsis",
+      "organic": [
+        {
+          "title": "The Vampire Diaries (TV Series 2009–2017)",
+          "link": "https://m.imdb.com/title/tt1405406/",
+          "displayedLink": "https://m.imdb.com › title › tt1405406",
+          "snippet": "The Vampire Diaries: Created by Julie Plec, Kevin Williamson. With Nina Dobrev, Paul Wesley, Ian Somerhalder, Kat Graham. The lives, loves, dangers and ...",
+          "position": 1
+        },
+        {
+          "title": "The Vampire Diaries",
+          "link": "https://en.wikipedia.org/wiki/The_Vampire_Diaries",
+          "displayedLink": "https://en.wikipedia.org › wiki › The_Vampire_Diaries",
+          "snippet": "The Vampire Diaries is an American supernatural teen drama television series developed by Kevin Williamson and Julie Plec, based on The Vampire Diaries ...",
+          "position": 2
+        },
+        {
+          "title": "Ian Somerhalder and Nina Dobrev movies to binge watch",
+          "link": "https://www.facebook.com/ItsKatherinePierce/posts/heres-a-list-of-5-movies-featuring-ian-somerhalder-and-nina-dobrev-you-need-to-b/2959458580827908/",
+          "displayedLink": "https://www.facebook.com › ItsKatherinePierce › ... › 2959458580827908",
+          "snippet": "Here’s a list of 5 movies featuring Ian Somerhalder and Nina Dobrev you need to binge watch if you loved them in The Vampire Diaries. Check it out. 😍",
+          "position": 3
+        },
+        {
+          "title": "The Vampire Diaries (2009)",
+          "link": "https://www.facebook.com/melisabelenyt/posts/-the-vampire-diaries-2009/1476108800542916/",
+          "displayedLink": "https://www.facebook.com › melisabelenyt › ... › 1476108800542916",
+          "position": 4
+        },
+        {
+          "title": "The Vampire Diaries Wiki | Fandom",
+          "link": "https://vampirediaries.fandom.com/wiki/The_Vampire_Diaries",
+          "displayedLink": "https://vampirediaries.fandom.com › wiki › The_Vampire_Diaries",
+          "snippet": "The Vampire Diaries is an American supernatural–fantasy horror/drama television series developed by Kevin Williamson & Julie Plec, based on the book series ...",
+          "position": 5
+        },
+        {
+          "title": "Nina Dobrev and Ian Somerhalder met in 2009 while filming the first season ...",
+          "link": "https://www.instagram.com/p/DdrUZTNiDjN/?hl=en",
+          "displayedLink": "https://www.instagram.com › p › DdrUZTNiDjN",
+          "snippet": "Nina Dobrev and Ian Somerhalder met in 2009 while filming the first season of The Vampire Diaries. They dated for three years, during 2010 to ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:18:18.951Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-04T09:19:12.538Z",
+  "reportedCredits": 2
+}

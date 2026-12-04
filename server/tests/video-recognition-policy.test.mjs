@@ -1,6 +1,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+import {indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+
+test('verification receives explicit moment indexes independent of scene timestamps',()=>{
+ const input=[{seconds:0,observation:'Man in a forest',dialogue:null},{seconds:5,observation:'Woman embraces him',dialogue:null}];
+ const indexed=indexedVideoMoments(input);
+ assert.deepEqual(indexed.map(item=>[item.momentIndex,item.seconds]),[[0,0],[1,5]]);
+ assert.equal('momentIndex' in input[0],false);
+ const source=[{title:'Series',snippet:'The couple embraces in the forest.'}];
+ const match={visualFit:'consistent',sourceIndexes:[0],evidence:[{momentIndex:5,sourceIndex:0,sourceQuote:source[0].snippet,explanation:'The scene matches.',distinctive:true}]};
+ assert.equal(hasVideoMatchEvidence(match,input,source),false);
+ assert.equal(hasVideoMatchEvidence({...match,evidence:[{...match.evidence[0],momentIndex:1}]},input,source),true);
+});
 
 test('a confident but wrong title cannot control video discovery',()=>{
  const plan=videoSearchPlan({query:'Wrong film 2022 actor car chase',titles:['Wrong film'],
