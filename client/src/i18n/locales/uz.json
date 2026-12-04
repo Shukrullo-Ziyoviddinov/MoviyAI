@@ -230,6 +230,8 @@
       "open": "YouTube’da ko‘rish",
       "unavailable": "Bu videoni chat ichida ijro etib bo‘lmadi. YouTube’da ochishingiz mumkin."
     },
+    "sharedResult": "Ulashilgan natija · Suhbatlar tarixiga saqlanmaydi",
+    "sharedUnavailable": "Ulashilgan natija topilmadi yoki muddati tugagan.",
     "movieAbout": "Kino haqida",
     "movieReject": "Bu kino emas ? qayta tekshir",
     "movieConfirm": "Siz izlagan kino shumi?",

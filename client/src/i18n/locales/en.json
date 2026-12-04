@@ -230,6 +230,8 @@
       "open": "Watch on YouTube",
       "unavailable": "This video could not play in chat. You can open it on YouTube."
     },
+    "sharedResult": "Shared result · Not saved to your conversations",
+    "sharedUnavailable": "This shared result was not found or has expired.",
     "movieAbout": "About the film",
     "movieReject": "Wrong film ? check again",
     "movieConfirm": "Is this the film you were looking for?",

@@ -32,6 +32,7 @@ const job = new Schema({
   deliveredParts: { type: Number, default: 0 },
   progressMessageId: { type: Number, default: null },
   resultToken: { type: String, required: true, unique: true },
+  shareToken: { type: String, default: undefined, unique: true, sparse: true },
   conversationId: { type: String, required: true },
   publishedProfileId: { type: String, default: null },
   media: { type: Schema.Types.Mixed, default: null },

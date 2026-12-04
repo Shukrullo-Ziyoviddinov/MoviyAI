@@ -8,9 +8,11 @@ import { pipeline } from 'node:stream/promises';
 import { formatTelegramText, entitiesForChunk } from '../dist/bot/format.js';
 import { isNamedMovieSearch } from '../dist/ai/services/text-movie.service.js';
 import { hasVideoPlatformLink } from '../dist/ai/video-import/services/video-import-chat.service.js';
+import { resultShareToken } from '../dist/bot/result-share-token.js';
 
 // Isolated dependencies: no production Telegram, Gemini, R2 or database calls.
 function load(name, deps, names) {
+  deps={resultShareToken,...deps};
   const source = readFileSync(new URL(`../dist/bot/${name}.js`, import.meta.url), 'utf8')
     .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
   return new Function(...Object.keys(deps), `${source}\nreturn {${names.join(',')}};`)(...Object.values(deps));

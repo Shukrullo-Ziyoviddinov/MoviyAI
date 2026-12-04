@@ -15,6 +15,8 @@ export function contentLaunchPath(initData: string, query: string) {
   if (short) return `/shorts/${short}`;
   if (!initData) return '';
   const payload = new URLSearchParams(initData).get('start_param') || new URLSearchParams(query).get('tgWebAppStartParam') || '';
+  const shared = /^result_([a-f0-9]{64})$/.exec(payload);
+  if (shared) return `/telegram/shared/${shared[1]}`;
   const match = /^movie_([1-9]\d*)$/.exec(payload);
   return match && Number.isSafeInteger(Number(match[1])) ? `/movie/${match[1]}` : '';
 }

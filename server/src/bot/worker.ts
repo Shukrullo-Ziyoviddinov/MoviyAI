@@ -5,6 +5,7 @@ import { sendTelegramMessage, TelegramError } from './api.js';
 import { telegramMedia } from './media.js';
 import { answerBot, type BotResult } from './ai.js';
 import { botPresentation } from './presentation.js';
+import { resultShareToken } from './result-share-token.js';
 import { publishResult } from './results.js';
 import { runChatOperation } from '../ai/utils/chat-operation.js';
 import { ChatFailure, chatFailureCode } from '../ai/types/chat-progress.types.js';
@@ -126,7 +127,7 @@ export async function drainBotQueue() {
           notice = botPresentation(result, job.resultToken);
           // Persist response before sending: a Telegram delivery retry never reruns AI.
           const catalogPending = !hasVideoPlatformLink(text) && (isCatalogEligible(result.movie) || !!result.recommendations?.some(item => isCatalogEligible(item.movie)) || !!result.movie?.linksOnly);
-          const written = await BotUpdate.updateOne({ _id: job._id, lockToken }, { $set: { result, resultAt: new Date(), notification: notice, status: 'ready', catalogPending, popularityPending: isCountableMovieSearch(result.movie, result.searchIdentified === true) } });
+          const written = await BotUpdate.updateOne({ _id: job._id, lockToken }, { $set: { result, resultAt: new Date(), notification: notice, status: 'ready', ...(notice.rich?{shareToken:resultShareToken(job.resultToken)}:{}), catalogPending, popularityPending: isCountableMovieSearch(result.movie, result.searchIdentified === true) } });
           if (written.matchedCount === 0) continue;
           if (catalogPending) void drainBotCatalog();
         }

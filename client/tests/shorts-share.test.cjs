@@ -40,3 +40,11 @@ test('Telegram movie sharing opens the Telegram recipient dialog even when navig
  const {ContentShareButton}=load('src/components/common/ContentShareButton.tsx',{'react':{useEffect(){},useRef:v=>({current:v}),useState:v=>[v,()=>{}]},'@/api/client':{apiFetch:async()=>({username:'MoviyTestBot'})},'@/i18n/useT':{useT:()=>k=>k},'@/utils/content-share':contentHelper});
  try{ContentShareButton({kind:'movie',id:8001,title:'Film',children:'icon'}).props.children[0].props.onClick();await new Promise(setImmediate);assert.equal(deviceShares,0);const url=new URL(opened);assert.equal(url.pathname,'/share/url');assert.equal(url.searchParams.get('url'),'https://t.me/MoviyTestBot?startapp=movie_8001');assert.equal(url.searchParams.get('text'),'Film');}finally{global.window=oldWindow;if(oldNavigator)Object.defineProperty(global,'navigator',oldNavigator);else delete global.navigator;}
 });
+
+test('shared bot results launch an isolated read-only result route, never the owner conversation',()=>{
+ const token='b'.repeat(64);
+ assert.equal(contentHelper.contentLaunchPath('start_param=result_'+token,''),'/telegram/shared/'+token);
+ assert.equal(contentHelper.contentLaunchPath('auth_date=123','?tgWebAppStartParam=result_'+token),'/telegram/shared/'+token);
+ for(const bad of ['result_abc','result_'+token+'/../private','result_'+token+'x'])assert.equal(contentHelper.contentLaunchPath('start_param='+encodeURIComponent(bad),''),'');
+ assert.equal(contentHelper.contentLaunchPath('','?tgWebAppStartParam=result_'+token),'');
+});

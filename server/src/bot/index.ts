@@ -8,11 +8,20 @@ import { relayMedia } from './media.js';
 import { claimResult } from './results.js';
 import { telegramAvatar } from './avatar.js';
 import { miniAppUsername } from './mini-app.js';
+import { handleResultInlineQuery, readSharedResult } from './shared-results.js';
 
 const webhookPath = '/api/telegram/webhook';
 let connecting = false;
 let reconnect: ReturnType<typeof setTimeout> | undefined;
 export function attachTelegramBot(app: Express) {
+  app.get('/api/telegram/shared-result/:token', async (req,res) => {
+    res.set('Cache-Control','no-store').set('X-Robots-Tag','noindex, nofollow');
+    try {
+      const result=await readSharedResult(String(req.params.token));
+      if(!result){res.status(404).json({ok:false,error:'Ulashilgan natija topilmadi yoki muddati tugagan.'});return;}
+      res.json({ok:true,result});
+    }catch{res.status(503).json({ok:false,error:'Natijani yuklab bo‘lmadi. Qayta urinib ko‘ring.'});}
+  });
   app.get('/api/telegram/mini-app', async (_req, res) => {
     try { res.set('Cache-Control', 'public, max-age=300').json({ username: await miniAppUsername() }); }
     catch { res.status(503).json({ error: 'Bot metadata unavailable' }); }
@@ -28,7 +37,7 @@ export function attachTelegramBot(app: Express) {
   });
   app.post(webhookPath, async (req, res) => {
     if (!validWebhook(req.header('X-Telegram-Bot-Api-Secret-Token') ?? '')) { res.sendStatus(403); return; }
-    try { await acceptUpdate(req.body); res.sendStatus(200); }
+    try { if(!await handleResultInlineQuery(req.body))await acceptUpdate(req.body); res.sendStatus(200); }
     catch { res.sendStatus(503); }
   });
   app.get('/api/telegram/media/:id', (req, res) => { void relayMedia(req, res).catch(() => { if (!res.headersSent) res.sendStatus(502); else res.destroy(); }); });
@@ -50,8 +59,16 @@ export async function connectTelegramBot() {
   if (reconnect) clearTimeout(reconnect);
   startBotWorker();
   try {
-    await telegram('setWebhook', { url: `${env.publicUrl}${webhookPath}`, secret_token: webhookSecret(), allowed_updates: ['message'] });
+    await telegram('setWebhook', { url: `${env.publicUrl}${webhookPath}`, secret_token: webhookSecret(), allowed_updates: ['message','inline_query'] });
     console.log('Telegram bot connected');
+    try {
+      await telegram('setMySettings',{supports_inline_queries:true,inline_query_placeholder:'Moviy AI natijasini do‘stlarga yuborish'});
+    } catch {
+      // Optional sharing configuration must never block ordinary bot messages/AI.
+      console.warn('[TELEGRAM_SHARE]',{event:'inline-settings-pending'});
+      reconnect=setTimeout(()=>{void connectTelegramBot();},60000);
+      reconnect.unref();
+    }
   } catch {
     console.error('Telegram webhook registration failed; retry scheduled');
     reconnect = setTimeout(() => { void connectTelegramBot(); }, 60000);

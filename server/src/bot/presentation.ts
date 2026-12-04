@@ -1,6 +1,7 @@
 import { env } from '../config/env.js';
 import type { BotResult } from './ai.js';
 import type { InlineButton } from './types.js';
+import { resultShareToken } from './result-share-token.js';
 
 export function botPresentation(result: BotResult, token: string) {
   const rich = !result.telegramSources?.length && !!(result.rich || result.movie || result.recommendations?.length || result.characterImages?.length || /!\[[^\]]*\]\(/.test(result.text));
@@ -19,6 +20,7 @@ export function botPresentation(result: BotResult, token: string) {
     if (url.protocol !== 'https:') throw Error('TELEGRAM_WEB_APP_URL must use HTTPS');
     url.searchParams.set('telegramResult', token);
     buttons.push([{ text: "Natijani ko‘rish", web_app: { url: url.toString() } }]);
+    buttons.push([{ text: "Do‘stlarga yuborish", switch_inline_query: `result_${resultShareToken(token)}` }]);
     return { rich, text: result.movie ? '🎬 Kino natijasi tayyor.' : '🎬 Natija tayyor.', buttons };
   }
   // Keep ordinary conversation in Telegram, with real source URLs as inline buttons.
