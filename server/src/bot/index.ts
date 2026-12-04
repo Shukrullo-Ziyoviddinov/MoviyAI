@@ -59,7 +59,7 @@ export async function connectTelegramBot() {
   if (reconnect) clearTimeout(reconnect);
   startBotWorker();
   try {
-    await telegram('setWebhook', { url: `${env.publicUrl}${webhookPath}`, secret_token: webhookSecret(), allowed_updates: ['message','inline_query'] });
+    await telegram('setWebhook', { url: `${env.publicUrl}${webhookPath}`, secret_token: webhookSecret(), allowed_updates: ['message','inline_query','callback_query'] });
     console.log('Telegram bot connected');
     try {
       await telegram('setMySettings',{supports_inline_queries:true,inline_query_placeholder:'Moviy AI natijasini do‘stlarga yuborish'});

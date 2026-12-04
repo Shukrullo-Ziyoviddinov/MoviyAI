@@ -12,6 +12,7 @@ import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import { attachTelegramBot, connectTelegramBot } from './bot.js';
+import { attachSubscriptionAdmin } from './bot/subscriptions.js';
 import { env } from './config/env.js';
 import { connectDb } from './db/connect.js';
 import apiRoutes from './routes/index.js';
@@ -60,6 +61,7 @@ async function bootstrap() {
     res.json({ ok: true, service: 'moviyai-server', revision: process.env.RENDER_GIT_COMMIT?.slice(0,12) ?? null });
   });
 
+  attachSubscriptionAdmin(app);
   app.use('/api', apiRoutes);
 
   app.use(errorHandler);

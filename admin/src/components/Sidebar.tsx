@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { useAdminAuth } from "@/components/auth/AdminAuthProvider";
+import { BotSubscriptionModal } from "@/components/bot/BotSubscriptionModal";
 import { CountryManager } from "@/components/countries/CountryManager";
 import { GenreManager } from "@/components/genres/GenreManager";
 import { MiniModal } from "@/components/MiniModal";
@@ -130,6 +131,7 @@ export function Sidebar() {
   const [width, setWidth] = useState(DEFAULT);
   const [genresOpen, setGenresOpen] = useState(false);
   const [countriesOpen, setCountriesOpen] = useState(false);
+  const [subscriptionsOpen, setSubscriptionsOpen] = useState(false);
   const dragRef = useRef<{ x: number; width: number } | null>(null);
   const iconOnly = width < MIN;
 
@@ -298,6 +300,18 @@ export function Sidebar() {
             "Davlat malumotlari"
           )}
         </button>
+        <button
+          type="button"
+          aria-label="Bot obuna kanali"
+          title={iconOnly ? "Bot obuna kanali" : undefined}
+          onClick={() => setSubscriptionsOpen(true)}
+          className={`flex h-10 items-center rounded-lg text-sm font-medium text-[#F3F4F6] hover:bg-[#101624] ${iconOnly ? "w-10 justify-center" : "gap-3 px-3"} ${subscriptionsOpen ? "bg-[#101624]" : ""}`}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m3 5 18 7-18 7 3-7-3-7Zm3 7h15" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          {iconOnly ? null : "Bot obuna kanali"}
+        </button>
       </nav>
       <div className={iconOnly ? "flex justify-center px-2 pb-4" : "px-3 pb-4"}>
         <button
@@ -330,6 +344,7 @@ export function Sidebar() {
       />
       <GenreManager open={genresOpen} onClose={() => setGenresOpen(false)} />
       <CountryManager open={countriesOpen} onClose={() => setCountriesOpen(false)} />
+      {subscriptionsOpen && <BotSubscriptionModal onClose={() => setSubscriptionsOpen(false)} />}
       <div
         role="separator"
         aria-orientation="vertical"

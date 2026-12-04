@@ -1,7 +1,8 @@
 import { isCountableMovieSearch } from '../movie-popularity/policy.js';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { BotSession, BotUpdate } from './models.js';
-import { sendTelegramMessage, TelegramError } from './api.js';
+import { sendTelegramMessage, telegram, TelegramError } from './api.js';
+import { subscriptionCallback, subscriptionNotice } from './subscriptions.js';
 import { telegramMedia } from './media.js';
 import { answerBot, type BotResult } from './ai.js';
 import { botPresentation } from './presentation.js';
@@ -20,17 +21,23 @@ const CONCURRENCY = 2;
 let running = 0;
 let interval: ReturnType<typeof setInterval> | undefined;
 export async function acceptUpdate(update: TelegramUpdate) {
+  const callback = update.callback_query;
+  if (callback && (callback.data !== subscriptionCallback || !callback.id || update.message)) return;
+  const source = callback ?? update.message;
+  const chat = callback ? callback.message?.chat : update.message?.chat;
+  const from = source?.from;
+  if (!Number.isSafeInteger(update.update_id) || update.update_id < 0 || !from || !Number.isSafeInteger(from.id) || from.id <= 0 || from.is_bot || chat?.type !== 'private' || chat.id !== from.id) return;
   const message = update.message;
-  if (!Number.isSafeInteger(update.update_id) || update.update_id < 0 || !message?.from || !Number.isSafeInteger(message.from.id) || message.from.id <= 0 || message.from.is_bot || message.chat.type !== 'private' || message.chat.id !== message.from.id) return;
-  if (!message.text && !message.photo?.length && !message.video && !message.document) return;
-  if ((message.text ?? message.caption ?? '').length > 20000) return;
-  const telegramId = String(message.from.id);
+  if (!callback && (!message || (!message.text && !message.photo?.length && !message.video && !message.document))) return;
+  if ((message?.text ?? message?.caption ?? '').length > 20000) return;
+  const telegramId = String(from.id);
   await BotSession.updateOne({ _id: telegramId }, { $setOnInsert: { history: [] } }, { upsert: true });
   try {
     await BotUpdate.updateOne({ _id: String(update.update_id) }, { $setOnInsert: {
       telegramId, update, resultToken: randomBytes(32).toString('hex'), conversationId: randomUUID(),
     } }, { upsert: true });
   } catch (error) { if ((error as { code?: number }).code !== 11000) throw error; }
+  if (callback) void telegram('answerCallbackQuery', { callback_query_id: callback.id }).catch(() => {});
   void drainBotQueue();
 }
 function failureMessage(error: unknown) {
@@ -85,9 +92,22 @@ export async function drainBotQueue() {
       let notice = job.notification;
       let progress: ReturnType<typeof createBotProgress> | undefined;
       try {
-        const incoming = (job.update as TelegramUpdate).message;
+        const update = job.update as TelegramUpdate;
+        const incoming = update.message;
         const hasMedia = !!(incoming?.video || incoming?.photo?.length || incoming?.document);
-        const immediateCommand = /^\/(?:start|help|new)(?:@\w+)?(?:\s|$)/.test(incoming?.text?.trim() ?? '');
+        const text = (incoming?.text ?? incoming?.caption ?? '').trim();
+        const greeting = /^\/(?:start|help)(?:@\w+)?(?:\s|$)/.test(text);
+        const newConversation = /^\/new(?:@\w+)?$/.test(text);
+        if (!notice && !greeting) {
+          const gate = await subscriptionNotice(Number(job.telegramId), update.callback_query?.data === subscriptionCallback);
+          controller.signal.throwIfAborted();
+          if (gate) {
+            const written = await BotUpdate.updateOne({ _id: job._id, lockToken }, { $set: { notification: gate, status: 'ready' } });
+            if (!written.matchedCount) continue;
+            notice = gate;
+          }
+        }
+        const immediateCommand = greeting || newConversation;
         if (job.progressMessageId || !notice && !immediateCommand) {
           progress = createBotProgress(Number(job.telegramId), {
             messageId: job.progressMessageId,
@@ -101,12 +121,10 @@ export async function drainBotQueue() {
           // Telegram context stays in the session; separate results must never
           // share its UI thread. Retries keep the same update-owned ID.
           await BotUpdate.updateOne({ _id: job._id, lockToken }, { $set: { status: 'processing' }, $inc: { attempts: 1 } });
-          const update = job.update as TelegramUpdate;
-          const text = (update.message?.text ?? update.message?.caption ?? '').trim();
           let result: BotResult;
-          if (/^\/(?:start|help)(?:@\w+)?(?:\s|$)/.test(text)) {
+          if (greeting) {
             result = { text: 'Salom! Kino yoki serial haqida savol yozing, rasm yoki 3 daqiqagacha video yuboring. Kino izlash natijasini “Natijani ko‘rish” tugmasi orqali ochasiz.', model: 'bot-help' };
-          } else if (/^\/new(?:@\w+)?$/.test(text)) {
+          } else if (newConversation) {
             await BotSession.updateOne({ _id: job.telegramId, lockToken }, { $set: { history: [], movie: null, conversationId: randomUUID() } });
             result = { text: 'Yangi suhbat boshlandi. Qanday kino izlayapsiz?', model: 'bot-help' };
           } else {

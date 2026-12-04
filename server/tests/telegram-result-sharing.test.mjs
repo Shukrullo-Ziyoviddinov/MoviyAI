@@ -71,7 +71,7 @@ test('bot startup enables inline mode and subscribes to inline query updates',as
   telegram:async(method,body)=>{calls.push({method,body});},
  },['connectTelegramBot']);
  await connectTelegramBot();
- assert.equal(calls[0].method,'setWebhook');assert.deepEqual(calls[0].body.allowed_updates,['message','inline_query']);
+ assert.equal(calls[0].method,'setWebhook');assert.deepEqual(calls[0].body.allowed_updates,['message','inline_query','callback_query']);
  assert.equal(calls[1].method,'setMySettings');assert.equal(calls[1].body.supports_inline_queries,true);
 });
 test('a sharing-settings outage cannot prevent registering the existing message webhook',async()=>{

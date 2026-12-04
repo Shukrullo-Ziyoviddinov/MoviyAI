@@ -150,7 +150,7 @@ test('a result cannot be claimed by a different Telegram identity or rebound to 
 function workerHarness(options = {}) {
   let aiCalls = 0, sendCalls = 0;
   const job = { _id: '42', telegramId: '123', status: 'pending', nextAttemptAt: new Date(0), resultToken: 'a'.repeat(64),
-    createdAt: new Date(), conversationId: randomUUID(), update: { update_id: 42, message: { message_id: 7, text: options.text ?? 'salom', ...(options.video ? { video: options.video } : {}) } } };
+    createdAt: new Date(), conversationId: randomUUID(), update: options.update ?? { update_id: 42, message: { message_id: 7, text: options.text ?? 'salom', ...(options.video ? { video: options.video } : {}) } } };
   const session = { _id: '123', conversationId: 'bot-thread', profileId: options.profileId ?? null, history: [], movie: options.previousMovie ?? null };
   const updates = {
     findOneAndUpdate: (_query, update) => ({ lean: async () => {
@@ -167,6 +167,8 @@ function workerHarness(options = {}) {
   };
   const worker = load('worker', {
     hasVideoPlatformLink,
+    subscriptionCallback: 'subscription:check',
+    subscriptionNotice: options.subscriptionNotice ?? (async () => null),
     findMovieFromVideoUrl:async(owner,conversationId,requestId,text,settings)=>{
       if(!hasVideoPlatformLink(text))return null;
       assert.deepEqual(owner,{kind:'telegram',id:'123'});assert.equal(conversationId,job.conversationId);assert.notEqual(conversationId,'bot-thread');assert.equal(requestId,'telegram-42');
@@ -196,6 +198,124 @@ function workerHarness(options = {}) {
   }, ['drainBotQueue']);
   return { worker, job, session, aiCalls: () => aiCalls, sendCalls: () => sendCalls };
 }
+
+test('subscription gate runs before platform import, progress, and AI, while /start still greets', async () => {
+  const events = [];
+  const subscriptionNotice = async () => ({ rich: false, text: 'Obuna bo‘ling.', buttons: [[{ text: 'Tekshirish', callback_data: 'subscription:check' }]] });
+  const blocked = workerHarness({ text: 'https://www.instagram.com/reel/fixture/', subscriptionNotice, events, fail: false });
+  await blocked.worker.drainBotQueue();
+  assert.equal(blocked.aiCalls(), 0);
+  assert.equal(blocked.job.videoImportId, undefined);
+  assert.deepEqual(events, []);
+  assert.equal(blocked.job.notification.buttons[0][0].callback_data, 'subscription:check');
+  assert.equal(blocked.job.status, 'sent');
+
+  const start = workerHarness({ text: '/start', subscriptionNotice: () => assert.fail('Greeting should skip the gate'), fail: false });
+  await start.worker.drainBotQueue();
+  assert.match(start.job.notification.text, /^Salom!/);
+});
+
+test('the subscription callback delivers a separate message without creating an AI result', async () => {
+  const bot = workerHarness({
+    update: { update_id: 42, callback_query: { data: 'subscription:check' } },
+    subscriptionNotice: async (userId, verify) => {
+      assert.equal(userId, 123);
+      assert.equal(verify, true);
+      return { rich: false, text: 'Obuna tasdiqlandi!', buttons: [] };
+    },
+    fail: false,
+  });
+  await bot.worker.drainBotQueue();
+  assert.equal(bot.job.status, 'sent');
+  assert.equal(bot.job.notification.text, 'Obuna tasdiqlandi!');
+  assert.equal(bot.aiCalls(), 0);
+  assert.deepEqual(bot.session.history, []);
+});
+
+test('Telegram membership is checked again after a user leaves, and lookup errors block access', async () => {
+  const channel = { chatId: '-10012345', url: 'https://t.me/moviy_movies', title: 'Moviy Movies' };
+  let status = 'member';
+  let calls = 0;
+  const { subscriptionNotice, parseSubscriptionChannel } = load('subscriptions', {
+    Schema: class {},
+    model: () => ({ findById: () => ({ lean: async () => ({ channels: [channel] }) }) }),
+    telegram: async (method, body) => {
+      calls++;
+      assert.equal(method, 'getChatMember');
+      assert.deepEqual(body, { chat_id: -10012345, user_id: 123 });
+      if (!status) throw new Error('Telegram unavailable');
+      return { status };
+    },
+  }, ['subscriptionNotice', 'parseSubscriptionChannel']);
+
+  assert.deepEqual(parseSubscriptionChannel({ url: 'https://t.me/Moviy_Movies/' }), { url: channel.url, target: '@moviy_movies' });
+  assert.equal(parseSubscriptionChannel({ url: 'https://t.me/+invite' }), null);
+  assert.deepEqual(parseSubscriptionChannel({ url: 'https://t.me/+invite', chatId: channel.chatId }), { url: 'https://t.me/+invite', target: -10012345 });
+  assert.equal(parseSubscriptionChannel({ url: 'https://example.com/moviy_movies' }), null);
+  assert.equal(await subscriptionNotice(123), null);
+  assert.match((await subscriptionNotice(123, true)).text, /Obuna tasdiqlandi/);
+  status = 'left';
+  const blocked = await subscriptionNotice(123);
+  assert.equal(blocked.buttons[0][0].url, channel.url);
+  assert.equal(blocked.buttons.at(-1)[0].callback_data, 'subscription:check');
+  status = '';
+  assert.match((await subscriptionNotice(123)).text, /tekshirib bo‘lmadi/);
+  assert.equal(calls, 4);
+});
+
+test('admin may remove a channel during a Telegram outage and cannot save duplicate invite links or stale edits', async () => {
+  const first = { chatId: '-10012345', url: 'https://t.me/first_channel', title: 'First' };
+  const second = { chatId: '-10067890', url: 'https://t.me/second_channel', title: 'Second' };
+  let settings = { revision: 'old', channels: [first, second] };
+  const { attachSubscriptionAdmin } = load('subscriptions', {
+    Schema: class {},
+    model: () => ({
+      findById: () => ({ lean: async () => settings }),
+      updateOne: async (filter, { $set }) => {
+        assert.equal(filter.revision, settings.revision);
+        settings = $set;
+        return { matchedCount: 1 };
+      },
+    }),
+    telegram: async () => assert.fail('Deleting a channel must not require a Telegram request'),
+    readAdminSession: token => token === 'valid',
+    asyncHandler: handler => handler,
+    randomUUID: () => 'new',
+  }, ['attachSubscriptionAdmin']);
+  let authenticate, save;
+  attachSubscriptionAdmin({
+    use: (_path, handler) => { authenticate = handler; },
+    get: () => {},
+    put: (_path, handler) => { save = handler; },
+  });
+  function response() {
+    return {
+      code: 200,
+      set() {},
+      status(code) { this.code = code; return this; },
+      json(body) { this.body = body; },
+    };
+  }
+  const denied = response();
+  authenticate({ header: () => 'Bearer invalid' }, denied, () => assert.fail('Unexpected admin access'));
+  assert.equal(denied.code, 401);
+
+  const duplicate = response();
+  await save({ body: { revision: 'old', channels: [
+    { url: 'https://t.me/joinchat/invite', chatId: first.chatId },
+    { url: 'https://t.me/+invite', chatId: second.chatId },
+  ] } }, duplicate);
+  assert.equal(duplicate.code, 400);
+
+  const removed = response();
+  await save({ body: { revision: 'old', channels: [second] } }, removed);
+  assert.deepEqual(removed.body, { revision: 'new', channels: [second] });
+
+  const stale = response();
+  await save({ body: { revision: 'old', channels: [] } }, stale);
+  assert.equal(stale.code, 409);
+  assert.deepEqual(settings.channels, [second]);
+});
 
 test('Telegram URL recognition commits the counting outbox before delivery, without counting delivery again', async () => {
   const result = { text: 'Found', model: 'test', movie: { title: 'Film', year: 2020, confidence: 'high', presentation: 'details',
