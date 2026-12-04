@@ -10,7 +10,7 @@ export async function telegram<T>(method: string, body: object = {}, options: { 
   if (!env.telegramBotToken) throw new TelegramError(503);
   try {
     const { data } = await axios.post<{ ok: boolean; result: T; error_code?: number; parameters?: { retry_after?: number } }>(
-      `https://api.telegram.org/bot${env.telegramBotToken}/${method}`, body, { timeout: Math.max(1000, Math.min(15000, options.timeoutMs ?? 15000)) });
+      `https://api.telegram.org/bot${env.telegramBotToken}/${method}`, body, { timeout: Math.max(1000, Math.min(90000, options.timeoutMs ?? 15000)) });
     if (!data.ok) throw new TelegramError(data.error_code ?? 502, retrySeconds(data.parameters?.retry_after));
     return data.result;
   } catch (error) {

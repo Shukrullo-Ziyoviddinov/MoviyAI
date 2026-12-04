@@ -13,6 +13,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { attachTelegramBot, connectTelegramBot } from './bot.js';
 import { attachSubscriptionAdmin } from './bot/subscriptions.js';
+import { attachBotAdvertisements, startBotAdvertisementWorker } from './bot/advertisements.js';
 import { env } from './config/env.js';
 import { connectDb } from './db/connect.js';
 import apiRoutes from './routes/index.js';
@@ -62,6 +63,7 @@ async function bootstrap() {
   });
 
   attachSubscriptionAdmin(app);
+  attachBotAdvertisements(app);
   app.use('/api', apiRoutes);
 
   app.use(errorHandler);
@@ -69,6 +71,7 @@ async function bootstrap() {
   app.listen(env.port, () => {
     console.log(`MoviyAI server http://localhost:${env.port}`);
     void connectTelegramBot();
+    startBotAdvertisementWorker();
     startChatImageCleanup();
     startUserMediaCleanup();
     startCatalogWorker();

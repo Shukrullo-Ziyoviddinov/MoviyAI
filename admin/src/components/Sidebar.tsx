@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { useAdminAuth } from "@/components/auth/AdminAuthProvider";
 import { BotSubscriptionModal } from "@/components/bot/BotSubscriptionModal";
+import { BotAdvertisementModal } from "@/components/bot/BotAdvertisementModal";
 import { CountryManager } from "@/components/countries/CountryManager";
 import { GenreManager } from "@/components/genres/GenreManager";
 import { MiniModal } from "@/components/MiniModal";
@@ -132,6 +133,7 @@ export function Sidebar() {
   const [genresOpen, setGenresOpen] = useState(false);
   const [countriesOpen, setCountriesOpen] = useState(false);
   const [subscriptionsOpen, setSubscriptionsOpen] = useState(false);
+  const [advertisementOpen, setAdvertisementOpen] = useState(false);
   const dragRef = useRef<{ x: number; width: number } | null>(null);
   const iconOnly = width < MIN;
 
@@ -312,6 +314,18 @@ export function Sidebar() {
           </svg>
           {iconOnly ? null : "Bot obuna kanali"}
         </button>
+        <button
+          type="button"
+          aria-label="Botga reklama yuborish"
+          title={iconOnly ? "Botga reklama yuborish" : undefined}
+          onClick={() => setAdvertisementOpen(true)}
+          className={`flex h-10 items-center rounded-lg text-sm font-medium text-[#F3F4F6] hover:bg-[#101624] ${iconOnly ? "w-10 justify-center" : "gap-3 px-3"} ${advertisementOpen ? "bg-[#101624]" : ""}`}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 11v3a2 2 0 0 0 2 2h4l11 4V5L9 9H5a2 2 0 0 0-2 2Zm6 5 2 5H7l-2-5m4-7v7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          {iconOnly ? null : "Botga reklama yuborish"}
+        </button>
       </nav>
       <div className={iconOnly ? "flex justify-center px-2 pb-4" : "px-3 pb-4"}>
         <button
@@ -345,6 +359,7 @@ export function Sidebar() {
       <GenreManager open={genresOpen} onClose={() => setGenresOpen(false)} />
       <CountryManager open={countriesOpen} onClose={() => setCountriesOpen(false)} />
       {subscriptionsOpen && <BotSubscriptionModal onClose={() => setSubscriptionsOpen(false)} />}
+      {advertisementOpen && <BotAdvertisementModal onClose={() => setAdvertisementOpen(false)} />}
       <div
         role="separator"
         aria-orientation="vertical"
