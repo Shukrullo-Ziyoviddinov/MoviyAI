@@ -100,13 +100,13 @@ export function BotSubscriptionModal({ onClose }: { onClose: () => void }) {
         {revision === null && !error && <p role="status" className="text-sm text-[#B5BED0]">Kanallar yuklanmoqda…</p>}
         {revision !== null && !channels.length && <p className="text-sm text-[#B5BED0]">Majburiy obuna kanallari yo‘q.</p>}
         {channels.map((channel, index) => {
-          const privateChannel = /^https:\/\/t\.me\/(?:\+|joinchat\/)/i.test(channel.url.trim());
+          const privateChannel = /^(?:https:\/\/)?t\.me\/(?:\+|joinchat\/)/i.test(channel.url.trim());
           return (
             <fieldset key={channel.key} disabled={saving} className="space-y-2 rounded-lg border border-[#283c64] p-3">
               <legend className="px-1 text-sm text-[#B5BED0]">{channel.title || "Telegram kanali"}</legend>
               <label className="block space-y-1 text-sm text-[#F3F4F6]">
                 <span>Kanal havolasi</span>
-                <input className={fieldClass} type="url" required placeholder="https://t.me/kanal"
+                <input className={fieldClass} inputMode="url" required placeholder="t.me/kanal"
                   value={channel.url} onChange={event => changeChannels(channels.map((row, position) =>
                     position === index ? { ...row, title: undefined, url: event.target.value } : row))} />
               </label>

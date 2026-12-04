@@ -249,8 +249,9 @@ test('Telegram membership is checked again after a user leaves, and lookup error
   }, ['subscriptionNotice', 'parseSubscriptionChannel']);
 
   assert.deepEqual(parseSubscriptionChannel({ url: 'https://t.me/Moviy_Movies/' }), { url: channel.url, target: '@moviy_movies' });
+  assert.deepEqual(parseSubscriptionChannel({ url: 't.me/MoviyAI' }), { url: 'https://t.me/moviyai', target: '@moviyai' });
   assert.equal(parseSubscriptionChannel({ url: 'https://t.me/+invite' }), null);
-  assert.deepEqual(parseSubscriptionChannel({ url: 'https://t.me/+invite', chatId: channel.chatId }), { url: 'https://t.me/+invite', target: -10012345 });
+  assert.deepEqual(parseSubscriptionChannel({ url: 't.me/+invite', chatId: channel.chatId }), { url: 'https://t.me/+invite', target: -10012345 });
   assert.equal(parseSubscriptionChannel({ url: 'https://example.com/moviy_movies' }), null);
   assert.equal(await subscriptionNotice(123), null);
   assert.match((await subscriptionNotice(123, true)).text, /Obuna tasdiqlandi/);

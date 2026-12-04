@@ -24,12 +24,13 @@ const telegramTimeout = { timeoutMs: 5000 };
 /** @param {unknown} value */
 export function parseSubscriptionChannel(value) {
   if (!value || typeof value !== 'object' || !('url' in value) || typeof value.url !== 'string') return null;
-  const match = /^https:\/\/t\.me\/([a-z][a-z\d_]{3,31})\/?$/i.exec(value.url.trim());
+  const url = value.url.trim();
+  const match = /^(?:https:\/\/)?t\.me\/([a-z][a-z\d_]{3,31})\/?$/i.exec(url);
   if (match) {
     const username = match[1].toLowerCase();
     return { url: `https://t.me/${username}`, target: `@${username}` };
   }
-  const invite = /^https:\/\/t\.me\/(\+[\w-]+|joinchat\/[\w-]+)$/i.exec(value.url.trim());
+  const invite = /^(?:https:\/\/)?t\.me\/(\+[\w-]+|joinchat\/[\w-]+)$/i.exec(url);
   if (!invite || !('chatId' in value) || typeof value.chatId !== 'string' || !/^-100\d{4,16}$/.test(value.chatId.trim())) return null;
   const target = Number(value.chatId.trim());
   const code = invite[1].replace(/^joinchat\//i, '+');
