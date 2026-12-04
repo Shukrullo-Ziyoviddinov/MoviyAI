@@ -1,0 +1,368 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2975,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A hand pulls a shoelace tied to a red sneaker on a baby sitting on the ground.",
+            "dialogue": null
+          },
+          {
+            "seconds": 8,
+            "observation": "A man in a black leather jacket smiling inside a zoo enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler in striped shirt and denim overalls sitting near a gorilla.",
+            "dialogue": null
+          },
+          {
+            "seconds": 22,
+            "observation": "A toddler pointing and crying towards a gorilla behind bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "A gorilla behind bars suddenly slams its fist near a man.",
+            "dialogue": null
+          },
+          {
+            "seconds": 44,
+            "observation": "A toddler crawling near bars, covering face and laughing happily.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A gorilla behind bars interacting with humans and a baby",
+          "A toddler wearing denim overalls and a striped shirt",
+          "A man in a black leather jacket visiting a zoo"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "gorilla zoo baby toddler comedy film scene",
+        "recoveryQuery": "gorilla baby zoo film comedy",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "gorilla zoo baby toddler comedy film scene",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 5661,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": "Chaqaloqning sayri",
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu kadrlar 1994-yilda suratga olingan \"Baby's Day Out\" (Chaqaloqning sayri) komediya filmidan olingan bo'lib, unda chaqaloq Bink zooparkdagi gorillalar qafasiga kirib qolgani tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "Boy ota-onalarning chaqalog'i o'g'irlab ketiladi, biroq u o'zining aqlliligi tufayli o'g'rilardan qochib, shahri bo'ylab sarguzashtlarga boy sayr qiladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 0,
+            "sourceQuote": "A short clip from a family comedy film shows a blonde toddler in striped shirt and denim overalls sitting inside a zoo gorilla enclosure",
+            "explanation": "Blondaloq chaqaloq striped ko'ylak va denim kombinezonda gorilla qafasida o'tirgani aniq ko'rsatilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 5,
+            "sourceQuote": "In Baby's Day Out, chaos turns hilarious when a gorilla unexpectedly",
+            "explanation": "Gorillaning qafas ichida harakatlari va o'g'irlab ketuvchilar bilan bo'lgan sahna ushbu filmga tegishli.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 3898,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar 1994-yilda suratga olingan «Baby's Day Out» (Mладенец на прогулке) komediya filmidan olingan bo'lib, unda chaqaloq Bink hayvonot bog'idagi gorillalar qafasiga kirib qolgan mashhur səhnani ko'rishingiz mumkin.",
+        "sourceIndexes": [
+          0,
+          6,
+          8
+        ],
+        "language": "uz",
+        "summary": "Kichkintoy Bink o'g'irchilar qo'chidan qochib, hayvonot bog'iga borib qoladi va u yerda gorilla bilan qiziqarli sarguzashtlarni boshdan kechiradi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 6,
+            "sourceQuote": "A short clip from a family comedy film shows a blonde toddler in striped shirt and denim overalls sitting inside a zoo gorilla enclosure",
+            "explanation": "Videodagi chaqaloq striped shirt (chiziqli ko'ylak) va denim overalls (jinsi kombinezon) kiyib gorilla qafasida o'tirgani to'g'ridan-to'g'ri tasdiqlangan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 8,
+            "sourceQuote": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him.",
+            "explanation": "Chaqaloq hayvonot bog'ining gorilla qafasiga kirib qolishi va o'g'irchilar uni ushlashga harakat qilishi filmning asosiy syujetiga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 3900,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu video \"Baby's Day Out\" (1994) komediya filmidan olingan bo'lib, unda go'dak zooparkdagi gorilla qafasiga kirib qolgan mashhur sahna tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          8
+        ],
+        "language": "uz",
+        "summary": "Kichkintoy Bink o'z uyidan o'g'irlab ketilgandan so'ng shahr bo'ylab sarguzashtlarga kirishadi va ulardan birida zooparkdagi gorilla qafasiga kirib qoladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 8,
+            "sourceQuote": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him.",
+            "explanation": "Kichkintoyning zooparkdagi gorilla qafasiga kelib qolishi sahni manbada aniq tasvirlangan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "gorilla zoo baby toddler comedy film scene",
+      "organic": [
+        {
+          "title": "Baby Day Out: Toddler and Gorilla Share Fruit Salad Moment | Short movies",
+          "link": "https://www.facebook.com/100093015571420/videos/baby-day-out/559839723586481/",
+          "displayedLink": "https://www.facebook.com › 100093015571420 › ... › 559839723586481",
+          "snippet": "A short clip from a family comedy film shows a blonde toddler in striped shirt and denim overalls sitting inside a zoo gorilla enclosure ...",
+          "position": 1
+        },
+        {
+          "title": "⟪Babys Day Out (1994)⟫How to rescue a baby from a gorilla. #movie #edit #shrots",
+          "link": "https://www.youtube.com/shorts/WpFEp_Ojk7k",
+          "displayedLink": "https://www.youtube.com › shorts › WpFEp_Ojk7k",
+          "position": 2
+        },
+        {
+          "title": "Baby's Day Out 📖 One of the most unforgettable moments in Baby's Day Out happens when ...",
+          "link": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZA3vS2zhzx",
+          "snippet": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him.",
+          "position": 3
+        },
+        {
+          "title": "Baby's Day Out (1994): The Iconic Gorilla Saves the Baby Scene",
+          "link": "https://www.tiktok.com/@retro.flashback0.02/video/7624162398118726928",
+          "displayedLink": "https://www.tiktok.com › @retro.flashback0.02 › video › 7624162398118726928",
+          "position": 4
+        },
+        {
+          "title": "Baby's Day Out|Comedy movie|Gorilla full.",
+          "link": "https://www.youtube.com/watch?v=Oe1cuSGy4cQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Baby's day out,a one year old child who get kidnapped from his wealthy parents and his held for a ransom. He escapes and eludes his captors in ...",
+          "position": 5
+        },
+        {
+          "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a gorilla unexpectedly ...",
+          "link": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DNdgQjczW7c",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Baby's Day Out\" 1994 movie plot synopsis",
+      "organic": [
+        {
+          "title": "Baby's Day Out",
+          "link": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out",
+          "displayedLink": "https://en.wikipedia.org › wiki › Baby's_Day_Out",
+          "snippet": "Baby's Day Out is a 1994 American crime comedy film directed by Patrick Read Johnson and written by John Hughes. Starring Joe Mantegna, Lara Flynn Boyle, ...",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out (1994) - Plot",
+          "link": "https://www.imdb.com/title/tt0109190/plotsummary/",
+          "displayedLink": "https://www.imdb.com › title › tt0109190 › plotsummary",
+          "snippet": "After the kidnapping they have difficulty controlling him. While trying to get Bink to fall asleep, Norby does so reading Bink's book titled \"Baby's Day Out\", ...",
+          "position": 2
+        },
+        {
+          "title": "Baby's Day Out movie review",
+          "link": "https://www.rogerebert.com/reviews/babys-day-out-1994",
+          "displayedLink": "https://www.rogerebert.com › reviews › babys-day-out-1994",
+          "snippet": "One of the worst sequences in “Baby's Day Out” involves Mantegna hiding the kid under a coat on his lap, while two cops question him. Baby Bink finds Mantegna's ...",
+          "position": 3
+        },
+        {
+          "title": "Baby's Day Out | The JH Movie Collection's Official Wiki | Fandom",
+          "link": "https://the-jh-movie-collection-official.fandom.com/wiki/Baby%27s_Day_Out",
+          "displayedLink": "https://the-jh-movie-collection-official.fandom.com › wiki › Baby's_Day_Out",
+          "snippet": "Bink's parents are notified of various sightings of him in the city and Gilbertine deduces that he has been following Baby's Day Out, and will most likely head ...",
+          "position": 4
+        },
+        {
+          "title": "Baby's Day Out",
+          "link": "https://www.rottentomatoes.com/m/babys_day_out",
+          "displayedLink": "https://www.rottentomatoes.com › m › babys_day_out",
+          "snippet": "Baby's Day Out ... Posing as children's photographers, three crooks (Adam Robert Worton, Joe Mantegna, Lara Flynn Boyle) scheme their way into a mansion to kidnap ...",
+          "position": 5
+        },
+        {
+          "title": "Baby's Day Out (1994)",
+          "link": "https://letterboxd.com/film/babys-day-out/",
+          "displayedLink": "https://letterboxd.com › film › babys-day-out",
+          "snippet": "Baby's Day Out. 1994. Directed by Patrick Read Johnson. Synopsis. No bib. No crib. No problem. Baby Bink couldn't ask for more: he has adoring (if somewhat ...",
+          "rating": 3,
+          "ratingCount": 87967,
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:41:42.494Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "exercisedFrameReview": true,
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Baby's Day Out",
+        "url": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out"
+      },
+      {
+        "title": "Baby's Day Out 📖 One of the most unforgettable moments in Baby's Day Out happens when ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Baby's Day Out",
+        "url": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out"
+      },
+      {
+        "title": "Baby's Day Out 📖 One of the most unforgettable moments in Baby's Day Out happens when ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Kichkintoy Bink o'z uyidan o'g'irlab ketilgandan so'ng shahr bo'ylab sarguzashtlarga kirishadi va ulardan birida zooparkdagi gorilla qafasiga kirib qoladi.",
+        "sources": [
+          {
+            "title": "Baby's Day Out",
+            "url": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out"
+          },
+          {
+            "title": "Baby's Day Out 📖 One of the most unforgettable moments in Baby's Day Out happens when ...",
+            "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:42:57.254Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:42:58.344Z",
+  "reportedCredits": 2
+}

@@ -1,0 +1,228 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3169,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A hand pulls the shoelace of a toddler sitting on the ground near a zoo cage.",
+            "dialogue": null
+          },
+          {
+            "seconds": 6,
+            "observation": "A man in a leather jacket stands near zoo bars watching something amusing with a wide grin.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler wearing denim overalls and a striped shirt sits outdoors near a gorilla enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 22,
+            "observation": "The toddler in denim overalls reaches out and cries towards the gorilla.",
+            "dialogue": null
+          },
+          {
+            "seconds": 34,
+            "observation": "A gorilla inside the enclosure hits its chest and interacts with people near the bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 46,
+            "observation": "The toddler laughs happily and claps hands near a wooden bench.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A toddler in denim overalls interacts with a gorilla behind zoo bars",
+          "A man in a leather jacket and another man in a hat visit the zoo",
+          "A gorilla mimics people and gestures through the enclosure bars",
+          "Humorous zoo scene involving a baby and an ape"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "gorilla baby zoo scene comedy film",
+        "recoveryQuery": "baby and gorilla zoo scene comedy movie",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "gorilla baby zoo scene comedy film",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2519,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": "Chaqaloqning sayohati",
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Bu kadrlar 1994-yilda suratga olingan komediya filmidan olingan: \"Baby's Day Out\" (Chaqaloqning sayohati).",
+        "sourceIndexes": [
+          1
+        ],
+        "language": "uz",
+        "summary": "Boy ota-onalarning chaqalog'i o'g'irlab ketiladi, ammo chaqaloq o'zining aqlliligi va epchilligi tufayli jinoyatchilardan qochib, shahar bo'ylab qiziqarli sarguzashtlarni boshdan kechiradi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 1,
+            "sourceQuote": "This is a clip from the 1994 family comedy film 'Baby's Day Out.' The scene takes place in a zoo gorilla enclosure. Baby Bink, wearing denim ...",
+            "explanation": "Videodagi chaqaloq va uning gorilla qafasidagi ko'rinishi filmdagi voqealarga to'liq mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "gorilla baby zoo scene comedy film",
+      "organic": [
+        {
+          "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+          "link": "https://www.youtube.com/watch?v=qw6SBAkjIBU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video. @moviesclip6039 1K likes 127K views 4y ago. more. Subscribe ...",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+          "link": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/",
+          "displayedLink": "https://www.facebook.com › industryofcoolfilms › ... › 1661178228984320",
+          "snippet": "This is a clip from the 1994 family comedy film 'Baby's Day Out.' The scene takes place in a zoo gorilla enclosure. Baby Bink, wearing denim ...",
+          "position": 2
+        },
+        {
+          "title": "Baby's Day Out 📖 One of the most unforgettable moments in Baby's Day Out happens when ...",
+          "link": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZA3vS2zhzx",
+          "snippet": "Ever seen a zoo visit turn into a nightmare? In Baby's Day Out, three clueless kidnappers enter a gorilla enclosure to catch a toddler, ...",
+          "position": 3
+        },
+        {
+          "title": "The baby crawled into the gorilla's cage! #movie #comedy #futurelink",
+          "link": "https://www.facebook.com/61560642050312/videos/the-baby-crawled-into-the-gorillas-cage-movie-comedy-futurelink/1335256274742345/",
+          "displayedLink": "https://www.facebook.com › 61560642050312 › ... › 1335256274742345",
+          "position": 4
+        },
+        {
+          "title": "Baby's Day Out Gorilla Scene 2 – Famous Movie Clip",
+          "link": "https://www.tiktok.com/@vjyoungpro/video/7678757347078163720",
+          "displayedLink": "https://www.tiktok.com › @vjyoungpro › video › 7678757347078163720",
+          "position": 5
+        },
+        {
+          "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a gorilla unexpectedly ...",
+          "link": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DNdgQjczW7c",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:46:58.424Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": "Chaqaloqning sayohati",
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Boy ota-onalarning chaqalog'i o'g'irlab ketiladi, ammo chaqaloq o'zining aqlliligi va epchilligi tufayli jinoyatchilardan qochib, shahar bo'ylab qiziqarli sarguzashtlarni boshdan kechiradi.",
+        "sources": [
+          {
+            "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+            "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:47:35.050Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:47:36.159Z",
+  "reportedCredits": 1
+}

@@ -1,0 +1,199 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 7420,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0.5,
+            "observation": "A close-up shot focusing on a man's large hand tying the shoelace of a child's red sneaker.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2.2,
+            "observation": "A man with a short haircut and leather jacket reacts with a smiling, expressive face while looking towards a cage.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3.2,
+            "observation": "A large gorilla inside an enclosure stares intently with reddish eyes.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11.1,
+            "observation": "A small toddler wearing denim overalls and a striped shirt sits outside an enclosure, looking up.",
+            "dialogue": null
+          },
+          {
+            "seconds": 25.1,
+            "observation": "The gorilla approaches a bowl of fruit near the enclosure boundary where the toddler is sitting.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41.5,
+            "observation": "Men in the zoo visitors' area press their hands against the glass, looking frightened as the gorilla reacts aggressively.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A scene set at a zoo featuring a gorilla enclosure, a toddler, and visitors watching.",
+          "A man in a leather jacket interacting humorously and fearfully near an animal cage.",
+          "A baby in denim overalls and a striped shirt sitting near a gorilla habitat."
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "zoo gorilla enclosure baby toddler visitors leather jacket comedy film scene",
+        "recoveryQuery": "zoo animal enclosure baby toddler gorilla film scene",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "Mighty Joe Young 1998 zoo scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2132,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt (AI) yordamida yaratilgan internetdagi viral rolik bo'lib, biron-bir rasmiy badiiy kino yoki filmga tegishli emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3726,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavha sun'iy intellekt (AI) yordamida yaratilgan vizual videoga o'xshaydi va tasdiqlangan manbalarda aniq bir film sifatida qayd etilmagan. Iltimos, boshqa lavha yoki sahna ta'rifini yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "zoo gorilla enclosure baby toddler visitors leather jacket comedy film scene",
+      "organic": [
+        {
+          "title": "Child Falls Into Gorilla Enclosure — But Instead of Attack, Something ...",
+          "link": "https://www.facebook.com/LaylaMohsin100/videos/child-falls-into-gorilla-enclosure-but-instead-of-attack-something-remarkable-ha/1425885118625157/",
+          "displayedLink": "https://www.facebook.com › LaylaMohsin100 › ... › 1425885118625157",
+          "snippet": "Gorilla Rescue of Toddler in Enclosure Caught on Camera. The video shows an AI-generated, hyper-realistic scene at a zoo enclosure. A small ...",
+          "position": 1
+        },
+        {
+          "title": "The Gentle Giant's Heroic Act — Gorilla Rescues a Little Boy at the Zoo",
+          "link": "https://www.facebook.com/61575780428949/videos/the-gentle-giants-heroic-act-gorilla-rescues-a-little-boy-at-the-zoo/1865103178015689/",
+          "displayedLink": "https://www.facebook.com › 61575780428949 › ... › 1865103178015689",
+          "snippet": "The video shows a photorealistic, likely AI-generated scene set in a muddy zoo enclosure. A large silverback gorilla stands over a toddler ...",
+          "position": 2
+        },
+        {
+          "title": "The post shares a 15-second video of a gorilla in a zoo enclosure gently ...",
+          "link": "https://www.instagram.com/reel/DWr7UPaEu9J/",
+          "displayedLink": "https://www.instagram.com › reel › DWr7UPaEu9J",
+          "position": 3
+        },
+        {
+          "title": "Father Gorilla Protects Baby Gorillas with Pumpkin at Zoo | Little Mood Talks",
+          "link": "https://www.facebook.com/100095406518044/videos/seeing-this-i-realized-that-a-father-is-after-all-a-father-gorila-zoo/1424895526073406/",
+          "displayedLink": "https://www.facebook.com › 100095406518044 › ... › 1424895526073406",
+          "position": 4
+        },
+        {
+          "title": "The post shares a 15-second video of a gorilla in a zoo enclosure gently ...",
+          "link": "https://www.instagram.com/reel/DWqG9t8D7ax/",
+          "displayedLink": "https://www.instagram.com › reel › DWqG9t8D7ax",
+          "snippet": "The video depicts a mother gorilla intervening in an apparent attack by a leopard on her infant in a grassy enclosure, grabbing the predator by ...",
+          "position": 5
+        },
+        {
+          "title": "\"No One Expected This... In 1996, a dramatic event unfolded at ...",
+          "link": "https://www.instagram.com/reel/C-dIQA_Nd2p/",
+          "displayedLink": "https://www.instagram.com › reel › C-dIQA_Nd2p",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "zoo animal enclosure baby toddler gorilla film scene",
+      "organic": [
+        {
+          "title": "A single continuous ultra-realistic cinematic shot captures a heartwarming scene inside a natural zoo enclosure during bright daylight. A toddler girl with dark pigtails, wearing blue | Baby & Gorilla",
+          "link": "https://www.facebook.com/61559893383616/videos/toddler-and-gorilla-heartwarming-encounter-ultra-realistic-zoo-moment/782986567977259/",
+          "displayedLink": "https://www.facebook.com › 61559893383616 › ... › 782986567977259",
+          "snippet": "This is a heartwarming, cinematic video capturing a slow-motion encounter between a toddler girl and a baby gorilla in a zoo enclosure.",
+          "position": 1
+        },
+        {
+          "title": "Gorilla Rescue of Toddler in Enclosure Caught on Camera | BF Animals",
+          "link": "https://www.facebook.com/blondifoksanimals/videos/incredible-rescue-caught-on-a-raw-phone-camera-a-toddler-slips-into-the-gorilla/36459771880336320/",
+          "displayedLink": "https://www.facebook.com › blondifoksanimals › ... › 36459771880336320",
+          "position": 2
+        },
+        {
+          "title": "Baby's Day Out: Gorilla Saves Baby - Iconic Scene",
+          "link": "https://www.tiktok.com/@jairosuntaxic/video/7621034709035896082",
+          "displayedLink": "https://www.tiktok.com › @jairosuntaxic › video › 7621034709035896082",
+          "position": 3
+        },
+        {
+          "title": "A gorilla that protected a 5-year-old boy | The Kiwi",
+          "link": "https://www.facebook.com/upsoclthekiwi/videos/a-gorilla-that-protected-a-5-year-old-boy/1408317104450439/",
+          "displayedLink": "https://www.facebook.com › upsoclthekiwi › ... › 1408317104450439",
+          "position": 4
+        },
+        {
+          "title": "Baby's Day Out 📖 One of the most unforgettable moments in Baby's Day Out happens when ...",
+          "link": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZA3vS2zhzx",
+          "snippet": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him.",
+          "position": 5
+        },
+        {
+          "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+          "link": "https://www.youtube.com/watch?v=qw6SBAkjIBU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd. Pet Club Nobody Was Ready for What the Gorilla Did Next…",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:31:13.924Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-04T09:32:17.057Z",
+  "reportedCredits": 2
+}

@@ -1,0 +1,305 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4472,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A hand pulls a shoelace tied to a red sneaker on a baby's foot sitting outside an enclosure.",
+            "dialogue": "siqdi"
+          },
+          {
+            "seconds": 7,
+            "observation": "A man in a black leather jacket looks through the bars and smiles.",
+            "dialogue": "yaxshi"
+          },
+          {
+            "seconds": 11,
+            "observation": "A baby in denim overalls and a striped shirt sits behind metal bars next to a gorilla.",
+            "dialogue": "o'zgaryapti"
+          },
+          {
+            "seconds": 21,
+            "observation": "The baby sits and looks up with a crying expression, reaching out.",
+            "dialogue": "ko'ryapsanmi"
+          },
+          {
+            "seconds": 33,
+            "observation": "A gorilla behind bars gestures with its hands, while men watch.",
+            "dialogue": "qara"
+          },
+          {
+            "seconds": 44,
+            "observation": "A baby crawls near a bench and laughs joyfully.",
+            "dialogue": "tabassum"
+          }
+        ],
+        "clues": [
+          "A baby interacting with a gorilla behind zoo bars",
+          "Men observing the gorilla and the baby through railings",
+          "A scene involving a shoelace being pulled near the baby's red shoes",
+          "Emotional expressions of astonishment and laughter from onlookers"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "men watching gorilla and baby behind zoo enclosure bars",
+        "recoveryQuery": "baby and gorilla zoo scene comedy film",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "men watching gorilla and baby behind zoo enclosure bars",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 1693,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu sahna haqiqiy filmdan olingan emas yoki taqdim etilgan manbalar orqali aniqlab bo'lmadi. Iltimos, boshqa lavha yoki kadr taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2389,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar 1994-yilda suratga olingan «Baby's Day Out» («Младенец на прогулке») komediya filmidan olingan bo'lib, unda chaqaloq hayvonot bog'idagi gorillalar qafasiga tushib qolgan sahna tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2
+        ],
+        "language": "uz",
+        "summary": "Qiziqarli oilaviy komediya filmida o'g'irlab ketilgan chaqaloq shahar bo'ylab sarguzashtlarni boshidan kechiradi, jumladan hayvonot bog'idagi gorillalar qafasiga kirib qoladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 1,
+            "sourceQuote": "This is a clip from the 1994 family comedy film 'Baby's Day Out.' The scene takes place in a zoo gorilla enclosure. Baby Bink, wearing denim ...",
+            "explanation": "Videodagi chaqaloqning jinsi kombinezon va chiziqli ko'ylakda gorilla bilan qafasda o'tirgani «Baby's Day Out» filmidagi mashhur sahna bilan to'liq mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "men watching gorilla and baby behind zoo enclosure bars",
+      "organic": [
+        {
+          "title": "Man Teases Gorilla at Zoo Enclosure and Gets Tackled | Jack Vale",
+          "link": "https://www.facebook.com/officialjackvale/videos/wwf-gorilla-vs-man/637951739253692/",
+          "displayedLink": "https://www.facebook.com › officialjackvale › ... › 637951739253692",
+          "snippet": "The gorilla, seated on rocks among logs and ropes, watches him intently and appears to mirror his posture and movements. The man reacts with ...",
+          "position": 1
+        },
+        {
+          "title": "'Lens of a 3-Year-Old': Zoo Designers Mull Changes After 3-Year-Old Tumbles Into Gorilla Exhibit",
+          "link": "https://www.nbcnewyork.com/news/national-international/zoo-designers-to-evaluate-safety-of-gorilla-habitats-after-boy-climbs/2030429/",
+          "displayedLink": "https://www.nbcnewyork.com › news › ... › 2030429",
+          "snippet": "The 3-year-old boy climbed over a fence and fell more than 10 feet into the moat surrounding the gorillas' enclosure over the weekend, NBC News ...",
+          "date": "Jun 1, 2016",
+          "position": 2
+        },
+        {
+          "title": "Where do these gorillas look most at home? In the jungle, or behind bars in a zoo enclosure? Join us in standing up for great apes, and pledging to never visit any zoo where the | Born Free Foundation",
+          "link": "https://www.facebook.com/bornfreefoundation/videos/where-do-these-gorillas-look-most-at-home-in-the-jungle-or-behind-bars-in-a-zoo/778270744885925/",
+          "displayedLink": "https://www.facebook.com › bornfreefoundation › ... › 778270744885925",
+          "position": 3
+        },
+        {
+          "title": "In 1986 at Jersey Zoo, a boy fell into a gorilla enclosure where Jambo, the big silverback, protected him until help arrived.",
+          "link": "https://www.reddit.com/r/Amazing/comments/1u0suaa/in_1986_at_jersey_zoo_a_boy_fell_into_a_gorilla/",
+          "displayedLink": "https://www.reddit.com › r › ... › in_1986_at_jersey_zoo_a_boy...",
+          "position": 4
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "baby and gorilla zoo scene comedy film",
+      "organic": [
+        {
+          "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+          "link": "https://www.youtube.com/watch?v=qw6SBAkjIBU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video. @moviesclip6039 1K likes 127K views 4y ago. more. Subscribe ...",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+          "link": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/",
+          "displayedLink": "https://www.facebook.com › industryofcoolfilms › ... › 1661178228984320",
+          "snippet": "This is a clip from the 1994 family comedy film 'Baby's Day Out.' The scene takes place in a zoo gorilla enclosure. Baby Bink, wearing denim ...",
+          "position": 2
+        },
+        {
+          "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+          "link": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZA3vS2zhzx",
+          "snippet": "Ever seen a zoo visit turn into a nightmare? In Baby's Day Out, three clueless kidnappers enter a gorilla enclosure to catch a toddler, ...",
+          "position": 3
+        },
+        {
+          "title": "Baby's Day Out (1994): Gorilla Confronts Eddie Scene | Vikash Kumar",
+          "link": "https://www.facebook.com/100093335959847/videos/babys-day-out-1994-gorilla-dont-you-dare-bully-this-baby-movie-babys-day-out1994/2413828839127656/",
+          "displayedLink": "https://www.facebook.com › 100093335959847 › ... › 2413828839127656",
+          "position": 4
+        },
+        {
+          "title": "Baby's Day Out Gorilla Scene 2 – Famous Movie Clip",
+          "link": "https://www.tiktok.com/@vjyoungpro/video/7678757347078163720",
+          "displayedLink": "https://www.tiktok.com › @vjyoungpro › video › 7678757347078163720",
+          "position": 5
+        },
+        {
+          "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a ...",
+          "link": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DNdgQjczW7c",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:39:38.368Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+        "url": "https://www.youtube.com/watch?v=qw6SBAkjIBU"
+      },
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      },
+      {
+        "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+        "url": "https://www.youtube.com/watch?v=qw6SBAkjIBU"
+      },
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      },
+      {
+        "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Qiziqarli oilaviy komediya filmida o'g'irlab ketilgan chaqaloq shahar bo'ylab sarguzashtlarni boshidan kechiradi, jumladan hayvonot bog'idagi gorillalar qafasiga kirib qoladi.",
+        "sources": [
+          {
+            "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+            "url": "https://www.youtube.com/watch?v=qw6SBAkjIBU"
+          },
+          {
+            "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+            "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+          },
+          {
+            "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+            "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:40:42.682Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:40:43.875Z",
+  "reportedCredits": 2
+}

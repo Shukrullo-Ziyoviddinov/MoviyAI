@@ -1,0 +1,233 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4943,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man in a suit looks confused while another man in a shirt and tie struggles with overhead handles in a vehicle.",
+            "dialogue": null
+          },
+          {
+            "seconds": 6,
+            "observation": "The man in the suit speaks angrily to the man in the shirt.",
+            "dialogue": "What's the matter with you?"
+          },
+          {
+            "seconds": 16,
+            "observation": "Bare feet walk across hot coals in a flashback scene.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 29,
+            "observation": "A person in monastic robes pulls a large stone with a rope tied around their waist.",
+            "dialogue": "When mind is master of the body, you will be warrior once more."
+          },
+          {
+            "seconds": 57,
+            "observation": "A man points a gun and speaks.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "Rowan Atkinson acting in a parody or action comedy scene",
+          "Character pulling a stone with a rope attached to their waist",
+          "Walking on hot coals",
+          "Bus or train interior fight scene with hand straps",
+          "Dialogue mentioning Ambrose"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Dominic West",
+            "confidence": "low"
+          }
+        ],
+        "sceneQuery": "Rowan Atkinson action comedy bus fight scene Ambrose",
+        "recoveryQuery": "man pulling stone with rope tied to waist martial arts training",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Strikes Again"
+        ],
+        "year": 2018,
+        "query": "Johnny English Strikes Again Rowan Atkinson bus fight scene Ambrose",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2016,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videoda Rowan Atkinson ishtirokidagi parcha va boshqa internet videolarining montaj qilingan (feyk) qismlari aralashib ketgan. Berilgan manbalar orqali bu sahna biron-bir rasmiy to'liq metrajli filmga tegishli ekanligini tasdiqlab bo'lmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2586,
+      "result": {
+        "matched": true,
+        "title": "Johnny English Reborn",
+        "titleUz": "Jonni English: Qayta tug'ilish",
+        "titleRu": "Агент Джонни Инглиш: Перезагрузка",
+        "year": 2011,
+        "confidence": "high",
+        "answer": "Ushbu videodagi lavha \"Jonni English: Qayta tug'ilish\" (Johnny English Reborn, 2011) komediya filmidan olingan bo'lib, unda Rowan Atkinson bosh rolni ijro etgan.",
+        "sourceIndexes": [
+          3
+        ],
+        "language": "uz",
+        "summary": "Moxovga aylangan maxfiy agent Jonni English o'zining noyob mashg'ulotlari va qobiliyatlari yordamida yangi xavfli vazifani bajarishga kirishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 3,
+            "sourceQuote": "Mind is Master of Body! __ #jonnyenglishreborn #jonnyenglish #mrbean",
+            "explanation": "Videodagi kadrlar va dialoglar 'Johnny English Reborn' filmiga tegishli ekanligini tasdiqlaydi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 5401,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavha internetda tarqalgan maxsus montaj yoki turli videolarning qorishmasidan iborat bo'lib, aniq bir rasmiy kinoga to'g'ri kelmaydi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Rowan Atkinson action comedy bus fight scene Ambrose",
+      "organic": [
+        {
+          "title": "Johnny English Strikes Again - Official Trailer (HD) - In Theaters October 26",
+          "link": "https://www.youtube.com/watch?v=-Qv6p6pTz5I",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The world's greatest spy is back. Watch Rowan Atkinson in the new trailer for #JohnnyEnglish Strikes Again! JOHNNY ENGLISH STRIKES AGAIN is ...",
+          "position": 1
+        },
+        {
+          "title": "Follow (US) @MEMEZAR for more  Common sense vs movies This clip combines Rowan ...",
+          "link": "https://www.instagram.com/reel/DfcPRAqJD7f/",
+          "displayedLink": "https://www.instagram.com › reel › DfcPRAqJD7f",
+          "position": 2
+        },
+        {
+          "title": "Intresting Facts: This hilarious moment comes from Mr Bean, starring Rowan Atkinson as the ...",
+          "link": "https://www.instagram.com/reel/DWreoc3y1fW/",
+          "displayedLink": "https://www.instagram.com › reel › DWreoc3y1fW",
+          "position": 3
+        },
+        {
+          "title": "Rowan Atkinson #rowanatkinson #comedian #classictv #comedygold #tvgold...",
+          "link": "https://www.tiktok.com/@the_happy_hour__/video/7185097596271103238",
+          "displayedLink": "https://www.tiktok.com › @the_happy_hour__ › video › 7185097596271103238",
+          "position": 4
+        },
+        {
+          "title": "🎬 Fun fact: Johnny English Reborn (2011) — This spy comedy continues the misadventures ...",
+          "link": "https://www.facebook.com/comedyslam/videos/fun-fact-johnny-english-reborn-2011-this-spy-comedy-continues-the-misadventures/1508286871041959/",
+          "displayedLink": "https://www.facebook.com › comedyslam › ... › 1508286871041959",
+          "snippet": "The scene shows the MI7 agent Johnny English (played by Rowan Atkinson) calmly and efficiently navigating a chaotic rooftop pursuit in London.",
+          "position": 5
+        },
+        {
+          "title": "Mr Bean's way of fighting . | Diamond Grape",
+          "link": "https://www.facebook.com/61589797407293/videos/mr-beans-way-of-fighting-/27471563972508697/",
+          "displayedLink": "https://www.facebook.com › 61589797407293 › ... › 27471563972508697",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "man pulling stone with rope tied to waist martial arts training",
+      "organic": [
+        {
+          "title": "Years of Effort Pay Off in This Hollywood Comedy Movie Moment | MovieAura",
+          "link": "https://www.facebook.com/MovieAura8/videos/years-of-effort-for-this-moment-comedy-hollywood/1058050330412785/",
+          "displayedLink": "https://www.facebook.com › MovieAura8 › ... › 1058050330412785",
+          "snippet": "It reveals his 'training method': he is barefoot, wearing an orange robe, with a rope tied to his lower garment dragging a large stone across ...",
+          "position": 1
+        },
+        {
+          "title": "Stone Locks: Ancient Chinese Kung Fu Training Now a CrossFit Workout | China Plus Culture",
+          "link": "https://www.facebook.com/chinaplusnews/videos/kung-fu-masters-reveal-ancient-training-secret/510522844193548/",
+          "displayedLink": "https://www.facebook.com › chinaplusnews › ... › 510522844193548",
+          "position": 2
+        },
+        {
+          "title": "Extreme Traditional Kung Fu Stone Lifting And Conditioning",
+          "link": "https://www.youtube.com/shorts/dPVujEJcDDA",
+          "displayedLink": "https://www.youtube.com › shorts › dPVujEJcDDA",
+          "position": 3
+        },
+        {
+          "title": "Mind is Master of Body! __ #jonnyenglishreborn #jonnyenglish #mrbean",
+          "link": "https://www.facebook.com/RJMotivation14/videos/mind-is-master-of-body-__-jonnyenglishreborn-jonnyenglish-mrbean/1773617240577176/",
+          "displayedLink": "https://www.facebook.com › RJMotivation14 › ... › 1773617240577176",
+          "position": 4
+        },
+        {
+          "title": "McDojo Short: Rock Vs Blackbelt",
+          "link": "https://www.youtube.com/shorts/R95hL_Er2qs",
+          "displayedLink": "https://www.youtube.com › shorts › R95hL_Er2qs",
+          "position": 5
+        },
+        {
+          "title": "Mr. Bean's Tough Training Reaction: Legendary Comedy Scene | Mahndi Hassan",
+          "link": "https://www.facebook.com/live.insan.3975/videos/mr-beans-tough-training-thanks-for-watching-mrilluma-mrbean-funnytraining-legend/1899722963906882/",
+          "displayedLink": "https://www.facebook.com › live.insan.3975 › ... › 1899722963906882",
+          "snippet": "The video is a montage of Western men training in traditional Chinese martial arts ... pull a large rock tied to his waist with a rope. The scene ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:44:02.298Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-04T09:44:47.176Z",
+  "reportedCredits": 2
+}

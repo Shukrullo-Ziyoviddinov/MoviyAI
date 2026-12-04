@@ -8,6 +8,7 @@ import {AI_CONFIG} from '../dist/ai/config/ai.config.js';
 import {videoDownloader} from '../dist/ai/video-import/services/video-downloader.service.js';
 import {searchWeb,searchImages} from '../dist/ai/services/serper.service.js';
 import {videoSearchPlan} from '../dist/ai/utils/video-recognition-policy.js';
+import {extractLocalReviewFrames} from '../dist/ai/services/video-review-frames.service.js';
 setServers(['1.1.1.1','8.8.8.8']);
 const url=process.argv[2];if(!url)throw Error('Video URL required');
 const report={calls:[],searches:[],started:new Date().toISOString()};
@@ -19,6 +20,10 @@ globalThis.__diagnosticAi=(options)=>{
  let result;try{result=JSON.parse(response.text);}catch{result={invalidJson:true};}
  report.calls.push({elapsedMs:Date.now()-start,result});
  console.log(JSON.stringify({stage:'model',...report.calls.at(-1)}));
+ if(process.argv.includes('--exercise-frame-review')&&result.visualFit&&!request.contents[0].parts.some(part=>part.inlineData)){
+  report.exercisedFrameReview=true;
+  return {text:JSON.stringify({...result,matched:false,visualFit:'uncertain',evidence:[]})};
+ }
  if(process.argv.includes('--observe-only')&&Array.isArray(result.moments)){
   report.plan=videoSearchPlan(result,report.metadata.durationSeconds);
   console.log(JSON.stringify({stage:'search-plan',plan:report.plan}));
@@ -40,7 +45,7 @@ try{
   const deadline=AbortSignal.timeout(180000);
   while(file.state==='PROCESSING'){await pause(1500,undefined,{signal:deadline});file=await ai.files.get({name:uploaded});}
   if(file.state!=='ACTIVE'||!file.uri)throw Error('FILE_NOT_ACTIVE');
-  const find=createImageMovieSearch({searchWeb:async(query,options)=>{const entry={query};report.searches.push(entry);const response=await searchWeb(query,options);entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
+  const find=createImageMovieSearch({reviewFrames:async(_uri,_mime,seconds,signal)=>extractLocalReviewFrames(video.filePath,seconds,signal),searchWeb:async(query,options)=>{const entry={query};report.searches.push(entry);const response=await searchWeb(query,options);entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
   const result=await find('Ushbu videodagi kinoni toping.',[{mimeType:video.metadata.mimeType,fileUri:file.uri,durationSeconds:video.metadata.durationSeconds}],undefined,deadline,'brief');
   report.result=result.movie;report.outcome='identity_validated';
  });

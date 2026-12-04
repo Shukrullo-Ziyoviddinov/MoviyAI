@@ -1,0 +1,253 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4868,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man in a suit looks confused while another man stands in a fighting stance inside a moving train.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "Rowan Atkinson as Johnny English makes a funny expression.",
+            "dialogue": "Ooh."
+          },
+          {
+            "seconds": 6,
+            "observation": "The man in the suit asks Johnny English what is the matter with him.",
+            "dialogue": "What's the matter with you?"
+          },
+          {
+            "seconds": 11,
+            "observation": "Johnny English dressed in monk robes with a beard.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17,
+            "observation": "Bare feet walking on burning coals with subtitles.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 57,
+            "observation": "Johnny English points a gun and speaks.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "Rowan Atkinson starring as Johnny English",
+          "Johnny English Reborn train fighting scene",
+          "Parody of martial arts training with monk robes and burning coals",
+          "Dominic West as Agent Ambrose in Johnny English Reborn"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Dominic West",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Rowan Atkinson Johnny English train fight scene with Dominic West Ambrose",
+        "recoveryQuery": "Johnny English Reborn train fight and monk training scenes",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Reborn",
+          "Johnny English 2"
+        ],
+        "year": 2011,
+        "query": "Johnny English Reborn 2011 train fight scene Rowan Atkinson Dominic West",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 9107,
+      "result": {
+        "matched": true,
+        "title": "Johnny English Reborn",
+        "titleUz": null,
+        "titleRu": "Агент Джонни Англичан: Перезагрузка",
+        "year": 2011,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar \"Johnny English Reborn\" (2011) filmidan olingan.",
+        "sourceIndexes": [
+          0,
+          5
+        ],
+        "language": "uz",
+        "summary": "Johnny English must stop a group of assassins before they eliminate a world leader and cause global chaos.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 0,
+            "sourceQuote": "and shoots Ambrose, He pursues Ambrose down the mountainside, and they fight in a cable car. English overpowers Ambrose",
+            "explanation": "Rowan Atkinson kadrda qurol o'qtalib Ambrose ismini aytib tahdid qilmoqda, bu filmdagi kabinadagi jang sahnasiga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Rowan Atkinson Johnny English train fight scene with Dominic West Ambrose",
+      "organic": [
+        {
+          "title": "Johnny English Reborn",
+          "link": "https://en.wikipedia.org/wiki/Johnny_English_Reborn",
+          "displayedLink": "https://en.wikipedia.org › wiki › Johnny_English_Reborn",
+          "snippet": "and shoots Ambrose, He pursues Ambrose down the mountainside, and they fight in a cable car. English overpowers Ambrose, but falls out of the carriage. Ambrose ...",
+          "position": 1
+        },
+        {
+          "title": "Movie name: Johnny English Reborn Genre: Action, Comedy, Adventure ⏳ ...",
+          "link": "https://www.instagram.com/reel/DfZum7jTyQQ/",
+          "displayedLink": "https://www.instagram.com › reel › DfZum7jTyQQ",
+          "position": 2
+        },
+        {
+          "title": "Johnny English Reborn: Working Hard Vs Working Smart Scene With Rowan Atkinson",
+          "link": "https://www.facebook.com/chrismwalkerentrepreneur/videos/johnny-english-reborn-is-a-2011-british-spy-comedy-film-directed-by-oliver-parke/1618589479468705/",
+          "displayedLink": "https://www.facebook.com › chrismwalkerentrepreneur › ... › 1618589479468705",
+          "position": 3
+        },
+        {
+          "title": "Dominic West in Johnny English Reborn",
+          "link": "https://www.facebook.com/dominicwest.no1/posts/for-johnny-english-disaster-may-be-an-option-but-failure-never-is-official-site-/506422603118743/",
+          "displayedLink": "https://www.facebook.com › dominicwest.no1 › ... › 506422603118743",
+          "snippet": "\"For Johnny English, disaster may be an option, but failure never is\" (Official site). Perhaps the role of Special Agent Simon Ambrose in Johnny English ...",
+          "position": 4
+        },
+        {
+          "title": "Mind is Master of Body! __ #jonnyenglishreborn #jonnyenglish #mrbean",
+          "link": "https://www.facebook.com/RJMotivation14/videos/mind-is-master-of-body-__-jonnyenglishreborn-jonnyenglish-mrbean/1773617240577176/",
+          "displayedLink": "https://www.facebook.com › RJMotivation14 › ... › 1773617240577176",
+          "position": 5
+        },
+        {
+          "title": "Johnny English Reborn (2011)",
+          "link": "https://m.imdb.com/title/tt1634122/",
+          "displayedLink": "https://m.imdb.com › title › tt1634122",
+          "snippet": "Johnny English Reborn: Directed by Oliver Parker. With Rowan Atkinson, Rosamund Pike, Dominic West, Roger Barclay. Johnny English goes up against ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:45:52.862Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Johnny English Reborn",
+    "titleUz": null,
+    "titleRu": "Агент Джонни Англичан: Перезагрузка",
+    "year": 2011,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Johnny English Reborn",
+        "url": "https://en.wikipedia.org/wiki/Johnny_English_Reborn"
+      },
+      {
+        "title": "Johnny English Reborn (2011)",
+        "url": "https://m.imdb.com/title/tt1634122/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Johnny English Reborn",
+        "url": "https://en.wikipedia.org/wiki/Johnny_English_Reborn"
+      },
+      {
+        "title": "Johnny English Reborn (2011)",
+        "url": "https://m.imdb.com/title/tt1634122/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Johnny English must stop a group of assassins before they eliminate a world leader and cause global chaos.",
+        "sources": [
+          {
+            "title": "Johnny English Reborn",
+            "url": "https://en.wikipedia.org/wiki/Johnny_English_Reborn"
+          },
+          {
+            "title": "Johnny English Reborn (2011)",
+            "url": "https://m.imdb.com/title/tt1634122/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:46:32.720Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:46:34.147Z",
+  "reportedCredits": 1
+}

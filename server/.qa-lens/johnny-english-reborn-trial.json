@@ -1,0 +1,262 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 5335,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man in a suit fights with another man holding a hanging strap in a moving cabin.",
+            "dialogue": null
+          },
+          {
+            "seconds": 6,
+            "observation": "A man in a suit angrily asks what is the matter with the other man.",
+            "dialogue": "What's the matter with you?"
+          },
+          {
+            "seconds": 16,
+            "observation": "A monk walks barefoot across glowing hot coals.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 29,
+            "observation": "A monk in orange robes pulls a large boulder tied to a rope.",
+            "dialogue": "When mind is master of the body, you will be warrior once more."
+          },
+          {
+            "seconds": 47,
+            "observation": "A man wearing a light blue shirt and tie clasps his hands together and bows.",
+            "dialogue": null
+          },
+          {
+            "seconds": 57,
+            "observation": "A man points a handgun forward and speaks.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "Rowan Atkinson acting as a character with monk training.",
+          "Fight scene inside a moving cable car or gondola.",
+          "Martial arts training scenes with glowing coals and rock pulling.",
+          "A character named Ambrose."
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Dominic West",
+            "confidence": "medium"
+          }
+        ],
+        "sceneQuery": "Johnny English Reborn cable car fight Rowan Atkinson Dominic West",
+        "recoveryQuery": "Johnny English secret agent cable car fight action scene",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Reborn"
+        ],
+        "year": 2011,
+        "query": "Johnny English Reborn cable car fight",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 8668,
+      "result": {
+        "matched": true,
+        "title": "Johnny English Reborn",
+        "titleUz": "Jonni Inglis: Qaytish",
+        "titleRu": "Агент Джонни Инглиш: Перезагрузка",
+        "year": 2011,
+        "confidence": "high",
+        "answer": "Ushbu videodagi sahnalar \"Johnny English Reborn\" (Jonni Inglis: Qaytish) filmidan olingan.",
+        "sourceIndexes": [
+          0,
+          3,
+          4
+        ],
+        "language": "uz",
+        "summary": "Jonni Inglis josuslik olamiga qaytib, o'zining yashirin mahoratini oshiradi va xavfli dushmanlarga qarshi kurashadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 3,
+            "sourceQuote": "Starring: Rowan Atkinson — Johnny English; Gillian Anderson — Pamela; Dominic West — Ambrose; Rosamund Pike — Kate; Daniel Kaluuya — Tucker;",
+            "explanation": "Jonni Inglis rolini o'ynagan Rowan Atkinson va uning raqibi Ambrose (Dominic West) ishtirokidagi sahnalar filmga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "cable car fight Rowan Atkinson Dominic West",
+      "organic": [
+        {
+          "title": "Johnny English Reborn Trailer",
+          "link": "https://www.youtube.com/watch?v=xc4sQOb-k3U",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Director: Oliver Parker With: Rowan Atkinson, Rosamund Pike, Daniel Kaluuya, Gillian Anderson, Tim McInnerny, Dominic West, Mark Ivanir, ...",
+          "position": 1
+        },
+        {
+          "title": "Johnny English Reborn: Bean there, seen that",
+          "link": "https://www.mid-day.com/entertainment/bollywood-news/article/johnny-english-reborn-bean-there-seen-that-136304",
+          "displayedLink": "https://www.mid-day.com › entertainment › ... › johnny-english-reborn-bean-...",
+          "snippet": "Cast: Rowan Atkinson, Dominic West, Atkinson, beloved amongst TV viewers as the loony-but-adorable Bean. Johnny English Reborn, Johnny English ...",
+          "date": "Sep 24, 2011",
+          "position": 2
+        },
+        {
+          "title": "\"Bro just farming Aura 🥶 This comedic sequence is a standout scene ...",
+          "link": "https://www.instagram.com/reel/DVOfXbVESNR/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DVOfXbVESNR",
+          "snippet": "The clip prominently features the legendary Rowan Atkinson reprising his role as the titular character, Johnny English. ... Dominic West as Simon ...",
+          "position": 3
+        },
+        {
+          "title": "Crime, Action, Comedy 🎭 Starring: Rowan Atkinson — Johnny English ...",
+          "link": "https://www.instagram.com/reel/Dfcrix1gJKA/",
+          "displayedLink": "https://www.instagram.com › reel › Dfcrix1gJKA",
+          "snippet": "Starring: Rowan Atkinson — Johnny English; Gillian Anderson — Pamela; Dominic West — Ambrose; Rosamund Pike — Kate; Daniel Kaluuya — Tucker; ...",
+          "position": 4
+        },
+        {
+          "title": "Clumsy spy struggles mid-air 📺 Johnny English Reborn ⭐ Genre",
+          "link": "https://www.instagram.com/reel/DeHb-y7vvUP/",
+          "displayedLink": "https://www.instagram.com › reel › DeHb-y7vvUP",
+          "snippet": "Starring: Rowan Atkinson as. Dominic West (Simon Ambrose), Experience chaotic action sequences where state-of-the-art gadgets fall into the ...",
+          "position": 5
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T09:26:32.152Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Johnny English Reborn",
+    "titleUz": "Jonni Inglis: Qaytish",
+    "titleRu": "Агент Джонни Инглиш: Перезагрузка",
+    "year": 2011,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Johnny English Reborn Trailer",
+        "url": "https://www.youtube.com/watch?v=xc4sQOb-k3U"
+      },
+      {
+        "title": "Crime, Action, Comedy 🎭 Starring: Rowan Atkinson — Johnny English ...",
+        "url": "https://www.instagram.com/reel/Dfcrix1gJKA/"
+      },
+      {
+        "title": "Clumsy spy struggles mid-air 📺 Johnny English Reborn ⭐ Genre",
+        "url": "https://www.instagram.com/reel/DeHb-y7vvUP/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Johnny English Reborn Trailer",
+        "url": "https://www.youtube.com/watch?v=xc4sQOb-k3U"
+      },
+      {
+        "title": "Crime, Action, Comedy 🎭 Starring: Rowan Atkinson — Johnny English ...",
+        "url": "https://www.instagram.com/reel/Dfcrix1gJKA/"
+      },
+      {
+        "title": "Clumsy spy struggles mid-air 📺 Johnny English Reborn ⭐ Genre",
+        "url": "https://www.instagram.com/reel/DeHb-y7vvUP/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Jonni Inglis josuslik olamiga qaytib, o'zining yashirin mahoratini oshiradi va xavfli dushmanlarga qarshi kurashadi.",
+        "sources": [
+          {
+            "title": "Johnny English Reborn Trailer",
+            "url": "https://www.youtube.com/watch?v=xc4sQOb-k3U"
+          },
+          {
+            "title": "Crime, Action, Comedy 🎭 Starring: Rowan Atkinson — Johnny English ...",
+            "url": "https://www.instagram.com/reel/Dfcrix1gJKA/"
+          },
+          {
+            "title": "Clumsy spy struggles mid-air 📺 Johnny English Reborn ⭐ Genre",
+            "url": "https://www.instagram.com/reel/DeHb-y7vvUP/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T09:27:15.985Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T09:27:17.274Z",
+  "reportedCredits": 1
+}
