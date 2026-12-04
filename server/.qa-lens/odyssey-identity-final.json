@@ -1,0 +1,410 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3215,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "Ancient Greek soldiers in helmets and cloaks run through a pine forest while massive armored giant warriors approach.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A bearded commander in a Corinthian helmet leads Greek warriors facing towering giants in shiny plate armor.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "A giant warrior in metal armor strikes a Greek soldier down in the forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "A beach battle scene with soldiers running towards boats while giant warriors pursue them.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Greek warriors fighting giants in armor",
+          "Pine forest battle setting",
+          "Giant armored soldiers fighting ancient Greeks"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "Greek soldiers fighting giant armored warriors in a forest",
+        "recoveryQuery": "ancient warriors fighting giant men in armor",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "Greek soldiers fighting giant armored warriors in a forest",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 1980,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt (AI) yordamida yaratilgan konseptual yoki fan-tasviriy (konsept-art) rolik bo'lib ko'rinadi. Internetda Christopher Nolan tomonidan \"The Odyssey\" filmi suratga olinayotgani haqida soxta mish-mushlar va AI tomonidan yaratilgan videolar tarqalgan, biroq rasmiy suratga olingan haqiqiy film mavjud emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 6114,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt (AI) yordamida yaratilgan yoki fan-art mazmunidagi kontent bo'lib ko'rinadi. Internetdagi manbalarda ko'rsatilgan kadrlar mavjud emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 7965,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "The Odyssey",
+            "year": 2026,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              3,
+              5,
+              6,
+              8
+            ],
+            "observedMatch": "Greek soldiers led by Odysseus running through a forest and beach fighting against giant Laestrygonians.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": true,
+        "title": "The Odyssey",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar Kristofer Nolanning «The Odyssey» filmidan olingan bo'lib, unda Odissey va yunon jangchilarining Lestrigon gigantlariga qarshi janglari ko'rsatilgan.",
+        "sourceIndexes": [
+          0,
+          6,
+          8
+        ],
+        "language": "uz",
+        "summary": "Odissey va uning jamoasi gigant Lestrigonlarga qarshi jang qilmoqda.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 8,
+            "sourceQuote": "One of the toughest tests in Odysseus' journey comes courtesy of massive marauding giants, set last July in Scotland's Culbin Forest.",
+            "explanation": "Yunon jangchilarining o'rmondagi harakatlari va gigantlar bilan to'qnashuvi film sahifalarida keltirilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 1,
+            "sourceIndex": 6,
+            "sourceQuote": "They are a tribe of giant, cannibalistic warriors that are descendants of Poseidon. They attack Odysseus and his crew.",
+            "explanation": "Odissey va uning qo'shinining gigantlar bilan yuzma-yuz kelishi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Greek soldiers fighting giant armored warriors in a forest",
+      "organic": [
+        {
+          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
+          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
+          "snippet": "A large group of Mycenaean warriors marches through a misty pine forest in Christopher Nolan's ・ film's weary Greek sailors, who land on an ...",
+          "date": "Aug 18, 2026",
+          "position": 1
+        },
+        {
+          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
+          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
+          "snippet": "They are a tribe of giant, cannibalistic warriors that are descendants of Poseidon. They attack Odysseus and his crew. The choreography of the fight in the ...",
+          "position": 2
+        },
+        {
+          "title": "Odyssey Battle of the Giants | Alex Santo",
+          "link": "https://www.facebook.com/100004222064576/videos/odyssey-battle-of-the-giants/1510437890397372/",
+          "displayedLink": "https://www.facebook.com › 100004222064576 › ... › 1510437890397372",
+          "position": 3
+        },
+        {
+          "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+          "link": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/",
+          "displayedLink": "https://www.empireonline.com › movies › news › odyssey-christopher-nolan-b...",
+          "snippet": "One of the toughest tests in Odysseus' journey comes courtesy of massive marauding giants, set last July in Scotland's Culbin Forest. They're ...",
+          "date": "Jun 25, 2026",
+          "position": 4
+        },
+        {
+          "title": "Information about the island of armored giants : r/TheOdysseyMovie",
+          "link": "https://www.reddit.com/r/TheOdysseyMovie/comments/1v28c0k/information_about_the_island_of_armored_giants/",
+          "displayedLink": "https://www.reddit.com › r › ... › information_about_the_islan...",
+          "snippet": "Laestrygonians (Greek: Λαιστρυγόνες) were a race of cannibalistic giants who supposedly nearly killed Odysseus and his crew on their journey ...",
+          "sitelinks": [
+            {
+              "title": "Despite having no advance warning for the arrival of Odysseus and his men, the ...r/shittymoviedetails·180+ comments·4mo",
+              "link": "https://www.reddit.com/r/shittymoviedetails/comments/1v4hgip/despite_having_no_advance_warning_for_the_arrival/"
+            },
+            {
+              "title": "A quick question about the upcoming Odyssey movie: who are these soldiers? Are they in the book or an addition? (Note: it's been a long time since I read the book.)r/GreekMythology·230+ comments·7mo",
+              "link": "https://www.reddit.com/r/GreekMythology/comments/1t4htys/a_quick_question_about_the_upcoming_odyssey_movie/"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "title": "Laestrygonians",
+          "link": "https://en.wikipedia.org/wiki/Laestrygonians",
+          "displayedLink": "https://en.wikipedia.org › wiki › Laestrygonians",
+          "snippet": "In Greek mythology, the Laestrygonians /ˌlɛstrɪˈɡoʊniənz/ or Laestrygones /lɛˈstrɪɡəˌniːz/ (Greek: Λαιστρυγόνες ) were a tribe of man-eating giants.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "ancient warriors fighting giant men in armor",
+      "organic": [
+        {
+          "title": "Who are the giants in Christopher Nolan's The Odyssey? : r/moviecritic",
+          "link": "https://www.reddit.com/r/moviecritic/comments/1v2ich6/who_are_the_giants_in_christopher_nolans_the/",
+          "displayedLink": "https://www.reddit.com › r › ... › who_are_the_giants_in_chris...",
+          "snippet": "They're called the Laestrygonians, and in Homer's Odyssey, they're a race of cannibalistic giants ruled by King Antiphates. the Greek fleet,",
+          "sitelinks": [
+            {
+              "title": "Information about the island of armored giants : r/TheOdysseyMovier/TheOdysseyMovie·110+ comments·4mo",
+              "link": "https://www.reddit.com/r/TheOdysseyMovie/comments/1v28c0k/information_about_the_island_of_armored_giants/"
+            },
+            {
+              "title": "I'm not familiar with Greek mythology, can someone explain who these giants were? And also why were they so agressive? : r/ChristopherNolanr/ChristopherNolan·540+ comments·4mo",
+              "link": "https://www.reddit.com/r/ChristopherNolan/comments/1v970t6/im_not_familiar_with_greek_mythology_can_someone/"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "title": "Information about the island of armored giants",
+          "link": "https://www.reddit.com/r/TheOdysseyMovie/comments/1v28c0k/information_about_the_island_of_armored_giants/",
+          "displayedLink": "https://www.reddit.com › r › ... › information_about_the_islan...",
+          "sitelinks": [
+            {
+              "title": "Why did the giant Laestrygonians attack Odysseus?Quora · 30+ answers · 5y",
+              "link": "https://www.quora.com/Why-did-the-giant-Laestrygonians-attack-Odysseus"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "title": "Why did the giant Laestrygonians attack Odysseus?",
+          "link": "https://www.quora.com/Why-did-the-giant-Laestrygonians-attack-Odysseus",
+          "displayedLink": "https://www.quora.com › Why-did-the-giant-Laestrygo...",
+          "position": 3
+        },
+        {
+          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
+          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
+          "snippet": "Dating to the ninth or eighth century BC, the statues depict towering archers, warriors and boxers, some standing more than two metres (6ft 6in) ...",
+          "date": "Aug 18, 2026",
+          "position": 4
+        },
+        {
+          "title": "Laestrygonians",
+          "link": "https://en.wikipedia.org/wiki/Laestrygonians",
+          "displayedLink": "https://en.wikipedia.org › wiki › Laestrygonians",
+          "snippet": "In Greek mythology, the Laestrygonians … were a tribe of man-eating giants. They were said to have sprung from Laestrygon, son of Poseidon. The giants ate many ...",
+          "position": 5
+        },
+        {
+          "title": "Who were the giant soldiers in 'The Odyssey'? All about the Laestrygonians",
+          "link": "https://decider.com/2026/07/20/who-were-the-giant-soldiers-in-the-odyssey/",
+          "displayedLink": "https://decider.com › 2026 › ... › who-were-the-giant-soldiers...",
+          "snippet": "The giant soldiers in The Odyssey are known as the Laestrygonians and, yes, they appear in Homer's original epic poem.",
+          "date": "Jul 20, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T10:00:42.466Z",
+  "metadata": {
+    "durationSeconds": 19.305,
+    "sizeBytes": 1041717,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Odyssey",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2026,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Who are the giants in Christopher Nolan's The Odyssey? : r/moviecritic",
+        "url": "https://www.reddit.com/r/moviecritic/comments/1v2ich6/who_are_the_giants_in_christopher_nolans_the/"
+      },
+      {
+        "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+        "url": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/"
+      },
+      {
+        "title": "Who were the giant soldiers in 'The Odyssey'? All about the Laestrygonians",
+        "url": "https://decider.com/2026/07/20/who-were-the-giant-soldiers-in-the-odyssey/"
+      },
+      {
+        "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+        "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+      },
+      {
+        "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+        "url": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Who are the giants in Christopher Nolan's The Odyssey? : r/moviecritic",
+        "url": "https://www.reddit.com/r/moviecritic/comments/1v2ich6/who_are_the_giants_in_christopher_nolans_the/"
+      },
+      {
+        "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+        "url": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/"
+      },
+      {
+        "title": "Who were the giant soldiers in 'The Odyssey'? All about the Laestrygonians",
+        "url": "https://decider.com/2026/07/20/who-were-the-giant-soldiers-in-the-odyssey/"
+      },
+      {
+        "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+        "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+      },
+      {
+        "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+        "url": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Odissey va uning jamoasi gigant Lestrigonlarga qarshi jang qilmoqda.",
+        "sources": [
+          {
+            "title": "Who are the giants in Christopher Nolan's The Odyssey? : r/moviecritic",
+            "url": "https://www.reddit.com/r/moviecritic/comments/1v2ich6/who_are_the_giants_in_christopher_nolans_the/"
+          },
+          {
+            "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+            "url": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/"
+          },
+          {
+            "title": "Who were the giant soldiers in 'The Odyssey'? All about the Laestrygonians",
+            "url": "https://decider.com/2026/07/20/who-were-the-giant-soldiers-in-the-odyssey/"
+          },
+          {
+            "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+            "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+          },
+          {
+            "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+            "url": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T10:01:33.899Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T10:01:35.149Z",
+  "reportedCredits": 2
+}

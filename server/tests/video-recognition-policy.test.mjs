@@ -1,6 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+import {supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+
+test('reconciliation considers only named sourced candidates with observed matches and no contradictions',()=>{
+ const source=[{title:'The Example Film',snippet:'A crew escapes giant armoured warriors on a beach.'}];
+ const candidate={title:'The Example Film',sourceIndexes:[0],observedMatch:'Crew escapes giants to boats',contradictions:[]};
+ assert.deepEqual(supportedReviewCandidates([candidate],source),[candidate]);
+ for(const patch of [{title:'Invented Film'},{sourceIndexes:[9]},{sourceIndexes:[0.5]},{sourceIndexes:[-1]},{observedMatch:''},{contradictions:['The soldiers and setting differ']}])
+  assert.deepEqual(supportedReviewCandidates([{...candidate,...patch}],source),[]);
+ assert.deepEqual(supportedReviewCandidates([{...candidate,title:'Example'}],[{title:'Counterexample',snippet:''}]),[]);
+});
 
 test('verification receives explicit moment indexes independent of scene timestamps',()=>{
  const input=[{seconds:0,observation:'Man in a forest',dialogue:null},{seconds:5,observation:'Woman embraces him',dialogue:null}];

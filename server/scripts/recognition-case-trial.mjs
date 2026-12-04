@@ -16,7 +16,12 @@ const ai=new GoogleGenAI({apiKey:AI_CONFIG.apiKey});
 globalThis.__diagnosticAi=(options)=>{
  const instance=new GoogleGenAI(options),original=instance.models.generateContent.bind(instance.models);
  instance.models.generateContent=async function(request){
- const start=Date.now();const response=await original(request);
+ const start=Date.now();let response;
+ try{response=await original(request);}catch(error){
+  let detail='';try{detail=JSON.parse(error.message)?.error?.message??'';}catch{/* No raw provider payloads. */}
+  if(detail)console.log(JSON.stringify({stage:'provider-error',status:error.status,detail:detail.replace(/https?:\/\/[^\s"']+/g,'[url]').slice(0,1500)}));
+  throw error;
+ }
  let result;try{result=JSON.parse(response.text);}catch{result={invalidJson:true};}
  report.calls.push({elapsedMs:Date.now()-start,result});
  console.log(JSON.stringify({stage:'model',...report.calls.at(-1)}));

@@ -1,0 +1,120 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 7736,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A hand pulls a shoelace tied to a red sneaker on a baby sitting on the ground.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2,
+            "observation": "A man in a leather jacket looks sideways and reacts.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A gorilla with reddish eyes looks towards the viewer.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler sitting behind metal bars wearing denim overalls and a striped shirt.",
+            "dialogue": null
+          },
+          {
+            "seconds": 25,
+            "observation": "A gorilla reaches out towards fruit bowls next to the toddler behind bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 44,
+            "observation": "The baby laughs and covers its face with hands while looking outside.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A baby in denim overalls and a striped shirt sitting near an enclosure with a gorilla",
+          "A man in a black leather jacket visiting a zoo enclosure",
+          "A gorilla inside a cage interacting with visitors",
+          "A scene involving a toddler pulling pranks and mimicking zoo visitors"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "man and gorilla zoo baby scene comedy film",
+        "recoveryQuery": "baby gorilla zoo scene comedy movie",
+        "titleIsGuess": false,
+        "titles": [
+          "Baby's Day Out"
+        ],
+        "year": 1994,
+        "query": "Baby's Day Out 1994 zoo gorilla scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man and gorilla zoo baby scene comedy film",
+      "organic": [
+        {
+          "title": "(Instagram/hoglezoo) A baby gorilla played with its dad at the Hogle Zoo in Salt Lake City on ...",
+          "link": "https://www.facebook.com/UniverseBYU/videos/instagramhoglezooa-baby-gorilla-played-with-its-dad-at-the-hogle-zoo-in-salt-lak/4534689500114333/",
+          "displayedLink": "https://www.facebook.com › UniverseBYU › ... › 4534689500114333",
+          "snippet": "This is a short, humorous video showing two baby gorillas in an enclosure at what appears to be a zoo in Georgia. The gorillas are seen ...",
+          "position": 1
+        },
+        {
+          "title": "(Instagram/hoglezoo) A baby gorilla played with its dad at the Hogle Zoo in Salt Lake City on ...",
+          "link": "https://www.facebook.com/UniverseBYU/videos/instagramhoglezooa-baby-gorilla-played-with-its-dad-at-the-hogle-zoo-in-salt-lak/2322822485135017/",
+          "displayedLink": "https://www.facebook.com › UniverseBYU › ... › 2322822485135017",
+          "position": 2
+        },
+        {
+          "title": "Man Tries to Take Baby Gorilla Home — Funny Zoo Moment",
+          "link": "https://www.tiktok.com/@jessicaarca00/video/7678759826205265165",
+          "displayedLink": "https://www.tiktok.com › @jessicaarca00 › video › 7678759826205265165",
+          "position": 3
+        },
+        {
+          "title": "Baby Gorillas #standupcomedy #jokes #baby #gorilla #zoo | Comedian Rio Hillman",
+          "link": "https://www.facebook.com/RioHillmanComedy/videos/baby-gorillas-standupcomedy-jokes-baby-gorilla-zoo/747444984441871/",
+          "displayedLink": "https://www.facebook.com › RioHillmanComedy › ... › 747444984441871",
+          "position": 4
+        },
+        {
+          "title": "Baby Gorilla Counts Dad's Sit-Ups and Makes Zoo Visitors Laugh",
+          "link": "https://www.facebook.com/61550907429426/videos/when-a-baby-gorilla-counts-dads-sit-ups-and-makes-everyone-laugh-funnyanimals-go/3601568553334546/",
+          "displayedLink": "https://www.facebook.com › 61550907429426 › ... › 3601568553334546",
+          "snippet": "This is a short, humorous video showing a baby gorilla sitting on the lap of a large gorilla, likely at a zoo. The baby gorilla is playfully ...",
+          "position": 5
+        },
+        {
+          "title": "(Instagram/hoglezoo) A baby gorilla played with its dad at the Hogle Zoo in Salt Lake City on ...",
+          "link": "https://www.facebook.com/UniverseBYU/videos/instagramhoglezooa-baby-gorilla-played-with-its-dad-at-the-hogle-zoo-in-salt-lak/2213898942525544/",
+          "displayedLink": "https://www.facebook.com › UniverseBYU › ... › 2213898942525544",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T10:03:19.775Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "provider_unavailable",
+    "status": null
+  },
+  "finished": "2026-12-04T10:04:09.704Z",
+  "reportedCredits": 1
+}

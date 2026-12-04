@@ -1,0 +1,291 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2572,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A dark-haired man in a black leather jacket turns around in a foggy, dark forest and looks at a woman approaching him.",
+            "dialogue": null
+          },
+          {
+            "seconds": 6,
+            "observation": "The woman embraces the man tightly in the dark forest while he holds her and looks over her shoulder with a serious expression.",
+            "dialogue": "I know that you love me and don't need to remind me."
+          }
+        ],
+        "clues": [
+          "A man wearing a black leather jacket standing in a dark forest at night",
+          "A woman with long hair embracing a man in a foggy wooded area",
+          "Melancholic dramatic dialogue about love and memory",
+          "Cinematic moody lighting with dark blue and gray tones"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev embrace in a dark forest at night scene",
+        "recoveryQuery": "Damon and Elena embrace in forest scene sad dialogue",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries",
+          "Vampir kundaliklari"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest embrace scene Ian Somerhalder Nina Dobrev",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2223,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar \"Vampir kundaliklari\" (The Vampire Diaries) serialidan olingan bo'lib, unda Damon Salvatore va Elena Gilbert obrazlarini Ian Somerhalder va Nina Dobrev gavdalantirgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "Mistik va dramatik serial insonlar va vampirlar yashaydigan Mystic Falls shaharchasidagi sirlar, muhabbat va qarama-qarshiliklar haqida.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 0,
+            "sourceQuote": "The video is a dark, atmospheric clip from a TV drama set in a forest at night. Two silhouetted figures, a man and a woman, walk among trees ...",
+            "explanation": "Kadrda qorong'i o'rmonda qora charm kurtkada turgan Damon Salvatore ko'rsatilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 1,
+            "sourceIndex": 4,
+            "sourceQuote": "The video consists of numerous close-ups and medium shots showing the pair in various intimate settings—talking, smiling, holding hands, embracing, dancing, ...",
+            "explanation": "Damon va Elena quchoqlashgan sahna serialdagi mashhur Delena sahnalaridan biri hisoblanadi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev embrace in a dark forest at night scene",
+      "organic": [
+        {
+          "title": "The Vampire Diaries Aesthetic Moments",
+          "link": "https://www.facebook.com/afrannishonaeem27/videos/the-vampire-diaries-naeem/477771525087601/",
+          "displayedLink": "https://www.facebook.com › afrannishonaeem27 › ... › 477771525087601",
+          "snippet": "The video is a dark, atmospheric clip from a TV drama set in a forest at night. Two silhouetted figures, a man and a woman, walk among trees ...",
+          "position": 1
+        },
+        {
+          "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire ...",
+          "link": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/",
+          "displayedLink": "https://www.facebook.com › Originalsvatores › ... › 1208345186939195",
+          "position": 2
+        },
+        {
+          "title": "Damon and Elena Scene from The Vampire Diaries | Kelsey Lynn Norton",
+          "link": "https://www.facebook.com/kelsey.l.norton/videos/definitely-cant-forget-this-scene-damonsalvatore-elenagilbert-vampirediaries/2274591853364636/",
+          "displayedLink": "https://www.facebook.com › kelsey.l.norton › ... › 2274591853364636",
+          "position": 3
+        },
+        {
+          "title": "Delena Moments: Damon and Elena Romance in The Vampire Diaries",
+          "link": "https://www.facebook.com/bqfiza.mahendrith/videos/i-love-u-delena-damon-elena-tvd-thevampirediaries/2892878994405122/",
+          "displayedLink": "https://www.facebook.com › bqfiza.mahendrith › ... › 2892878994405122",
+          "position": 4
+        },
+        {
+          "title": "Elena and Damon Emotional Scene: Then Stop Loving Me Edit",
+          "link": "https://www.facebook.com/golden.tiwa.2025/videos/c419cb7a/1137366542378075/",
+          "displayedLink": "https://www.facebook.com › golden.tiwa.2025 › ... › 1137366542378075",
+          "snippet": "' The video consists of numerous close-ups and medium shots showing the pair in various intimate settings—talking, smiling, holding hands, embracing, dancing, ...",
+          "position": 5
+        },
+        {
+          "title": "Nina Dobrev & Ian Somerhalder's Cutest Moments ...",
+          "link": "https://www.youtube.com/shorts/zm8px4BRXZc",
+          "displayedLink": "https://www.youtube.com › shorts › zm8px4BRXZc",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T10:01:56.679Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "The Vampire Diaries Aesthetic Moments",
+        "url": "https://www.facebook.com/afrannishonaeem27/videos/the-vampire-diaries-naeem/477771525087601/"
+      },
+      {
+        "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire ...",
+        "url": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/"
+      },
+      {
+        "title": "Damon and Elena Scene from The Vampire Diaries | Kelsey Lynn Norton",
+        "url": "https://www.facebook.com/kelsey.l.norton/videos/definitely-cant-forget-this-scene-damonsalvatore-elenagilbert-vampirediaries/2274591853364636/"
+      },
+      {
+        "title": "Delena Moments: Damon and Elena Romance in The Vampire Diaries",
+        "url": "https://www.facebook.com/bqfiza.mahendrith/videos/i-love-u-delena-damon-elena-tvd-thevampirediaries/2892878994405122/"
+      },
+      {
+        "title": "Elena and Damon Emotional Scene: Then Stop Loving Me Edit",
+        "url": "https://www.facebook.com/golden.tiwa.2025/videos/c419cb7a/1137366542378075/"
+      },
+      {
+        "title": "Nina Dobrev & Ian Somerhalder's Cutest Moments ...",
+        "url": "https://www.youtube.com/shorts/zm8px4BRXZc"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "The Vampire Diaries Aesthetic Moments",
+        "url": "https://www.facebook.com/afrannishonaeem27/videos/the-vampire-diaries-naeem/477771525087601/"
+      },
+      {
+        "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire ...",
+        "url": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/"
+      },
+      {
+        "title": "Damon and Elena Scene from The Vampire Diaries | Kelsey Lynn Norton",
+        "url": "https://www.facebook.com/kelsey.l.norton/videos/definitely-cant-forget-this-scene-damonsalvatore-elenagilbert-vampirediaries/2274591853364636/"
+      },
+      {
+        "title": "Delena Moments: Damon and Elena Romance in The Vampire Diaries",
+        "url": "https://www.facebook.com/bqfiza.mahendrith/videos/i-love-u-delena-damon-elena-tvd-thevampirediaries/2892878994405122/"
+      },
+      {
+        "title": "Elena and Damon Emotional Scene: Then Stop Loving Me Edit",
+        "url": "https://www.facebook.com/golden.tiwa.2025/videos/c419cb7a/1137366542378075/"
+      },
+      {
+        "title": "Nina Dobrev & Ian Somerhalder's Cutest Moments ...",
+        "url": "https://www.youtube.com/shorts/zm8px4BRXZc"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik va dramatik serial insonlar va vampirlar yashaydigan Mystic Falls shaharchasidagi sirlar, muhabbat va qarama-qarshiliklar haqida.",
+        "sources": [
+          {
+            "title": "The Vampire Diaries Aesthetic Moments",
+            "url": "https://www.facebook.com/afrannishonaeem27/videos/the-vampire-diaries-naeem/477771525087601/"
+          },
+          {
+            "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire ...",
+            "url": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/"
+          },
+          {
+            "title": "Damon and Elena Scene from The Vampire Diaries | Kelsey Lynn Norton",
+            "url": "https://www.facebook.com/kelsey.l.norton/videos/definitely-cant-forget-this-scene-damonsalvatore-elenagilbert-vampirediaries/2274591853364636/"
+          },
+          {
+            "title": "Delena Moments: Damon and Elena Romance in The Vampire Diaries",
+            "url": "https://www.facebook.com/bqfiza.mahendrith/videos/i-love-u-delena-damon-elena-tvd-thevampirediaries/2892878994405122/"
+          },
+          {
+            "title": "Elena and Damon Emotional Scene: Then Stop Loving Me Edit",
+            "url": "https://www.facebook.com/golden.tiwa.2025/videos/c419cb7a/1137366542378075/"
+          },
+          {
+            "title": "Nina Dobrev & Ian Somerhalder's Cutest Moments ...",
+            "url": "https://www.youtube.com/shorts/zm8px4BRXZc"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T10:02:22.135Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T10:02:23.320Z",
+  "reportedCredits": 1
+}

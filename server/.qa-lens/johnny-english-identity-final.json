@@ -1,0 +1,271 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 6340,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man in a suit fights with another man holding a strap inside a bus or vehicle.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "Rowan Atkinson in a light blue shirt and tie grimaces inside a bus.",
+            "dialogue": "Ooh."
+          },
+          {
+            "seconds": 11,
+            "observation": "Rowan Atkinson wearing monk robes and a beard stands outside.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "Bare feet walking over hot burning coals.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 44,
+            "observation": "Rowan Atkinson looking determined inside a moving vehicle.",
+            "dialogue": null
+          },
+          {
+            "seconds": 57,
+            "observation": "Rowan Atkinson pointing a gun and speaking inside a vehicle.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "Rowan Atkinson starring in an action parody scene",
+          "Rowan Atkinson dressed as a monk pulling a heavy stone with a rope",
+          "Fight scene inside a moving cable car or bus",
+          "Character named Ambrose"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Johnny English Strikes Again cable car fight scene Rowan Atkinson",
+        "recoveryQuery": "Johnny English cable car fight Ambrose",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Strikes Again",
+          "Johnny English 3"
+        ],
+        "year": 2018,
+        "query": "Johnny English Strikes Again cable car fight scene Rowan Atkinson",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2804,
+      "result": {
+        "matched": true,
+        "title": "Johnny English Reborn",
+        "titleUz": null,
+        "titleRu": "Агент Джонни Инглиш: Перезагрузка",
+        "year": 2011,
+        "confidence": "high",
+        "answer": "Ushbu video \"Johnny English Reborn\" (2011) filmidan olingan bo'lib, unda Rowan Atkinson bosh rolni ijro etgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          5
+        ],
+        "language": "uz",
+        "summary": "Johnny English must stop a group of assassins before they eliminate a world leader and cause global chaos.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 5,
+            "sourceQuote": "This edit splices together his intense, deadpan martial-arts training in the mountains with a later fight scene aboard a gondola/cable car. ...",
+            "explanation": "Videodagi vagon ichidagi jang va sahna Johnny English Reborn filmidagi gondola/cable car sahnesiga to'liq mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 0,
+            "sourceQuote": "Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West).",
+            "explanation": "Rowan Atkinson can't get away and aims his weapon during the final confrontation with Ambrose.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "cable car fight scene Rowan Atkinson",
+      "organic": [
+        {
+          "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+          "link": "https://www.youtube.com/watch?v=4x1rlz-IYUk",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West). you can't get away from",
+          "position": 1
+        },
+        {
+          "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+          "link": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › Dbyy7UQTTfI",
+          "snippet": "The scene comes from the 2011 spy comedy Johnny English Reborn, directed by Oliver Parker. Starring Rowan Atkinson alongside Dominic West, the ...",
+          "position": 2
+        },
+        {
+          "title": "Johnny English Mr Bean Comedy Scene | Moviestic",
+          "link": "https://www.facebook.com/61564898514947/videos/movie-name-jhonny-english-mr-bean/554212430472290/",
+          "displayedLink": "https://www.facebook.com › 61564898514947 › ... › 554212430472290",
+          "snippet": "This is a comedic clip featuring Rowan Atkinson as Mr. Bean inside a car with a woman. After a brief intimate exchange where on-screen text ...",
+          "position": 3
+        },
+        {
+          "title": "Only the mission matters... : JOHNNY ENGLISH REBORN (2011) | STUDIOCANAL",
+          "link": "https://www.facebook.com/STUDIOCANAL/videos/only-the-mission-matters-rowan-atkinson-is-johnny-english-reborn-2011/1204397881421227/",
+          "displayedLink": "https://www.facebook.com › STUDIOCANAL › ... › 1204397881421227",
+          "position": 4
+        },
+        {
+          "title": "THE CABLE CAR IS IN DANGER… AND MR. BEAN IS THE ONLY ONE WHO CAN SAVE IT! ...",
+          "link": "https://www.facebook.com/61589739652097/videos/-the-cable-car-is-in-danger-and-mr-bean-is-the-only-one-who-can-save-it-one-wron/1947358996222046/",
+          "displayedLink": "https://www.facebook.com › 61589739652097 › ... › 1947358996222046",
+          "snippet": "This is a clip from the Mr Bean television series featuring Rowan Atkinson. The scene opens on a British residential street with a classic red ...",
+          "position": 5
+        },
+        {
+          "title": "In Johnny English Reborn, the memorable rooftop chase set in Hong Kong was crafted to ...",
+          "link": "https://www.instagram.com/reel/DVMHiQwjBLT/",
+          "displayedLink": "https://www.instagram.com › reel › DVMHiQwjBLT",
+          "snippet": "This edit splices together his intense, deadpan martial-arts training in the mountains with a later fight scene aboard a gondola/cable car. ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T10:04:34.012Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Johnny English Reborn",
+    "titleUz": null,
+    "titleRu": "Агент Джонни Инглиш: Перезагрузка",
+    "year": 2011,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+        "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+      },
+      {
+        "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+        "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+      },
+      {
+        "title": "In Johnny English Reborn, the memorable rooftop chase set in Hong Kong was crafted to ...",
+        "url": "https://www.instagram.com/reel/DVMHiQwjBLT/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+        "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+      },
+      {
+        "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+        "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+      },
+      {
+        "title": "In Johnny English Reborn, the memorable rooftop chase set in Hong Kong was crafted to ...",
+        "url": "https://www.instagram.com/reel/DVMHiQwjBLT/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Johnny English must stop a group of assassins before they eliminate a world leader and cause global chaos.",
+        "sources": [
+          {
+            "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+            "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+          },
+          {
+            "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+            "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+          },
+          {
+            "title": "In Johnny English Reborn, the memorable rooftop chase set in Hong Kong was crafted to ...",
+            "url": "https://www.instagram.com/reel/DVMHiQwjBLT/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T10:05:14.651Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T10:05:15.982Z",
+  "reportedCredits": 1
+}

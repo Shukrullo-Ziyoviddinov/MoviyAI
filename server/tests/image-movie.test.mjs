@@ -38,13 +38,13 @@ import { dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier } from
 
 const source = readFileSync(new URL('../dist/ai/services/image-movie.service.js', import.meta.url), 'utf8')
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
-function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
+function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reconciledReview = null, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
   const answers = [
     { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
     ...(cachedMovie && !fresh ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low',...cacheOverride}] : []),
     { matched: searchable, title: 'Interstellar', titleUz: null, titleRu: null, year: 2014, confidence: 'high',
       answer: searchable ? 'Interstellar (2014). Siz izlagan kino shumi?' : 'Boshqa kadr yuboring.', sourceIndexes: badSource ? [9] : [0], language:'uz',visualFit:'consistent',evidence:[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'The observed wormhole mission matches this plot.',distinctive:true}],...matchOverride },
-    ...(recoveryMatch?[recoveryMatch]:[]), ...(reviewMatch?[reviewMatch]:[]),
+    ...(recoveryMatch?[recoveryMatch]:[]), ...(reviewMatch?[reviewMatch]:[]), ...(reconciledReview?[reconciledReview]:[]),
     {productionYears:{value:'2013',sourceIndexes:[1]},countries:{value:['AQSH'],sourceIndexes:[1]},genres:{value:['Ilmiy fantastika'],sourceIndexes:[1]},runtimeMinutes:{value:169,sourceIndexes:[1]},ageRating:{value:'PG-13 (US)',sourceIndexes:[1]},synopsis:{value:'Kosmik sayohat haqida film.',sourceIndexes:[1]},directors:{value:['Christopher Nolan'],sourceIndexes:[0]},budget:{value:'USD 165 million',sourceIndexes:[2]},boxOffice:{value:'USD 700 million',sourceIndexes:[2]},imdb:{value:8.7,sourceIndexes:[0]},kinopoisk:{value:8.6,sourceIndexes:wrongRatingSource?[0]:[3]},characters:[],cast:['Matthew McConaughey','Anne Hathaway','Jessica Chastain','Michael Caine','Mackenzie Foy'].map(name=>({name,originalName:name,role:'Role',sourceIndexes:[0]}))},
   ];
   let lookups=0; let searches = 0, posters = 0;const calls=[],searchQueries=[],retryDelays=[];
@@ -76,8 +76,9 @@ const images = [{ mimeType: 'image/jpeg', data: Buffer.from([255, 216, 255]) }];
 test('failed video verification gets one still-frame review with existing sources and no third search',async()=>{
  let extractions=0;
  const rejected={matched:false,visualFit:'uncertain',sourceIndexes:[],evidence:[]};
- const review={candidateChecks:[{title:'Interstellar',sourceIndexes:[0],observedMatch:'The wormhole mission matches.',contradictions:[]}],matched:true,title:'Interstellar',titleUz:null,titleRu:null,year:2014,confidence:'high',language:'uz',answer:'Found',sourceIndexes:[0],visualFit:'consistent',
+ const review={candidateChecks:[{title:'Interstellar',year:2014,sceneFit:'consistent',sceneConfidence:'high',sourceIndexes:[0],observedMatch:'The wormhole mission matches.',contradictions:[]}],matched:true,title:'Interstellar',titleUz:null,titleRu:null,year:2014,confidence:'high',language:'uz',answer:'Found',sourceIndexes:[0],visualFit:'consistent',
  evidence:[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'The mission in the frames matches the supplied scene.',distinctive:true}]};
+ review.mediaOrigin='edited';review.candidateChecks[0].evidenceIndexes=[0];
  const h=harness({matchOverride:rejected,recoveryMatch:rejected,reviewMatch:review,reviewFrames:async()=>{extractions++;return [{inlineData:{mimeType:'image/jpeg',data:'test'}}];}});
  const result=await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief');
  assert.equal(result.movie.title,'Interstellar');assert.equal(extractions,1);assert.equal(h.searches(),2);
@@ -89,7 +90,7 @@ test('failed video verification gets one still-frame review with existing source
 test('failed or unsupported still review cannot publish a movie',async()=>{
  const rejected={matched:false,visualFit:'uncertain',sourceIndexes:[],evidence:[]};
  for(const fail of [true,false]){
-  const h=harness({matchOverride:rejected,recoveryMatch:rejected,reviewMatch:{...rejected,candidateChecks:[{title:'Interstellar',sourceIndexes:[0],observedMatch:'A resemblance.',contradictions:[]}],matched:true,title:'Interstellar',titleUz:null,titleRu:null,year:2014,language:'uz',answer:'Found',confidence:'high',sourceIndexes:[0]},
+  const h=harness({matchOverride:rejected,recoveryMatch:rejected,reviewMatch:{...rejected,mediaOrigin:'unknown',candidateChecks:[{title:'Interstellar',year:2014,sceneFit:'consistent',sceneConfidence:'high',sourceIndexes:[0],observedMatch:'A resemblance.',contradictions:[],evidenceIndexes:[]}],matched:true,title:'Interstellar',titleUz:null,titleRu:null,year:2014,language:'uz',answer:'Found',confidence:'high',sourceIndexes:[0]},
    reviewFrames:async()=>{if(fail)throw Error('frame extraction failed');return [{inlineData:{mimeType:'image/jpeg',data:'test'}}];}});
   await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
   assert.equal(h.posters(),0);assert.equal(h.searches(),2);
@@ -104,6 +105,37 @@ test('stop during frame extraction cancels before any review request',async()=>{
  }});
  await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,controller.signal,'brief'),e=>e.name==='AbortError');
  assert.equal(h.calls.length,3);assert.equal(h.posters(),0);
+});
+
+test('contradictory provenance rejection is reconciled once without another search',async()=>{
+ const failed={matched:false,visualFit:'uncertain',sourceIndexes:[],evidence:[]};
+ const evidence=[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'Distinctive wormhole mission in the clip.',distinctive:true}];
+ const review={...failed,title:'',titleUz:null,titleRu:null,year:null,language:'uz',answer:'Edited clip',confidence:'low',mediaOrigin:'synthetic',
+  candidateChecks:[{title:'Interstellar',year:2014,sceneFit:'consistent',sceneConfidence:'high',sourceIndexes:[0],observedMatch:'Wormhole rescue mission',contradictions:[],evidenceIndexes:[0]}]};
+ review.candidateChecks[0].sceneConfidence='medium';
+ const accepted={...review,candidateChecks:[{...review.candidateChecks[0],sceneConfidence:'high'}],matched:true,title:'Interstellar',year:2014,confidence:'high',sourceIndexes:[0],visualFit:'consistent',evidence};
+ for(const reconciledReview of [accepted,review,{...accepted,matched:false,confidence:'low',visualFit:'uncertain'}]){
+  const h=harness({matchOverride:failed,recoveryMatch:failed,reviewMatch:review,reconciledReview,
+   reviewFrames:async()=>[{inlineData:{mimeType:'image/jpeg',data:'test'}}]});
+  const action=()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief');
+  if(reconciledReview.candidateChecks[0].sceneConfidence==='high')assert.equal((await action()).movie.title,'Interstellar');
+  else await assert.rejects(action,e=>e.failureCode==='identity_unconfirmed');
+  assert.equal(h.calls.length,5);assert.equal(h.searches(),2);
+  assert.ok(h.calls.at(-1).config.systemInstruction.includes('Resolve an internally inconsistent identity assessment ONCE'));
+ }
+});
+
+test('a positive final label cannot bypass weak, conflicting or invalid per-candidate evidence',async()=>{
+ const failed={matched:false,visualFit:'uncertain',sourceIndexes:[],evidence:[]};
+ const evidence=[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'The observed mission matches.',distinctive:true}];
+ const candidate={title:'Interstellar',year:2014,sceneFit:'consistent',sceneConfidence:'high',sourceIndexes:[0],observedMatch:'Wormhole mission',contradictions:[],evidenceIndexes:[0]};
+ for(const patch of [{sceneConfidence:'medium'},{sceneFit:'conflicting'},{contradictions:['Different visible action']},{sourceIndexes:[9]},{evidenceIndexes:[9]}]){
+  const review={matched:true,title:'Interstellar',titleUz:null,titleRu:null,year:2014,confidence:'high',language:'uz',answer:'Found',sourceIndexes:[0],visualFit:'consistent',
+   candidateChecks:[{...candidate,...patch}],mediaOrigin:'original',evidence};
+  const h=harness({matchOverride:failed,recoveryMatch:failed,reviewMatch:review,reviewFrames:async()=>[{inlineData:{mimeType:'image/jpeg',data:'test'}}]});
+  await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
+  assert.equal(h.posters(),0);assert.equal(h.searches(),2);assert.equal(h.calls.length,4);
+ }
 });
 
 test('503 retries only the failed identity call with 2s and 5s backoff',async()=>{

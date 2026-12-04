@@ -1,7 +1,7 @@
 import {videoReviewFrames} from './video-review-frames.service.js';
 import {serperStage} from '../utils/serper-usage.js';
 import {moviePosterQuery} from '../utils/movie-poster-query.js';
-import {VIDEO_EDITED_MEDIA_POLICY,VIDEO_FRAME_REVIEW_POLICY,recognitionVideoFps,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence,VIDEO_OBSERVATION_FIRST,VIDEO_INDEPENDENT_VERIFICATION,VIDEO_SOURCE_EVIDENCE} from '../utils/video-recognition-policy.js';
+import {supportedReviewCandidates,VIDEO_RECONCILIATION_POLICY,VIDEO_EDITED_MEDIA_POLICY,VIDEO_FRAME_REVIEW_POLICY,recognitionVideoFps,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence,VIDEO_OBSERVATION_FIRST,VIDEO_INDEPENDENT_VERIFICATION,VIDEO_SOURCE_EVIDENCE} from '../utils/video-recognition-policy.js';
 import {operationSignal,chatCheckpoint,checkpointKey,isFreshRecognition,isRejectedRecognition} from '../utils/chat-operation.js';
 import {researchMovieSources,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from './movie-source-research.service.js';
 import { GoogleGenAI, type Part } from '@google/genai';
@@ -60,8 +60,10 @@ const videoMatchSchema=matchSchema.extend({
   sourceQuote:z.string().max(900),explanation:z.string().max(600),distinctive:z.boolean()})).max(6),
 });
 const frameReviewSchema=z.object({
- candidateChecks:z.array(z.object({title:z.string().min(1).max(200),sourceIndexes:z.array(z.number().int().min(0)).max(6),
-  observedMatch:z.string().max(600),contradictions:z.array(z.string().max(250)).max(4)})).max(4),
+ candidateChecks:z.array(z.object({title:z.string().min(1).max(200),year:matchSchema.shape.year,
+  sceneFit:z.enum(['consistent','conflicting','uncertain']),sceneConfidence:z.enum(['high','medium','low']),sourceIndexes:z.array(z.number().int().min(0)).max(6),
+  observedMatch:z.string().max(600),contradictions:z.array(z.string().max(250)).max(4),evidenceIndexes:z.array(z.number().int().min(0)).max(2)})).max(4),
+ mediaOrigin:z.enum(['original','edited','synthetic','unknown']),
  ...videoMatchSchema.shape,
 });
 
@@ -212,11 +214,28 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
         const frames=await (deps.reviewFrames??videoReviewFrames)(video.fileUri,video.mimeType,video.analysisSeconds??video.durationSeconds??180,AbortSignal.any([deadline,operationSignal(20000)]));
         if(frames.length){
           onProgress?.('verifying');
-          const reviewed=await structured(frameReviewSchema,[...frames,{text:JSON.stringify({userRequest:text,moments:indexedVideoMoments(moments),sources:sources.map((source,index)=>({index,...source}))})}],
-            verifyInstruction+'\n'+VIDEO_FRAME_REVIEW_POLICY+'\n'+VIDEO_SOURCE_EVIDENCE);
-          const checked=reviewed.candidateChecks.some(candidate=>candidate.title.trim().toLowerCase()===reviewed.title.trim().toLowerCase()&&
-            candidate.observedMatch.trim()&&!candidate.contradictions.length&&candidate.sourceIndexes.some(index=>reviewed.sourceIndexes.includes(index)));
-          if(checked&&reviewed.matched&&reviewed.confidence!=='low'&&hasVideoMatchEvidence(reviewed,moments,sources))match=reviewed;
+          const reviewContext={userRequest:text,moments:indexedVideoMoments(moments),sources:sources.map((source,index)=>({index,...source}))};
+          const reviewInstruction=verifyInstruction+'\n'+VIDEO_FRAME_REVIEW_POLICY+'\n'+VIDEO_SOURCE_EVIDENCE+
+            '\nPut source-backed scene connections in the top-level evidence array. For each candidate, evidenceIndexes references its entries in that array (zero-based), or [] if unsupported. sceneFit and sceneConfidence assess ONLY whether the depicted scene matches that work; year is its sourced release year or null. mediaOrigin assesses ONLY how this upload was produced. Do not lower sceneConfidence merely because a clip is edited, synthetic, a trailer or not remembered as released. Actual unmatched scene details must lower sceneConfidence. Synthetic/edited/unknown provenance alone does not negate a supported film identity.';
+          let reviewed=await structured(frameReviewSchema,[...frames,{text:JSON.stringify(reviewContext)}],reviewInstruction);
+          const candidates=supportedReviewCandidates(reviewed.candidateChecks,sources);
+          if(!reviewed.matched&&candidates.length&&!deadline.aborted){
+            console.info('[MOVIE_SEARCH]',{event:'identity-reconciliation',candidates:candidates.length});
+            const reconciled=await structured(frameReviewSchema,[...frames,{text:JSON.stringify({...reviewContext,previousAssessment:reviewed})}],
+              reviewInstruction+'\n'+VIDEO_RECONCILIATION_POLICY);
+            reviewed=reconciled;
+          }
+          const eligible=supportedReviewCandidates(reviewed.candidateChecks,sources).filter(candidate=>candidate.sceneFit==='consistent'&&candidate.sceneConfidence==='high'&&
+            hasVideoMatchEvidence({visualFit:candidate.sceneFit,sourceIndexes:candidate.sourceIndexes,evidence:candidate.evidenceIndexes.flatMap(index=>reviewed.evidence[index]?[reviewed.evidence[index]]:[])},moments,sources));
+          // Provenance cannot veto an independently high-confidence, sourced scene identity.
+          // Competing supported identities remain unresolved, rather than taking the first hit.
+          if(eligible.length===1){
+            const candidate=eligible[0],sameTitle=reviewed.title.trim().toLowerCase()===candidate.title.trim().toLowerCase();
+            const accepted={...reviewed,matched:true,title:candidate.title,year:candidate.year,confidence:'high' as const,visualFit:'consistent' as const,
+              titleUz:sameTitle?reviewed.titleUz:null,titleRu:sameTitle?reviewed.titleRu:null,summary:sameTitle?reviewed.summary:null,
+              sourceIndexes:candidate.sourceIndexes,evidence:candidate.evidenceIndexes.flatMap(index=>reviewed.evidence[index]?[reviewed.evidence[index]]:[])};
+            match=accepted;
+          }
         }
       }catch(error){if(deadline.aborted)throw error;console.warn('[MOVIE_SEARCH]',{event:'frame-review-unavailable'});}
     }

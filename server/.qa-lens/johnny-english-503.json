@@ -1,0 +1,139 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2422,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man in a suit fighting in a train carriage.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "Rowan Atkinson's face is superimposed into a scene inside a train.",
+            "dialogue": "Ooh."
+          },
+          {
+            "seconds": 11,
+            "observation": "Rowan Atkinson dressed as a monk with a beard.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "Bare feet walking over hot burning coals.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 29,
+            "observation": "A monk walking backwards pulling a large rock tied with rope.",
+            "dialogue": "When mind is master of the body,"
+          },
+          {
+            "seconds": 57,
+            "observation": "Rowan Atkinson holding a gun and aiming.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "Rowan Atkinson playing a monk in a parody edit",
+          "Johnny English Reborn train fight scene",
+          "Dominic West fighting Rowan Atkinson"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Dominic West",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Johnny English Reborn train fight scene Rowan Atkinson Dominic West",
+        "recoveryQuery": "Johnny English train fight scene Ambrose",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Reborn",
+          "Johnny English Reborn 2"
+        ],
+        "year": 2011,
+        "query": "Johnny English Reborn train fight scene Rowan Atkinson Dominic West",
+        "searchable": true,
+        "language": "uz"
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "train fight scene Rowan Atkinson Dominic West",
+      "organic": [
+        {
+          "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+          "link": "https://www.youtube.com/watch?v=4x1rlz-IYUk",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "... CLIP DESCRIPTION: Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West). FILM DESCRIPTION: When a team ...",
+          "position": 1
+        },
+        {
+          "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+          "link": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › Dbyy7UQTTfI",
+          "snippet": "The scene comes from the 2011 spy comedy Johnny English Reborn, directed by Oliver Parker. Starring Rowan Atkinson alongside Dominic West, the ...",
+          "position": 2
+        },
+        {
+          "title": "Spy Showdown: Johnny English vs. Simon Ambrose",
+          "link": "https://www.youtube.com/watch?v=bE1FSckL2Ho",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Johnny English (Rowan Atkinson) finally confronts the film's main villain, Simon Ambrose (Dominic West), in an action-packed and comedic ...",
+          "sitelinks": [
+            {
+              "title": "6:46",
+              "link": "https://www.youtube.com/watch?v=bE1FSckL2Ho&t=382"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "title": "starring Rowan Atkinson (best known for playing Mr. Bean), contrasting his rigorous monk ...",
+          "link": "https://www.instagram.com/reel/DdzDdPRKCG-/",
+          "displayedLink": "https://www.instagram.com › reel › DdzDdPRKCG-",
+          "snippet": "The video features the iconic cable car fight scene between Johnny English (Rowan Atkinson) and Simon Ambrose (Dominic West). It flashes ...",
+          "position": 4
+        },
+        {
+          "title": "🎥 Johnny English Reborn (2011) 🎭 Genre: Action | Adventure | Comedy ⭐ IMDb: 6.3/10 ...",
+          "link": "https://www.facebook.com/61591522748575/videos/johnny-english-reborn-2011-genre-action-adventure-comedy-imdb-6310-johnny-englis/1085602521082173/",
+          "displayedLink": "https://www.facebook.com › 61591522748575 › ... › 1085602521082173",
+          "snippet": "' The video then cuts to the climactic train fight against villain Simon (Dominic West). ... The scene intercuts with actor Rowan Atkinson as Mr.",
+          "position": 5
+        },
+        {
+          "title": "Same training 🤣 🎥 Johnny English Reborn (2011) 🍿 Watch on Prime #moovies",
+          "link": "https://www.facebook.com/mooviesgroup/posts/same-training-johnny-english-reborn-2011-watch-on-primemoovies/820833344044395/",
+          "displayedLink": "https://www.facebook.com › mooviesgroup › ... › 820833344044395",
+          "snippet": "The video is a comedic montage titled 'English Trains in Executing Weakness,' using footage of Rowan Atkinson as Johnny English. It opens on ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-04T10:02:24.178Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "provider_unavailable",
+    "status": null
+  },
+  "finished": "2026-12-04T10:03:19.194Z",
+  "reportedCredits": 1
+}

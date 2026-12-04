@@ -1,48 +1,59 @@
 {
   "calls": [
     {
-      "elapsedMs": 2789,
+      "elapsedMs": 5674,
       "result": {
         "moments": [
           {
             "seconds": 1,
-            "observation": "Ancient Greek soldiers in helmets and cloaks run through a forest.",
-            "dialogue": null
-          },
-          {
-            "seconds": 4,
-            "observation": "Massive armored giants confront soldiers in the forest.",
+            "observation": "A hand unties the shoelace of a small child sitting outside an enclosure.",
             "dialogue": null
           },
           {
             "seconds": 10,
-            "observation": "A giant in heavy silver armor strikes down a soldier in the woods.",
+            "observation": "A large gorilla inside a glass enclosure looks towards a baby and visitors.",
             "dialogue": null
           },
           {
-            "seconds": 16,
-            "observation": "Soldiers retreat toward boats on a sandy beach while giants pursue them.",
+            "seconds": 21,
+            "observation": "A toddler in denim overalls cries and reaches out towards the gorilla.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The gorilla gestures toward the glass in response to the people outside.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Men outside the enclosure press their hands against the glass, interacting with the gorilla.",
+            "dialogue": null
+          },
+          {
+            "seconds": 46,
+            "observation": "The baby laughs and smiles joyfully outdoors near a wooden bench.",
             "dialogue": null
           }
         ],
         "clues": [
-          "ancient Greek soldiers fighting giant armored warriors",
-          "battle in a pine forest and on a beach",
-          "AI generated or heavily stylized epic fantasy video"
+          "A gorilla in a zoo enclosure interacting with a baby and visitors",
+          "A toddler wearing denim overalls and striped shirt",
+          "Men in leather jackets visiting the zoo and teasing the gorilla",
+          "A scene involving a gorilla mimicking hand movements against glass"
         ],
         "actorHypotheses": [],
-        "sceneQuery": "ancient greek soldiers fighting giant armored warriors in forest",
-        "recoveryQuery": "greeks fighting giants fantasy movie",
+        "sceneQuery": "gorilla zoo baby visiting scene",
+        "recoveryQuery": "gorilla baby zoo scene comedy film",
         "titleIsGuess": false,
         "titles": [],
         "year": null,
-        "query": "greeks fighting giants fantasy movie",
+        "query": "",
         "searchable": false,
         "language": "uz"
       }
     },
     {
-      "elapsedMs": 2944,
+      "elapsedMs": 1583,
       "result": {
         "matched": false,
         "title": "",
@@ -50,7 +61,7 @@
         "titleRu": null,
         "year": null,
         "confidence": "low",
-        "answer": "Ushbu videodagi lavhalar sun'iy intellekt (AI) yordamida yaratilgan videolarga o'xshaydi va tasdiqlangan rasmiy kinofilm emas.",
+        "answer": "Keltirilgan manbalarda bu videodagi sahna aniqlanmadi. Iltimos, boshqa lavha yoki qo'shimcha tavsif bering.",
         "sourceIndexes": [],
         "language": "uz",
         "summary": null,
@@ -60,212 +71,225 @@
       }
     },
     {
-      "elapsedMs": 3909,
+      "elapsedMs": 2179,
       "result": {
-        "matched": false,
-        "title": "",
+        "matched": true,
+        "title": "Baby's Day Out",
         "titleUz": null,
-        "titleRu": null,
-        "year": null,
-        "confidence": "low",
-        "answer": "Ushbu video internetda tarqalgan fan-treyler yoki AI (sun'iy intellekt) yordamida yaratilgan sahnalarni o'z ichiga olgan bo'lib, uning rasmiy kinoprokatdagi nomi yoki tasdiqlangan manbasi mavjud emas.",
-        "sourceIndexes": [],
-        "language": "uz",
-        "summary": null,
-        "mediaType": "movie",
-        "visualFit": "uncertain",
-        "evidence": []
-      }
-    },
-    {
-      "elapsedMs": 3537,
-      "result": {
-        "candidateChecks": [
-          {
-            "title": "Immortals",
-            "sourceIndexes": [
-              0,
-              1,
-              2,
-              3
-            ],
-            "observedMatch": "Ancient Greek warriors running through a forest and battling enemies.",
-            "contradictions": [
-              "The scene features giant armored warriors fighting soldiers and a retreat to boats, which does not match the plot of Immortals."
-            ]
-          },
-          {
-            "title": "Wrath of the Titans",
-            "sourceIndexes": [
-              5
-            ],
-            "observedMatch": "Greek mythology action featuring battles with giants.",
-            "contradictions": [
-              "The specific forest skirmish and island beach retreat involving giant soldiers do not match Wrath of the Titans."
-            ]
-          },
-          {
-            "title": "HECATONCHIRES",
-            "sourceIndexes": [
-              4
-            ],
-            "observedMatch": "Features Greek mythology monsters and giants.",
-            "contradictions": [
-              "Unreleased concept or fake trailer reel."
-            ]
-          },
-          {
-            "title": "The Odyssey",
-            "sourceIndexes": [
-              6,
-              7,
-              8,
-              9
-            ],
-            "observedMatch": "Mentions Laestrygonians, the giant soldiers attacking Odysseus and his crew.",
-            "contradictions": []
-          }
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar 1994-yilda suratga olingan «Baby's Day Out» (Mладенец на прогулке) komediya filmidan olingan.",
+        "sourceIndexes": [
+          0,
+          2
         ],
-        "matched": false,
-        "title": "",
-        "titleUz": null,
-        "titleRu": null,
-        "year": null,
-        "confidence": "low",
-        "answer": "Ushbu videodagi lavhalar sun'iy intellekt yordamida yaratilgan yoki tarmoqdagi fan-treyler (konsepsiya) bo'lib ko'rinadi. Aniq bir tasdiqlangan badiiy film yoki serial aniqlanmadi.",
-        "sourceIndexes": [],
         "language": "uz",
-        "summary": null,
+        "summary": "O‘ta sho‘x va aqlli chaqaloq uchala o‘g‘ri qo‘lidan qochib ketib, shahratroq joydagi zooparkda gorilla qafasiga kirib qolgan mashhur sahna.",
         "mediaType": "movie",
-        "visualFit": "uncertain",
-        "evidence": []
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 0,
+            "sourceQuote": "In Baby's Day Out, three clueless kidnappers enter a gorilla enclosure to catch a toddler",
+            "explanation": "Chaqaloqning gorilla qafasidagi sahnalari va o‘g‘rilarning harakatlari film syujetiga to‘liq mos keladi.",
+            "distinctive": true
+          }
+        ]
       }
     }
   ],
   "searches": [
     {
-      "query": "ancient greek soldiers fighting giant armored warriors in forest",
+      "query": "gorilla zoo baby visiting scene",
       "organic": [
         {
-          "title": "Information about the island of armored giants : r/TheOdysseyMovie",
-          "link": "https://www.reddit.com/r/TheOdysseyMovie/comments/1v28c0k/information_about_the_island_of_armored_giants/",
-          "displayedLink": "https://www.reddit.com › r › ... › information_about_the_islan...",
-          "snippet": "Laestrygonians (Greek: Λαιστρυγόνες) were a race of cannibalistic giants who supposedly nearly killed Odysseus and his crew on their journey ...",
-          "sitelinks": [
-            {
-              "title": "I'm not familiar with Greek mythology, can someone explain who these giants were? And also why were they so agressive? : r/ChristopherNolanr/ChristopherNolan·540+ comments·4mo",
-              "link": "https://www.reddit.com/r/ChristopherNolan/comments/1v970t6/im_not_familiar_with_greek_mythology_can_someone/"
-            },
-            {
-              "title": "What's the earliest force that reasonably defeat the Laestrygonians? : r/OdysseyFilmr/OdysseyFilm·40+ comments·4mo",
-              "link": "https://www.reddit.com/r/OdysseyFilm/comments/1v8znlx/whats_the_earliest_force_that_reasonably_defeat/"
-            }
-          ],
+          "title": "Gorilla, new mom bond over their babies at zoo in viral video",
+          "link": "https://www.today.com/parents/gorilla-new-mom-bond-over-their-babies-zoo-viral-video-t217947",
+          "displayedLink": "https://www.today.com › parents › gorilla-new-mom-bond-over-t...",
+          "snippet": "In the heart-melting clip, Kiki the gorilla is seen gazing at and attempting to pet Emmelina Austin's sleeping newborn son, Canyon, through the ...",
+          "date": "May 10, 2021",
           "position": 1
         },
         {
-          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
-          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
-          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
-          "snippet": "The Laestrygonians explained. Warriors, giants and cannibals with a taste for unwary mariners: Hilary Mitchell reveals the ancient story behind ...",
-          "date": "Aug 18, 2026",
+          "title": "Watch: Gorilla kisses newborn baby at Ohio zoo",
+          "link": "https://www.fox5dc.com/news/watch-gorilla-kisses-newborn-baby-ohio-zoo",
+          "displayedLink": "https://www.fox5dc.com › news › watch-gorilla-kisses-newbor...",
+          "snippet": "In the video, the animal watches the newborn intently and eventually makes a kissing gesture toward the baby through the glass.",
+          "date": "Jul 18, 2024",
           "position": 2
         },
         {
-          "title": "Laestrygonians",
-          "link": "https://en.wikipedia.org/wiki/Laestrygonians",
-          "displayedLink": "https://en.wikipedia.org › wiki › Laestrygonians",
-          "snippet": "According to historian Angelo Paratico, the Laestrygonians were the result of a legend originated by the sighting by Greek sailors of the Giants of Mont'e Prama ...",
+          "title": "SO SWEET! A new baby resident has arrived at the - ABQ BioPark",
+          "link": "https://www.facebook.com/kmbc9/videos/baby-gorilla-at-the-biopark/626189798780994/",
+          "displayedLink": "https://www.facebook.com › kmbc9 › ... › 626189798780994",
           "position": 3
         },
         {
-          "title": "Who were the giant soldiers in 'The Odyssey'? All about the Laestrygonians",
-          "link": "https://www.facebook.com/decider/posts/who-were-the-giant-soldiers-in-the-odyssey-all-about-the-laestrygonians/1498911685585582/",
-          "displayedLink": "https://www.facebook.com › decider › ... › 1498911685585582",
-          "snippet": "We saw some of the stunt crew (giants) in the mountain warehouse cafe in Aviemore last year. Most of them were over 7 feet tall!",
+          "title": "Welcome to the world little one! ❤️Twelve-year-old gorilla Gladys is a ...",
+          "link": "https://www.facebook.com/cincinnatizoo/videos/welcome-to-the-world-little-one/676198154943209/",
+          "displayedLink": "https://www.facebook.com › cincinnatizoo › ... › 676198154943209",
+          "snippet": "This short social media video, filmed at the Calgary Zoo, captures a tender and humorous moment between an adult female gorilla and her infant.",
           "position": 4
-        },
-        {
-          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
-          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
-          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
-          "snippet": "The Laestrygonians are minor antagonists of Christopher Nolan's 2026 epic action fantasy film The Odyssey, based on Homer's epic poem of the same name.",
-          "position": 5
-        },
-        {
-          "title": "The Anabasis: When 10000 Greek Soldiers Had to Fight to Survive",
-          "link": "https://www.youtube.com/watch?v=j2Okjmrhm0M",
-          "displayedLink": "https://www.youtube.com › watch",
-          "snippet": "The Anabasis: When 10,000 Greek Soldiers Had to Fight to Survive Imagine being 1,000 miles from home, surrounded by enemies, with no maps, ...",
-          "position": 6
         }
       ],
       "credits": 1
     },
     {
-      "query": "greeks fighting giants fantasy movie",
+      "query": "gorilla baby zoo scene comedy film",
       "organic": [
         {
-          "title": "Immortals (2011 film)",
-          "link": "https://en.wikipedia.org/wiki/Immortals_(2011_film)",
-          "displayedLink": "https://en.wikipedia.org › wiki › Immortals_(2011_film)",
-          "snippet": "Immortals is a 2011 American epic fantasy action adventure film. Loosely based on the Greek myths of Theseus and the Minotaur, and the Titanomachy, Several ...",
+          "title": "Baby Bink's adventures lead him straight into the Lincoln Park Zoo's gorilla enclosure. ...",
+          "link": "https://www.instagram.com/reel/DR1fLLNAfvQ/?hl=he",
+          "displayedLink": "https://www.instagram.com › reel › DR1fLLNAfvQ",
+          "snippet": "Ever seen a zoo visit turn into a nightmare? In Baby's Day Out, three clueless kidnappers enter a gorilla enclosure to catch a toddler, ...",
           "position": 1
         },
         {
-          "title": "Immortals (2011)",
-          "link": "https://m.imdb.com/title/tt1253864/",
-          "displayedLink": "https://m.imdb.com › title › tt1253864",
-          "snippet": "Theseus is a mortal man chosen by Zeus to lead the fight against the ruthless King Hyperion, who is on a rampage across Greece to obtain a weapon that can ...",
+          "title": "Funny Gorilla Moments in Jungle and Zoo",
+          "link": "https://www.tiktok.com/@mindsetempire84/video/7622713538972339469",
+          "displayedLink": "https://www.tiktok.com › @mindsetempire84 › video › 7622713538972339469",
           "position": 2
         },
         {
-          "title": "Immortals (2011) - A modern take on the story of Theseus",
-          "link": "https://www.ancientworldmagazine.com/reviews/immortals-2011/",
-          "displayedLink": "https://www.ancientworldmagazine.com › reviews › immortals-2011",
-          "snippet": "The movie Immortals, released in 2011, is a modern take on the story of Theseus that, while definitely interesting, has sadly little to do ...",
-          "date": "Dec 16, 2015",
+          "title": "For the iconic zoo scene in Baby's Day Out (1994), production didn't use a real animal or ...",
+          "link": "https://www.instagram.com/reel/Dc8PgBDIMg4/?__d=1",
+          "displayedLink": "https://www.instagram.com › reel › Dc8PgBDIMg4",
           "position": 3
         },
         {
-          "title": "Immortals (2011) Amazing New Trailer #3 - HD Movie",
-          "link": "https://www.youtube.com/watch?v=GSmJ5UXtUnk",
-          "displayedLink": "https://www.youtube.com › watch",
-          "snippet": "Immortals is an upcoming 2011 3D action-adventure fantasy film and starring Henry Cavill, Dylan Smith as Stephanos. Gage Munroe as Acamas, son ...",
+          "title": "This Baby Gorilla Turned It Into a Comedy Show 🤣🦍 #BabyGorilla #ToddlerComedy #AnimalReactions #GorillaFunny #ZooComedy",
+          "link": "https://www.facebook.com/61590098471133/posts/this-baby-gorilla-turned-it-into-a-comedy-show-babygorilla-toddlercomedy-animalr/122121258279336615/",
+          "displayedLink": "https://www.facebook.com › 61590098471133 › ... › 122121258279336615",
+          "snippet": "This video shows a baby gorilla having a loud tantrum in front of two adult gorillas in a zoo-like enclosure. The clip captures the baby's ...",
           "position": 4
         },
         {
-          "title": "Action Trailer Is Dwayne Johnson ready to face the most terrifying monsters in Greek Mythology?  Get your first look at HECATONCHIRES (2026), the upcoming",
-          "link": "https://www.instagram.com/reel/DUjCP5vjxJ-/?hl=en",
-          "displayedLink": "https://www.instagram.com › reel › DUjCP5vjxJ-",
+          "title": "Baby Gorilla Won't Let Dad Rest in Funny Zoo Prank Scene",
+          "link": "https://www.facebook.com/61595108864076/videos/when-the-baby-wont-let-you-rest-bobos-zoo-diary-new-episode-soon-reelsfb%E3%82%B7-funnyr/1509170927695529/",
+          "displayedLink": "https://www.facebook.com › 61595108864076 › ... › 1509170927695529",
+          "snippet": "The scene is peaceful and playful, capturing a lighthearted moment of interspecies curiosity between real gorillas and a human in costume. The ...",
           "position": 5
         },
         {
-          "title": "20 Movies About Greek Mythology For History Lovers - Looper",
-          "link": "https://www.looper.com/803955/movies-about-greek-mythology-for-history-lovers/",
-          "displayedLink": "https://www.looper.com › 803955 › movies-about-greek-mytholog...",
-          "snippet": "Wrath of the Titans. Perseus fighting a giant Warner Bros. Pictures. Perhaps unhappy at their reception in director Louis Leterrier's 2010 ...",
-          "date": "Nov 18, 2025",
+          "title": "Gorilla and Baby Encounter at the Zoo Scene | Artist Rony Mamun",
+          "link": "https://www.facebook.com/rony.mamun.2024/videos/whats-a-short-2/1942583572806626/",
+          "displayedLink": "https://www.facebook.com › rony.mamun.2024 › ... › 1942583572806626",
+          "snippet": "The video is a fast-paced, narrated recap of the movie 'The One and Only Ivan'. It follows a young girl, Julia, who befriends Ivan, a silverback ...",
           "position": 6
         }
       ],
       "credits": 1
     }
   ],
-  "started": "2026-12-04T09:48:53.411Z",
+  "started": "2026-12-04T10:05:16.898Z",
   "metadata": {
-    "durationSeconds": 19.305,
-    "sizeBytes": 1041717,
-    "width": 360,
-    "height": 640,
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
     "mimeType": "video/webm",
     "hasAudio": true
   },
-  "failure": {
-    "name": "ChatFailure",
-    "code": "identity_unconfirmed",
-    "status": null
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Baby Bink's adventures lead him straight into the Lincoln Park Zoo's gorilla enclosure. ...",
+        "url": "https://www.instagram.com/reel/DR1fLLNAfvQ/?hl=he"
+      },
+      {
+        "title": "For the iconic zoo scene in Baby's Day Out (1994), production didn't use a real animal or ...",
+        "url": "https://www.instagram.com/reel/Dc8PgBDIMg4/?__d=1"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Baby Bink's adventures lead him straight into the Lincoln Park Zoo's gorilla enclosure. ...",
+        "url": "https://www.instagram.com/reel/DR1fLLNAfvQ/?hl=he"
+      },
+      {
+        "title": "For the iconic zoo scene in Baby's Day Out (1994), production didn't use a real animal or ...",
+        "url": "https://www.instagram.com/reel/Dc8PgBDIMg4/?__d=1"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "O‘ta sho‘x va aqlli chaqaloq uchala o‘g‘ri qo‘lidan qochib ketib, shahratroq joydagi zooparkda gorilla qafasiga kirib qolgan mashhur sahna.",
+        "sources": [
+          {
+            "title": "Baby Bink's adventures lead him straight into the Lincoln Park Zoo's gorilla enclosure. ...",
+            "url": "https://www.instagram.com/reel/DR1fLLNAfvQ/?hl=he"
+          },
+          {
+            "title": "For the iconic zoo scene in Baby's Day Out (1994), production didn't use a real animal or ...",
+            "url": "https://www.instagram.com/reel/Dc8PgBDIMg4/?__d=1"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-04T10:05:50.846Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
   },
-  "finished": "2026-12-04T09:49:43.507Z",
+  "outcome": "identity_validated",
+  "finished": "2026-12-04T10:06:00.587Z",
   "reportedCredits": 2
 }
