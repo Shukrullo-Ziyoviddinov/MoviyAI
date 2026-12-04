@@ -19,6 +19,7 @@ const schema = new Schema({
   cleanupNextAt: { type: Date, default: new Date(0) },
 }, { timestamps: true, collection: 'shorts' });
 schema.index({ status: 1, _id: -1 });
+schema.index({status:1,createdAt:-1,_id:-1});
 schema.index({ movieId: 1, fingerprintVersion: 1, duration: 1 });
 schema.index({ cleanupPending: 1, cleanupNextAt: 1 });
 export const Short = model('Short', schema);

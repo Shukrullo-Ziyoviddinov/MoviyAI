@@ -1,0 +1,14 @@
+import {Router} from 'express';
+import {readAdminSession} from '../services/adminAccess.service.js';
+import {asyncHandler} from '../utils/asyncHandler.js';
+import {dailyContentService} from './admin-content.service.js';
+const router=Router();
+router.use((req,res,next)=>{
+ const token=req.header('authorization')?.match(/^Bearer\s+(\S+)$/i)?.[1];
+ if(!token||!readAdminSession(token)){res.status(401).json({ok:false,error:'Admin hisobiga qayta kiring.'});return;}
+ next();
+});
+router.get('/',asyncHandler(async(req,res)=>{
+ res.set('Cache-Control','no-store').json({ok:true,data:await dailyContentService(req.query)});
+}));
+export default router;
