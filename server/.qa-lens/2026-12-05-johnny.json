@@ -1,0 +1,12 @@
+{
+  "calls": [],
+  "searches": [],
+  "started": "2026-12-05T11:46:08.483Z",
+  "failure": {
+    "name": "VideoUrlError",
+    "code": "DNS_FAILED",
+    "status": null
+  },
+  "finished": "2026-12-05T11:46:08.647Z",
+  "reportedCredits": 0
+}

@@ -1,0 +1,381 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 7057,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man's face is held by medical instruments while his eyes are propped open during a surgical procedure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 1,
+            "observation": "A man with scars looks at a package containing two extracted eyes held by a woman in the background.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7,
+            "observation": "A man with a white bandage covering his eyes sits on a bed and adjusts it.",
+            "dialogue": null
+          },
+          {
+            "seconds": 29,
+            "observation": "A futuristic flying ship hovers between tall brick buildings at night.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "A person in a high-tech robotic vehicle operating a holographic tactical scanner displaying grids and data points.",
+            "dialogue": null
+          },
+          {
+            "seconds": 113,
+            "observation": "A man with a blindfold submerged underwater in a bathtub filled with ice water.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man undergoing eye removal surgery and later wearing a white blindfold over his eyes",
+          "Futuristic soldiers using advanced biometric scanners and robotic spider devices to track a target",
+          "A fugitive hiding in a room, submerging in ice water to evade mechanical search spiders",
+          "Futuristic sci-fi setting with high-tech surveillance equipment and flying vehicles"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "sci fi thriller man with blinded eyes evades robotic spiders underwater in ice bath",
+        "recoveryQuery": "futuristic bounty hunters tracking fugitive with biometric scanner and robotic spiders",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "sci fi thriller man with blinded eyes evades robotic spiders underwater in ice bath",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3492,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video AI yordamida yaratilgan yoki mustaqil qisqa metrajli syujet bo'lib ko'rinadi va tasdiqlangan rasmiy badiiy film yoki serial manbasi mavjud emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3314,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt (AI) yordamida yaratilgan hikoya yoki fan-fiksiya mazmunidagi rolik bo'lib, rasman tasdiqlangan biron-bir film yoki serialga tegishli emas. Ma'lumotlar bazasida bu lavhalarga mos keladigan aniq manba topilmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 4558,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Minority Report",
+            "year": 2002,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              2,
+              6,
+              7
+            ],
+            "observedMatch": "The frames and scene moments correspond to John Anderton hiding from spider robots, submerging in a bathtub of ice water, and using a high-tech vehicle and scanner.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": true,
+        "title": "Minority Report",
+        "titleUz": "Aloqada xabar",
+        "titleRu": "Особое мнение",
+        "year": 2002,
+        "confidence": "high",
+        "answer": "Bu kadrlar 2002 yilda suratga olingan «Minority Report» (Osoбое мнение) filmiga tegishli.",
+        "sourceIndexes": [
+          0,
+          2
+        ],
+        "language": "uz",
+        "summary": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim xodimi o'ziga qarshi jinoyat tayyorlanayotganini bilib qochishga majbur bo'ladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 2,
+            "sourceQuote": "Anderton (Tom Cruise) tries to hide in a bathtub, but the nasty spider robots catch him anyway.",
+            "explanation": "Kadrda qahramonning dushxonada yashirinishga harakat qilayotgani va o'rgimchak-robotlardan qochayotgan sahifasi tasvirlangan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "sci fi thriller man with blinded eyes evades robotic spiders underwater in ice bath",
+      "organic": [
+        {
+          "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+          "link": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/",
+          "displayedLink": "https://www.facebook.com › Fkmovieadda › ... › 1792555908644687",
+          "snippet": "Knowing they are after him, the blinded man jams a towel under the bathroom door, carries ice to the bathtub, fills it with freezing water ...",
+          "position": 1
+        },
+        {
+          "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_movie_man_hiding_from_...",
+          "snippet": "A wanted man hides from a (spider?) robot in a filled bathtub. Possible because infrared scanner of the robot? Can you help me? thanks!",
+          "sitelinks": [
+            {
+              "title": "Childrens book with robot spiders and orphan kid in a dystopian worldr/whatsthatbook·7 comments·4y",
+              "link": "https://www.reddit.com/r/whatsthatbook/comments/ty6g2o/childrens_book_with_robot_spiders_and_orphan_kid/"
+            },
+            {
+              "title": "[Project Hail Mary (Book)] Rocky can see - SPOILERS : r/FanTheoriesr/FanTheories·20+ comments·9mo",
+              "link": "https://www.reddit.com/r/FanTheories/comments/1rcs813/project_hail_mary_book_rocky_can_see_spoilers/"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "title": "Project Hail Mary",
+          "link": "https://en.wikipedia.org/wiki/Project_Hail_Mary",
+          "displayedLink": "https://en.wikipedia.org › wiki › Project_Hail_Mary",
+          "snippet": "Project Hail Mary is a 2021 hard science fiction novel by American writer Andy Weir. It is about a science teacher and former biologist named Ryland Grace, ...",
+          "position": 3
+        },
+        {
+          "title": "Elysium (2013) - Plot",
+          "link": "https://www.imdb.com/title/tt1535108/plotsummary/",
+          "displayedLink": "https://www.imdb.com › title › tt1535108 › plotsummary",
+          "snippet": "In the year 2154, the very wealthy live on a man-made space station while the rest of the population resides on a ruined Earth. A man takes on a mission ...",
+          "position": 4
+        },
+        {
+          "title": "IN DEPTH To infinity and beyond How far would you go to save the world? Even if you aren't a big science fiction fan, Project Hail Mary is a lot of fun.",
+          "link": "https://www.gatesnotes.com/books/science-fiction/reader/project-hail-mary",
+          "displayedLink": "https://www.gatesnotes.com › books › ... › project-hail-mary",
+          "snippet": "It turns out that Ryland isn't the only one looking for a way to stop the Astrophage. He crosses paths with an alien that looks like a Labrador-sized spider ...",
+          "position": 5
+        },
+        {
+          "title": "Robot Spiders Perform Eye Surgery Scene Explained | Lark Review",
+          "link": "https://www.facebook.com/61560410022017/videos/robot-spiders-get-into-the-mans-eyes/9642701249084403/",
+          "displayedLink": "https://www.facebook.com › 61560410022017 › ... › 9642701249084403",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "futuristic bounty hunters tracking fugitive with biometric scanner and robotic spiders",
+      "organic": [
+        {
+          "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+          "link": "https://www.youtube.com/watch?v=EQ55c87m4_4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Of all the technologies showcased in Minority Report, this spider thing was the creepiest and most intrusive.",
+          "position": 1
+        },
+        {
+          "title": "Bounty Hunter Tracking Probe, Nick Heitzman on ArtStation at https://www. ...",
+          "link": "https://fi.pinterest.com/pin/232920611975087160/",
+          "displayedLink": "https://fi.pinterest.com › pin › 232920611975087160",
+          "snippet": "Explore this fun Star Wars fan art of a futuristic hunter's tracking probe design created by Nick Heitzman. Sci fi, Sci-fi, Drone design.",
+          "position": 2
+        },
+        {
+          "title": "Minority Report (4/9) Movie CLIP - Spider Robots (2002) HD",
+          "link": "https://www.youtube.com/watch?v=901lYbPmqu4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Anderton (Tom Cruise) tries to hide in a bathtub, but the nasty spider robots catch him anyway. Tom Cruise stars as John Anderton, a Washington ...",
+          "position": 3
+        },
+        {
+          "title": "Bounty Hunters: The Calm One's Past | AI Sci-Fi Western Movie — Hunters vs Giant Robot",
+          "link": "https://www.youtube.com/watch?v=5shUhDvorzs",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "In this futuristic cowboy bounty hunter film, KADE, the quiet blue hunter, is WANTED for 2,000,000 credits, dead or alive, for crimes he did ...",
+          "position": 4
+        },
+        {
+          "title": "Bounty Hunter Tracking Probe, Nick Heitzman",
+          "link": "https://tr.pinterest.com/pin/639089003421193684/",
+          "displayedLink": "https://tr.pinterest.com › pin › 639089003421193684",
+          "snippet": "Explore this fun Star Wars fan art of a futuristic hunter's tracking probe design created by Nick Heitzman.",
+          "position": 5
+        },
+        {
+          "title": "A Daxbot security robot tells a man he is trespassing, but he quickly finds a way to fool its ...",
+          "link": "https://www.facebook.com/61570474005140/posts/a-daxbot-security-robot-tells-a-man-he-is-trespassing-but-he-quickly-finds-a-way/122184665360682466/",
+          "displayedLink": "https://www.facebook.com › 61570474005140 › ... › 122184665360682466",
+          "snippet": "A Daxbot security robot tells a man he is trespassing, but he quickly finds a way to fool its tracking system. By stepping close and moving just ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T12:43:55.264Z",
+  "metadata": {
+    "durationSeconds": 100.017,
+    "sizeBytes": 12721910,
+    "width": 720,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Minority Report",
+    "titleUz": "Aloqada xabar",
+    "titleRu": "Особое мнение",
+    "year": 2002,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      },
+      {
+        "title": "Minority Report (4/9) Movie CLIP - Spider Robots (2002) HD",
+        "url": "https://www.youtube.com/watch?v=901lYbPmqu4"
+      },
+      {
+        "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+        "url": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/"
+      },
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      },
+      {
+        "title": "Minority Report (4/9) Movie CLIP - Spider Robots (2002) HD",
+        "url": "https://www.youtube.com/watch?v=901lYbPmqu4"
+      },
+      {
+        "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+        "url": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/"
+      },
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim xodimi o'ziga qarshi jinoyat tayyorlanayotganini bilib qochishga majbur bo'ladi.",
+        "sources": [
+          {
+            "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+            "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+          },
+          {
+            "title": "Minority Report (4/9) Movie CLIP - Spider Robots (2002) HD",
+            "url": "https://www.youtube.com/watch?v=901lYbPmqu4"
+          },
+          {
+            "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+            "url": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/"
+          },
+          {
+            "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+            "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T12:45:08.616Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T12:45:10.008Z",
+  "reportedCredits": 2
+}

@@ -1,0 +1,20 @@
+{
+  "calls": [],
+  "searches": [],
+  "started": "2026-12-05T11:44:44.189Z",
+  "metadata": {
+    "durationSeconds": 19.305,
+    "sizeBytes": 1041717,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "TypeError",
+    "code": null,
+    "status": null
+  },
+  "finished": "2026-12-05T11:46:06.267Z",
+  "reportedCredits": 0
+}
