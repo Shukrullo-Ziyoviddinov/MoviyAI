@@ -1,0 +1,508 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 32876,
+      "usage": {
+        "promptTokenCount": 8141,
+        "candidatesTokenCount": 712,
+        "totalTokenCount": 9158,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7248
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          }
+        ],
+        "thoughtsTokenCount": 305,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "Erkak panjara ortidan chaqaloqning qizil krossovkasidagi bog'ichni tortishga urinmoqda.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "Jinsi kombinezon kiygan chaqaloq qafas ichida o'tirib maymunga qarab turibdi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 23,
+            "observation": "Katta gorilla g'azablanib qarab, sekin o'rnidan turadi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "Gorilla panjara orasidan qaragan erkakning qo'lini ushlab qattiq qisadi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 42,
+            "observation": "Qo'li ezilgan erkak og'riqdan sherigining yuziga qo'lini tekkizadi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 46,
+            "observation": "Chaqaloq kulib qafasdan emaklab chiqib ketadi.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Jinsi kombinezon va chiziqli ko'ylak kiygan emaklovchi sarg'ish sochli chaqaloq (Baby Bink)",
+          "Hayvonot bog'idagi gorilla qafasi ichida o'tirgan bola",
+          "Gorilla chaqaloqni o'g'irlamoqchi bo'lgan jinoyatchining qo'lini ezib tashlashi",
+          "Jinoyatchilar rollarida Brian Haley va Joe Pantoliano"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "baby sitting inside gorilla zoo cage",
+          "gorilla crushes kidnapper hand",
+          "Baby's Day Out gorilla scene"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Brian Haley",
+            "confidence": "high"
+          },
+          {
+            "name": "Joe Pantoliano",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "baby sitting in gorilla cage kidnapper gets hand crushed zoo scene",
+        "recoveryQuery": "gorilla protects baby in zoo kidnapper hand crushed movie",
+        "titleIsGuess": false,
+        "titles": [
+          "Baby's Day Out",
+          "Kichkintoyning sayri",
+          "Младенец на прогулке, или Ползком от гангстеров"
+        ],
+        "year": 1994,
+        "query": "Baby's Day Out 1994 gorilla zoo scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 46845,
+      "usage": {
+        "promptTokenCount": 9159,
+        "candidatesTokenCount": 457,
+        "totalTokenCount": 10054,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7248
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1911
+          }
+        ],
+        "thoughtsTokenCount": 438,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu lavha 1994-yilda suratga olingan «Baby's Day Out» (Kichkintoyning sayri) komediya filmidan olingan. Unda hayvonot bog'ida gorilla qafasiga kirib qolgan chaqaloq (Baby Bink) va uni ushlamoqchi bo'lgan o'g'rilar sahnasi aks etgan.",
+        "sourceIndexes": [
+          0,
+          2,
+          3
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 3,
+            "sourceQuote": "A toddler in denim overalls and red shoes sits inside a zoo gorilla enclosure next to a",
+            "explanation": "Kadrda jinsi kombinezon va qizil poyabzal kiygan chaqaloq hayvonot bog'idagi gorilla qafasida o'tirgani ko'rsatilgan, bu manbadagi tavsifga to'liq mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 0,
+            "sourceIndex": 0,
+            "sourceQuote": "This famous scene is from the 1994 classic family comedy movie Baby's Day Out. ​ Scene Overview: The Gorilla Enclosure",
+            "explanation": "Ushbu mashhur sahna o'g'rining qafas ichidagi bolaning poyabzal ipidan tortishi va gorilla bilan to'qnashuvini ifodalaydi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 27748,
+      "usage": {
+        "promptTokenCount": 9531,
+        "candidatesTokenCount": 438,
+        "totalTokenCount": 10525,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2283
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7248
+          }
+        ],
+        "thoughtsTokenCount": 556,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu parcha 1994-yilda suratga olingan «Baby's Day Out» komediyasidan olingan. Unda hayvonot bog'ida gorilla qafasiga kirib qolgan chaqaloq (Bink) va uni o'g'irlamoqchi bo'lgan jinoyatchilarning gorilla tomonidan jazolanishi tasvirlangan mashhur sahna aks etgan.",
+        "sourceIndexes": [
+          0,
+          4,
+          6,
+          7
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 7,
+            "sourceQuote": "A toddler in denim overalls and red shoes sits inside a zoo gorilla enclosure next to a ...",
+            "explanation": "Kadrlarda jinsi kombinezon va qizil poyabzal kiygan chaqaloq gorilla qafasida o'tirgani ko'rsatilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 0,
+            "sourceQuote": "Seeing the kidnappers as a threat, the protective gorilla grabs Veeko's hand and fiercely crushes his fingers.",
+            "explanation": "Qafas ichidagi gorilla chaqaloqni himoya qilib, panjaradan qo'lini suqqan o'g'rining qo'lini ushlab qattiq qisib ezadi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 50839,
+      "usage": {
+        "promptTokenCount": 6756,
+        "candidatesTokenCount": 634,
+        "totalTokenCount": 8192,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2464
+          }
+        ],
+        "thoughtsTokenCount": 802,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Baby's Day Out",
+            "year": 1994,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6,
+              7,
+              8
+            ],
+            "observedMatch": "Kadrlarda ko'ringan qizil krossovka kiygan chaqaloq, hayvonot bog'idagi gorilla qafasi va o'g'rilarning gorilladan kaltaklanishi sahnasi filmga to'liq mos keladi.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu parcha 1994-yilda chiqarilgan mashhur oilaviy komediya — \"Baby's Day Out\" filmidan olingan. Unda chaqaloqni o'g'irlamoqchi bo'lgan jinoyatchilar uni hayvonot bog'idagi gorilla qafasidan chiqarib olishga uringan va gorillaning g'azabiga uchragan mashhur sahna tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          6,
+          7,
+          8
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 7,
+            "sourceQuote": "A toddler in denim overalls and red shoes sits inside a zoo gorilla enclosure next to a ...",
+            "explanation": "Kadrdagi qizil krossovka va jinsi kombinezon kiygan chaqaloqning gorilla qafasida bo'lishi manbada to'liq qayd etilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 0,
+            "sourceQuote": "Seeing the kidnappers as a threat, the protective gorilla grabs Veeko's hand and fiercely crushes his fingers.",
+            "explanation": "Gorilla chaqaloqni himoya qilib, panjara orqasidan qo'l cho'zgan o'g'rining qo'lini ushlab qattiq qisishi sahnasi ushbu manbaga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Brian Haley Joe Pantoliano baby sitting in gorilla cage kidnapper gets hand crushed zoo scene movie scene",
+      "organic": [
+        {
+          "title": "This famous scene is from the 1994 classic family comedy movie Baby's ...",
+          "link": "https://www.instagram.com/p/DaowBBlSAuq/",
+          "displayedLink": "https://www.instagram.com › p › DaowBBlSAuq",
+          "snippet": "This famous scene is from the 1994 classic family comedy movie Baby's Day Out. ​ Scene Overview: The Gorilla Enclosure",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out 1994 Gorilla Scene: Shoelace Trick & Animatronic Gorilla",
+          "link": "https://www.facebook.com/61590641188308/videos/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/1564301928378033/",
+          "displayedLink": "https://www.facebook.com › 61590641188308 › ... › 1564301928378033",
+          "snippet": "This video is a montage of scenes from the 1994 family comedy film 'Baby's Day Out', identified by on-screen text at the top.",
+          "position": 2
+        },
+        {
+          "title": "Baby's Day Out",
+          "link": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out",
+          "displayedLink": "https://en.wikipedia.org › wiki › Baby's_Day_Out",
+          "snippet": "Baby's Day Out is a 1994 American crime comedy film directed by Patrick Read Johnson and written by John Hughes. Starring Joe Mantegna, Lara Flynn Boyle, ...",
+          "position": 3
+        },
+        {
+          "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+          "link": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/",
+          "displayedLink": "https://www.facebook.com › industryofcoolfilms › ... › 1661178228984320",
+          "snippet": "This clip is from the 1994 comedy film 'Baby's Day Out.' A toddler in denim overalls and red shoes sits inside a zoo gorilla enclosure next to a ...",
+          "position": 4
+        },
+        {
+          "title": "The Instagram reel shares a nostalgic video clip from the 1994 comedy film ...",
+          "link": "https://www.instagram.com/reel/DcWBV5csFIB/",
+          "displayedLink": "https://www.instagram.com › reel › DcWBV5csFIB",
+          "snippet": "Baby's Day Out (1994) • Hook Line: When clueless kidnappers accidentally toss a baby into a gorilla enclosure and trigger the most ...",
+          "position": 5
+        },
+        {
+          "title": "Baby's Day Out (1994)",
+          "link": "https://www.moviemistakes.com/film3994",
+          "displayedLink": "https://www.moviemistakes.com › film3994",
+          "snippet": "... cage, Brian Haley manages to lean into the cage so deeply he's in with the whole waist, with enough room for Joe Pantoliano to reach around and helping, even.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "baby sitting inside gorilla zoo cage gorilla crushes kidnapper hand movie scene",
+      "organic": [
+        {
+          "title": "The Gorilla Enclosure ​In this specific scene, the adorable, adventurous baby, Baby Bink, has wandere",
+          "link": "https://www.instagram.com/p/DaowBBlSAuq/",
+          "displayedLink": "https://www.instagram.com › p › DaowBBlSAuq",
+          "snippet": "Seeing the kidnappers as a threat, the protective gorilla grabs Veeko's hand and fiercely crushes his fingers. ​The Kidnappers' Panic: The scene ...",
+          "position": 1
+        },
+        {
+          "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment | Movie Hunter Satvik",
+          "link": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/",
+          "displayedLink": "https://www.facebook.com › 61590534479644 › ... › 1514658573642931",
+          "snippet": "Three bumbling kidnappers track a missing baby to a zoo's Great Apes exhibit. Inside the gorilla enclosure, the baby is sitting safely next to ...",
+          "position": 2
+        },
+        {
+          "title": "Bro Thought He Could Steal The Baby… The Gorilla Said Nope  This iconic Baby's Day ...",
+          "link": "https://www.instagram.com/reel/DZVSRuQP9ke/",
+          "displayedLink": "https://www.instagram.com › reel › DZVSRuQP9ke",
+          "position": 3
+        },
+        {
+          "title": "A Boy Who Fell Into a Gorilla Enclosure Changed Zoos Forever",
+          "link": "https://www.youtube.com/watch?v=1v_H0p1Seaw",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Harambe became more agitated. The “Harambe Kid” Explains What Happened At The Cincinnati Zoo. A Gorilla Adopted A Tiny Kitten As Her Own Baby",
+          "position": 4
+        },
+        {
+          "title": "This famous scene is from the 1994 classic family comedy movie Baby's Day Out. ​ ...",
+          "link": "https://www.facebook.com/61590641188308/posts/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/122120782875354706/",
+          "displayedLink": "https://www.facebook.com › 61590641188308 › ... › 122120782875354706",
+          "position": 5
+        },
+        {
+          "title": "Cincinnati zoo gorilla shot dead as boy falls into enclosure",
+          "link": "https://www.bbc.com/news/world-us-canada-36407643",
+          "displayedLink": "https://www.bbc.com › news › world-us-canada-36407643",
+          "snippet": "Zoo officials shoot dead a gorilla after it grabbed a four-year-old boy who fell into its enclosure in the US city of Cincinnati.",
+          "date": "May 29, 2016",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T22:01:46.145Z",
+  "model": "gemini-3.8-flash",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "The Gorilla Enclosure ​In this specific scene, the adorable, adventurous baby, Baby Bink, has wandere",
+        "url": "https://www.instagram.com/p/DaowBBlSAuq/"
+      },
+      {
+        "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment | Movie Hunter Satvik",
+        "url": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/"
+      },
+      {
+        "title": "Baby's Day Out",
+        "url": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out"
+      },
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      },
+      {
+        "title": "Baby's Day Out 1994 Gorilla Scene: Shoelace Trick & Animatronic Gorilla",
+        "url": "https://www.facebook.com/61590641188308/videos/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/1564301928378033/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "The Gorilla Enclosure ​In this specific scene, the adorable, adventurous baby, Baby Bink, has wandere",
+        "url": "https://www.instagram.com/p/DaowBBlSAuq/"
+      },
+      {
+        "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment | Movie Hunter Satvik",
+        "url": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/"
+      },
+      {
+        "title": "Baby's Day Out",
+        "url": "https://en.wikipedia.org/wiki/Baby%27s_Day_Out"
+      },
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      },
+      {
+        "title": "Baby's Day Out 1994 Gorilla Scene: Shoelace Trick & Animatronic Gorilla",
+        "url": "https://www.facebook.com/61590641188308/videos/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/1564301928378033/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": null,
+        "sources": []
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T22:05:07.021Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T22:05:08.123Z",
+  "reportedCredits": 2
+}

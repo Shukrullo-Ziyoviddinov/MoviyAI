@@ -1,0 +1,321 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 8875,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man with a mustache smoking and talking on a payphone inside a shop while another blond man in a blue jacket walks past the window outside.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A blond man in a blue jacket holding a paper cup walks down the street past a store sign reading 'SHAH JI VARIETY'.",
+            "dialogue": null
+          },
+          {
+            "seconds": 21,
+            "observation": "A blond man in a blue jacket searches the interior of a green parked car and pulls out a small ring box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 29,
+            "observation": "A blond man in a white t-shirt shows a ring box to a blond woman wearing a uniform with a 'SOPHIA' name tag in a kitchen, and she gasps in excitement.",
+            "dialogue": null
+          },
+          {
+            "seconds": 40,
+            "observation": "Police officers arrest a blond man in a graphic t-shirt in front of a house, placing him in handcuffs.",
+            "dialogue": null
+          },
+          {
+            "seconds": 54,
+            "observation": "A long-haired, bearded man in a prison uniform walks in shackles down a corridor with a harsh expression.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man framed for a crime is sent to prison while his girlfriend is seduced by another man.",
+          "The film stars Josh Hartnett as the main character and is set in the 1970s.",
+          "A ring box is planted in a car as part of an elaborate frame-up.",
+          "The main character endures years of harsh imprisonment and hard labor, growing a long beard and hair.",
+          "The title of the film is 'Idol', released in 2023.",
+          "The girlfriend works in a retro diner in a small American town.",
+          "The production features period-accurate clothing, cars, and payphones."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man framed for crime imprisoned with beard",
+          "ring box planted in car 1970s",
+          "man arrested by police outside house",
+          "prison exercise pushups behind bars"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Hartnett",
+            "confidence": "high"
+          },
+          {
+            "name": "Shailene Woodley",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Josh Hartnett 1970s prisoner framed and locked up with beard",
+        "recoveryQuery": "man framed and sent to prison 1970s retro aesthetic",
+        "titleIsGuess": false,
+        "titles": [
+          "Idol",
+          "The Idol",
+          "Idol (2023)"
+        ],
+        "year": 2023,
+        "query": "Idol 2023 Josh Hartnett Shailene Woodley movie",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 1956,
+      "result": {
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "high",
+        "answer": "Ushbu video \"Motor City\" filmidan lavha hisoblanadi. Bosh rolni Alan Ritchson ijro etgan.",
+        "sourceIndexes": [
+          0
+        ],
+        "language": "uz",
+        "summary": "Detroit shahrida sodir bo'ladigan qasos va adolat haqidagi film.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "discoveryLead": null,
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 0,
+            "sourceQuote": "He transforms physically with long hair, a thick beard and bulked-up physique",
+            "explanation": "Alan Ritchson qamoqxonadagi sahnada uzun soch va soqol bilan tasvirlangan.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 2528,
+      "result": {
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2025,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 'Motor City' deb nomlanadi. Filmda Alan Ritchson bosh rolni ijro etgan bo'lib, voqealar 1970-yillardagi Detroyit shahrida yuz beradi.",
+        "sourceIndexes": [
+          5,
+          6
+        ],
+        "language": "uz",
+        "summary": "1970-yillardagi Detroyitda mahalliy gangsterning sevgilisini sevib qolgan inson qamoqqa tashlanadi va yillar o'tib qasos olish uchun qaytib keladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "discoveryLead": null,
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 5,
+            "sourceQuote": "In 1970s Detroit, John Miller falls for a local gangster's girl. In retaliation, the gangster frames the innocent man and sends him to prison.",
+            "explanation": "Videoda bosh qahramon qizga uylanishni taklif qilgani va keyinchalik tuhmat bilan qamoqqa tashlangani tasvirlangan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 6,
+            "sourceQuote": "Ritchson stars as a wrongfully imprisoned Detroit man who emerges ready for brutal vengeance, alongside a cast including Shailene Woodley",
+            "explanation": "Alan Ritchson qamoqxonada soqol qo'yib, uzun sochli bo'lib qasosga tayyorlanayotgani ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Shailene Woodley Josh Hartnett 1970s prisoner framed and locked up with beard movie scene",
+      "organic": [
+        {
+          "title": "Alan Ritchson, known for Jack Reacher, stars in Motor City, a gritty nearly silent revenge thriller set in 1970s Detroit. He transforms physically with long hair, a thick beard and bulked-up physique",
+          "link": "https://www.facebook.com/BoxLifeMagazine/posts/alan-ritchson-known-for-jack-reacher-stars-in-motor-city-a-gritty-nearly-silent-/983645844230001/",
+          "displayedLink": "https://www.facebook.com › BoxLifeMagazine › ... › 983645844230001",
+          "snippet": "Ritchson stars as a wrongfully imprisoned Detroit man who emerges ready for brutal vengeance, alongside a cast including Shailene Woodley, Ben ...",
+          "position": 1
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "man framed for crime imprisoned with beard ring box planted in car 1970s movie scene",
+      "organic": [
+        {
+          "title": "The Beguiled (1971) ORIGINAL TRAILER [FHD]",
+          "link": "https://www.youtube.com/watch?v=Cn2ckK1Pia8",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Directed by Don Siegel. With Clint Eastwood, Geraldine Page and Elizabeth Hartman. The Beguiled Blu-ray : https://amzn.to/3Us4lyH The ...",
+          "position": 1
+        },
+        {
+          "title": "There Was a Crooked Man... (1970)",
+          "link": "https://mubi.com/en/us/films/there-was-a-crooked-man",
+          "displayedLink": "https://mubi.com › en › ... › there-was-a-crooked-man",
+          "snippet": "A charming but totally ruthless criminal is sent to a remote Arizona prison. He enlists the help of his cellmates in an escape attempt with ...",
+          "date": "Oct 5, 2014",
+          "rating": 3.3,
+          "ratingCount": 117,
+          "position": 2
+        },
+        {
+          "title": "An Innocent Man (1989)",
+          "link": "https://m.imdb.com/title/tt0097579/",
+          "displayedLink": "https://m.imdb.com › title › tt0097579",
+          "snippet": "After airline mechanic James Rainwood is framed by two corrupt police officers, he begins plotting his revenge against them.",
+          "position": 3
+        },
+        {
+          "title": "There Was a Crooked Man (1970) - Bonding Over a Prison Fight Scene (1/7) | Movieclips",
+          "link": "https://www.youtube.com/watch?v=_uXfbxevYyg",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "There Was a Crooked Man - Bonding Over a Prison Fight: Paris Pitman, Jr. (Kirk Douglas) befriends Floyd Moon (Warren Oates) in the prison yard.",
+          "position": 4
+        },
+        {
+          "title": "The 10 Best '70s Crime Movies Ever Made",
+          "link": "https://www.denofgeek.com/movies/10-best-70s-crime-movies-ever-made/",
+          "displayedLink": "https://www.denofgeek.com › movies › 10-best-70s-crime-movies-ev...",
+          "snippet": "The 10 Best '70s Crime Movies Ever Made · Shaft (1971) · The French Connection (1971) · Dirty Harry (1971) · Across 110th Street (1972) · The ...",
+          "date": "Sep 17, 2026",
+          "position": 5
+        },
+        {
+          "title": "Official Discussion - Motor City [SPOILERS] : r/movies",
+          "link": "https://www.reddit.com/r/movies/comments/1v4xx3o/official_discussion_motor_city_spoilers/",
+          "displayedLink": "https://www.reddit.com › r › ... › official_discussion_motor_c...",
+          "snippet": "In 1970s Detroit, John Miller falls for a local gangster's girl. In retaliation, the gangster frames the innocent man and sends him to prison.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:45:55.766Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Motor City",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2025,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Official Discussion - Motor City [SPOILERS] : r/movies",
+        "url": "https://www.reddit.com/r/movies/comments/1v4xx3o/official_discussion_motor_city_spoilers/"
+      },
+      {
+        "title": "Alan Ritchson, known for Jack Reacher, stars in Motor City, a gritty nearly silent revenge thriller set in 1970s Detroit. He transforms physically with long hair, a thick beard and bulked-up physique",
+        "url": "https://www.facebook.com/BoxLifeMagazine/posts/alan-ritchson-known-for-jack-reacher-stars-in-motor-city-a-gritty-nearly-silent-/983645844230001/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Official Discussion - Motor City [SPOILERS] : r/movies",
+        "url": "https://www.reddit.com/r/movies/comments/1v4xx3o/official_discussion_motor_city_spoilers/"
+      },
+      {
+        "title": "Alan Ritchson, known for Jack Reacher, stars in Motor City, a gritty nearly silent revenge thriller set in 1970s Detroit. He transforms physically with long hair, a thick beard and bulked-up physique",
+        "url": "https://www.facebook.com/BoxLifeMagazine/posts/alan-ritchson-known-for-jack-reacher-stars-in-motor-city-a-gritty-nearly-silent-/983645844230001/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "1970-yillardagi Detroyitda mahalliy gangsterning sevgilisini sevib qolgan inson qamoqqa tashlanadi va yillar o'tib qasos olish uchun qaytib keladi.",
+        "sources": [
+          {
+            "title": "Official Discussion - Motor City [SPOILERS] : r/movies",
+            "url": "https://www.reddit.com/r/movies/comments/1v4xx3o/official_discussion_motor_city_spoilers/"
+          },
+          {
+            "title": "Alan Ritchson, known for Jack Reacher, stars in Motor City, a gritty nearly silent revenge thriller set in 1970s Detroit. He transforms physically with long hair, a thick beard and bulked-up physique",
+            "url": "https://www.facebook.com/BoxLifeMagazine/posts/alan-ritchson-known-for-jack-reacher-stars-in-motor-city-a-gritty-nearly-silent-/983645844230001/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T19:46:41.041Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T19:46:42.232Z",
+  "reportedCredits": 2
+}

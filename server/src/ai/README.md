@@ -50,7 +50,7 @@ and up to three files named `images`. Supported formats: JPEG, PNG, WebP;
 4 MB per file and 8 MB combined. File signatures are checked before AI calls.
 The existing JSON text-chat contract is unchanged. Videos are not enabled here.
 
-Images route to `gemini-3.5-flash-lite` for visual clues, then bounded Serper
+Images route to `gemini-3.6-flash` for visual clues, then bounded Serper
 web/localized-name searches, Gemini source matching, and a poster search.
 An inconclusive match asks for another frame instead of inventing a movie.
 One successful lookup can use 3 Gemini calls and up to 11 Serper searches before

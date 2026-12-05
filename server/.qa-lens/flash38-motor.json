@@ -1,0 +1,318 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 52338,
+      "usage": {
+        "promptTokenCount": 8724,
+        "candidatesTokenCount": 633,
+        "totalTokenCount": 10589,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          }
+        ],
+        "thoughtsTokenCount": 1232,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 3,
+            "observation": "A muscular blond man in a blue jacket walks out of a store carrying a paper coffee cup and discovers his green muscle car is missing.",
+            "dialogue": null
+          },
+          {
+            "seconds": 21,
+            "observation": "He catches up to his abandoned green car in an alleyway and reaches inside to check an engagement ring box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 29,
+            "observation": "He presents the engagement ring to a blonde woman in an apartment kitchen, and she reacts with joy.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers lead the man out of the house in handcuffs while other officers discover bricks of illicit drugs in his car trunk.",
+            "dialogue": null
+          },
+          {
+            "seconds": 60,
+            "observation": "The woman, wearing a diner waitress uniform with the name tag Sophia, spots a man in glasses and a brown suit entering the diner.",
+            "dialogue": null
+          },
+          {
+            "seconds": 114,
+            "observation": "In the prison yard, a guard hands the long-haired, bearded prisoner an envelope containing a photograph of the woman kissing the other man.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Actor Alan Ritchson plays the protagonist John Miller",
+          "Actress Shailene Woodley plays his girlfriend Sophia working at a diner",
+          "Actor Ben Foster plays the man in 1970s glasses and brown suit",
+          "Detroit Police cars and a Detroit Raceway poster on the wall",
+          "The man is framed when drugs are planted in the trunk of his green muscle car",
+          "Protagonist serves time in prison, growing long hair and beard while doing push-ups in his cell"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "Alan Ritchson Shailene Woodley Ben Foster",
+          "framed drugs trunk Detroit Police",
+          "prison push ups beard photograph diner waitress"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alan Ritchson",
+            "confidence": "high"
+          },
+          {
+            "name": "Shailene Woodley",
+            "confidence": "high"
+          },
+          {
+            "name": "Ben Foster",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Alan Ritchson Shailene Woodley Ben Foster framed prison Detroit",
+        "recoveryQuery": "framed drugs trunk prison workout diner waitress engagement ring Detroit",
+        "titleIsGuess": false,
+        "titles": [
+          "Motor City",
+          "Мотор Сити"
+        ],
+        "year": 2025,
+        "query": "Motor City Alan Ritchson Shailene Woodley",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 22134,
+      "usage": {
+        "promptTokenCount": 9721,
+        "candidatesTokenCount": 346,
+        "totalTokenCount": 10458,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1890
+          }
+        ],
+        "thoughtsTokenCount": 391,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2025,
+        "confidence": "high",
+        "answer": "Ushbu lavha Alan Ritchson va Shailene Woodley ishtirokidagi «Motor City» (2025) filmiga tegishli.",
+        "sourceIndexes": [
+          0,
+          1,
+          4
+        ],
+        "language": "uz",
+        "summary": "1970-yillardagi Detroyt shahrida mahalliy gangster tomonidan nohaq ayblanib, qamoqqa tashlangan va sevgilisidan ayrilgan erkak qasos olishga kirishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 4,
+            "sourceQuote": "who framed him for a crime he did not commit and stole his girlfriend (Woodley) in 1977 Detroit.",
+            "explanation": "Videoda bosh qahramonning (Alan Ritchson) mashinasi yukxonasiga giyohvand moddalar tashlab ketilib, u politsiya tomonidan qamoqqa olinadi va sevgilisi (Shailene Woodley) o'g'irlab ketiladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 40860,
+      "usage": {
+        "promptTokenCount": 10087,
+        "candidatesTokenCount": 430,
+        "totalTokenCount": 11196,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2256
+          }
+        ],
+        "thoughtsTokenCount": 679,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2025,
+        "confidence": "high",
+        "answer": "Ushbu videodagi lavhalar 2025-yilda suratga olingan «Motor City» filmiga tegishli. Unda bosh rollarni Alan Ritchson va Shailene Woodley ijro etgan.",
+        "sourceIndexes": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 3,
+            "sourceQuote": "(Alan Ritchson) frames Miller by stuffing his stolen vintage muscle car trunk with kilos of cocaine.",
+            "explanation": "Videoda politsiyachilar Jon Millerni hibsga olib, uning yashil retro mashinasi yukxonasidan qadoqlangan giyohvand moddalarni topishadi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 5,
+            "sourceQuote": "It becomes clear that a bad cop (Pablo Schreiber) planted the drugs on behalf of Sophia's ex Reynolds (Ben Foster, who looks INCREDIBLE in Amy ...",
+            "explanation": "Videoda qahramonning sevgilisi Sofiya (Shailene Woodley) tamaddixonada ofitsiantka bo'lib ishlayotgani va uning oldiga ko'zoynakli sobiq do'sti Reynolds kirib kelgani ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Alan Ritchson Shailene Woodley Ben Foster framed prison Detroit movie scene",
+      "organic": [
+        {
+          "title": "Motor City (2025)",
+          "link": "https://m.imdb.com/title/tt2012616/",
+          "displayedLink": "https://m.imdb.com › title › tt2012616",
+          "snippet": "Motor City · In 1970s Detroit, John Miller falls for a local gangster's girl. In retaliation, the gangster enacts a frame job to send the innocent man to prison.",
+          "position": 1
+        },
+        {
+          "title": "MOTOR CITY | Teaser Trailer ft. Alan Ritchson, Shailene Woodley | Independent Film Company",
+          "link": "https://www.youtube.com/watch?v=JHMPxTWI4sQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "In 1970s Detroit, a working-class romantic is framed by a ruthless gangster. After years in prison, he returns with only one mission: revenge. ...",
+          "position": 2
+        },
+        {
+          "title": "MotorCity Alley Fight: Alan Ritchson & Shailene Woodley Action Scene Now Streaming on Fandango",
+          "link": "https://www.facebook.com/Fandango/videos/fists-bottles-and-chaos-fly-in-the-alley-fight-from-motorcity-starring-alan-ritc/1089438010434278/",
+          "displayedLink": "https://www.facebook.com › Fandango › ... › 1089438010434278",
+          "position": 3
+        },
+        {
+          "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything. After being framed by a ruthless gangster and losing the woman he loves, John Miller is sent to prison for a crime he didn't",
+          "link": "https://www.instagram.com/reel/DYfGdy1mqFp/",
+          "displayedLink": "https://www.instagram.com › reel › DYfGdy1mqFp",
+          "position": 4
+        },
+        {
+          "title": "Motor City (film)",
+          "link": "https://en.wikipedia.org/wiki/Motor_City_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Motor_City_(film)",
+          "snippet": "Starring Alan Ritchson, Ben Foster, who framed him for a crime he did not commit and stole his girlfriend (Woodley) in 1977 Detroit.",
+          "position": 5
+        },
+        {
+          "title": "🔥 Framed. Imprisoned. Back for revenge. Starring Alan Ritchson, Shailene Woodley, and Ben Foster, MOTOR CITY is a hard-hitting action thriller set against the grit of 1970s Detroit. Fueled by",
+          "link": "https://www.facebook.com/LandmarkTheatres/posts/-framed-imprisoned-back-for-revengestarring-alan-ritchson-shailene-woodley-and-b/1493932929441262/",
+          "displayedLink": "https://www.facebook.com › LandmarkTheatres › ... › 1493932929441262",
+          "snippet": "Starring Alan Ritchson, Shailene Woodley, and Ben Foster, MOTOR CITY is a hard-hitting action thriller set against the grit of 1970s Detroit.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Alan Ritchson Shailene Woodley Ben Foster framed drugs trunk Detroit Police movie scene",
+      "organic": [
+        {
+          "title": "Motor City film review",
+          "link": "https://www.facebook.com/groups/563585450347221/posts/27774202372192161/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 27774202372192161",
+          "snippet": "John Miller (Alan Ritchson), a blue-collar autoworker living in 1977 Detroit, is framed as a drug dealer by a local gangster (Ben Foster)",
+          "position": 1
+        },
+        {
+          "title": "First Image of Alan Ritchson in 'Motor City' - In 1970s Detroit, a wrongly imprisoned auto worker seeks revenge against the gangster who framed him after being released from prison. : r/movies",
+          "link": "https://www.reddit.com/r/movies/comments/1marpaz/first_image_of_alan_ritchson_in_motor_city_in/",
+          "displayedLink": "https://www.reddit.com › r › ... › first_image_of_alan_ritchso...",
+          "snippet": "In 1970s Detroit, a wrongly imprisoned auto worker seeks revenge against the gangster who framed him after being released from prison.",
+          "position": 2
+        },
+        {
+          "title": "Motor City: Alan Ritchson 1970s Detroit Revenge Action Now Playing Tucson",
+          "link": "https://www.facebook.com/RoadHouseCinemas/videos/opening-friday-alan-ritchson-stars-in-the-70s-style-action-revenge-story-motor-c/972967015790854/",
+          "displayedLink": "https://www.facebook.com › RoadHouseCinemas › ... › 972967015790854",
+          "position": 3
+        },
+        {
+          "title": "Motor City | Reel World",
+          "link": "https://www.timesnewspapers.com/webster-kirkwoodtimes/arts_and_entertainment/reel_world/motor-city/article_7a0d275d-41d1-49bc-a57c-a72cb3bf3506.html",
+          "displayedLink": "https://www.timesnewspapers.com › webster-kirkwoodtimes › ... › article_7a0d275d-41d1-49bc-...",
+          "snippet": "(Alan Ritchson) frames Miller by stuffing his stolen vintage muscle car trunk with kilos of cocaine.",
+          "date": "Nov 9, 2026",
+          "position": 4
+        },
+        {
+          "title": "MOTOR CITY | Teaser Trailer ft. Alan Ritchson, Shailene Woodley | Independent Film Company",
+          "link": "https://www.youtube.com/watch?v=JHMPxTWI4sQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "In 1970s Detroit, a working-class romantic is framed by a ruthless gangster after falling for his girlfriend. Starring: Alan Ritchson, Shailene ...",
+          "position": 5
+        },
+        {
+          "title": "'Motor City' Film Review: Alan Ritchson's 70's Stunt Spectacular -",
+          "link": "https://movieswetextedabout.com/motor-city-film-review-alan-ritchsons-70s-stunt-spectacular/",
+          "displayedLink": "https://movieswetextedabout.com › motor-city-film-review-alan...",
+          "snippet": "It becomes clear that a bad cop (Pablo Schreiber) planted the drugs on behalf of Sophia's ex Reynolds (Ben Foster, who looks INCREDIBLE in Amy ...",
+          "date": "Oct 17, 2025",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T21:55:02.764Z",
+  "model": "gemini-3.8-flash",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "timeout",
+    "status": null
+  },
+  "finished": "2026-12-05T21:58:27.224Z",
+  "reportedCredits": 2
+}

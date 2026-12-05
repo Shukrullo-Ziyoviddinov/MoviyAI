@@ -1,0 +1,503 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 20446,
+      "usage": {
+        "promptTokenCount": 8724,
+        "candidatesTokenCount": 645,
+        "totalTokenCount": 10733,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          }
+        ],
+        "thoughtsTokenCount": 1364,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 3,
+            "observation": "A man in a blue jacket leaves a store holding a coffee cup and paper, noticing his car missing.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "The man finds his green car parked in an alleyway and reaches inside to check a ring box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "He proposes to a woman with blonde hair in a yellow top before a smoke grenade shatters the window.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers handcuff the man and search the trunk of his green classic car, finding contraband packages.",
+            "dialogue": null
+          },
+          {
+            "seconds": 60,
+            "observation": "The woman works as a waitress with a nametag 'SOPHIA' in a diner where a man in glasses sits at a booth.",
+            "dialogue": null
+          },
+          {
+            "seconds": 75,
+            "observation": "In prison, the main character grows long hair and a beard, receives a photo of his girlfriend with another man, and does push-ups.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man in a 1970s setting gets framed after finding contraband planted in his green Chevelle trunk.",
+          "A smoke canister is thrown through a house window during an engagement proposal.",
+          "A man with long hair and beard does push-ups behind prison bars after receiving photos of his girlfriend kissing another man.",
+          "A waitress wearing a yellow uniform with the name tag SOPHIA."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man framed green car trunk contraband prison beard photo",
+          "man framed police arrest green classic car trunk drugs",
+          "framed man proposal smoke grenade prison push ups revenge"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alan Ritchson",
+            "confidence": "high"
+          },
+          {
+            "name": "Shailene Woodley",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Alan Ritchson framed green car prison long beard push ups proposal smoke grenade",
+        "recoveryQuery": "man framed green car trunk drugs prison long hair beard photo pushups",
+        "titleIsGuess": false,
+        "titles": [
+          "Motor City"
+        ],
+        "year": null,
+        "query": "Motor City Alan Ritchson",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 5958,
+      "usage": {
+        "promptTokenCount": 9790,
+        "candidatesTokenCount": 303,
+        "totalTokenCount": 10683,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1959
+          }
+        ],
+        "thoughtsTokenCount": 590,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Videodagi film — \"Motor City\" (2026). Suratda Alan Ritchson (Jon Miller rolida) hamda Shailene Woodley gavdalantirgan kadrlar aks etgan.",
+        "sourceIndexes": [
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 3,
+            "sourceQuote": "John Miller (Alan Ritchson), a blue-collar autoworker living in 1977 Detroit, is framed as a drug dealer by a local gangster (Ben Foster)",
+            "explanation": "Videoda bosh qahramon (Alan Ritchson) giyohvand moddalar bilan tuhmatga qolib, politsiya tomonidan hibsga olinishi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 6764,
+      "usage": {
+        "promptTokenCount": 10155,
+        "candidatesTokenCount": 429,
+        "totalTokenCount": 11235,
+        "cachedContentTokenCount": 8193,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2324
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1875
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 6318
+          }
+        ],
+        "thoughtsTokenCount": 651,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu video parcha Alan Ritchson, Shailene Woodley va Ben Foster ishtirok etgan \"Motor City\" (2026) filmining treyleri/lavhasidan olingan.",
+        "sourceIndexes": [
+          6,
+          7
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 6,
+            "sourceQuote": "John Miller (Alan Ritchson), a blue-collar autoworker living in 1977 Detroit, is framed as a drug dealer by a local gangster (Ben Foster)",
+            "explanation": "Videoda bosh qahramon (Alan Ritchson) uyidan politsiya tomonidan qo'lga olinadi va uning mashinasi yukxonasidan giyohvand moddalar topilib, u tuxmat bilan qamoqqa olinadi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 7,
+            "sourceQuote": "Starring: Alan Ritchson, Ben Foster, Shailene Woodley, Lionel Boyce In this short: gritty Detroit, revenge is a way of life. Motor City",
+            "explanation": "Videoda Shailene Woodley ijrosidagi qahramon (Sophia) oshxonada ofitsiant bo'lib ishlayotgani hamda aktyorlar tarkibi va syujeti mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 9280,
+      "usage": {
+        "promptTokenCount": 6761,
+        "candidatesTokenCount": 667,
+        "totalTokenCount": 8215,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4256
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2505
+          }
+        ],
+        "thoughtsTokenCount": 787,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Motor City",
+            "year": 2026,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "observedMatch": "Videoda Alan Ritchson ijro etgan bosh qahramon mashinasi yukxonasiga narkotik tashlanib tuhmat bilan qamalgani va qamoqda o'ch olishga tayyorlanayotgani tasvirlangan. Bu sahnaga 'Motor City' filmining syujeti to'liq mos keladi.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": {
+          "sourceIndex": 6,
+          "momentIndex": 3,
+          "sourceQuote": "John Miller (Alan Ritchson), a blue-collar autoworker living in 1977 Detroit, is framed as a drug dealer by a local gangster"
+        },
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu kadrlar Alan Ritchson bosh rolni ijro etgan \"Motor City\" (2026) filmidan olingan. Videoda bosh qahramon Jon Millerga tuhmat qilinib, qamoqqa olingani va qasos olishga tayyorgarlik ko'rayotgani ko'rsatilgan.",
+        "sourceIndexes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 6,
+            "sourceQuote": "John Miller (Alan Ritchson), a blue-collar autoworker living in 1977 Detroit, is framed as a drug dealer by a local gangster",
+            "explanation": "Bosh qahramonning mashinasi yukxonasidan narkotik moddalar topilib, u tuhmat bilan hibsga olinadi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 7,
+            "sourceQuote": "Motor City is a gritty, stylish, and brutally violent revenge thriller that takes a familiar story and gives it a surprisingly unusual presentation.",
+            "explanation": "Qahramon qamoqxonada sochi va soqolini o'strib, o'ch olish uchun tayyorgarlik ko'radi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Shailene Woodley Alan Ritchson framed green car prison long beard push ups proposal smoke grenade movie scene",
+      "organic": [
+        {
+          "title": "whats with the movie called motor city by Alarn ritchson? a whole 1:43 min no 1 talks is the any1",
+          "link": "https://www.facebook.com/groups/1373099254379635/posts/1631490085207216/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 1631490085207216",
+          "snippet": "He identifies the film as starring Alan Ritchson and Shailene Woodley, directed by Patsy, and notes it's known for old Henry Western movies.",
+          "position": 1
+        },
+        {
+          "title": "Motor City – 6.1 – This was definitely a different kind of movie. It's a pretty simple revenge story, but the way it's filmed makes it stand out. There are some really good action sequences and they t",
+          "link": "https://www.instagram.com/p/DerluwlvTaS/",
+          "displayedLink": "https://www.instagram.com › p › DerluwlvTaS",
+          "snippet": "Alan Ritchson in 'Motor City' I managed to watch the movie and it's simply perfect! Dramatic, romantic and full of action, my rating is 10.",
+          "position": 2
+        },
+        {
+          "title": "“Motor City” proves that less can be more in action cinema—no endless exposition, just gritty ...",
+          "link": "https://www.instagram.com/p/DbK039cmq9g/",
+          "displayedLink": "https://www.instagram.com › p › DbK039cmq9g",
+          "snippet": "Starring: Alan Ritchson, Ben Foster, Shailene Woodley, Lionel Boyce In this short: gritty Detroit, revenge is a way of life. Motor City ...",
+          "position": 3
+        },
+        {
+          "title": "Motor City Review: A slam bang, dialogue-free action flick with Alan Ritchson!",
+          "link": "https://www.imdb.com/news/ni65462668/",
+          "displayedLink": "https://www.imdb.com › news › ni65462668",
+          "snippet": "Plot: John Miller (Alan Ritchson), a blue-collar autoworker living in 1977 Detroit, is framed as a drug dealer by a local gangster (Ben Foster) with designs ...",
+          "position": 4
+        },
+        {
+          "title": "Motor City is a gritty, stylish, and brutally violent revenge thriller that takes a familiar story and gives it a surprisingly unusual presentation. Set in a fictionalized 1970s Detroit, the film foll",
+          "link": "https://www.instagram.com/p/DcyYRMatzLt/?__d=1%2F%3Fhidemenu%3Dtrue",
+          "displayedLink": "https://www.instagram.com › p › DcyYRMatzLt",
+          "snippet": "Starring: Alan Ritchson, Ben Foster, Shailene Woodley, Lionel Boyce In this short: gritty Detroit, revenge is a way of life. Motor City ...",
+          "position": 5
+        },
+        {
+          "title": "'Motor City' movie poster shows Alan Ritchson in action-star overdrive",
+          "link": "https://www.yahoo.com/entertainment/movies/articles/motor-city-movie-poster-shows-135652052.html",
+          "displayedLink": "https://www.yahoo.com › entertainment › ... › motor-city-movie-poster-sho...",
+          "snippet": "The promotional art for the July 24, 2026 release shows \"Reacher\" star Alan Ritchson filling most of the space as his right hand holds a firearm ...",
+          "date": "Jun 8, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "man framed green car trunk contraband prison beard photo man framed police arrest green classic car trunk drugs movie scene",
+      "organic": [
+        {
+          "title": "Danny Boyle's Crazy Smuggling Story 🤯 | The Jonathan Ross Show",
+          "link": "https://www.facebook.com/TheJonathanRossShow/videos/danny-boyles-crazy-smuggling-story/2175796349585774/",
+          "displayedLink": "https://www.facebook.com › TheJonathanRossShow › ... › 2175796349585774",
+          "snippet": "This is a short, humorous clip from \"The Jonathan Ross Show\" featuring a conversation with comedian Danny Boyle.",
+          "position": 1
+        },
+        {
+          "title": "An 18-year-old was arrested by the police. What seemed like a simple traffic stop soon took a dark turn when the officers discovered a horrifying secret in the trunk of his car. | The Enigma",
+          "link": "https://www.facebook.com/upsocltheenigma/videos/they-found-the-worst-secret-in-his-trunk/1095676159304655/",
+          "displayedLink": "https://www.facebook.com › upsocltheenigma › ... › 1095676159304655",
+          "position": 2
+        },
+        {
+          "title": "BRAKE Movie Trailer (Stephen Dorff is stucked in a car's trunk!)",
+          "link": "https://www.youtube.com/watch?v=komLl6ly7o4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Brake Trailer 2 Movie Clip. A oppressive clip starring Stephen Dorff as a Secret Service Agent, stucked in in the middle of a car chase in ...",
+          "position": 3
+        },
+        {
+          "title": "Who is the guy left in the trunk in \"Law Abiding Citizen\"?",
+          "link": "https://movies.stackexchange.com/questions/131172/who-is-the-guy-left-in-the-trunk-in-law-abiding-citizen",
+          "displayedLink": "https://movies.stackexchange.com › questions › 131172 › who-is-the-guy-left-in-the-...",
+          "snippet": "The script names the man in the trunk as Officer Hilts and implies that he's the police officer the car was assigned to. 40 HOLD IN BLACK. 40.",
+          "date": "Dec 26, 2025",
+          "position": 4
+        },
+        {
+          "title": "Sit and enjoy the moment... Life & Life available on Tubi and Youtube today | Indican Pictures",
+          "link": "https://www.facebook.com/indican.pictures/videos/sit-and-enjoy-the-moment-life-life-available-on-tubi-and-youtube-today-movies-do/3626284200870000/",
+          "displayedLink": "https://www.facebook.com › indican.pictures › ... › 3626284200870000",
+          "position": 5
+        },
+        {
+          "title": "The Man on Fire Ending, Explained: Yahya Abdul-Mateen II Breaks It Down",
+          "link": "https://www.netflix.com/tudum/articles/man-on-fire-ending-explained",
+          "displayedLink": "https://www.netflix.com › tudum › articles › man-on-fire-ending-explained",
+          "snippet": "Dive into the twists and turns of the new Man on Fire series, starring Yahya Abdul-Mateen II.",
+          "date": "May 4, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T20:49:06.442Z",
+  "model": "gemini-3.6-flash",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Motor City",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2026,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Motor City Review: A slam bang, dialogue-free action flick with Alan Ritchson!",
+        "url": "https://www.imdb.com/news/ni65462668/"
+      },
+      {
+        "title": "Motor City is a gritty, stylish, and brutally violent revenge thriller that takes a familiar story and gives it a surprisingly unusual presentation. Set in a fictionalized 1970s Detroit, the film foll",
+        "url": "https://www.instagram.com/p/DcyYRMatzLt/?__d=1%2F%3Fhidemenu%3Dtrue"
+      },
+      {
+        "title": "'Motor City' movie poster shows Alan Ritchson in action-star overdrive",
+        "url": "https://www.yahoo.com/entertainment/movies/articles/motor-city-movie-poster-shows-135652052.html"
+      },
+      {
+        "title": "whats with the movie called motor city by Alarn ritchson? a whole 1:43 min no 1 talks is the any1",
+        "url": "https://www.facebook.com/groups/1373099254379635/posts/1631490085207216/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Motor City Review: A slam bang, dialogue-free action flick with Alan Ritchson!",
+        "url": "https://www.imdb.com/news/ni65462668/"
+      },
+      {
+        "title": "Motor City is a gritty, stylish, and brutally violent revenge thriller that takes a familiar story and gives it a surprisingly unusual presentation. Set in a fictionalized 1970s Detroit, the film foll",
+        "url": "https://www.instagram.com/p/DcyYRMatzLt/?__d=1%2F%3Fhidemenu%3Dtrue"
+      },
+      {
+        "title": "'Motor City' movie poster shows Alan Ritchson in action-star overdrive",
+        "url": "https://www.yahoo.com/entertainment/movies/articles/motor-city-movie-poster-shows-135652052.html"
+      },
+      {
+        "title": "whats with the movie called motor city by Alarn ritchson? a whole 1:43 min no 1 talks is the any1",
+        "url": "https://www.facebook.com/groups/1373099254379635/posts/1631490085207216/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": null,
+        "sources": []
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T20:50:20.459Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T20:50:21.767Z",
+  "reportedCredits": 2
+}

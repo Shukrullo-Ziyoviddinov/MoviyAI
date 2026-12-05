@@ -1,0 +1,353 @@
+{
+  "calls": [
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 17963,
+      "usage": {
+        "promptTokenCount": 10950,
+        "candidatesTokenCount": 605,
+        "totalTokenCount": 13486,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2229
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 8721
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 605
+          }
+        ],
+        "thoughtsTokenCount": 1931,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 3,
+            "observation": "A muscular man in a blue jacket and white shirt walks out of a storefront labeled SHAH JI VARIETY holding a white paper cup, then runs down the street after an olive-green muscle car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "In an industrial alley after a black car with license plate 6P54-MT drives past, the man finds his parked olive-green coupe, reaches through the window, and pulls out a small blue ring box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "He shows the ring box to a smiling blonde woman in a yellow waitress uniform; moments later a white canister crashes through a window and fills the room with thick white smoke.",
+            "dialogue": null
+          },
+          {
+            "seconds": 44,
+            "observation": "Blue-uniformed police officers lead the handcuffed man off a porch while searching the open trunk of his olive-green car as the woman sits inside a blue police cruiser.",
+            "dialogue": null
+          },
+          {
+            "seconds": 60,
+            "observation": "At a diner where the blonde waitress wears a SOPHIA nametag, a man in glasses and a brown 1970s suit sits at a booth; he later embraces her outdoors near event posters.",
+            "dialogue": null
+          },
+          {
+            "seconds": 75,
+            "observation": "Now with long hair, a full beard, and a swallow tattoo on his left hand, the man in a prison yard inspects a photograph of Sophia with the glasses-wearing man and later does push-ups in a cell.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "1970s setting with vintage storefronts including SHAH JI VARIETY and HAV-A-HANK signs",
+          "Olive-green classic muscle car and black car with plate 6P54-MT",
+          "Blue ring box proposal interrupted by a smoke canister thrown through a window",
+          "Blue police cruiser and officers searching the green car trunk after arrest",
+          "Blonde waitress in yellow uniform with SOPHIA nametag",
+          "Long-haired bearded prisoner with hand swallow tattoo viewing a photo and doing push-ups"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "olive green muscle car ring box proposal",
+          "smoke grenade window arrest trunk search",
+          "waitress nametag Sophia 1970s diner",
+          "bearded prisoner swallow tattoo photo push-ups"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alan Ritchson",
+            "confidence": "high"
+          },
+          {
+            "name": "Shailene Woodley",
+            "confidence": "high"
+          },
+          {
+            "name": "Ben Foster",
+            "confidence": "medium"
+          }
+        ],
+        "sceneQuery": "Alan Ritchson Shailene Woodley 1970s green muscle car proposal smoke grenade arrest prison",
+        "recoveryQuery": "1970s waitress Sophia olive green coupe ring box smoke grenade police trunk arrest prison",
+        "titleIsGuess": false,
+        "titles": [
+          "Motor City"
+        ],
+        "year": 2025,
+        "query": "Motor City 2025 Alan Ritchson Shailene Woodley",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 61638,
+      "usage": {
+        "promptTokenCount": 12226,
+        "candidatesTokenCount": 566,
+        "totalTokenCount": 14454,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3505
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 8721
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 566
+          }
+        ],
+        "thoughtsTokenCount": 1662,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "high",
+        "answer": "Ushbu videodagi film — \"Motor City\". Unda bosh rollarni Alan Richson (Jon Miller), Sheylin Vudli (Sofiya) va Ben Foster ijro etgan.",
+        "sourceIndexes": [
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "1970-yillardagi Detroytda Vetnam urushi faxriysi va zavod ishchisi Jon Miller mahalliy gangsterning sevgilisi Sofiyaga ko'ngil qo'yadi. Qamoqqa tushib qolgan Jon u yerdagi davridan so'ng qasos olishga kirishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 4,
+            "sourceQuote": "Set in 1970s Detroit, the story follows Vietnam War veteran and factory worker John Miller (Alan Ritchson), who falls for Sophia (Shailene ...",
+            "explanation": "Kadrda 1970-yillar muhitidagi kafeda Alan Richson qahramonining sevgilisi SOPHIA yorlig'ini taqqan ofitsiant qiz (Sheylin Vudli) va ko'zoynakli erkak ko'rsatilgan bo'lib, bu manbadagi Jon Miller va Sofiya tavsifiga to'liq mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 3,
+            "sourceQuote": "Motor City then follows John's time in prison (Reacher Season 1 vibes!) and sees him seeking revenge in an explosive, action-packed thriller ...",
+            "explanation": "Kadrda Alan Richsonning qamoqxona hovlisida suratga qarab turishi va kamerada mashq qilayotgani tasvirlangan, bu manbada ko'rsatilgan Jonning qamoqdagi davriga mos tushadi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 5,
+            "sourceQuote": "Watch Alan Ritchson in this gripping tale of revenge, action and redemption. In 1970s Detroit, John Miller falls for a local gangster's girl.",
+            "explanation": "Kadrda Sofiya 1970-yillar uslubidagi kostyum kiygan erkak (Ben Foster) bilan uchrashib quchoqlashadi, bu manbadagi mahalliy gangster va uning qizi bilan bog'liq syujetga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 69535,
+      "usage": {
+        "promptTokenCount": 12565,
+        "candidatesTokenCount": 572,
+        "totalTokenCount": 15930,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3844
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 8721
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 572
+          }
+        ],
+        "thoughtsTokenCount": 2793,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "high",
+        "answer": "Ushbu videodagi film \"Motor City\" (bosh rollarda Alan Ritchson, Sheylin Vudli va Ben Foster) hisoblanadi.",
+        "sourceIndexes": [
+          6,
+          7,
+          8
+        ],
+        "language": "uz",
+        "summary": "1970-yillar Detroytida Vyetnam urushi faxriysi va zavod ishchisi Jon Miller (Alan Ritchson) mahalliy jinoyatchining qizi Sofiya (Sheylin Vudli)ni sevib qoladi. Qamoqdagi davridan so'ng u qasos olish yo'liga kiradigan jangari triller.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 7,
+            "sourceQuote": "Set in 1970s Detroit, the story follows Vietnam War veteran and factory worker John Miller (Alan Ritchson), who falls for Sophia (Shailene ...",
+            "explanation": "Kadrda Sheylin Vudli ijro etgan ofitsiant qizning ko'krak nishonida \"SOPHIA\" ismi ko'rinadi, kiyimlar va muhit esa 1970-yillar Detroytidagi Jon Miller va Sofiya hikoyasiga mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 6,
+            "sourceQuote": "Motor City then follows John's time in prison (Reacher Season 1 vibes!) and sees him seeking revenge in an explosive, action-packed thriller ...",
+            "explanation": "Kadrda Alan Ritchson qahramoni qamoqxonada uzun soch-soqol bilan Sofiyaning suratini ko'rib turgani va kamerada mashq qilayotgani manbadagi Jonning qamoqdagi davri bilan mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 8,
+            "sourceQuote": "Watch Alan Ritchson in this gripping tale of revenge, action and redemption. In 1970s Detroit, John Miller falls for a local gangster's girl.",
+            "explanation": "Manbada Alan Ritchson, Ben Foster va Sheylin Vudli ishtirokida 1970-yillar Detroytida jinoyatchining qiziga oshiq bo'lish syujeti tasvirlangan bo'lib, kadrda aynan Ben Foster Sofiya bilan uchrashayotgani ko'rinadi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Alan Ritchson Shailene Woodley 1970s green muscle car proposal smoke grenade arrest prison movie scene",
+      "organic": [
+        {
+          "title": "Motor City (Alan Ritchson & Shailene Woodley)",
+          "link": "https://www.youtube.com/shorts/5YIWT-DHe58",
+          "displayedLink": "https://www.youtube.com › shorts › 5YIWT-DHe58",
+          "snippet": "Motor City (Alan Ritchson & Shailene Woodley) ... This content isn't available. Skip video.",
+          "position": 1
+        },
+        {
+          "title": "Alan Ritchson gets taken down hard in this exclusive clip from his new film #MotorCity. Tickets are on sale now at Fandango! In theaters this Friday. Reserve your seats today at the link in bio.",
+          "link": "https://www.instagram.com/reel/DbGhfkGj9Co/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DbGhfkGj9Co",
+          "position": 2
+        },
+        {
+          "title": "Motor City: Alan Ritchson 1970s Detroit Revenge Story Now Playing | RoadHouse Cinemas Scottsdale",
+          "link": "https://www.facebook.com/RoadHouseCinemasScottsdale/videos/opening-friday-alan-ritchson-stars-in-the-70s-style-action-revenge-story-motor-c/1079313361162986/",
+          "displayedLink": "https://www.facebook.com › RoadHouseCinemasScottsdale › ... › 1079313361162986",
+          "position": 3
+        },
+        {
+          "title": "Watch Alan Ritchson in a Gripping, Exclusive Action Scene from 'Motor City'",
+          "link": "https://www.aol.com/articles/watch-alan-ritchson-gripping-exclusive-194145000.html",
+          "displayedLink": "https://www.aol.com › articles › watch-alan-ritchson-grippin...",
+          "snippet": "Motor City then follows John's time in prison (Reacher Season 1 vibes!) and sees him seeking revenge in an explosive, action-packed thriller ...",
+          "date": "Jul 21, 2026",
+          "position": 4
+        },
+        {
+          "title": "Motor City 1970s Detroit Revenge: Prison Break With Homemade Ammo | Clip Thoughts",
+          "link": "https://www.facebook.com/clipthoughts26/videos/set-in-1970s-detroit-the-story-follows-vietnam-war-veteran-and-factory-worker-jo/2121479491890388/",
+          "displayedLink": "https://www.facebook.com › clipthoughts26 › ... › 2121479491890388",
+          "snippet": "Set in 1970s Detroit, the story follows Vietnam War veteran and factory worker John Miller (Alan Ritchson), who falls for Sophia (Shailene ...",
+          "position": 5
+        },
+        {
+          "title": "Don't mess with his girl. Check out this MOTOR CITY exclusive clip featuring Alan Ritchson, Ben Foster, and Shailene Woodley. Get tickets now and see it in theaters this Friday.",
+          "link": "https://www.instagram.com/reel/DbEM6U4OIe7/",
+          "displayedLink": "https://www.instagram.com › reel › DbEM6U4OIe7",
+          "snippet": "Watch Alan Ritchson in this gripping tale of revenge, action and redemption. In 1970s Detroit, John Miller falls for a local gangster's girl.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "olive green muscle car ring box proposal smoke grenade window arrest trunk search movie scene",
+      "organic": [
+        {
+          "title": "In Police, this is the only smoke we like. | Academy Of Wonders",
+          "link": "https://www.facebook.com/100064570189031/videos/in-police-this-is-the-only-smoke-we-like/1256836512618901/",
+          "displayedLink": "https://www.facebook.com › 100064570189031 › ... › 1256836512618901",
+          "snippet": "After the suspect refuses to cooperate, the officers break the vehicle's windows and use a smoke grenade and a flashbang to force him out.",
+          "position": 1
+        },
+        {
+          "title": "Searching Police Cars! Found Smoke Grenade! Crown Rick Auto",
+          "link": "https://www.youtube.com/watch?v=V-W6kRNxCCk",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Searching Police Cars! Found Smoke Grenade! Put To The Test! Crown Rick Auto The cop car explorer searching a 09 ford crown Victoria police ...",
+          "position": 2
+        },
+        {
+          "title": "Irvine, California, police stopped a car they say “contained burglary tools, evidence of ID theft, and stolen property.” But the real stunners were the spy-movie contraptions that mak | Inside Edition",
+          "link": "https://www.facebook.com/Inside.Edition/videos/the-gadgets-on-this-car-are-straight-out-of-a-movie/543030167529918/",
+          "displayedLink": "https://www.facebook.com › Inside.Edition › ... › 543030167529918",
+          "position": 3
+        },
+        {
+          "title": "Behind the Scenes of an FBI Most Wanted Car Chase | Wolf Entertainment",
+          "link": "https://www.facebook.com/wolfentofficial/videos/behind-the-makings-of-a-fbimostwanted-car-chase/437924885556118/",
+          "displayedLink": "https://www.facebook.com › wolfentofficial › ... › 437924885556118",
+          "position": 4
+        },
+        {
+          "title": "Woman Trapped in Car With Bomb for 3 Hours | Movie Clip",
+          "link": "https://www.tiktok.com/@heregofree/video/7389927527399345454",
+          "displayedLink": "https://www.tiktok.com › @heregofree › video › 7389927527399345454",
+          "position": 5
+        },
+        {
+          "title": "Snatch: Stuck in the window of the car HD CLIP",
+          "link": "https://www.youtube.com/watch?v=n1NzKGCNmmY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "What's happening in this Snatch movie clip? Tony (Vinnie Jones, British footballer and actor) wedges Mullet's head in his car door and ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T21:46:00.246Z",
+  "model": "gemini-4-hydrogen",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "timeout",
+    "status": null
+  },
+  "finished": "2026-12-05T21:49:23.706Z",
+  "reportedCredits": 2
+}

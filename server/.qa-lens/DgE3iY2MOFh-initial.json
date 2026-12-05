@@ -1,0 +1,402 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 7181,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man with dark hair and a beard is making a phone call inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A blonde man in a blue jacket walks down a city street holding a cup of coffee.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "The blonde man looks into a parked green car and finds a small box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "The man shows a ring to a blonde woman who smiles and looks excited.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers arrest the blonde man and put him in the back of a police car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 54,
+            "observation": "The man is shown in prison with handcuffs and chains around his ankles.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A blonde man proposes to his girlfriend with a ring.",
+          "The man is wrongfully arrested and framed for a crime.",
+          "He is sent to prison where he serves a long sentence and grows a beard.",
+          "His girlfriend moves on and is seen with another man.",
+          "Years later, the man receives a photograph revealing the truth about who framed him."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "blonde man framed and imprisoned",
+          "prison sentence and revenge plot",
+          "proposal ring discovery",
+          "wrongful arrest police car"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "low"
+          }
+        ],
+        "sceneQuery": "man framed for crime and sent to prison revenge story movie scene",
+        "recoveryQuery": "wrongful imprisonment movie scene framed man in prison",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 1637,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kechirasiz, taqdim etilgan manbalar orqali bu videoni aniq aniqlab bo'lmadi. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot bering.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 1892,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt (AI) yordamida yaratilgan sahnalarni o'z ichiga olgan qisqa rolik yoki reklama bo'lib, rasmiy to'liq metrajli kino emas. Uning asl nomi yoki manbasi keltirilgan manbalarda topilmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 4338,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Framed Big Guy's Revenge",
+            "year": null,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6
+            ],
+            "observedMatch": "The video clip features a large blond man framed by police, arrested, and sent to prison where he later seeks revenge.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          },
+          {
+            "title": "An Innocent Man",
+            "year": 1989,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              8,
+              9
+            ],
+            "observedMatch": "Involves an innocent man sent to prison after being framed by corrupt officers.",
+            "contradictions": [
+              "The protagonist is an airline mechanic named James Rainwood, whereas the video features a blond man resembling Alan Ritchson or John Cena in a 1970s aesthetic."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Double Jeopardy",
+            "year": 1999,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              2,
+              4
+            ],
+            "observedMatch": "A person is framed for murder and later seeks revenge.",
+            "contradictions": [
+              "The protagonist of Double Jeopardy is a woman named Libby Parsons, whereas the video centers on a male protagonist."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Count of Monte Cristo",
+            "year": 2002,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              7
+            ],
+            "observedMatch": "A protagonist is wrongfully imprisoned and returns for revenge.",
+            "contradictions": [
+              "Set in 19th-century France, whereas the video clip depicts a 1970s urban setting."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan maxsus tayyorlangan yoki tahrirlangan sahna (montaj) bo'lib, uning aniq rasmiy filmi manbalarda to'liq tasdiqlanmagan. Iltimos, boshqa lavha yoki tavsif yuboring.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "The top half plays edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested",
+            "explanation": "The blonde man walking in the street matches the description of an edited action clip involving a large blond-haired man.",
+            "distinctive": false
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 3197,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Framed Big Guy's Revenge",
+            "year": null,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6
+            ],
+            "observedMatch": "The video clip features a large blond man framed by police, arrested, and sent to prison where he later seeks revenge.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          },
+          {
+            "title": "An Innocent Man",
+            "year": 1989,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              8,
+              9
+            ],
+            "observedMatch": "Involves an innocent man sent to prison after being framed by corrupt officers.",
+            "contradictions": [
+              "The protagonist is an airline mechanic named James Rainwood, whereas the video features a blond man resembling Alan Ritchson or John Cena in a 1970s aesthetic."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Double Jeopardy",
+            "year": 1999,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              2,
+              4
+            ],
+            "observedMatch": "A person is framed for murder and later seeks revenge.",
+            "contradictions": [
+              "The protagonist of Double Jeopardy is a woman named Libby Parsons, whereas the video centers on a male protagonist."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Count of Monte Cristo",
+            "year": 2002,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              7
+            ],
+            "observedMatch": "A protagonist is wrongfully imprisoned and returns for revenge.",
+            "contradictions": [
+              "Set in 19th-century France, whereas the video clip depicts a 1970s urban setting."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan maxsus tayyorlangan yoki tahrirlangan sahna (montaj) bo'lib, uning aniq rasmiy filmi manbalarda to'liq tasdiqlanmagan. Iltimos, boshqa lavha yoki tavsif yuboring.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "The top half plays edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested",
+            "explanation": "The blonde man walking in the street matches the description of an edited action clip involving a large blond-haired man.",
+            "distinctive": false
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man framed for crime and sent to prison revenge story movie scene",
+      "organic": [
+        {
+          "title": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison 👀",
+          "link": "https://www.facebook.com/digitalspyuk/posts/alan-ritchson-plays-an-ex-con-who-seeks-revenge-on-the-gangster-who-framed-him-a/1423294249826163/",
+          "displayedLink": "https://www.facebook.com › digitalspyuk › ... › 1423294249826163",
+          "snippet": "The film follows a man who plots revenge on a gangster who sent him to prison for a crime he didn't commit. In theaters on July 24. No photo ...",
+          "position": 1
+        },
+        {
+          "title": "He was framed and imprisoned for 13 years. How did he go from prisoner to count and revenge?",
+          "link": "https://www.youtube.com/watch?v=sz89X8yLDmY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Count of Monte Cristo (2002) is a revenge-themed film based on the classic novel by Alexandre Dumas, which tells the story of Edmond ...",
+          "position": 2
+        },
+        {
+          "title": "An Innocent Man (1989)",
+          "link": "https://m.imdb.com/title/tt0097579/",
+          "displayedLink": "https://m.imdb.com › title › tt0097579",
+          "snippet": "After airline mechanic James Rainwood is framed by two corrupt police officers, he begins plotting his revenge against them.After airline mechanic James ...",
+          "position": 3
+        },
+        {
+          "title": "An Innocent Man (film)",
+          "link": "https://en.wikipedia.org/wiki/An_Innocent_Man_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › An_Innocent_Man_(film)",
+          "snippet": "The film follows James Rainwood, an airline mechanic sent to prison when framed by crooked police officers. An Innocent Man. Theatrical release poster.",
+          "position": 4
+        },
+        {
+          "title": "Betrayed. Framed. Out for revenge. After being framed and losing the woman he loves, John Miller returns with one thing on his mind",
+          "link": "https://www.instagram.com/reel/DbAWqTbgS1h/",
+          "displayedLink": "https://www.instagram.com › reel › DbAWqTbgS1h",
+          "position": 5
+        },
+        {
+          "title": "Get Your Just Desserts with These 8 Revenge Movies",
+          "link": "https://www.netflix.com/tudum/articles/best-revenge-movies",
+          "displayedLink": "https://www.netflix.com › tudum › articles › best-revenge-movies",
+          "snippet": "When a cartel boss (Xan Cejudo) is released from prison, he moves into a nursing home for what he expects to be a restful retirement while his two inept sons ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "blonde man framed and imprisoned prison sentence and revenge plot movie scene",
+      "organic": [
+        {
+          "title": "Framed Big Guy's Revenge: The Ultimate Jailbreak Movie Clip | Danny USA",
+          "link": "https://www.facebook.com/dannyusa1/videos/framed-big-guys-revenge-the-ultimate-jailbreak-revenge-jailbreak-bigguy-moviecli/1365367715315435/",
+          "displayedLink": "https://www.facebook.com › dannyusa1 › ... › 1365367715315435",
+          "snippet": "The top half plays edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested, ...",
+          "position": 1
+        },
+        {
+          "title": "Framed and Thrown in Prison... His Revenge Was Pure and Brutal! | the manipulated movie recap",
+          "link": "https://www.youtube.com/watch?v=W2j3BIRx_uQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "He was framed for a crime he never committed and thrown into a prison full of killers. They took everything from him, but they had no idea how ...",
+          "position": 2
+        },
+        {
+          "title": "Double Jeopardy Double Jeopardy is a 1999 crime thriller about a woman who is wrongfully ...",
+          "link": "https://www.instagram.com/reel/DVvyHYkCAmr/",
+          "displayedLink": "https://www.instagram.com › reel › DVvyHYkCAmr",
+          "position": 3
+        },
+        {
+          "title": "HE WAS FRAMED AND SENTENCED TO DEATH! | He Escaped And Returned For Revenge! | Western in English 4K",
+          "link": "https://www.youtube.com/watch?v=f1GDuD4P0IQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Step into the ruthless world of the Wild West, where betrayal, injustice, and revenge collide! Experience this classic spaghetti western. ...",
+          "position": 4
+        },
+        {
+          "title": "Double Jeopardy (1999) 📖 About: When Libby Parsons is framed for her husband's murder, she serves time for a crime she didn't commit—until she di",
+          "link": "https://www.instagram.com/reel/DgZDAuoKD9f/",
+          "displayedLink": "https://www.instagram.com › reel › DgZDAuoKD9f",
+          "snippet": "Libby Parsons, framed for her husband's murder, discovers he's alive and raising their son. Now, she seeks revenge and her son's return, with ...",
+          "position": 5
+        },
+        {
+          "title": "In 1970s Detroit a working-class romantic is framed by a ruthless gangster after falling for his girlfriend. After years in prison, he returns with only one mission: revenge. With op | Elkins Cinema 8",
+          "link": "https://www.facebook.com/elkinscinema8/videos/in-1970s-detroit-a-working-class-romantic-is-framed-by-a-ruthless-gangster-after/1047565328232765/",
+          "displayedLink": "https://www.facebook.com › elkinscinema8 › ... › 1047565328232765",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:42:39.944Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T19:43:40.739Z",
+  "reportedCredits": 2
+}

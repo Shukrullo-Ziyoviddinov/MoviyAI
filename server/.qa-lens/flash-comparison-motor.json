@@ -1,0 +1,323 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 26774,
+      "usage": {
+        "promptTokenCount": 8724,
+        "candidatesTokenCount": 640,
+        "totalTokenCount": 12023,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          }
+        ],
+        "thoughtsTokenCount": 2659,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 3,
+            "observation": "A blonde man in a blue jacket leaves a variety store holding a paper coffee cup.",
+            "dialogue": null
+          },
+          {
+            "seconds": 23,
+            "observation": "The man reaches into a green muscle car parked in a misty alley and retrieves a ring box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "He presents an engagement ring to a blonde waitress wearing a yellow uniform with a SOPHIA name badge.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers handcuff the man wearing a t-shirt that says KEEP A COOL HEAD while a smoke grenade canister lies nearby.",
+            "dialogue": null
+          },
+          {
+            "seconds": 46,
+            "observation": "Police officers inspect packages wrapped in brown paper inside the trunk of the green car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 115,
+            "observation": "In prison, a long-haired bearded inmate receives an envelope with a photo showing his girlfriend kissing a man with glasses.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "SHAH JI VARIETY store storefront",
+          "HAV-A-HANK display in shop window",
+          "Green 1970s Chevrolet Chevelle muscle car",
+          "Waitress wearing yellow diner uniform with name tag reading SOPHIA",
+          "White retro graphic t-shirt reading KEEP A COOL HEAD with beer mug logo",
+          "Police car with blue paint and Detroit Police style side lettering",
+          "Photograph inside envelope showing blonde woman kissing man with glasses and mustache",
+          "Muscular prisoner with long hair and beard doing push-ups inside a cell"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "framed man engagement ring waitress sophia police arrest",
+          "keep a cool head shirt framed police raid trunk",
+          "man long hair beard prison cell pushups photo envelope"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alan Ritchson",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "framed man green car engagement ring waitress sophia police arrest photo prison beard",
+        "recoveryQuery": "framed man engagement ring waitress police arrest trunk photo prison pushups",
+        "titleIsGuess": true,
+        "titles": [],
+        "year": null,
+        "query": "framed man green car engagement ring waitress sophia police arrest photo prison beard",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 10902,
+      "usage": {
+        "promptTokenCount": 9708,
+        "candidatesTokenCount": 640,
+        "totalTokenCount": 11141,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7831
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1877
+          }
+        ],
+        "thoughtsTokenCount": 793,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu video parcha \"Motor City\" (2026) kinosidan olingan. Videoda bosh qahramon Jon Miller (Alan Ritchson) o'zi qilmagan jinoyatda ayblanib, soxta dalillar bilan qamalib qolishi va uning sevgilisi Sofiya undan tortib olinishi tasvirlangan.",
+        "sourceIndexes": [
+          1,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "1970-yillardagi Detroytda yashovchi sobiq mahkum Jon Miller sevgilisi Sofiyaga uylanishni rejalashtirayotganida, soxta ayblov bilan qamoqqa tashlanadi va uning sevgilisi tortib olinadi. Ota-onasi va hayotini yo'qotgan Jon qasos olish uchun kurashga kirishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 5,
+            "sourceQuote": "intends to propose to his longtime waitress girlfriend, Sophia",
+            "explanation": "Tasvirdagi qahramon ofitsiant bo'lib ishlaydigan sevgilisi Sofiyaga turmush qurish taklifini bildirayotgan sahna manba tasviriga mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 1,
+            "sourceQuote": "The scene cuts to a muscular man in a white ringer T-shirt with a cartoon graphic being detained by two Detroit police officers outside a",
+            "explanation": "Bosh qahramonning politsiyachilar tomonidan qo'liga kishan solinishi va u ustida chizilgan rasmli futbolka kiyib turgan sahna aynan ushbu manbaga mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 4,
+            "sourceQuote": "After John is framed for a crime he didn't commit and sent to prison, his life is destroyed and Sophia is taken from him.",
+            "explanation": "Mashina yukxonasidan giyohvand moddalar topilib, u uyushtirilgan tuhmat tufayli qamoqqa olingani tasvirlangan sahna.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Alan Ritchson framed man green car engagement ring waitress sophia police arrest photo prison beard movie scene",
+      "organic": [
+        {
+          "title": "Alan Ritchson Destroys Ruthless Gangsters Scene | MOTOR CITY (2026) Movie CLIP 4K",
+          "link": "https://www.youtube.com/watch?v=N_ELNUyzxqY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "In 1970s Detroit, John Miller falls for a local gangster's girl. In retaliation, the gangster enacts a frame job to send the innocent man to ...",
+          "position": 1
+        },
+        {
+          "title": "Motor City 2026: Alan Ritchson Arrest Scene From New Film | Eye candy",
+          "link": "https://www.facebook.com/61593887188644/videos/motor-city-2026-motorcityfilm-jackreacher-reacheractor/1784189466046959/",
+          "displayedLink": "https://www.facebook.com › 61593887188644 › ... › 1784189466046959",
+          "snippet": "The scene cuts to a muscular man in a white ringer T-shirt with a cartoon graphic being detained by two Detroit police officers outside a ...",
+          "position": 2
+        },
+        {
+          "title": "Motor City Official Teaser: Love Will Drive You Mad In Theatres July 24 | Cinemark",
+          "link": "https://www.facebook.com/cinemark/videos/motor-city-official-teaser-love-will-drive-you-mad-experience-motor-city-in-thea/2779462449101294/",
+          "displayedLink": "https://www.facebook.com › cinemark › ... › 2779462449101294",
+          "position": 3
+        },
+        {
+          "title": "Motor City *** a reformed criminal is framed by a corrupt cop and loses his wife to a sleazy scumbag. A straightforward 70s-set revenge thriller EXCEPT it's also a (mostly) silent movie. Alan 'Reach",
+          "link": "https://www.instagram.com/p/DgX_RwrIVBq/",
+          "displayedLink": "https://www.instagram.com › p › DgX_RwrIVBq",
+          "snippet": "a reformed criminal is framed by a corrupt cop. Alan 'Reacher' Ritchson gives it his all in a film ・ a moving car between Alan Ritchson and ...",
+          "position": 4
+        },
+        {
+          "title": "They Framed Him | Motor City credit to @PrimexAE Motor City is a gritty action-revenge thriller set in 1970s Detroit, following John Miller, a working-class man who falls in love with Sophia, the gi",
+          "link": "https://www.instagram.com/reel/DcfSRd5xdPp/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DcfSRd5xdPp",
+          "snippet": "After John is framed for a crime he didn't commit and sent to prison, his life is destroyed and Sophia is taken from him. Starring Alan ...",
+          "position": 5
+        },
+        {
+          "title": "Motor City",
+          "link": "https://film-forward.com/crime/motor-city",
+          "displayedLink": "https://film-forward.com › crime › motor-city",
+          "snippet": "He's been discharged from probation, managed to recover his car from thieves, and intends to propose to his longtime waitress girlfriend, Sophia ...",
+          "date": "Jul 23, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T20:05:34.068Z",
+  "model": "gemini-3.5-flash",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Motor City",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2026,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Motor City 2026: Alan Ritchson Arrest Scene From New Film | Eye candy",
+        "url": "https://www.facebook.com/61593887188644/videos/motor-city-2026-motorcityfilm-jackreacher-reacheractor/1784189466046959/"
+      },
+      {
+        "title": "They Framed Him | Motor City credit to @PrimexAE Motor City is a gritty action-revenge thriller set in 1970s Detroit, following John Miller, a working-class man who falls in love with Sophia, the gi",
+        "url": "https://www.instagram.com/reel/DcfSRd5xdPp/?hl=en"
+      },
+      {
+        "title": "Motor City",
+        "url": "https://film-forward.com/crime/motor-city"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Motor City 2026: Alan Ritchson Arrest Scene From New Film | Eye candy",
+        "url": "https://www.facebook.com/61593887188644/videos/motor-city-2026-motorcityfilm-jackreacher-reacheractor/1784189466046959/"
+      },
+      {
+        "title": "They Framed Him | Motor City credit to @PrimexAE Motor City is a gritty action-revenge thriller set in 1970s Detroit, following John Miller, a working-class man who falls in love with Sophia, the gi",
+        "url": "https://www.instagram.com/reel/DcfSRd5xdPp/?hl=en"
+      },
+      {
+        "title": "Motor City",
+        "url": "https://film-forward.com/crime/motor-city"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "1970-yillardagi Detroytda yashovchi sobiq mahkum Jon Miller sevgilisi Sofiyaga uylanishni rejalashtirayotganida, soxta ayblov bilan qamoqqa tashlanadi va uning sevgilisi tortib olinadi. Ota-onasi va hayotini yo'qotgan Jon qasos olish uchun kurashga kirishadi.",
+        "sources": [
+          {
+            "title": "Motor City 2026: Alan Ritchson Arrest Scene From New Film | Eye candy",
+            "url": "https://www.facebook.com/61593887188644/videos/motor-city-2026-motorcityfilm-jackreacher-reacheractor/1784189466046959/"
+          },
+          {
+            "title": "They Framed Him | Motor City credit to @PrimexAE Motor City is a gritty action-revenge thriller set in 1970s Detroit, following John Miller, a working-class man who falls in love with Sophia, the gi",
+            "url": "https://www.instagram.com/reel/DcfSRd5xdPp/?hl=en"
+          },
+          {
+            "title": "Motor City",
+            "url": "https://film-forward.com/crime/motor-city"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T20:06:42.032Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T20:06:43.373Z",
+  "reportedCredits": 1
+}

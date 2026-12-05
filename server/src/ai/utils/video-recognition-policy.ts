@@ -45,6 +45,28 @@ export function videoSearchPlan(clues:{searchAnchors?:string[];sceneQuery?:strin
 }
 
 export type VideoMatchEvidence={momentIndex:number;sourceIndex:number;sourceQuote:string;explanation:string;distinctive:boolean};
+/** An actor guess and a search repeating it are not independent confirmation of that guess. */
+export function actorAnchoredVideoMatch(clues:{titles?:string[];actorHypotheses?:Array<{name:string;confidence:string}>},query:string,title:string){
+ const normalize=(value:string)=>value.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+ const name=normalize(title);
+ return !!name&&(clues.titles??[]).some(value=>normalize(value)===name)&&
+  (clues.actorHypotheses??[]).some(actor=>['high','medium'].includes(actor.confidence)&&normalize(actor.name).length>=4&&normalize(query).includes(normalize(actor.name)));
+}
+/** Bounded recovery must not evict the candidate that prompted the next verification. */
+export function mergeVideoDiscoverySources<T extends {url:string}>(previous:T[],extra:T[],referenced:number[]){
+ const retained=[...new Set(referenced)].filter(index=>Number.isInteger(index)&&index>=0&&previous[index]).slice(0,3).map(index=>previous[index]);
+ return [...extra.slice(0,6),...retained,...extra.slice(6),...previous].filter((source,index,all)=>all.findIndex(other=>other.url===source.url)===index).slice(0,10);
+}
+/** A title-less source can reveal a useful discovery lead, but never authorize an identity. */
+export function videoSourceLeadQuery(lead:{sourceIndex:number;momentIndex:number;sourceQuote:string}|null|undefined,moments:VideoMoment[],sources:Array<{title:string;snippet:string}>){
+ if(!lead||!Number.isInteger(lead.sourceIndex)||!Number.isInteger(lead.momentIndex)||!moments[lead.momentIndex])return undefined;
+ const source=sources[lead.sourceIndex];if(!source)return undefined;
+ const normalize=(value:string)=>value.normalize('NFKC').replace(/\s+/g,' ').trim();
+ const quote=normalize(lead.sourceQuote);
+ if(quote.length<20||quote.length>200||quote.split(' ').length<5)return undefined;
+ if(![source.title,source.snippet].some(value=>normalize(value).toLowerCase().includes(quote.toLowerCase())))return undefined;
+ return `${quote.replace(/["\r\n]/g,' ')} film title`;
+}
 export type VideoCandidateCheck={title:string;sourceIndexes:number[];observedMatch:string;contradictions:string[]};
 /** A named search result is a candidate, never a positive identification on its own. */
 export function supportedReviewCandidates<T extends VideoCandidateCheck>(candidates:T[],sources:Array<{title:string;snippet:string}>){

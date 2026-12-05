@@ -11,11 +11,27 @@ import {videoSearchPlan} from '../dist/ai/utils/video-recognition-policy.js';
 import {extractLocalReviewFrames} from '../dist/ai/services/video-review-frames.service.js';
 setServers(['1.1.1.1','8.8.8.8']);
 const url=process.argv[2];if(!url)throw Error('Video URL required');
-const report={calls:[],searches:[],started:new Date().toISOString()};
+const trialModel=process.argv.find(value=>value.startsWith('--model='))?.slice('--model='.length);
+if(trialModel){
+ if(!['gemini-3.6-flash','gemini-3.8-flash','gemini-4-hydrogen'].includes(trialModel))throw Error('INVALID_TRIAL_MODEL');
+ // Process-local override only; never edits the production configuration or environment.
+ AI_CONFIG.models.video=trialModel;
+}
+// Optional regression replay: use a captured observation without revealing an expected title.
+const replayArg=process.argv.find(value=>value.startsWith('--replay-observations='));
+const replay=replayArg?JSON.parse(await readFile(replayArg.slice('--replay-observations='.length),'utf8')):null;
+let replayed=false;
+const report={calls:[],searches:[],started:new Date().toISOString(),model:AI_CONFIG.models.video};
 const ai=new GoogleGenAI({apiKey:AI_CONFIG.apiKey});
 globalThis.__diagnosticAi=(options)=>{
  const instance=new GoogleGenAI(options),original=instance.models.generateContent.bind(instance.models);
  instance.models.generateContent=async function(request){
+ if(replay&&!replayed&&request.config?.responseJsonSchema?.properties?.moments){
+  const result=replay.calls.find(call=>Array.isArray(call.result?.moments))?.result;
+  if(!result)throw Error('REPLAY_OBSERVATIONS_MISSING');
+  replayed=true;report.replayedObservations=true;report.calls.push({elapsedMs:0,result});
+  console.log(JSON.stringify({stage:'replayed-observations',result}));return {text:JSON.stringify(result)};
+ }
  const start=Date.now();let response;
  try{response=await original(request);}catch(error){
   let detail='';try{detail=JSON.parse(error.message)?.error?.message??'';}catch{/* No raw provider payloads. */}
@@ -23,7 +39,7 @@ globalThis.__diagnosticAi=(options)=>{
   throw error;
  }
  let result;try{result=JSON.parse(response.text);}catch{result={invalidJson:true};}
- report.calls.push({elapsedMs:Date.now()-start,result});
+ report.calls.push({model:request.model,elapsedMs:Date.now()-start,usage:response.usageMetadata,result});
  console.log(JSON.stringify({stage:'model',...report.calls.at(-1)}));
  if(process.argv.includes('--exercise-frame-review')&&result.visualFit&&!request.contents[0].parts.some(part=>part.inlineData)){
   report.exercisedFrameReview=true;
@@ -50,7 +66,7 @@ try{
   const deadline=AbortSignal.timeout(180000);
   while(file.state==='PROCESSING'){await pause(1500,undefined,{signal:deadline});file=await ai.files.get({name:uploaded});}
   if(file.state!=='ACTIVE'||!file.uri)throw Error('FILE_NOT_ACTIVE');
-  const find=createImageMovieSearch({reviewFrames:async(_uri,_mime,seconds,signal,preferred)=>extractLocalReviewFrames(video.filePath,seconds,signal,preferred),searchWeb:async(query,options)=>{const entry={query};report.searches.push(entry);const response=await searchWeb(query,options);entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
+  const find=createImageMovieSearch({reviewFrames:async(_uri,_mime,seconds,signal,preferred)=>extractLocalReviewFrames(video.filePath,seconds,signal,preferred),searchWeb:async(query,options)=>{const entry={query};const useReplay=replay&&process.argv.includes('--replay-first-search')&&!report.searches.length;report.searches.push(entry);const response=useReplay?{organic:replay.searches[0].organic,credits:0}:await searchWeb(query,options);if(useReplay)entry.replayed=true;entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:useReplay?'replayed-search':'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
   const result=await find('Ushbu videodagi kinoni toping.',[{mimeType:video.metadata.mimeType,fileUri:file.uri,durationSeconds:video.metadata.durationSeconds}],undefined,deadline,'brief');
   report.result=result.movie;report.outcome='identity_validated';
  });

@@ -1,0 +1,436 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man with dark hair and a beard is making a phone call inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A blonde man in a blue jacket walks down a city street holding a cup of coffee.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "The blonde man looks into a parked green car and finds a small box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "The man shows a ring to a blonde woman who smiles and looks excited.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers arrest the blonde man and put him in the back of a police car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 54,
+            "observation": "The man is shown in prison with handcuffs and chains around his ankles.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A blonde man proposes to his girlfriend with a ring.",
+          "The man is wrongfully arrested and framed for a crime.",
+          "He is sent to prison where he serves a long sentence and grows a beard.",
+          "His girlfriend moves on and is seen with another man.",
+          "Years later, the man receives a photograph revealing the truth about who framed him."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "blonde man framed and imprisoned",
+          "prison sentence and revenge plot",
+          "proposal ring discovery",
+          "wrongful arrest police car"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "low"
+          }
+        ],
+        "sceneQuery": "man framed for crime and sent to prison revenge story movie scene",
+        "recoveryQuery": "wrongful imprisonment movie scene framed man in prison",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 7168,
+      "result": {
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavhalar muayyan kino yoki serialga tegishli ekani tasdiqlanmadi. Iltimos, boshqa lavha yoki to'liqroq ma'lumot bering.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2639,
+      "result": {
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video AI tomonidan yaratilgan yoki tahrirlangan sahnalardan iborat bo'lib, biron-bir aniq va rasmiy film yoki serialga tegishli emasligi ko'rinib turibdi. Shuning uchun uni aniqlash imkonsiz.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2672,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Framed Big Guy's Revenge",
+            "year": null,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6
+            ],
+            "observedMatch": "The video shows a large blonde actor resembling Alan Ritchson who is framed, arrested, put in prison, and seeks revenge.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": {
+          "sourceIndex": 6,
+          "momentIndex": 5,
+          "sourceQuote": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison"
+        },
+        "matched": false,
+        "title": "Unknown",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetdagi maxsus montaj yoki tizer roliklaridan biri bo'lib, uning rasmiy va aniq kino nomi manbalarda to'liq tasdiqlanmagan. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 0,
+            "sourceQuote": "edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested",
+            "explanation": "Blonde man getting arrested by police matches the description of being framed and arrested.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 6,
+            "sourceQuote": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison",
+            "explanation": "The character in prison matches the ex-con revenge storyline.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 2518,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Framed Big Guy's Revenge",
+            "year": null,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6
+            ],
+            "observedMatch": "The video displays a large blonde actor resembling Alan Ritchson who gets framed, arrested, imprisoned, and seeks revenge.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": {
+          "sourceIndex": 6,
+          "momentIndex": 5,
+          "sourceQuote": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison"
+        },
+        "matched": false,
+        "title": "Unknown",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetdagi maxsus montaj yoki tizer roliklaridan biri bo'lib, uning rasmiy va aniq badiiy filmi manbalarda to'liq tasdiqlanmagan. Iltimos, boshqa lavha yoki qo'shimcha tavsif taqdim eting.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 0,
+            "sourceQuote": "edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested",
+            "explanation": "The blonde man being arrested by police corresponds to the framed and arrested plot element.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 6,
+            "sourceQuote": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison",
+            "explanation": "The character shown in prison matches the ex-con revenge storyline.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man framed for crime and sent to prison revenge story movie scene",
+      "replayed": true,
+      "organic": [
+        {
+          "title": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison 👀",
+          "link": "https://www.facebook.com/digitalspyuk/posts/alan-ritchson-plays-an-ex-con-who-seeks-revenge-on-the-gangster-who-framed-him-a/1423294249826163/",
+          "displayedLink": "https://www.facebook.com › digitalspyuk › ... › 1423294249826163",
+          "snippet": "The film follows a man who plots revenge on a gangster who sent him to prison for a crime he didn't commit. In theaters on July 24. No photo ...",
+          "position": 1
+        },
+        {
+          "title": "He was framed and imprisoned for 13 years. How did he go from prisoner to count and revenge?",
+          "link": "https://www.youtube.com/watch?v=sz89X8yLDmY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Count of Monte Cristo (2002) is a revenge-themed film based on the classic novel by Alexandre Dumas, which tells the story of Edmond ...",
+          "position": 2
+        },
+        {
+          "title": "An Innocent Man (1989)",
+          "link": "https://m.imdb.com/title/tt0097579/",
+          "displayedLink": "https://m.imdb.com › title › tt0097579",
+          "snippet": "After airline mechanic James Rainwood is framed by two corrupt police officers, he begins plotting his revenge against them.After airline mechanic James ...",
+          "position": 3
+        },
+        {
+          "title": "An Innocent Man (film)",
+          "link": "https://en.wikipedia.org/wiki/An_Innocent_Man_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › An_Innocent_Man_(film)",
+          "snippet": "The film follows James Rainwood, an airline mechanic sent to prison when framed by crooked police officers. An Innocent Man. Theatrical release poster.",
+          "position": 4
+        },
+        {
+          "title": "Betrayed. Framed. Out for revenge. After being framed and losing the woman he loves, John Miller returns with one thing on his mind",
+          "link": "https://www.instagram.com/reel/DbAWqTbgS1h/",
+          "displayedLink": "https://www.instagram.com › reel › DbAWqTbgS1h",
+          "position": 5
+        },
+        {
+          "title": "Get Your Just Desserts with These 8 Revenge Movies",
+          "link": "https://www.netflix.com/tudum/articles/best-revenge-movies",
+          "displayedLink": "https://www.netflix.com › tudum › articles › best-revenge-movies",
+          "snippet": "When a cartel boss (Xan Cejudo) is released from prison, he moves into a nursing home for what he expects to be a restful retirement while his two inept sons ...",
+          "position": 6
+        }
+      ],
+      "credits": 0
+    },
+    {
+      "query": "blonde man framed and imprisoned prison sentence and revenge plot movie scene",
+      "organic": [
+        {
+          "title": "Framed Big Guy's Revenge: The Ultimate Jailbreak Movie Clip | Danny USA",
+          "link": "https://www.facebook.com/dannyusa1/videos/framed-big-guys-revenge-the-ultimate-jailbreak-revenge-jailbreak-bigguy-moviecli/1365367715315435/",
+          "displayedLink": "https://www.facebook.com › dannyusa1 › ... › 1365367715315435",
+          "snippet": "The top half plays edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested, ...",
+          "position": 1
+        },
+        {
+          "title": "Framed and Arrested Hero Escapes Prison for Epic Revenge Comeback | Hollywood Movie Scenes",
+          "link": "https://www.facebook.com/61591989873734/videos/-he-was-arrested-but-they-made-one-big-mistake-the-hero-was-framed-and-thrown-in/3603517706491763/",
+          "displayedLink": "https://www.facebook.com › 61591989873734 › ... › 3603517706491763",
+          "position": 2
+        },
+        {
+          "title": "Framed and Thrown in Prison... His Revenge Was Pure and Brutal! | the manipulated movie recap",
+          "link": "https://www.youtube.com/watch?v=W2j3BIRx_uQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "He was framed for a crime he never committed and thrown into a prison full of killers. They took everything from him, but they had no idea how ...",
+          "position": 3
+        },
+        {
+          "title": "A Man was Framed and Went to Jail for 19 Years; When He Came Out He just Wanted Revenge",
+          "link": "https://www.youtube.com/watch?v=jKIPWKC0PTs",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The old mafia tortures a man for stolen money, unaware he's a badass thief seeking revenge · In this city, All Children have been Trained to be ...",
+          "position": 4
+        },
+        {
+          "title": "Double Jeopardy (1999) 📖 About: When Libby Parsons is framed for her husband's murder, she serves time for a crime she didn't commit—until she di",
+          "link": "https://www.instagram.com/reel/DgZDAuoKD9f/",
+          "displayedLink": "https://www.instagram.com › reel › DgZDAuoKD9f",
+          "snippet": "Libby Parsons, framed for her husband's murder, discovers he's alive and raising their son. Now, she seeks revenge and her son's return, with ...",
+          "position": 5
+        },
+        {
+          "title": "Double Jeopardy Double Jeopardy is a 1999 crime thriller about a woman who is wrongfully ...",
+          "link": "https://www.instagram.com/reel/DVvyHYkCAmr/",
+          "displayedLink": "https://www.instagram.com › reel › DVvyHYkCAmr",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:51:10.398Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "result": {
+    "title": "Framed Big Guy's Revenge",
+    "titleUz": null,
+    "titleRu": null,
+    "year": null,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Framed Big Guy's Revenge: The Ultimate Jailbreak Movie Clip | Danny USA",
+        "url": "https://www.facebook.com/dannyusa1/videos/framed-big-guys-revenge-the-ultimate-jailbreak-revenge-jailbreak-bigguy-moviecli/1365367715315435/"
+      },
+      {
+        "title": "Framed and Arrested Hero Escapes Prison for Epic Revenge Comeback | Hollywood Movie Scenes",
+        "url": "https://www.facebook.com/61591989873734/videos/-he-was-arrested-but-they-made-one-big-mistake-the-hero-was-framed-and-thrown-in/3603517706491763/"
+      },
+      {
+        "title": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison 👀",
+        "url": "https://www.facebook.com/digitalspyuk/posts/alan-ritchson-plays-an-ex-con-who-seeks-revenge-on-the-gangster-who-framed-him-a/1423294249826163/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Framed Big Guy's Revenge: The Ultimate Jailbreak Movie Clip | Danny USA",
+        "url": "https://www.facebook.com/dannyusa1/videos/framed-big-guys-revenge-the-ultimate-jailbreak-revenge-jailbreak-bigguy-moviecli/1365367715315435/"
+      },
+      {
+        "title": "Framed and Arrested Hero Escapes Prison for Epic Revenge Comeback | Hollywood Movie Scenes",
+        "url": "https://www.facebook.com/61591989873734/videos/-he-was-arrested-but-they-made-one-big-mistake-the-hero-was-framed-and-thrown-in/3603517706491763/"
+      },
+      {
+        "title": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison 👀",
+        "url": "https://www.facebook.com/digitalspyuk/posts/alan-ritchson-plays-an-ex-con-who-seeks-revenge-on-the-gangster-who-framed-him-a/1423294249826163/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": null,
+        "sources": []
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T19:51:58.347Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T19:51:59.478Z",
+  "reportedCredits": 1
+}

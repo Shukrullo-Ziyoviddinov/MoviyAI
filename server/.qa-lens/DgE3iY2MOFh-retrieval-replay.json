@@ -1,0 +1,350 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man with dark hair and a beard is making a phone call inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A blonde man in a blue jacket walks down a city street holding a cup of coffee.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "The blonde man looks into a parked green car and finds a small box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "The man shows a ring to a blonde woman who smiles and looks excited.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers arrest the blonde man and put him in the back of a police car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 54,
+            "observation": "The man is shown in prison with handcuffs and chains around his ankles.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A blonde man proposes to his girlfriend with a ring.",
+          "The man is wrongfully arrested and framed for a crime.",
+          "He is sent to prison where he serves a long sentence and grows a beard.",
+          "His girlfriend moves on and is seen with another man.",
+          "Years later, the man receives a photograph revealing the truth about who framed him."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "blonde man framed and imprisoned",
+          "prison sentence and revenge plot",
+          "proposal ring discovery",
+          "wrongful arrest police car"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "low"
+          }
+        ],
+        "sceneQuery": "man framed for crime and sent to prison revenge story movie scene",
+        "recoveryQuery": "wrongful imprisonment movie scene framed man in prison",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 6004,
+      "result": {
+        "discoveryLead": {
+          "sourceIndex": 4,
+          "momentIndex": 1,
+          "sourceQuote": "Betrayed. Framed. Out for revenge. After being framed and losing the woman he loves, John Miller returns with one thing on his mind"
+        },
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavhalar uchun aniq kinoni tasdiqlash imkoni bo'lmadi. Qo'shimcha ma'lumot yoki boshqa lavha taqdim etishingiz mumkin.",
+        "sourceIndexes": [
+          4
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2377,
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu videodagi film \"Motor City\" (2026) deb nomlanadi. Bosh rolni Alan Ritchson ijro etgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2
+        ],
+        "language": "uz",
+        "summary": "1970-yillardagi Detroyit shahrida yuz beradigan voqealar: bosh qahramon John Miller shafqatsiz gangster tomonidan tuhmatga uchrab, qamoqqa tashlanadi va yillar o'tib qasos olish uchun qaytib keladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 0,
+            "sourceQuote": "After being framed by a ruthless gangster and losing the woman he loves, John Miller is sent to prison for a crime he didn't commit.",
+            "explanation": "Videoda bosh qahramon John Miller ning tuhmat bilan hibsga olinishi va qamoqqa tashlanishi tasvirlangan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 1,
+            "sourceIndex": 1,
+            "sourceQuote": "Watch Alan Ritchson in this gripping tale of revenge, action and redemption. In 1970s Detroit, John Miller falls for a local gangster's girl.",
+            "explanation": "Videodagi bosh rolni ijro etgan aktyor Alan Ritchson va 1970-yillardagi Detroyit muhiti manbalarga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man framed for crime and sent to prison revenge story movie scene",
+      "replayed": true,
+      "organic": [
+        {
+          "title": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison 👀",
+          "link": "https://www.facebook.com/digitalspyuk/posts/alan-ritchson-plays-an-ex-con-who-seeks-revenge-on-the-gangster-who-framed-him-a/1423294249826163/",
+          "displayedLink": "https://www.facebook.com › digitalspyuk › ... › 1423294249826163",
+          "snippet": "The film follows a man who plots revenge on a gangster who sent him to prison for a crime he didn't commit. In theaters on July 24. No photo ...",
+          "position": 1
+        },
+        {
+          "title": "He was framed and imprisoned for 13 years. How did he go from prisoner to count and revenge?",
+          "link": "https://www.youtube.com/watch?v=sz89X8yLDmY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Count of Monte Cristo (2002) is a revenge-themed film based on the classic novel by Alexandre Dumas, which tells the story of Edmond ...",
+          "position": 2
+        },
+        {
+          "title": "An Innocent Man (1989)",
+          "link": "https://m.imdb.com/title/tt0097579/",
+          "displayedLink": "https://m.imdb.com › title › tt0097579",
+          "snippet": "After airline mechanic James Rainwood is framed by two corrupt police officers, he begins plotting his revenge against them.After airline mechanic James ...",
+          "position": 3
+        },
+        {
+          "title": "An Innocent Man (film)",
+          "link": "https://en.wikipedia.org/wiki/An_Innocent_Man_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › An_Innocent_Man_(film)",
+          "snippet": "The film follows James Rainwood, an airline mechanic sent to prison when framed by crooked police officers. An Innocent Man. Theatrical release poster.",
+          "position": 4
+        },
+        {
+          "title": "Betrayed. Framed. Out for revenge. After being framed and losing the woman he loves, John Miller returns with one thing on his mind",
+          "link": "https://www.instagram.com/reel/DbAWqTbgS1h/",
+          "displayedLink": "https://www.instagram.com › reel › DbAWqTbgS1h",
+          "position": 5
+        },
+        {
+          "title": "Get Your Just Desserts with These 8 Revenge Movies",
+          "link": "https://www.netflix.com/tudum/articles/best-revenge-movies",
+          "displayedLink": "https://www.netflix.com › tudum › articles › best-revenge-movies",
+          "snippet": "When a cartel boss (Xan Cejudo) is released from prison, he moves into a nursing home for what he expects to be a restful retirement while his two inept sons ...",
+          "position": 6
+        }
+      ],
+      "credits": 0
+    },
+    {
+      "query": "Betrayed. Framed. Out for revenge. After being framed and losing the woman he loves, John Miller returns with one thing on his mind film title",
+      "organic": [
+        {
+          "title": "Motor City Action Film: 1970s Detroit Revenge Story In Cinemas 24 July 2026",
+          "link": "https://www.facebook.com/numetro/posts/in-the-gritty-streets-of-1970s-detroit-one-wrong-love-changes-everythingafter-be/1465788268916984/",
+          "displayedLink": "https://www.facebook.com › numetro › ... › 1465788268916984",
+          "snippet": "After being framed by a ruthless gangster and losing the woman he loves, John Miller is sent to prison for a crime he didn't commit.",
+          "position": 1
+        },
+        {
+          "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything.🔥⁣ After being ...",
+          "link": "https://www.instagram.com/reel/DbK3iuqlNXc/",
+          "displayedLink": "https://www.instagram.com › reel › DbK3iuqlNXc",
+          "snippet": "Watch Alan Ritchson in this gripping tale of revenge, action and redemption. In 1970s Detroit, John Miller falls for a local gangster's girl.",
+          "position": 2
+        },
+        {
+          "title": "revenge. 📅Motor City- Releasing 24 July On the BIG SKreen. ...",
+          "link": "https://www.instagram.com/reel/DbAWw8rkVgW/",
+          "displayedLink": "https://www.instagram.com › reel › DbAWw8rkVgW",
+          "snippet": "Motor City follows John Miller, a man who is framed by a ruthless gangster and sent to prison for a crime he didn't commit. Years later, he comes back with one ...",
+          "position": 3
+        },
+        {
+          "title": "One man. One betrayal. One mission: REVENGE! 🔥 If you're a ...",
+          "link": "https://www.facebook.com/sreemon.zsiii/posts/one-man-one-betrayal-one-mission-revenge-if-youre-a-fan-of-gritty-action-brutal-/3292573424466256/",
+          "displayedLink": "https://www.facebook.com › sreemon.zsiii › ... › 3292573424466256",
+          "snippet": "A man gets framed, loses everything and spends years waiting for the perfect opportunity to settle the score. What follows is a dark, action-packed journey of ...",
+          "position": 4
+        },
+        {
+          "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything. After being framed by a ruthless gangster and losing the woman he loves, John Miller is sent to prison for a crime he didn't",
+          "link": "https://www.instagram.com/reel/DYfGdy1mqFp/",
+          "displayedLink": "https://www.instagram.com › reel › DYfGdy1mqFp",
+          "position": 5
+        },
+        {
+          "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything. After being framed by a ruthless gangster and losing the woman he loves, John Miller is sent to prison for a crime he didn't",
+          "link": "https://www.facebook.com/numetro/posts/in-the-gritty-streets-of-1970s-detroit-one-wrong-love-changes-everythingafter-be/1415885817240563/",
+          "displayedLink": "https://www.facebook.com › numetro › ... › 1415885817240563",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:53:14.568Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "result": {
+    "title": "Motor City",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2026,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Motor City Action Film: 1970s Detroit Revenge Story In Cinemas 24 July 2026",
+        "url": "https://www.facebook.com/numetro/posts/in-the-gritty-streets-of-1970s-detroit-one-wrong-love-changes-everythingafter-be/1465788268916984/"
+      },
+      {
+        "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything.🔥⁣ After being ...",
+        "url": "https://www.instagram.com/reel/DbK3iuqlNXc/"
+      },
+      {
+        "title": "revenge. 📅Motor City- Releasing 24 July On the BIG SKreen. ...",
+        "url": "https://www.instagram.com/reel/DbAWw8rkVgW/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Motor City Action Film: 1970s Detroit Revenge Story In Cinemas 24 July 2026",
+        "url": "https://www.facebook.com/numetro/posts/in-the-gritty-streets-of-1970s-detroit-one-wrong-love-changes-everythingafter-be/1465788268916984/"
+      },
+      {
+        "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything.🔥⁣ After being ...",
+        "url": "https://www.instagram.com/reel/DbK3iuqlNXc/"
+      },
+      {
+        "title": "revenge. 📅Motor City- Releasing 24 July On the BIG SKreen. ...",
+        "url": "https://www.instagram.com/reel/DbAWw8rkVgW/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "1970-yillardagi Detroyit shahrida yuz beradigan voqealar: bosh qahramon John Miller shafqatsiz gangster tomonidan tuhmatga uchrab, qamoqqa tashlanadi va yillar o'tib qasos olish uchun qaytib keladi.",
+        "sources": [
+          {
+            "title": "Motor City Action Film: 1970s Detroit Revenge Story In Cinemas 24 July 2026",
+            "url": "https://www.facebook.com/numetro/posts/in-the-gritty-streets-of-1970s-detroit-one-wrong-love-changes-everythingafter-be/1465788268916984/"
+          },
+          {
+            "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything.🔥⁣ After being ...",
+            "url": "https://www.instagram.com/reel/DbK3iuqlNXc/"
+          },
+          {
+            "title": "revenge. 📅Motor City- Releasing 24 July On the BIG SKreen. ...",
+            "url": "https://www.instagram.com/reel/DbAWw8rkVgW/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T19:53:54.935Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T19:53:56.338Z",
+  "reportedCredits": 1
+}

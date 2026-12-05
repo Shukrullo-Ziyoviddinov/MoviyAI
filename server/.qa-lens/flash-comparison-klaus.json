@@ -1,0 +1,314 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 8918,
+      "usage": {
+        "promptTokenCount": 3091,
+        "candidatesTokenCount": 422,
+        "totalTokenCount": 4129,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2198
+          }
+        ],
+        "thoughtsTokenCount": 616,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A hand opens a wooden door to reveal a snowy landscape with a dilapidated wooden outhouse.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A blonde animated young man wrapped tightly in a blanket shivers in the cold.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.5,
+            "observation": "Point-of-view camera looks down at bare feet standing on cold wooden floorboards.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "The young man runs barefoot across a narrow wooden plank bridging deep snow towards the outhouse.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Animated postman Jesper Johansen in Smeerensburg",
+          "Running barefoot in deep snow to reach an outhouse",
+          "Distinctive stylized 2D/3D hybrid animation style of Klaus"
+        ],
+        "visualMedium": "animation",
+        "searchAnchors": [
+          "animated postman running barefoot to outhouse in snow",
+          "character shivering in blanket looking at outhouse snow"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "animated movie postman running barefoot to outhouse in snow",
+        "recoveryQuery": "animated movie character running barefoot in snow to outdoor toilet",
+        "titleIsGuess": false,
+        "titles": [
+          "Klaus",
+          "Клаус"
+        ],
+        "year": 2019,
+        "query": "Klaus 2019",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 5725,
+      "usage": {
+        "promptTokenCount": 4684,
+        "candidatesTokenCount": 225,
+        "totalTokenCount": 5574,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 284
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          }
+        ],
+        "thoughtsTokenCount": 665,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "visualStyle": "Stylized 2D hand-drawn animation utilizing unique volumetric shading and lighting techniques, angular character forms, painterly textures, and a muted, cool-toned winter aesthetic.",
+        "characterDescriptions": [
+          "Young adult male (Jesper) with tall, stylized blonde hair, a long face, large expressive eyes, a prominent bulbous pink nose, and oversized ears, shivering while wrapped in a dark blanket."
+        ],
+        "hypotheses": [
+          {
+            "title": "Klaus",
+            "character": "Jesper Johansson",
+            "confidence": "high",
+            "visibleSupport": "Matches the main protagonist Jesper from Netflix's 2019 animated film Klaus, featuring his distinct visual design, SPA Studios' iconic 2D directional lighting technique, and the scene where he approaches the dilapidated outdoor toilet in freezing Smeerensburg."
+          }
+        ],
+        "characterQuery": "Klaus 2019 Jesper postman outhouse snow animation"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 7283,
+      "usage": {
+        "promptTokenCount": 3813,
+        "candidatesTokenCount": 373,
+        "totalTokenCount": 4843,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2198
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1615
+          }
+        ],
+        "thoughtsTokenCount": 657,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "matched": true,
+        "title": "Klaus",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu parcha 2019-yilda chiqqan \"Klaus\" animatsion filmidan olingan. Videoda bosh qahramon Jesper Smirensuburgdagi sovuq pochtaxona binosidan tashqaridagi hojatxonaga qarab yugurayotgani aks etgan.",
+        "sourceIndexes": [
+          0,
+          1
+        ],
+        "language": "uz",
+        "summary": "Shimoldagi olis va sovuq Smirensuburg oroliga pochtachi etib tayinlangan erka va dangasa Jesper u yerdagi yolg'iz o'yinchoqsoz Klaus bilan do'stlashib, shahar ahliga quvonch va bayram kayfiyatini ulasha boshlaydi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 1,
+            "sourceQuote": "When Smeerensburg's new postman, Jesper, befriends toymaker Klaus",
+            "explanation": "Videoda Smirensuburg orolidagi pochtachi Jesperning sovuqda ko'rpaga buranib tushayotgan va tashqariga yugurib chiqayotgan saxnasi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "animated movie postman running barefoot to outhouse in snow",
+      "organic": [
+        {
+          "title": "Klaus (film)",
+          "link": "https://en.wikipedia.org/wiki/Klaus_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Klaus_(film)",
+          "snippet": "Klaus is a 2019 animated Christmas comedy film ・ plot revolves around a postman stationed in an island town ・ a young postman who befriends Klaus",
+          "position": 1
+        },
+        {
+          "title": "Klaus (2019)",
+          "link": "https://m.imdb.com/title/tt4729430/",
+          "displayedLink": "https://m.imdb.com › title › tt4729430",
+          "snippet": "When Smeerensburg's new postman, Jesper, befriends toymaker Klaus, their gifts melt an age-old feud and deliver a sleigh full of holiday traditions.A",
+          "position": 2
+        },
+        {
+          "title": "Watch Klaus | Netflix Official Site",
+          "link": "https://www.netflix.com/title/80183187",
+          "displayedLink": "https://www.netflix.com › title › 80183187",
+          "snippet": "A selfish postman and a reclusive toymaker form an unlikely friendship, delivering joy to a cold, dark town that desperately needs it.",
+          "position": 3
+        },
+        {
+          "title": "Klaus",
+          "link": "https://www.rottentomatoes.com/m/klaus",
+          "displayedLink": "https://www.rottentomatoes.com › m › klaus",
+          "snippet": "A desperate postman accidentally brings about the genesis of Santa Claus. Beautiful hand-drawn animation and a humorous, heartwarming narrative make Klaus an ...",
+          "position": 4
+        },
+        {
+          "title": "Klaus: Random Acts of Kindness Holiday Story on Netflix",
+          "link": "https://www.facebook.com/NetflixFamily/videos/klaus-dear-mr-klaus/879789537906158/",
+          "displayedLink": "https://www.facebook.com › NetflixFamily › ... › 879789537906158",
+          "position": 5
+        },
+        {
+          "title": "'Klaus' Review: A Santa Origin Story",
+          "link": "https://www.nytimes.com/2019/11/07/movies/klaus-review.html",
+          "displayedLink": "https://www.nytimes.com › 2019 › ... › klaus-review.html",
+          "snippet": "'Klaus' Review: A Santa Origin Story. A postman dashes through the snow with a certain toymaker in this animated holiday film.",
+          "date": "Nov 7, 2019",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T20:07:05.816Z",
+  "model": "gemini-3.5-flash",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Klaus",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2019,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+      },
+      {
+        "title": "Klaus (2019)",
+        "url": "https://m.imdb.com/title/tt4729430/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+      },
+      {
+        "title": "Klaus (2019)",
+        "url": "https://m.imdb.com/title/tt4729430/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Shimoldagi olis va sovuq Smirensuburg oroliga pochtachi etib tayinlangan erka va dangasa Jesper u yerdagi yolg'iz o'yinchoqsoz Klaus bilan do'stlashib, shahar ahliga quvonch va bayram kayfiyatini ulasha boshlaydi.",
+        "sources": [
+          {
+            "title": "Klaus (film)",
+            "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+          },
+          {
+            "title": "Klaus (2019)",
+            "url": "https://m.imdb.com/title/tt4729430/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T20:07:47.180Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T20:07:48.555Z",
+  "reportedCredits": 1
+}

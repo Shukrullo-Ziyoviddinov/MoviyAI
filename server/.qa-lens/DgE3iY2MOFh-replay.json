@@ -1,0 +1,277 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man with dark hair and a beard is making a phone call inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A blonde man in a blue jacket walks down a city street holding a cup of coffee.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "The blonde man looks into a parked green car and finds a small box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "The man shows a ring to a blonde woman who smiles and looks excited.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers arrest the blonde man and put him in the back of a police car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 54,
+            "observation": "The man is shown in prison with handcuffs and chains around his ankles.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A blonde man proposes to his girlfriend with a ring.",
+          "The man is wrongfully arrested and framed for a crime.",
+          "He is sent to prison where he serves a long sentence and grows a beard.",
+          "His girlfriend moves on and is seen with another man.",
+          "Years later, the man receives a photograph revealing the truth about who framed him."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "blonde man framed and imprisoned",
+          "prison sentence and revenge plot",
+          "proposal ring discovery",
+          "wrongful arrest police car"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "low"
+          }
+        ],
+        "sceneQuery": "man framed for crime and sent to prison revenge story movie scene",
+        "recoveryQuery": "wrongful imprisonment movie scene framed man in prison",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 6939,
+      "result": {
+        "matched": true,
+        "title": "Motor City",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2025,
+        "confidence": "high",
+        "answer": "Ushbu video 'Motor City' filmiga tegishli. Unda Alan Ritchson bosh rolni ijro etgan.",
+        "sourceIndexes": [
+          4
+        ],
+        "language": "uz",
+        "summary": "In 1970s Detroit, a wrongly imprisoned auto worker seeks revenge against the gangster who framed him after being released from prison.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "discoveryLead": null,
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 4,
+            "sourceQuote": "First Image of Alan Ritchson in 'Motor City' - In 1970s Detroit, a wrongly ...",
+            "explanation": "Alan Ritchsonning qahramoni 1970-yillardagi Detroyt ko'chalarida harakatlanmoqda.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 2226,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavhalar muayyan tasdiqlangan badiiy film yoki serialga to'liq ulanmadi (faqat ijtimoiy tarmoqlardagi turli qisqa sharhlar mavjud). Iltimos, boshqa kadr yoki sahna tavsifini yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "discoveryLead": null,
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2639,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Prisoner s Revenge oink",
+            "year": null,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              0
+            ],
+            "observedMatch": "Involves prison and inmate themes.",
+            "contradictions": [
+              "No specific character or scene match to the uploaded frames."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Banshee",
+            "year": 2013,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              1
+            ],
+            "observedMatch": "Involves a former thief/ex-prisoner storyline.",
+            "contradictions": [
+              "The specific scenes of framing, ring proposal, and prison chains do not match Banshee episodes."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "unknown",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu sahna bo'yicha aniq bir film yoki serialni tasdiqlash imkonsiz. Iltimos, qo'shimcha ma'lumot yoki boshqa kadrlar taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "discoveryLead": null,
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man framed for crime and sent to prison revenge story movie scene",
+      "organic": [
+        {
+          "title": "Framed and Thrown in Prison... His Revenge Was Pure and Brutal!",
+          "link": "https://www.youtube.com/watch?v=W2j3BIRx_uQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "He was framed for a crime he never committed and thrown into a prison full of killers. They took everything from him, but they had no idea how ...",
+          "position": 1
+        },
+        {
+          "title": "Framed and Arrested Hero Escapes Prison for Epic Revenge Comeback",
+          "link": "https://www.facebook.com/61591989873734/videos/-he-was-arrested-but-they-made-one-big-mistake-the-hero-was-framed-and-thrown-in/3603517706491763/",
+          "displayedLink": "https://www.facebook.com › 61591989873734 › ... › 3603517706491763",
+          "position": 2
+        },
+        {
+          "title": "He Was Framed & Sent to Prison — 10 Years Later, He's Back for Revenge",
+          "link": "https://m.youtube.com/watch?v=tx2-YlAmBwY",
+          "displayedLink": "https://m.youtube.com › watch",
+          "position": 3
+        },
+        {
+          "title": "Rise of the Caged King | He Was Framed and Reborn in Prison",
+          "link": "https://www.dailymotion.com/video/xaq1pwu",
+          "displayedLink": "https://www.dailymotion.com › video › xaq1pwu",
+          "position": 4
+        },
+        {
+          "title": "First Image of Alan Ritchson in 'Motor City' - In 1970s Detroit, a wrongly ...",
+          "link": "https://www.reddit.com/r/movies/comments/1marpaz/first_image_of_alan_ritchson_in_motor_city_in/",
+          "displayedLink": "https://www.reddit.com › r › ... › first_image_of_alan_ritchso...",
+          "snippet": "In 1970s Detroit, a wrongly imprisoned auto worker seeks revenge against the gangster who framed him after being released from prison.",
+          "position": 5
+        },
+        {
+          "title": "Jason Statham Framed and Sent to Prison: Revenge Fight Back Story",
+          "link": "https://www.facebook.com/61577172717529/videos/how-will-jason-fight-back-and-get-revenge-after-being-framed-and-sent-to-prisob/1594028162386563/",
+          "displayedLink": "https://www.facebook.com › 61577172717529 › ... › 1594028162386563",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "blonde man framed and imprisoned prison sentence and revenge plot movie scene",
+      "organic": [
+        {
+          "title": "Prisoner s Revenge oink | Guillermo Dougherty",
+          "link": "https://www.facebook.com/100092997547326/videos/prisoner-s-revenge-oink/619013783975803/",
+          "displayedLink": "https://www.facebook.com › 100092997547326 › ... › 619013783975803",
+          "snippet": "The video intercuts his commentary with clips from prison films showing yard workouts, communal showers, and inmates drinking. It ends with ...",
+          "position": 1
+        },
+        {
+          "title": "BANSHEE (2013) After spending 15 years in prison, a former thief arrives in the small town ...",
+          "link": "https://www.instagram.com/reel/DcZwtjqImQn/",
+          "displayedLink": "https://www.instagram.com › reel › DcZwtjqImQn",
+          "position": 2
+        },
+        {
+          "title": "They Framed Him and Sent Him to Prison—He Came Out as “Black Eagle” to Destroy Them From Inside",
+          "link": "https://www.youtube.com/watch?v=22g-dqJfWao",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "They Framed Him and Sent Him to Prison—He Came Out as “Black Eagle” to Destroy Them From Inside. @MysticLoveReels No likes 204 views 2mo ago.",
+          "position": 3
+        },
+        {
+          "title": "Crime Action Thriller: Framed Man Seeks Revenge in Tense Chase",
+          "link": "https://www.facebook.com/100088267548066/videos/this-crime-action-thriller-hooks-you-with-danger-then-keeps-you-with-unanswered/1597665882061939/",
+          "displayedLink": "https://www.facebook.com › 100088267548066 › ... › 1597665882061939",
+          "snippet": "This action-movie clip follows the protagonist Ryan Varrett, a former cop seeking vengeance against a criminal gang led by the ruthless Drayke.",
+          "position": 4
+        },
+        {
+          "title": "Can switch faces freely and sneak into prison for revenge | K. Latour",
+          "link": "https://www.facebook.com/61562265210818/videos/can-switch-faces-freely-and-sneak-into-prison-for-revenge-foryou-fyp%E3%83%84-tiktok-mov/24740580725637943/",
+          "displayedLink": "https://www.facebook.com › 61562265210818 › ... › 24740580725637943",
+          "snippet": "The video is a fast-paced montage summarizing a revenge thriller about a man named Tom. After his pregnant wife is taken hostage and brutally ...",
+          "position": 5
+        },
+        {
+          "title": "Crime Action Thriller: Man Framed for Crime Fights for Final Escape | Penny Josejpb",
+          "link": "https://www.facebook.com/61593373981946/videos/this-crime-action-thriller-hooks-you-with-danger-then-keeps-you-with-unanswered/1568982544702925/",
+          "displayedLink": "https://www.facebook.com › 61593373981946 › ... › 1568982544702925",
+          "snippet": "Ryan Varrett, a former cop played by Steve Austin, seeks revenge against a criminal organization led by Drayke, played by Danny Trejo.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:47:23.781Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T19:48:08.792Z",
+  "reportedCredits": 2
+}

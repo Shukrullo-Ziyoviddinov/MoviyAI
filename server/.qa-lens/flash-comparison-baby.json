@@ -1,0 +1,534 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 17999,
+      "usage": {
+        "promptTokenCount": 8141,
+        "candidatesTokenCount": 607,
+        "totalTokenCount": 9565,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7248
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          }
+        ],
+        "thoughtsTokenCount": 817,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 2,
+            "observation": "A man with short blonde hair in a leather jacket looks through metal cage bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler wearing denim overalls and a red striped shirt sits inside a zoo enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 25,
+            "observation": "A gorilla reaches its hand out towards a bowl of fruit near the toddler.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The gorilla strikes the man through the enclosure bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 42,
+            "observation": "A man wearing a fedora hat reacts in distress as his companion clutches his hand.",
+            "dialogue": null
+          },
+          {
+            "seconds": 46,
+            "observation": "The baby laughs and covers his face with his hands while sitting outside.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Toddler in denim overalls sitting inside a gorilla zoo enclosure",
+          "Gorilla protecting the baby from men outside the cage",
+          "Man in black leather jacket struck by gorilla through enclosure bars",
+          "Man wearing a fedora hat looking panicked",
+          "Baby playing with shoelaces and laughing"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "baby in denim overalls gorilla enclosure",
+          "gorilla strikes man through zoo cage",
+          "kidnappers zoo gorilla exhibit baby"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Brian Haley",
+            "confidence": "high"
+          },
+          {
+            "name": "Joe Pantoliano",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Baby in overalls sitting inside gorilla enclosure while gorilla hits kidnapper through cage bars",
+        "recoveryQuery": "baby in gorilla cage zoo movie scene",
+        "titleIsGuess": false,
+        "titles": [
+          "Baby's Day Out",
+          "Mladenets na progulke, ili Pobeg ot nyanek",
+          "Kichkintoyning sarguzashtlari"
+        ],
+        "year": 1994,
+        "query": "Baby's Day Out 1994 gorilla zoo scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 8839,
+      "usage": {
+        "promptTokenCount": 9053,
+        "candidatesTokenCount": 379,
+        "totalTokenCount": 10426,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7248
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1805
+          }
+        ],
+        "thoughtsTokenCount": 994,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu video parcha 1994-yilda suratga olingan \"Baby's Day Out\" (\"Chaqaloqning sarguzashtlari\") komediya filmidan olingan. Saxnada Bink ismli chaqaloq zooparkdagi gorilla qafasiga kirib qolgani va uni tutmoqchi bo'lgan o'g'rilardan biri gorilladan kaltak yeyayotgan epizod ko'rsatilgan.",
+        "sourceIndexes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "language": "uz",
+        "summary": "Ushbu filmda uchta omabsiz o'g'ri boy oilaning chaqalog'ini o'g'irlaydi, biroq chaqaloq ulardan qochib ketadi va shahar bo'ylab turli qiziqarli sarguzashtlarga duch keladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 3,
+            "sourceQuote": "zoo scene where Baby Bink sits completely unfazed inside a massive gorilla",
+            "explanation": "Videoda chaqaloq gorilla qafasining ichida o'tirgani ko'rinadi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 4,
+            "sourceQuote": "The Gorilla Scene: The memorable scene with Baby Bink in the gorilla's cage",
+            "explanation": "Gorilla o'g'rilardan biriga tajovuz qilib, panjara ortidan uning qo'lini siqib og'ritadi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 8149,
+      "usage": {
+        "promptTokenCount": 9559,
+        "candidatesTokenCount": 493,
+        "totalTokenCount": 10848,
+        "cachedContentTokenCount": 7555,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2311
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7248
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1826
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 5729
+          }
+        ],
+        "thoughtsTokenCount": 796,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu sahna 1994-yilda suratga olingan \"Baby's Day Out\" (\"Kichkintoyning shahardagi sarguzashtlari\") komediya filmidan olingan. Unda Bink ismli kichkintoy o'g'rilaridan qochib, zooparkdagi gorilla qafasiga kirib qoladi.",
+        "sourceIndexes": [
+          0,
+          1,
+          7,
+          8
+        ],
+        "language": "uz",
+        "summary": "Uch nafar tajribasiz o'g'ri boy oilaning kichik chaqaloq baby Binkni o'g'irlab ketadi, ammo chaqaloq ularning qo'lidan qochib, butun shahar bo'ylab xavfli va kulgili sarguzashtlarni boshidan kechiradi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers.",
+            "explanation": "Videoda jinsli kombinezon kiygan kichkintoy Bink zooparkdagi gorilla qafasi ichida o'tirgani tasvirlangan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 2,
+            "sourceIndex": 8,
+            "sourceQuote": "This nostalgic sequence perfectly captures the hilariously tense zoo scene where Baby Bink sits completely unfazed inside a massive gorilla",
+            "explanation": "Kichkintoy gorilla yonida mutlaqo qo'rqmasdan o'tirgan zoopark sahnasi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "elapsedMs": 13446,
+      "usage": {
+        "promptTokenCount": 6784,
+        "candidatesTokenCount": 698,
+        "totalTokenCount": 8751,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2492
+          }
+        ],
+        "thoughtsTokenCount": 1269,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Baby's Day Out",
+            "year": 1994,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              8
+            ],
+            "observedMatch": "Videodagi kadrlar va momentlarda chaqaloq Binkning zooparkdagi gorilla qafasiga kirib qolgani hamda uni o'g'irlamoqchi bo'lgan qaroqchilar bilan bog'liq kulgili sahnasi ko'rsatilgan.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": {
+          "sourceIndex": 0,
+          "momentIndex": 1,
+          "sourceQuote": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers."
+        },
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu video 1994-yilda chiqqan \"Baby's Day Out\" (\"Kichkintoyning sayri\") badiiy filmidan olingan. Sahnada jinsi kombinezon kiygan kichkintoy Bink zooparkdagi gorilla qafasiga kirib qolgani va uni o'g'irlamoqchi bo'lgan uch nafar nodon qaroqchilar gorilladan kalak bo'layotgani tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers.",
+            "explanation": "Videoda va kadrda chaqaloqning jinsi kombinezon kiyib gorilla qafasining ichida o'tirgan sahnalari to'liq mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 7,
+            "sourceQuote": "three crooks (Joe Mantegna, Joe Pantoliano, Brian Haley)",
+            "explanation": "Shlyapa kiygan o'g'rining gorilladan qo'rqib turgan va zarba yegan sahnasi filmdagi qaroqchilar obraziga to'g'ri keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Brian Haley Joe Pantoliano Baby in overalls sitting inside gorilla enclosure while gorilla hits kidnapper through cage bars movie scene",
+      "organic": [
+        {
+          "title": "Movie Review : 'Baby's Day': Peewee's Big Adventure",
+          "link": "https://www.latimes.com/archives/la-xpm-1994-07-01-ca-10573-story.html",
+          "displayedLink": "https://www.latimes.com › archives › la-xpm-1994-07-01-ca-10573-...",
+          "snippet": "Times guidelines: It includes a kidnaping and many scenes of a baby endangered by a gorilla, flying objects and hurtling cars that may terrify ...",
+          "date": "Jul 1, 1994",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out movie review and information",
+          "link": "https://www.facebook.com/groups/1704790916534684/posts/2857153434631754/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 2857153434631754",
+          "snippet": "The movie \"Baby's Day Out\" is about a baby who gets separated from his parents and is kidnapped by three bumbling crooks.",
+          "position": 2
+        },
+        {
+          "title": "Baby's Day Out (1994) | SFX Resource Wiki - Fandom",
+          "link": "https://sfx-resource.fandom.com/wiki/Baby%27s_Day_Out_(1994)",
+          "displayedLink": "https://sfx-resource.fandom.com › wiki › Baby's_Day_Out_(1994)",
+          "snippet": "Posing as children's photographers, three crooks (Joe Mantegna, Joe Pantoliano, Brian Haley) scheme their way into a mansion to kidnap an infant (Adam Robert ...",
+          "position": 3
+        },
+        {
+          "title": "What happens when a helpless baby makes a friend ten times his size? ...",
+          "link": "https://www.instagram.com/reel/DaxH6kEksMQ/",
+          "displayedLink": "https://www.instagram.com › reel › DaxH6kEksMQ",
+          "snippet": "This nostalgic sequence perfectly captures the hilariously tense zoo scene where Baby Bink sits completely unfazed inside a massive gorilla ...",
+          "position": 4
+        },
+        {
+          "title": "Baby's Day Out(1994) This movie had some hilarious scenes👶👶👶",
+          "link": "https://www.facebook.com/groups/1695049280779417/posts/4234914073459579/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 4234914073459579",
+          "snippet": "The Gorilla Scene: The memorable scene with Baby Bink in the gorilla's cage involved animatronics and real-life footage, creating a mix of ...",
+          "position": 5
+        },
+        {
+          "title": "What happens when a helpless baby makes a friend ten times his size? 👶🦍 ...",
+          "link": "https://www.instagram.com/reel/DaxH1_bkZPi/",
+          "displayedLink": "https://www.instagram.com › reel › DaxH1_bkZPi",
+          "snippet": "This nostalgic sequence perfectly captures the hilariously tense zoo scene where Baby Bink sits completely unfazed inside a massive gorilla ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "baby in denim overalls gorilla enclosure gorilla strikes man through zoo cage movie scene",
+      "organic": [
+        {
+          "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+          "link": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/",
+          "displayedLink": "https://www.facebook.com › industryofcoolfilms › ... › 1661178228984320",
+          "snippet": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers.",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out（1994）| \"Gorilla Don't you dare bully this baby!\"🤣🤣🤣 | Cinemahub",
+          "link": "https://www.facebook.com/61590619683188/videos/babys-day-out1994-gorilla-dont-you-dare-bully-this-babymovie-edit-funnyreels-for/2449117738917055/",
+          "displayedLink": "https://www.facebook.com › 61590619683188 › ... › 2449117738917055",
+          "snippet": "' The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers. The ...",
+          "position": 2
+        },
+        {
+          "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
+          "link": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/",
+          "displayedLink": "https://www.facebook.com › lynette.davis.397 › ... › 563125053413634",
+          "snippet": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers.",
+          "position": 3
+        },
+        {
+          "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+          "link": "https://www.youtube.com/watch?v=qw6SBAkjIBU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video 128K views 4y ago. Judy with Darth Vader and Obi",
+          "position": 4
+        },
+        {
+          "title": "The baby crawled into the gorilla's cage! #movie #comedy #futurelink",
+          "link": "https://www.facebook.com/61560642050312/videos/the-baby-crawled-into-the-gorillas-cage-movie-comedy-futurelink/1335256274742345/",
+          "displayedLink": "https://www.facebook.com › 61560642050312 › ... › 1335256274742345",
+          "position": 5
+        },
+        {
+          "title": "baby's day out movie clips | 𝐓𝐨𝐨𝐧 𝐌𝐚𝐝𝐧𝐞𝐬𝐬 𝐃𝐚𝐢𝐥𝐲",
+          "link": "https://www.facebook.com/ToonmadneSsDaily/videos/babys-day-out-movie-clips-foryoupage%E3%82%B7-viralreelschallenge-movieclips-viralreels/4401952233376364/",
+          "displayedLink": "https://www.facebook.com › ToonmadneSsDaily › ... › 4401952233376364",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T20:07:49.385Z",
+  "model": "gemini-3.5-flash",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      },
+      {
+        "title": "Baby's Day Out（1994）| \"Gorilla Don't you dare bully this baby!\"🤣🤣🤣 | Cinemahub",
+        "url": "https://www.facebook.com/61590619683188/videos/babys-day-out1994-gorilla-dont-you-dare-bully-this-babymovie-edit-funnyreels-for/2449117738917055/"
+      },
+      {
+        "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
+        "url": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/"
+      },
+      {
+        "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+        "url": "https://www.youtube.com/watch?v=qw6SBAkjIBU"
+      },
+      {
+        "title": "Baby's Day Out (1994) | SFX Resource Wiki - Fandom",
+        "url": "https://sfx-resource.fandom.com/wiki/Baby%27s_Day_Out_(1994)"
+      },
+      {
+        "title": "What happens when a helpless baby makes a friend ten times his size? ...",
+        "url": "https://www.instagram.com/reel/DaxH6kEksMQ/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      },
+      {
+        "title": "Baby's Day Out（1994）| \"Gorilla Don't you dare bully this baby!\"🤣🤣🤣 | Cinemahub",
+        "url": "https://www.facebook.com/61590619683188/videos/babys-day-out1994-gorilla-dont-you-dare-bully-this-babymovie-edit-funnyreels-for/2449117738917055/"
+      },
+      {
+        "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
+        "url": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/"
+      },
+      {
+        "title": "Baby In The Gorilla Cage Funny Laughingly : Baby's Day Out Hd Video",
+        "url": "https://www.youtube.com/watch?v=qw6SBAkjIBU"
+      },
+      {
+        "title": "Baby's Day Out (1994) | SFX Resource Wiki - Fandom",
+        "url": "https://sfx-resource.fandom.com/wiki/Baby%27s_Day_Out_(1994)"
+      },
+      {
+        "title": "What happens when a helpless baby makes a friend ten times his size? ...",
+        "url": "https://www.instagram.com/reel/DaxH6kEksMQ/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": null,
+        "sources": []
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T20:09:06.919Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T20:09:08.284Z",
+  "reportedCredits": 2
+}

@@ -1,0 +1,480 @@
+{
+  "calls": [
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 14218,
+      "usage": {
+        "promptTokenCount": 4533,
+        "candidatesTokenCount": 441,
+        "totalTokenCount": 5789,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1957
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2576
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 441
+          }
+        ],
+        "thoughtsTokenCount": 815,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 0.5,
+            "observation": "An animated hand pushes open a wooden door to reveal a snowy landscape.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2,
+            "observation": "A rickety wooden outhouse sits perched on stilts in deep snow, with a wooden toilet seat and a toilet paper roll inside.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5.5,
+            "observation": "A lanky blond-haired man with a large reddish nose, wrapped tightly in a dark blanket, shivers and stares fearfully ahead.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.5,
+            "observation": "Looking straight down, the man's bare feet stand at the edge of a narrow wet wooden plank stretching over a snowy drop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "From high above, the man runs barefoot across the narrow plank connecting two wooden buildings over snow-covered trees.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "He reaches the dilapidated outhouse, crashes through the wooden structure, and his dark blanket flies upward as he falls.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "2D-style animated blond man with a long red nose wrapped in a dark blanket",
+          "Snow-covered ramshackle wooden outhouse perched high on stilts",
+          "Bare feet standing on a narrow wet wooden plank over a deep snowy drop",
+          "Man runs across the high plank and falls through the broken outhouse floor",
+          "On-screen Uzbek meme text reading Qishda ko'chadagi xojatxonaga chiqish"
+        ],
+        "visualMedium": "animation",
+        "searchAnchors": [
+          "animated blond man wrapped in dark blanket",
+          "narrow wooden plank above snow",
+          "rickety outhouse on stilts",
+          "barefoot run and fall through outhouse floor"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "animated blond man wrapped in blanket running barefoot across narrow plank to snowy wooden outhouse and falling",
+        "recoveryQuery": "animation barefoot man crosses high wooden plank to snow outhouse floor breaks",
+        "titleIsGuess": false,
+        "titles": [
+          "Klaus",
+          "Клаус"
+        ],
+        "year": 2019,
+        "query": "Klaus 2019 animated outhouse plank scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 10856,
+      "usage": {
+        "promptTokenCount": 5216,
+        "candidatesTokenCount": 255,
+        "totalTokenCount": 6402,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 816
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 255
+          }
+        ],
+        "thoughtsTokenCount": 931,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "visualStyle": "Shaded 2D hand-drawn animation with volumetric painterly lighting, soft rim light, crisp graphic shapes, and textured snowy atmospheric depth.",
+        "characterDescriptions": [
+          "Slender pale man with wavy blonde hair, thick sideburns, a long bulbous red-tipped nose, bagged anxious eyes, and a downturned mouth, huddled tightly in a dark high-collared coat or blanket; another shot shows his stick-thin wrist and large long-fingered hand."
+        ],
+        "hypotheses": [
+          {
+            "title": "Klaus",
+            "character": "Jesper Johansson",
+            "confidence": "high",
+            "visibleSupport": "Matches Jesper's exact character design—swooping blonde hair, sideburns, prominent bulbous red nose, skinny wrist, and angular long-fingered hand—rendered in SPA Studios' distinctive shaded 2D volumetric lighting style amid a snowy, dilapidated wooden shack."
+          }
+        ],
+        "characterQuery": "blonde man with big red nose and sideburns shivering in dark coat inside snowy wooden shack shaded 2D animation"
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 7677,
+      "usage": {
+        "promptTokenCount": 5781,
+        "candidatesTokenCount": 130,
+        "totalTokenCount": 6875,
+        "cachedContentTokenCount": 3732,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3205
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2576
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2070
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 1662
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 130
+          }
+        ],
+        "thoughtsTokenCount": 964,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Taqdim etilgan manbalar ushbu animatsion filmni aniq tasdiqlash uchun yetarli emas. Iltimos, boshqa kadr, qahramonlar ismi yoki sahna haqida qo'shimcha ma'lumot yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 5511,
+      "usage": {
+        "promptTokenCount": 1144,
+        "candidatesTokenCount": 19,
+        "totalTokenCount": 1678,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1144
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 19
+          }
+        ],
+        "thoughtsTokenCount": 515,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 8922,
+      "usage": {
+        "promptTokenCount": 5997,
+        "candidatesTokenCount": 170,
+        "totalTokenCount": 7096,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3421
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2576
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 170
+          }
+        ],
+        "thoughtsTokenCount": 929,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Taqdim etilgan manbalar asosida ushbu animatsion filmni aniq tasdiqlab bo'lmadi. Iltimos, filmdan boshqa kadr, qahramonlar suhbati yoki sahna tavsifini yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "elapsedMs": 10947,
+      "usage": {
+        "promptTokenCount": 8457,
+        "candidatesTokenCount": 458,
+        "totalTokenCount": 10274,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4057
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 458
+          }
+        ],
+        "thoughtsTokenCount": 1359,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Rise of the Guardians",
+            "year": 2012,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              0
+            ],
+            "observedMatch": "Animated scene involving winter and snow.",
+            "contradictions": [
+              "Source describes Jamie Bennett standing in a room with indoor snow, whereas the clip shows an adult blond man with a long red nose wrapped in a blanket heading toward a wooden outhouse outside."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Jack Frost",
+            "year": 1998,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              2
+            ],
+            "observedMatch": "Snowy winter setting.",
+            "contradictions": [
+              "Source refers to a live-action scene of Charlie shoveling snow, whereas the clip is animated and depicts a man approaching a rickety wooden outhouse."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Frozen",
+            "year": null,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              9
+            ],
+            "observedMatch": "Snowy winter environment with wooden buildings.",
+            "contradictions": [
+              "Source describes Anna at Wandering Oaken's Trading Post and Sauna, whereas the clip features a shivering blond man wrapped in a dark blanket going to a dilapidated outhouse."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Magic Snowflake",
+            "year": null,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              3
+            ],
+            "observedMatch": "Animated winter film reference.",
+            "contradictions": [
+              "Source only mentions an ending scene without matching the clip's lanky blond man, wooden plank, or outhouse on stilts."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Taqdim etilgan qidiruv natijalari orasida ushbu multfilm sahnasiga mos keladigan aniq film topilmadi. Aniqroq aniqlash uchun boshqa kadr yoki sahna haqida qo'shimcha ma'lumot (masalan, qahramonlar ismi yoki dialog) yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "animated blond man wrapped in blanket running barefoot across narrow plank to snowy wooden outhouse and falling movie scene",
+      "organic": [
+        {
+          "title": "Blanket Too Short Cartoon: Rolling Off Bed Into Snow With Penguin Shorts | Ded Pixel",
+          "link": "https://www.facebook.com/61592786678965/videos/when-the-blanket-is-too-short-so-you-roll-a-little-too-hard-2danimation-cartoonc/1880042776684223/",
+          "displayedLink": "https://www.facebook.com › 61592786678965 › ... › 1880042776684223",
+          "snippet": "An animated short depicts a cartoon man who strongly resembles Adolf Hitler lying in bed at night under a full moon. He wakes up freezing, ...",
+          "position": 1
+        },
+        {
+          "title": "[TOMT] Animated movie scene where giant snow blanket all falls at once. : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/1cvuak3/tomt_animated_movie_scene_where_giant_snow/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_animated_movie_scene_w...",
+          "snippet": "It was 3D animation · It likely came out around the same time as Over the Hedge/Open Season ~2000-2010 · This page from \"Bone\" illustrates the gag ...",
+          "position": 2
+        },
+        {
+          "title": "horton hears a who (2008) snowing in the summer",
+          "link": "https://www.youtube.com/watch?v=b5w6KGSBxvo",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Horton Hears a Who! (4/5) Movie CLIP - A Person Is a Person, No Matter How Small (2008) HD. Movieclips•2.4M views · 13:03. Go to channel ...",
+          "position": 3
+        },
+        {
+          "title": "Wrapped in one blanket at the edge of the world, they watched the sky dance and never felt the cold. Cinematic animation from Storyframe. Your love story, animated. | Kyle Doohan",
+          "link": "https://www.facebook.com/1247310909/videos/wrapped-in-one-blanket-at-the-edge-of-the-world-they-watched-the-sky-dance-and-n/1060516463720620/",
+          "displayedLink": "https://www.facebook.com › 1247310909 › ... › 1060516463720620",
+          "snippet": "An animated illustration shows a man and woman sitting close together in a snowy landscape at night, wrapped in a single thick gray blanket.",
+          "position": 4
+        },
+        {
+          "title": "Yoo Hoo, Big Summer Blow Out! | Frozen",
+          "link": "https://www.youtube.com/watch?v=fm-3LrLxxB4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Looks like it's winter in July and Anna needs some winter clothes. Luckily, she's found Wandering Oaken's Trading Post and Sauna!",
+          "position": 5
+        },
+        {
+          "title": "What WAS the Cartoon with THAT scene? |",
+          "link": "https://cartoonresearch.com/index.php/what-was-the-cartoon-with-that-scene/",
+          "displayedLink": "https://cartoonresearch.com › index.php › what-was-the-cartoon-with-t...",
+          "snippet": "“Which way did he go, George” started out as a parody of Lon Chaney Jr.'s character in “Of Mice and Men.” It was used for several different ...",
+          "date": "Nov 6, 2014",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "animated blond man wrapped in dark blanket narrow wooden plank above snow movie scene",
+      "organic": [
+        {
+          "title": "*JAMIE BENETT ~ Rise of the Guardians, 2012 gif",
+          "link": "https://dk.pinterest.com/pin/258534834844761114/",
+          "displayedLink": "https://dk.pinterest.com › pin › 258534834844761114",
+          "snippet": "An animated character with short hair and wide eyes, standing in a room. You're making it snow in my room!",
+          "position": 1
+        },
+        {
+          "title": "[TOMT] Animated movie scene where giant snow blanket all falls at once. : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/1cvuak3/tomt_animated_movie_scene_where_giant_snow/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_animated_movie_scene_w...",
+          "snippet": "I was POSITIVE this was a scene from Over the Hedge, but after skimming the whole movie, I could not find the scene anywhere. It is definitely ...",
+          "sitelinks": [
+            {
+              "title": "An old animation where a fairy (or some kind of glittering entity) lays a blanket over a dying man in a forest to make him immortal : r/whatsthemoviecalled - Redditr/whatsthemoviecalled·4 comments·2y",
+              "link": "https://www.reddit.com/r/whatsthemoviecalled/comments/1f8owfo/an_old_animation_where_a_fairy_or_some_kind_of/"
+            },
+            {
+              "title": "Is there a subreddit for finding movies that you don't know the title of??r/movies·2.6K+ comments·13y",
+              "link": "https://www.reddit.com/r/movies/comments/1kplkf/is_there_a_subreddit_for_finding_movies_that_you/"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "title": "Jack Frost (1998) Funny scene",
+          "link": "https://www.youtube.com/watch?v=iY6Byq51Nls",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Jack Frost (1998) Scene - Charlie Shovels Snow/Breaks Down !!! This scene traumatized a generation",
+          "position": 3
+        },
+        {
+          "title": "Ending Scene - The Magic Snowflake",
+          "link": "https://www.youtube.com/watch?v=6vtr0SbGLZM",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Ending Scene - The Magic Snowflake. Film Kingdom Astro Boy | Full Movie with Freddie Highmore | Film Kingdom Film",
+          "position": 4
+        },
+        {
+          "title": "Snow Blankets in Movies",
+          "link": "https://www.instagram.com/reel/DDkY4Y_JVPY/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DDkY4Y_JVPY",
+          "position": 5
+        },
+        {
+          "title": "Snow by knknknk on DeviantArt | Hey arnold christmas ...",
+          "link": "https://www.pinterest.com/pin/58195020164719713/",
+          "displayedLink": "https://www.pinterest.com › pin › 58195020164719713",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T21:49:24.501Z",
+  "model": "gemini-4-hydrogen",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T21:52:03.582Z",
+  "reportedCredits": 2
+}

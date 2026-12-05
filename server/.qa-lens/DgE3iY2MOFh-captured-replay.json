@@ -1,0 +1,286 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man with dark hair and a beard is making a phone call inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A blonde man in a blue jacket walks down a city street holding a cup of coffee.",
+            "dialogue": null
+          },
+          {
+            "seconds": 19,
+            "observation": "The blonde man looks into a parked green car and finds a small box.",
+            "dialogue": null
+          },
+          {
+            "seconds": 30,
+            "observation": "The man shows a ring to a blonde woman who smiles and looks excited.",
+            "dialogue": null
+          },
+          {
+            "seconds": 41,
+            "observation": "Police officers arrest the blonde man and put him in the back of a police car.",
+            "dialogue": null
+          },
+          {
+            "seconds": 54,
+            "observation": "The man is shown in prison with handcuffs and chains around his ankles.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A blonde man proposes to his girlfriend with a ring.",
+          "The man is wrongfully arrested and framed for a crime.",
+          "He is sent to prison where he serves a long sentence and grows a beard.",
+          "His girlfriend moves on and is seen with another man.",
+          "Years later, the man receives a photograph revealing the truth about who framed him."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "blonde man framed and imprisoned",
+          "prison sentence and revenge plot",
+          "proposal ring discovery",
+          "wrongful arrest police car"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "low"
+          }
+        ],
+        "sceneQuery": "man framed for crime and sent to prison revenge story movie scene",
+        "recoveryQuery": "wrongful imprisonment movie scene framed man in prison",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 8203,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavhalar sun'iy intellekt (AI) yordamida yaratilgan musiqiy klip yoki tarizerga o'xshaydi. Taqdim etilgan manbalar orasida mazkur maxsus videoning rasmiy nomi yoki aniq filmi topilmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "discoveryLead": null,
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 1581,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video AI yordamida yaratilgan yoki reklamaviy lavha bo'lib, uning aniq nomi rasmiy manbalarda tasdiqlanmagan. Iltimos, boshqa kadr yoki lavha taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "discoveryLead": null,
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2968,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Imprisoned",
+            "year": null,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              0
+            ],
+            "observedMatch": "Mention of a character framed and imprisoned.",
+            "contradictions": [
+              "No specific visual scene correlation provided in sources."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "An Innocent Man",
+            "year": 1989,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              3,
+              5
+            ],
+            "observedMatch": "A mechanic framed by corrupt police and sent to prison.",
+            "contradictions": [
+              "Different lead actor and period details compared to the modern AI/conceptual video footage featuring Alan Ritchson lookalike."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Count of Monte Cristo",
+            "year": 2002,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              2
+            ],
+            "observedMatch": "A revenge story about a man imprisoned.",
+            "contradictions": [
+              "19th-century period setting completely conflicts with the 1970s/modern setting in the clip."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan maxsus tayyorlangan (montaj qilingan) yoki sun'iy intellekt yordamida yaratilgan rolik bo'lib, uning aniq rasmiy badiiy film yoki serial ekanligi taqdim etilgan manbalarda tasdiqlanmagan. Qo'shimcha ma'lumot kerak.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "discoveryLead": null,
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man framed for crime and sent to prison revenge story movie scene",
+      "replayed": true,
+      "organic": [
+        {
+          "title": "Alan Ritchson plays an ex-con who seeks revenge on the gangster who framed him and sent him to prison 👀",
+          "link": "https://www.facebook.com/digitalspyuk/posts/alan-ritchson-plays-an-ex-con-who-seeks-revenge-on-the-gangster-who-framed-him-a/1423294249826163/",
+          "displayedLink": "https://www.facebook.com › digitalspyuk › ... › 1423294249826163",
+          "snippet": "The film follows a man who plots revenge on a gangster who sent him to prison for a crime he didn't commit. In theaters on July 24. No photo ...",
+          "position": 1
+        },
+        {
+          "title": "He was framed and imprisoned for 13 years. How did he go from prisoner to count and revenge?",
+          "link": "https://www.youtube.com/watch?v=sz89X8yLDmY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Count of Monte Cristo (2002) is a revenge-themed film based on the classic novel by Alexandre Dumas, which tells the story of Edmond ...",
+          "position": 2
+        },
+        {
+          "title": "An Innocent Man (1989)",
+          "link": "https://m.imdb.com/title/tt0097579/",
+          "displayedLink": "https://m.imdb.com › title › tt0097579",
+          "snippet": "After airline mechanic James Rainwood is framed by two corrupt police officers, he begins plotting his revenge against them.After airline mechanic James ...",
+          "position": 3
+        },
+        {
+          "title": "An Innocent Man (film)",
+          "link": "https://en.wikipedia.org/wiki/An_Innocent_Man_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › An_Innocent_Man_(film)",
+          "snippet": "The film follows James Rainwood, an airline mechanic sent to prison when framed by crooked police officers. An Innocent Man. Theatrical release poster.",
+          "position": 4
+        },
+        {
+          "title": "Betrayed. Framed. Out for revenge. After being framed and losing the woman he loves, John Miller returns with one thing on his mind",
+          "link": "https://www.instagram.com/reel/DbAWqTbgS1h/",
+          "displayedLink": "https://www.instagram.com › reel › DbAWqTbgS1h",
+          "position": 5
+        },
+        {
+          "title": "Get Your Just Desserts with These 8 Revenge Movies",
+          "link": "https://www.netflix.com/tudum/articles/best-revenge-movies",
+          "displayedLink": "https://www.netflix.com › tudum › articles › best-revenge-movies",
+          "snippet": "When a cartel boss (Xan Cejudo) is released from prison, he moves into a nursing home for what he expects to be a restful retirement while his two inept sons ...",
+          "position": 6
+        }
+      ],
+      "credits": 0
+    },
+    {
+      "query": "blonde man framed and imprisoned prison sentence and revenge plot movie scene",
+      "organic": [
+        {
+          "title": "Framed, Caged & Fighting for the Truth | \"Imprisoned\"",
+          "link": "https://www.youtube.com/watch?v=LOxELajRk5Y",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Framed for murder. Trapped by a warden with a vendetta. Dylan Burke escaped his past — now it's hunting him. When the prison riots, ...",
+          "position": 1
+        },
+        {
+          "title": "In the gritty streets of 1970s Detroit, one wrong love changes everything.  After being framed by a ruthless gangster and losing the woman he loves, John Miller is sent t | Canal Walk Shopping Centre",
+          "link": "https://www.facebook.com/canalwalk/videos/in-the-gritty-streets-of-1970s-detroit-one-wrong-love-changes-everything-after-b/1027852050146670/",
+          "displayedLink": "https://www.facebook.com › canalwalk › ... › 1027852050146670",
+          "position": 2
+        },
+        {
+          "title": "He was framed and imprisoned for 13 years. How did he go from prisoner to count and revenge?",
+          "link": "https://www.youtube.com/watch?v=sz89X8yLDmY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Count of Monte Cristo (2002) is a revenge-themed film. Edmond Dantès's fall from hatred to revenge. After 14 Years in Prison, He Escaped as ...",
+          "position": 3
+        },
+        {
+          "title": "An Innocent Man (1989)",
+          "link": "https://m.imdb.com/title/tt0097579/",
+          "displayedLink": "https://m.imdb.com › title › tt0097579",
+          "snippet": "After airline mechanic James Rainwood is framed by two corrupt police officers, he begins plotting his revenge against them.",
+          "position": 4
+        },
+        {
+          "title": "Framed Big Guy's Revenge: The Ultimate Jailbreak Movie Clip | Danny USA",
+          "link": "https://www.facebook.com/dannyusa1/videos/framed-big-guys-revenge-the-ultimate-jailbreak-revenge-jailbreak-bigguy-moviecli/1365367715315435/",
+          "displayedLink": "https://www.facebook.com › dannyusa1 › ... › 1365367715315435",
+          "snippet": "The top half plays edited clips from an action movie about a large, blond-haired man (resembling John Cena) who is framed by police, arrested, ...",
+          "position": 5
+        },
+        {
+          "title": "An Innocent Man (film)",
+          "link": "https://en.wikipedia.org/wiki/An_Innocent_Man_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › An_Innocent_Man_(film)",
+          "snippet": "The film follows James Rainwood, an airline mechanic sent to prison when framed by crooked police officers. two cops framed him, is convicted of several ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:49:51.655Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T19:50:36.955Z",
+  "reportedCredits": 1
+}

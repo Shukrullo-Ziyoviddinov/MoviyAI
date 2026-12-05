@@ -1,0 +1,21 @@
+{
+  "calls": [],
+  "searches": [],
+  "started": "2026-12-05T20:51:35.810Z",
+  "model": "gemini-3.6-flash",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "rate_limited",
+    "status": null
+  },
+  "finished": "2026-12-05T20:52:03.568Z",
+  "reportedCredits": 0
+}

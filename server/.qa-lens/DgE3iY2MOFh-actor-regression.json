@@ -1,0 +1,229 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man in a blue jacket walks down a city street while another man is talking on a telephone inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "A man in a blue jacket looks around angrily as a black car drives away in an alleyway.",
+            "dialogue": null
+          },
+          {
+            "seconds": 29,
+            "observation": "A man shows a ring to a blonde woman in a kitchen, and she reacts with surprise and joy.",
+            "dialogue": null
+          },
+          {
+            "seconds": 40,
+            "observation": "Police officers arrest a man in a white t-shirt and lead him away in handcuffs.",
+            "dialogue": null
+          },
+          {
+            "seconds": 58,
+            "observation": "A blonde woman works as a waitress in a diner while her former partner sits in a booth.",
+            "dialogue": null
+          },
+          {
+            "seconds": 113,
+            "observation": "A bearded prisoner with long hair looks at a photograph sent to him in prison.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man in a blue jacket discovers his car is stolen and his engagement ring is missing",
+          "Police arrest an innocent man after he is framed with drugs planted in his vehicle",
+          "A man spends years in prison doing intense physical training while plotting revenge",
+          "A blonde waitress working in a diner reconnects with someone from her past",
+          "A framed convict receives a photograph that reveals the truth about his betrayal"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man framed and arrested for drugs",
+          "prisoner doing pushups behind bars",
+          "man holding engagement ring in kitchen",
+          "bearded inmate looking at photograph"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "high"
+          },
+          {
+            "name": "Elisha Cuthbert",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Josh Duhamel Elisha Cuthbert framed prisoner revenge movie scene",
+        "recoveryQuery": "man framed for drugs prison revenge movie",
+        "titleIsGuess": false,
+        "titles": [
+          "Bandit"
+        ],
+        "year": 2022,
+        "query": "Bandit 2022 movie Josh Duhamel Elisha Cuthbert",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 7114,
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Bandit",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2022,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 2022-yilda suratga olingan \"Bandit\" (Bandit) filmidir.",
+        "sourceIndexes": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "Gilbert Galvan Jr. (Josh Duhamel) AQShdagi qamoqxonadan qochib, Kanadaga yo'l oladi va u yerda yangi shaxsiyat ostida hayot boshlab, bank va zargarlik do'konlarini o'g'irlashni boshlaydi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 5,
+            "sourceQuote": "Gilbert Galvan Jr (Josh Duhamel), a charming criminal, escapes from prison and assumes a new identity in Canada. After falling in love with Andrea (Elisha ...",
+            "explanation": "Josh Duhamel ijrosidagi bosh qahramon va uning sevib qolgan ayoli sahnalari film syujetiga mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 1,
+            "sourceQuote": "A charming criminal escapes prison and crosses the border into Canada where he assumes a new identity.",
+            "explanation": "Qahramonning qamoqdan qochishi va keyingi voqealar film voqealariga to'liq mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Josh Duhamel Elisha Cuthbert framed prisoner revenge movie scene",
+      "organic": [
+        {
+          "title": "Bandit (2022) Movie Clip: Josh Duhamel & Elisha Cuthbert Heist Scene",
+          "link": "https://www.tiktok.com/@cinema_simple/video/7681561042807295252",
+          "displayedLink": "https://www.tiktok.com › @cinema_simple › video › 7681561042807295252",
+          "snippet": "Bandit (2022): A Modern Heist with Josh Duhamel and Elisha Cuthbert For those searching for the 2022 action film \"Bandit,\" this movie offers ...",
+          "position": 1
+        },
+        {
+          "title": "Watch Bandit | Prime Video",
+          "link": "https://www.amazon.com/gp/video/detail/B0B7CF11VB",
+          "displayedLink": "https://www.amazon.com › gp › ... › B0B7CF11VB",
+          "snippet": "A charming criminal escapes prison and crosses the border into Canada where he assumes a new identity. Under the guise of a security analyst, he begins flying ...",
+          "rating": 4.1,
+          "ratingCount": 2824,
+          "position": 2
+        },
+        {
+          "title": "Based on the story of The Flying Bandit, #Bandit tells the story of a charming career criminal who escapes a Michigan prison and assumes a new identity in Canada and goes on to",
+          "link": "https://www.facebook.com/SKNamibia/videos/based-on-the-story-of-the-flying-bandit-bandit-tells-the-story-of-a-charming-car/1131299327518917/",
+          "displayedLink": "https://www.facebook.com › SKNamibia › ... › 1131299327518917",
+          "position": 3
+        },
+        {
+          "title": "🎬 Bandit (2022) A thrilling true-crime drama based on the unbelievable story of \"The Flying Bandit.\" 💰🏦 After escaping prison, a charming criminal starts a new life in Canada and pulls off a record-b",
+          "link": "https://www.instagram.com/reel/DZ-PohCJqYX/",
+          "displayedLink": "https://www.instagram.com › reel › DZ-PohCJqYX",
+          "snippet": "Starring Josh Duhamel, Elisha Cuthbert, and Mel Gibson, Bandit is an entertaining crime thriller filled with daring heists, close calls, and an ...",
+          "position": 4
+        },
+        {
+          "title": "Bandit (2022) True Story: Gilbert Galvan Jr.'s Bank Robbery Secret Out | Lanisirina Hawk",
+          "link": "https://www.facebook.com/61593304785017/videos/-bandit-2022-movie-%EF%B8%8F-genre-crime-drama-thriller-starring-josh-duhamel-elisha-cut/1184627950738135/",
+          "displayedLink": "https://www.facebook.com › 61593304785017 › ... › 1184627950738135",
+          "snippet": "This is a clip from the 2022 crime thriller movie \"Bandit.\" The scene features the main character, Gilbert Galvan Jr. (played by Josh Duhamel), ...",
+          "date": "Nov 14, 2026",
+          "position": 5
+        },
+        {
+          "title": "Bandit",
+          "link": "https://tv.apple.com/ca/movie/bandit/umc.cmc.m7vqv2y9w2a38lyoulud1w35",
+          "displayedLink": "https://tv.apple.com › ca › ... › umc.cmc.m7vqv2y9w2a38lyoulu...",
+          "snippet": "Gilbert Galvan Jr (Josh Duhamel), a charming criminal, escapes from prison and assumes a new identity in Canada. After falling in love with Andrea (Elisha ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "man framed and arrested for drugs prisoner doing pushups behind bars movie scene",
+      "organic": [
+        {
+          "title": "Big Man in Jail | Dico Experiments World",
+          "link": "https://www.facebook.com/DicoExperimentsWorld/videos/big-man-in-jail/1056221434089527/",
+          "displayedLink": "https://www.facebook.com › DicoExperimentsWorld › ... › 1056221434089527",
+          "snippet": "The video shows a very muscular man with a beard, dressed in a prison uniform, sitting in a jail cell. He flexes his bicep for the camera, ...",
+          "position": 1
+        },
+        {
+          "title": "60 Days In: Tony Carries Drugs Out of Jail. | A&E",
+          "link": "https://www.facebook.com/AETV/videos/60-days-in-tony-carries-drugs-out-of-jail/881897616520860/",
+          "displayedLink": "https://www.facebook.com › AETV › ... › 881897616520860",
+          "snippet": "This documentary-style video follows an undercover inmate, Tony, in the Etowah County Jail. He identifies an older, wealthy inmate, \"Tony G,\" ...",
+          "position": 2
+        },
+        {
+          "title": "Prison Interrogation Scene: Adderall Guess Reveals Hidden Truth",
+          "link": "https://www.facebook.com/61585067267815/videos/hes-smuggling-drugs-into-prison/1154735533903023/",
+          "displayedLink": "https://www.facebook.com › 61585067267815 › ... › 1154735533903023",
+          "snippet": "In this scene from the HBO series 'The Night Of', lawyer John Stone confronts Naz Khan about his use of Adderall on the night of the crime.",
+          "position": 3
+        },
+        {
+          "title": "Walking Tall (1973) Bar Scene: Deputy Obra's Arrest Decision | JORDI",
+          "link": "https://www.facebook.com/100070474591870/videos/a-lesson-for-the-man-who-mocked-a-deputy-in-a-bar-walking-tall-1973-in-this-stre/1769650500897983/",
+          "displayedLink": "https://www.facebook.com › 100070474591870 › ... › 1769650500897983",
+          "position": 4
+        },
+        {
+          "title": "So a little while ago I was casted in a movie to be the Big Bad Desmond ...",
+          "link": "https://www.facebook.com/K.Toomer/videos/fight-scenestunt-man-toomer/2049660858811719/",
+          "displayedLink": "https://www.facebook.com › K.Toomer › ... › 2049660858811719",
+          "position": 5
+        },
+        {
+          "title": "Man Dressed as Prisoner Hitchhiking Prank Gets Police Response",
+          "link": "https://www.facebook.com/tommabecomedy/videos/dressing-up-like-a-prisoner-and-hitc-hiking/1265434145407591/",
+          "displayedLink": "https://www.facebook.com › tommabecomedy › ... › 1265434145407591",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:56:13.086Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T19:57:20.466Z",
+  "reportedCredits": 2
+}

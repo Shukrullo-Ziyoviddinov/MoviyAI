@@ -1,6 +1,32 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+import {actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+
+test('a first title guess found through the same actor guess requires independent review',()=>{
+ const clues={titles:['Example Movie'],actorHypotheses:[{name:'Actor Example',confidence:'high'}]};
+ assert.equal(actorAnchoredVideoMatch(clues,'Actor Example prison movie','Example Movie'),true);
+ assert.equal(actorAnchoredVideoMatch(clues,'a distinctive ring planted in a car movie','Example Movie'),false);
+ assert.equal(actorAnchoredVideoMatch(clues,'Actor Example prison movie','Different Movie'),false);
+ assert.equal(actorAnchoredVideoMatch({...clues,actorHypotheses:[{name:'Actor Example',confidence:'low'}]},'Actor Example movie','Example Movie'),false);
+});
+
+test('recovery retains referenced candidates even when they were last in the first search',()=>{
+ const previous=Array.from({length:6},(_,i)=>({url:`old-${i}`}));
+ const extra=Array.from({length:6},(_,i)=>({url:`new-${i}`}));
+ const merged=mergeVideoDiscoverySources(previous,extra,[5,5,-1,90,0.5]);
+ assert.equal(merged.length,10);assert.ok(merged.includes(previous[5]));
+ assert.ok(extra.every(source=>merged.includes(source)));assert.equal(new Set(merged.map(x=>x.url)).size,10);
+ assert.equal(mergeVideoDiscoverySources(previous,[previous[5],...extra],[5]).length,10);
+});
+
+test('title-less source leads must quote supplied text and reference a real observed moment',()=>{
+ const moments=[{seconds:1,observation:'A man is arrested',dialogue:null}];
+ const sources=[{title:'Actor Example plays a mechanic framed by a gangster and sent to prison',snippet:''}];
+ const lead={sourceIndex:0,momentIndex:0,sourceQuote:sources[0].title};
+ assert.equal(videoSourceLeadQuery(lead,moments,sources),sources[0].title+' film title');
+ for(const patch of [{sourceIndex:5},{momentIndex:1},{sourceIndex:0.5},{sourceQuote:'Actor Example'},{sourceQuote:'Invented Actor is framed and sent to prison'}])
+  assert.equal(videoSourceLeadQuery({...lead,...patch},moments,sources),undefined);
+});
 
 test('reconciliation considers only named sourced candidates with observed matches and no contradictions',()=>{
  const source=[{title:'The Example Film',snippet:'A crew escapes giant armoured warriors on a beach.'}];

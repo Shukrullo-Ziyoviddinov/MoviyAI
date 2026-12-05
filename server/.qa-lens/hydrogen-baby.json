@@ -1,0 +1,21 @@
+{
+  "calls": [],
+  "searches": [],
+  "started": "2026-12-05T21:52:04.453Z",
+  "model": "gemini-4-hydrogen",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "timeout",
+    "status": null
+  },
+  "finished": "2026-12-05T21:53:42.149Z",
+  "reportedCredits": 0
+}

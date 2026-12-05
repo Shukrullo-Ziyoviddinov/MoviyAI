@@ -1,0 +1,270 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 7195,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man in a blue jacket walks down a city street while another man is talking on a telephone inside a shop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "A man in a blue jacket looks around angrily as a black car drives away in an alleyway.",
+            "dialogue": null
+          },
+          {
+            "seconds": 29,
+            "observation": "A man shows a ring to a blonde woman in a kitchen, and she reacts with surprise and joy.",
+            "dialogue": null
+          },
+          {
+            "seconds": 40,
+            "observation": "Police officers arrest a man in a white t-shirt and lead him away in handcuffs.",
+            "dialogue": null
+          },
+          {
+            "seconds": 58,
+            "observation": "A blonde woman works as a waitress in a diner while her former partner sits in a booth.",
+            "dialogue": null
+          },
+          {
+            "seconds": 113,
+            "observation": "A bearded prisoner with long hair looks at a photograph sent to him in prison.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man in a blue jacket discovers his car is stolen and his engagement ring is missing",
+          "Police arrest an innocent man after he is framed with drugs planted in his vehicle",
+          "A man spends years in prison doing intense physical training while plotting revenge",
+          "A blonde waitress working in a diner reconnects with someone from her past",
+          "A framed convict receives a photograph that reveals the truth about his betrayal"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man framed and arrested for drugs",
+          "prisoner doing pushups behind bars",
+          "man holding engagement ring in kitchen",
+          "bearded inmate looking at photograph"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Josh Duhamel",
+            "confidence": "high"
+          },
+          {
+            "name": "Elisha Cuthbert",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Josh Duhamel Elisha Cuthbert framed prisoner revenge movie scene",
+        "recoveryQuery": "man framed for drugs prison revenge movie",
+        "titleIsGuess": false,
+        "titles": [
+          "Bandit"
+        ],
+        "year": 2022,
+        "query": "Bandit 2022 movie Josh Duhamel Elisha Cuthbert",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2270,
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Bandit",
+        "titleUz": null,
+        "titleRu": "Бандит",
+        "year": 2022,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 2022-yilda suratga olingan «Bandit» (Bandit) filmi.",
+        "sourceIndexes": [
+          1,
+          3
+        ],
+        "language": "uz",
+        "summary": "Gilbert Galvan Jr (Josh Duhamel) qamoqdan qochib, Kanadada yangi hayot boshlaydi va banklarni o'g'irlashni davom ettiradi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 1,
+            "sourceQuote": "Gilbert Galvan Jr (Josh Duhamel), a charming criminal, escapes from prison and assumes a new identity.",
+            "explanation": "Josh Duhamel bosh rolni ijro etgan va videoda uning qamoqdan qochib yangi hayot boshlagani ko'rsatilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 2,
+            "sourceIndex": 3,
+            "sourceQuote": "Mel Gibson, Elisha Cuthbert, and Josh Duhamel in Bandit (2022).",
+            "explanation": "Videoda Elisha Cuthbert va Josh Duhamel ishtirokidagi sahnalar mavjud.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Josh Duhamel Elisha Cuthbert framed prisoner revenge movie scene",
+      "organic": [
+        {
+          "title": "Bandit (2022) Movie Clip: Josh Duhamel & Elisha Cuthbert Heist Scene",
+          "link": "https://www.tiktok.com/@cinema_simple/video/7681561042807295252",
+          "displayedLink": "https://www.tiktok.com › @cinema_simple › video › 7681561042807295252",
+          "snippet": "Josh Duhamel & Elisha Cuthbert Heist Scene … this movie offers a high-stakes heist story starring Josh Duhamel and Elisha Cuthbert. just ...",
+          "position": 1
+        },
+        {
+          "title": "Bandit I Official Trailer",
+          "link": "https://www.youtube.com/watch?v=sSjYZXVXiaM",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Gilbert Galvan Jr (Josh Duhamel), a charming criminal, escapes from prison and assumes a new identity. (Elisha Cuthbert), Based on the true ...",
+          "position": 2
+        },
+        {
+          "title": "Under orders from a ruthless crime boss, a getaway driver must battle his conscience and drive an unsuspecting crew member to an ambush execution. There is a long drive ahead. BRI",
+          "link": "https://www.facebook.com/TheReelGodfather/videos/bring-him-to-me-official-trailer-hd/1240881270207984/",
+          "displayedLink": "https://www.facebook.com › TheReelGodfather › ... › 1240881270207984",
+          "snippet": "This clip is from the 2022 crime drama 'Bandit' starring Josh Duhamel as Gilbert Galvan Jr. The scene opens with his partner (Elisha Cuthbert) ...",
+          "position": 3
+        },
+        {
+          "title": "Bandit (2022)",
+          "link": "https://m.imdb.com/title/tt9853500/",
+          "displayedLink": "https://m.imdb.com › title › tt9853500",
+          "snippet": "Mel Gibson, Elisha Cuthbert, and Josh Duhamel in Bandit (2022). After escaping a Michigan prison, a charming career criminal assumes a new identity in Canada.",
+          "position": 4
+        },
+        {
+          "title": "Final Scene of Bandit (2022) Mel Gibson, Josh Duhamel & Elisha Cuthbert HD NEW MOVIE",
+          "link": "https://www.youtube.com/watch?v=sS5Z9pYCFl8",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Final Scene of Bandit (2022) Mel Gibson, Josh Duhamel & Elisha Cuthbert HD NEW MOVIE. Dog's Tasty Revenge On His Owner",
+          "position": 5
+        },
+        {
+          "title": "Bandit Official Trailer: The Flying Bandit True Story Bank Heists | Redbox",
+          "link": "https://www.facebook.com/redbox/videos/bandit-official-trailer/1326560657881282/",
+          "displayedLink": "https://www.facebook.com › redbox › ... › 1326560657881282",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T19:54:10.799Z",
+  "metadata": {
+    "durationSeconds": 88.965,
+    "sizeBytes": 10812123,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Bandit",
+    "titleUz": null,
+    "titleRu": "Бандит",
+    "year": 2022,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Bandit I Official Trailer",
+        "url": "https://www.youtube.com/watch?v=sSjYZXVXiaM"
+      },
+      {
+        "title": "Bandit (2022)",
+        "url": "https://m.imdb.com/title/tt9853500/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Bandit I Official Trailer",
+        "url": "https://www.youtube.com/watch?v=sSjYZXVXiaM"
+      },
+      {
+        "title": "Bandit (2022)",
+        "url": "https://m.imdb.com/title/tt9853500/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Gilbert Galvan Jr (Josh Duhamel) qamoqdan qochib, Kanadada yangi hayot boshlaydi va banklarni o'g'irlashni davom ettiradi.",
+        "sources": [
+          {
+            "title": "Bandit I Official Trailer",
+            "url": "https://www.youtube.com/watch?v=sSjYZXVXiaM"
+          },
+          {
+            "title": "Bandit (2022)",
+            "url": "https://m.imdb.com/title/tt9853500/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T19:54:55.188Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T19:54:56.751Z",
+  "reportedCredits": 1
+}

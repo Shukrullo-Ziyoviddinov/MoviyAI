@@ -1,0 +1,337 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 16906,
+      "usage": {
+        "promptTokenCount": 3091,
+        "candidatesTokenCount": 505,
+        "totalTokenCount": 3951,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2198
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          }
+        ],
+        "thoughtsTokenCount": 355,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 0.5,
+            "observation": "A hand pushes open a wooden door to reveal a snowy outdoor setting.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2.5,
+            "observation": "Across a snowy gap, an old dilapidated wooden outhouse with a toilet seat stands exposed.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A shivering young man with blonde hair wrapped in a dark blanket looks out miserably.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7,
+            "observation": "View looking down at the young man's bare feet hesitating before the freezing floorboards.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10.5,
+            "observation": "The man dashes across a narrow wooden plank suspended over snow-covered trees toward the outhouse.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "He leaps toward the door, slips, and his blanket gets whipped away by the wind as he screams.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Distinctive 2D animated lighting and character design by Sergio Pablos Animation Studios",
+          "Postman Jesper in Smeerensburg trying to reach an outdoor outhouse in freezing snowy winter",
+          "Bare feet walking on a precarious high wooden plank in the snow"
+        ],
+        "visualMedium": "animation",
+        "searchAnchors": [
+          "outhouse across narrow wooden plank",
+          "character wrapped in blanket bare feet snow",
+          "animated outhouse in freezing winter"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Jason Schwartzman",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "animated movie postman bare feet blanket narrow plank outhouse winter snow",
+        "recoveryQuery": "animated postman running to outdoor toilet over narrow plank snow",
+        "titleIsGuess": false,
+        "titles": [
+          "Klaus",
+          "Клаус"
+        ],
+        "year": 2019,
+        "query": "Klaus 2019 outhouse scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 43658,
+      "usage": {
+        "promptTokenCount": 4686,
+        "candidatesTokenCount": 229,
+        "totalTokenCount": 5359,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 286
+          }
+        ],
+        "thoughtsTokenCount": 444,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "visualStyle": "Stylized hand-drawn 2D animation with advanced volumetric shading, digital rim lighting, angular shapes, and painterly environmental textures resembling 3D depth.",
+        "characterDescriptions": [
+          "A slender, pale young man with wavy light-brown/dirty-blonde hair, large wide eyes with droopy upper eyelids, a prominent bulbous pink nose, large ears, and long spindly fingers, wrapped shivering in a dark blanket or coat."
+        ],
+        "hypotheses": [
+          {
+            "title": "Klaus",
+            "character": "Jesper Johansen",
+            "confidence": "high",
+            "visibleSupport": "The character's unique facial anatomy (large droopy eyes, elongated pink nose, wavy hair) and the proprietary 2D volumetric lighting style match Jesper Johansen at his rundown post in Smeerensburg from Sergio Pablos's Klaus."
+          }
+        ],
+        "characterQuery": "Jesper freezing blanket outhouse Klaus 2019 animation"
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 54797,
+      "usage": {
+        "promptTokenCount": 4014,
+        "candidatesTokenCount": 319,
+        "totalTokenCount": 4955,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1816
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2198
+          }
+        ],
+        "thoughtsTokenCount": 622,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Klaus",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu lavha 2019-yilda chiqarilgan mashhur animatsion film — «Klaus» (Klaus) multfilmidan olingan. Unda bosh qahramon pochtachi Jesper Johansenning Smeerensburg shaharchasidagi sovuq sharoitda qiynalayotgani ko'rsatilgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          3
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 1,
+            "sourceQuote": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+            "explanation": "Lavhadagi sariq sochli, adyolga o'rangan personaj «Klaus» multfilmining bosh qahramoni Jesper Johansen hisoblanadi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "elapsedMs": 39887,
+      "usage": {
+        "promptTokenCount": 4321,
+        "candidatesTokenCount": 330,
+        "totalTokenCount": 4976,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2123
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 2198
+          }
+        ],
+        "thoughtsTokenCount": 325,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Klaus",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu lavha 2019-yilda chiqarilgan «Klaus» to'liq metrajli animatsion filmidan olingan. Unda bosh qahramon Jesper shimoldagi sovuq va xaroba Smeerensburg shahriga surgun qilinganidan so'ng qish qahratonida qiynalayotgani aks etgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          7
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 7,
+            "sourceQuote": "The story follows Jesper (Jason Schwartzman), a spoiled and lazy postman sent to the remote, gloomy town of Smeerensburg as punishment.",
+            "explanation": "Kadrdagi sariq sochli bosh qahramon Jesper o'zining Smeerensburgdagi sovuq va xaroba boshpanasida adyolga o'ralgan holda ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Jason Schwartzman animated movie postman bare feet blanket narrow plank outhouse winter snow",
+      "organic": [
+        {
+          "title": "Klaus (2019)",
+          "link": "https://m.imdb.com/title/tt4729430/",
+          "displayedLink": "https://m.imdb.com › title › tt4729430",
+          "snippet": "Jason Schwartzman, When Smeerensburg's new postman, Jesper, befriends toymaker Klaus, their gifts melt an age-old feud and deliver a sleigh full of holiday ...",
+          "position": 1
+        },
+        {
+          "title": "Klaus (film)",
+          "link": "https://en.wikipedia.org/wiki/Klaus_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Klaus_(film)",
+          "snippet": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+          "position": 2
+        },
+        {
+          "title": "Klaus Review: Animated April",
+          "link": "https://intheirownleague.com/2022/04/22/klaus-review-animated-april/",
+          "displayedLink": "https://intheirownleague.com › 2022 › ... › klaus-review-animated-april",
+          "snippet": "The film follows Jesper, the spoiled son of the Postmaster General, who wants a life of leisure instead of training to become a postman.",
+          "date": "Apr 22, 2022",
+          "position": 3
+        },
+        {
+          "title": "The cast of Klaus cracks the tough questions like \"how does Santa fit down small chimneys?\" Don't miss Jason Schwartzman and Rashida Jones in Klaus, now streaming on Netflix",
+          "link": "https://www.facebook.com/NetflixFamily/posts/the-cast-of-klaus-cracks-the-tough-questions-like-how-does-santa-fit-down-small-/798133947292265/",
+          "displayedLink": "https://www.facebook.com › NetflixFamily › ... › 798133947292265",
+          "snippet": "The story follows Jesper (Jason Schwartzman), a spoiled and lazy postman sent to the remote, gloomy town of Smeerensburg as punishment. There, ...",
+          "position": 4
+        },
+        {
+          "title": "Watch Klaus | Netflix Official Site",
+          "link": "https://www.netflix.com/title/80183187",
+          "displayedLink": "https://www.netflix.com › title › 80183187",
+          "snippet": "A selfish postman and a reclusive toymaker form an unlikely friendship, delivering joy to a cold, dark town that desperately needs it. Starring: Jason ...",
+          "position": 5
+        },
+        {
+          "title": "Klaus: A very delightful and inventive Christmas film.",
+          "link": "https://www.animatedantic.com/single-post/2019/11/19/klaus-a-very-delightful-and-inventive-christmas-film",
+          "displayedLink": "https://www.animatedantic.com › single-post › ... › klaus-a-very-delightful-and...",
+          "snippet": "A young postman named Jesper (Jason Schwartzman) has been failing badly at a postal academy. acts all snooty and snobbish while there.",
+          "date": "Nov 19, 2019",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Klaus\" Jesper Johansen animated film character",
+      "organic": [
+        {
+          "title": "Jesper Johansson | Heroes Wiki - Fandom",
+          "link": "https://hero.fandom.com/wiki/Jesper_Johansson",
+          "displayedLink": "https://hero.fandom.com › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of Netflix Animation's 1st full-length feature film Klaus. He was the lazy and spoiled (but big hearted) son of the ...",
+          "position": 1
+        },
+        {
+          "title": "Klaus (film)",
+          "link": "https://en.wikipedia.org/wiki/Klaus_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Klaus_(film)",
+          "snippet": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+          "position": 2
+        },
+        {
+          "title": "Klaus | Official Trailer | Netflix",
+          "link": "https://www.youtube.com/watch?v=taE3PwurhYM",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "This holiday season, discover the unlikely friendship that launched a legend. Watch Klaus on #Netflix November 15th, 2019.",
+          "position": 3
+        },
+        {
+          "title": "Klaus (2019) - Full cast & crew",
+          "link": "https://www.imdb.com/title/tt4729430/fullcredits/",
+          "displayedLink": "https://www.imdb.com › title › tt4729430 › fullcredits",
+          "snippet": "Cast ; Jason Schwartzman · Jesper. (voice) ; J.K. Simmons · Klaus. (voice) ; Rashida Jones · Alva. (voice) ; Will Sasso · Mr. Ellingboe. (voice) ; Neda Margrethe Labba.",
+          "position": 4
+        },
+        {
+          "title": "Jesper Johansson - Sexypedia",
+          "link": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson",
+          "displayedLink": "https://sexypedia.miraheze.org › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of the animated movie Klaus (2019). Jesper is lazy and spoiled, but still has a big heart, and lives a life of ...",
+          "position": 5
+        },
+        {
+          "title": "How Jesper Johansen Invented the Naughty List in Klaus 2019",
+          "link": "https://www.facebook.com/61595923245512/videos/untitled-video/1841551447091009/",
+          "displayedLink": "https://www.facebook.com › 61595923245512 › ... › 1841551447091009",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T21:58:28.209Z",
+  "model": "gemini-3.8-flash",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "timeout",
+    "status": null
+  },
+  "finished": "2026-12-05T22:01:45.227Z",
+  "reportedCredits": 2
+}
