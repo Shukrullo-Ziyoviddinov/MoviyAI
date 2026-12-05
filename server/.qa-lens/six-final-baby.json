@@ -1,0 +1,233 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4323,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A hand pulls a shoelace tied to a baby's red shoe.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2,
+            "observation": "A man in a leather jacket makes faces behind prison bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A gorilla looks through enclosure glass.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler in striped shirt and denim overalls sits on the floor near a gorilla enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 20,
+            "observation": "The toddler reaches out and cries towards the gorilla.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The gorilla hits the glass partition while looking at the people outside.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A gorilla behind glass in a zoo or enclosure.",
+          "A toddler wearing denim overalls and a striped shirt.",
+          "Adults watching the gorilla and reacting through a barrier.",
+          "A shoelace trick being played near the toddler's shoe."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "gorilla behind zoo glass partition",
+          "toddler in striped shirt and overalls",
+          "men interacting with gorilla at zoo"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "gorilla behind zoo glass toddler overalls",
+        "recoveryQuery": "zoo gorilla enclosure baby shoelace people watching",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "gorilla behind zoo glass toddler overalls",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2326,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu videodagi lavha 1994-yilda suratga olingan «Baby's Day Out» («Mladenets na progulke») filmiga tegishli.",
+        "sourceIndexes": [
+          1
+        ],
+        "language": "uz",
+        "summary": "Kichkintoyning hayvonot bog'ida gorilla qafasiga tushib qolgani va qiziqarli voqealar aks etgan komediya.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 1,
+            "sourceQuote": "This is a humorous video edit of a scene from the 1994 movie \"Baby's Day Out. ... The climax shows the baby in a zoo gorilla enclosure, calmly ...",
+            "explanation": "Videoda chaqaloqning hayvonot bog'ida gorilla qafasidagi oynasi ortida o'tirgani ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "gorilla behind zoo glass toddler overalls movie scene",
+      "organic": [
+        {
+          "title": "Amazing movie 😸 | Forno Fiorentino",
+          "link": "https://www.facebook.com/fornofiorentino/videos/amazing-movie/1014436593696017/",
+          "displayedLink": "https://www.facebook.com › fornofiorentino › ... › 1014436593696017",
+          "snippet": "' A blonde toddler in striped shirt and denim overalls is accidentally placed inside a zoo's gorilla enclosure. A large silverback gorilla ...",
+          "position": 1
+        },
+        {
+          "title": "Bro messed with the wrong Kid😂 | Baby's Day Out (1994) - 4k Edit | NO BATIDÃO (slowed)",
+          "link": "https://www.facebook.com/100067145867104/videos/bro-messed-with-the-wrong-kid-babys-day-out-1994-4k-edit-no-batid%C3%A3o-slowed/2451017445402625/",
+          "displayedLink": "https://www.facebook.com › 100067145867104 › ... › 2451017445402625",
+          "snippet": "This is a humorous video edit of a scene from the 1994 movie \"Baby's Day Out. ... The climax shows the baby in a zoo gorilla enclosure, calmly ...",
+          "position": 2
+        },
+        {
+          "title": "Baby Days Out Gorilla Scene Nostalgia for 80s 90s Generation | Mesin Waktu",
+          "link": "https://www.facebook.com/MesinWaktuFP/videos/baby-days-out-scene-gorilla-babydaysout-filmjadul-generasi90an-generasi80an-90an/1408260038130040/",
+          "displayedLink": "https://www.facebook.com › MesinWaktuFP › ... › 1408260038130040",
+          "position": 3
+        },
+        {
+          "title": "A heartwarming zoo moment has captured millions of hearts after a little boy playfully ...",
+          "link": "https://www.instagram.com/reel/DbdV_oTyfF5/",
+          "displayedLink": "https://www.instagram.com › reel › DbdV_oTyfF5",
+          "position": 4
+        },
+        {
+          "title": "Woman and Baby Gorilla Share Curious Glass Window Moment | Beyond the Frame",
+          "link": "https://www.facebook.com/BeyonddtheFrame/videos/denim-jacket-stance-through-glass-reminds-how-presence-transforms-into-dialogue/2379335692550410/",
+          "displayedLink": "https://www.facebook.com › BeyonddtheFrame › ... › 2379335692550410",
+          "position": 5
+        },
+        {
+          "title": "GORILLA RAISES BOTH ARMS TO COPY TODDLER AT ZOO GLASS 'DID HE JUST SHRUG'",
+          "link": "https://www.youtube.com/shorts/R0tfkAfgR6M",
+          "displayedLink": "https://www.youtube.com › shorts › R0tfkAfgR6M",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:11:06.075Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Bro messed with the wrong Kid😂 | Baby's Day Out (1994) - 4k Edit | NO BATIDÃO (slowed)",
+        "url": "https://www.facebook.com/100067145867104/videos/bro-messed-with-the-wrong-kid-babys-day-out-1994-4k-edit-no-batid%C3%A3o-slowed/2451017445402625/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Bro messed with the wrong Kid😂 | Baby's Day Out (1994) - 4k Edit | NO BATIDÃO (slowed)",
+        "url": "https://www.facebook.com/100067145867104/videos/bro-messed-with-the-wrong-kid-babys-day-out-1994-4k-edit-no-batid%C3%A3o-slowed/2451017445402625/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Kichkintoyning hayvonot bog'ida gorilla qafasiga tushib qolgani va qiziqarli voqealar aks etgan komediya.",
+        "sources": [
+          {
+            "title": "Bro messed with the wrong Kid😂 | Baby's Day Out (1994) - 4k Edit | NO BATIDÃO (slowed)",
+            "url": "https://www.facebook.com/100067145867104/videos/bro-messed-with-the-wrong-kid-babys-day-out-1994-4k-edit-no-batid%C3%A3o-slowed/2451017445402625/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:11:42.213Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:11:43.457Z",
+  "reportedCredits": 1
+}

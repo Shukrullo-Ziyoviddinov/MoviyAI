@@ -1,0 +1,248 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4271,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A dark-haired man wearing a black leather jacket turns around in a dim, foggy forest at night.",
+            "dialogue": null
+          },
+          {
+            "seconds": 1,
+            "observation": "A woman approaches the man from behind in the dark forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The man and woman embrace tightly in the darkness of the woods.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "The man holds the woman closely while looking past her shoulder with a solemn expression.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A young man with dark hair in a leather jacket",
+          "A young woman with long hair",
+          "Nighttime setting in a foggy forest with sparse trees",
+          "Emotional embrace between two characters"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man in leather jacket hugging woman in dark forest",
+          "nighttime woods embrace scene"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev hugging in forest night scene",
+        "recoveryQuery": "couple embracing in dark forest at night scene",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest scene embrace",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2352,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Bu kadrlar \"Vampir kundaliklari\" (The Vampire Diaries) teleserialidan olingan bo'lib, unda Ian Somerhalder (Damon Salvatore) va Nina Dobrev (Elena Gilbert) tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          4
+        ],
+        "language": "uz",
+        "summary": "Mistik teleserialda ikki vampir aka-inining oddiy qiz uchun kurashi va sirlarga boy shahar hayoti hikoya qilinadi.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 4,
+            "sourceQuote": "The footage features actress Nina Dobrev as Elena Gilbert and actor Ian Somerhalder as Damon Salvatore.",
+            "explanation": "Videoda Ian Somerhalder (Damon Salvatore) va Nina Dobrev (Elena Gilbert) o'rmonda quchoqlashib turgani ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev hugging in forest night scene movie scene",
+      "organic": [
+        {
+          "title": "Stefan's Arms = safest place 🥰 #stefan #elena #stelena #damon #love | Janu Snow",
+          "link": "https://www.facebook.com/janu.snow.1433/videos/stefans-arms-safest-place-stefan-elena-stelena-damon-love/1607602173170269/",
+          "displayedLink": "https://www.facebook.com › janu.snow.1433 › ... › 1607602173170269",
+          "snippet": "This is a dramatic fan-edit montage from the TV series 'The Vampire Diaries' focused on the romantic relationship between Damon Salvatore (Ian ...",
+          "position": 1
+        },
+        {
+          "title": "Delena Hugging on the Beach - Quotes Vampire Diaries",
+          "link": "https://www.pinterest.com/pin/delena-hugging-on-the-beach--11962755253109049/",
+          "displayedLink": "https://www.pinterest.com › pin › delena-hugging-on-the-beach...",
+          "snippet": "Experience a heartwarming moment as Delena embraces each other on the beautiful beach. This touching scene captures the love and connection between the two.",
+          "position": 2
+        },
+        {
+          "title": "Nina Dobrev & Ian Somerhalder's Cutest Moments #thevampirediaries #tvd #ninadobrev #iansomerhalder",
+          "link": "https://www.youtube.com/shorts/zm8px4BRXZc",
+          "displayedLink": "https://www.youtube.com › shorts › zm8px4BRXZc",
+          "position": 3
+        },
+        {
+          "title": "nian scenepack",
+          "link": "https://www.youtube.com/watch?v=yyCqT3UAWe8",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Ian & Nina : What's a soulmate? Nikki Reed & Ian Somerhalder Walked Away From Hollywood. Freedom",
+          "position": 4
+        },
+        {
+          "title": "Jacob James Mailes on Reels",
+          "link": "https://www.facebook.com/Jacobjacob.88/videos/1152066967472920/",
+          "displayedLink": "https://www.facebook.com › Jacobjacob.88 › videos › 1152066967472920",
+          "snippet": "The footage features actress Nina Dobrev as Elena Gilbert and actor Ian Somerhalder as Damon Salvatore. The sequence begins with close-up shots of the two ...",
+          "position": 5
+        },
+        {
+          "title": "In this emotional scene on a cabin porch at night, Stefan tries to comfort a hurt and upset Elena. Elena worries that Stefan and Damon are keeping secrets from her and feels like she is losing control",
+          "link": "https://www.instagram.com/reel/Dbaqnx-oMqh/",
+          "displayedLink": "https://www.instagram.com › reel › Dbaqnx-oMqh",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:00:12.143Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Stefan's Arms = safest place 🥰 #stefan #elena #stelena #damon #love | Janu Snow",
+        "url": "https://www.facebook.com/janu.snow.1433/videos/stefans-arms-safest-place-stefan-elena-stelena-damon-love/1607602173170269/"
+      },
+      {
+        "title": "Jacob James Mailes on Reels",
+        "url": "https://www.facebook.com/Jacobjacob.88/videos/1152066967472920/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Stefan's Arms = safest place 🥰 #stefan #elena #stelena #damon #love | Janu Snow",
+        "url": "https://www.facebook.com/janu.snow.1433/videos/stefans-arms-safest-place-stefan-elena-stelena-damon-love/1607602173170269/"
+      },
+      {
+        "title": "Jacob James Mailes on Reels",
+        "url": "https://www.facebook.com/Jacobjacob.88/videos/1152066967472920/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik teleserialda ikki vampir aka-inining oddiy qiz uchun kurashi va sirlarga boy shahar hayoti hikoya qilinadi.",
+        "sources": [
+          {
+            "title": "Stefan's Arms = safest place 🥰 #stefan #elena #stelena #damon #love | Janu Snow",
+            "url": "https://www.facebook.com/janu.snow.1433/videos/stefans-arms-safest-place-stefan-elena-stelena-damon-love/1607602173170269/"
+          },
+          {
+            "title": "Jacob James Mailes on Reels",
+            "url": "https://www.facebook.com/Jacobjacob.88/videos/1152066967472920/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:00:37.448Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:00:38.754Z",
+  "reportedCredits": 1
+}

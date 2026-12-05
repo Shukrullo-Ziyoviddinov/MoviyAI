@@ -50,7 +50,7 @@ try{
   const deadline=AbortSignal.timeout(180000);
   while(file.state==='PROCESSING'){await pause(1500,undefined,{signal:deadline});file=await ai.files.get({name:uploaded});}
   if(file.state!=='ACTIVE'||!file.uri)throw Error('FILE_NOT_ACTIVE');
-  const find=createImageMovieSearch({reviewFrames:async(_uri,_mime,seconds,signal)=>extractLocalReviewFrames(video.filePath,seconds,signal),searchWeb:async(query,options)=>{const entry={query};report.searches.push(entry);const response=await searchWeb(query,options);entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
+  const find=createImageMovieSearch({reviewFrames:async(_uri,_mime,seconds,signal,preferred)=>extractLocalReviewFrames(video.filePath,seconds,signal,preferred),searchWeb:async(query,options)=>{const entry={query};report.searches.push(entry);const response=await searchWeb(query,options);entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
   const result=await find('Ushbu videodagi kinoni toping.',[{mimeType:video.metadata.mimeType,fileUri:file.uri,durationSeconds:video.metadata.durationSeconds}],undefined,deadline,'brief');
   report.result=result.movie;report.outcome='identity_validated';
  });

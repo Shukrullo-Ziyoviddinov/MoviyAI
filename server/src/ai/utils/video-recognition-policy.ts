@@ -29,12 +29,18 @@ export function videoSearchPlan(clues:{searchAnchors?:string[];sceneQuery?:strin
  const rawScene=clean(clues.sceneQuery??'');
  const scene=rawScene?[...actorNames.filter(name=>!rawScene.toLowerCase().includes(name.toLowerCase())),rawScene].join(' ').slice(0,350):'';
  const observations=clean([...untimedObservations,...moments.map(item=>item.observation).slice(-3)].join(' '));
- const dialogue=moments.map(item=>item.dialogue?.trim()).find(value=>value&&value.length>=15);
+ const dialogueLines=moments.map(item=>item.dialogue?.trim()).filter((value):value is string=>!!value&&value.length>=15);
+ // A short line naming a person/place is often indexed more precisely than a generic action.
+ // Keep it independent from actor/title guesses and never use it as identification proof.
+ const sentenceWords=new Set(['The','This','That','What','Where','When','Why','How','And','But','You','Your','Yes','Not','Please','There','Then','They','We']);
+ const namedDialogue=dialogueLines.find(line=>line.length<=100&&[...line.matchAll(/\p{Lu}\p{Ll}{2,}/gu)]
+  .some(word=>word.index!>0&&!sentenceWords.has(word[0])&&!/['’]/.test(line[word.index!+word[0].length]??'')));
+ const dialogue=namedDialogue??dialogueLines[0];
  const spoken=dialogue?`"${dialogue.replace(/["\r\n]/g,' ')}" movie film`:'';
  const primary=asFilmQuery(scene)||(anchored?asFilmQuery([...actorNames.slice(0,1),anchors].join(' ').slice(0,335)):'')||
   spoken||(observations?`${observations} movie film`.slice(0,350):'');
  const independent=clean(clues.recoveryQuery??'');
- const recovery=[anchored,focused,asFilmQuery(independent),observations?`${observations} movie film`.slice(0,350):'',spoken].find(query=>query&&query.toLowerCase()!==primary.toLowerCase());
+ const recovery=[namedDialogue?spoken:'',anchored,focused,asFilmQuery(independent),observations?`${observations} movie film`.slice(0,350):'',spoken].find(query=>query&&query.toLowerCase()!==primary.toLowerCase());
  return {moments,untimedObservations,primary,recovery};
 }
 

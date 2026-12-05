@@ -1,0 +1,281 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 8677,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "A man in a light shirt and tie stands in a vehicle holding onto overhead straps while another man in a suit fights him.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A man resembling Rowan Atkinson in a light blue shirt makes a yawning face inside a cable car or vehicle.",
+            "dialogue": "Ooh."
+          },
+          {
+            "seconds": 10,
+            "observation": "A flashback sequence shows monks training in martial arts in a courtyard, intercut with Rowan Atkinson in monk robes.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "A monk walks barefoot across glowing hot coals.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 25,
+            "observation": "A monk drags a heavy rock tied to a rope with his body.",
+            "dialogue": "When mind is master of the body, you will be warrior once more."
+          },
+          {
+            "seconds": 57,
+            "observation": "Rowan Atkinson points a gun forward inside the vehicle and speaks to Ambrose.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "A face resembling Rowan Atkinson is deepfaked onto an action sequence inside a moving cable car or gondola.",
+          "Kung fu training flashback featuring monks walking on fire and dragging rocks.",
+          "A man in a suit is repeatedly thrown around inside the cabin while Rowan Atkinson holds straps.",
+          "On-screen caption reads HE HAS A WILL OF STEEL! at the top of the video."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "deepfake Rowan Atkinson action scene cable car",
+          "Johnny English cable car fight scene",
+          "monk walking on hot coals training flashback"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Dominic West",
+            "confidence": "medium"
+          }
+        ],
+        "sceneQuery": "Johnny English Reborn cable car fight scene Rowan Atkinson Dominic West",
+        "recoveryQuery": "spy action movie cable car gondola fight scene",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Reborn"
+        ],
+        "year": 2011,
+        "query": "Johnny English Reborn cable car fight",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3410,
+      "result": {
+        "matched": true,
+        "title": "Johnny English Reborn",
+        "titleUz": "Jonni Inglish: Qaytadan",
+        "titleRu": "Агент Джонни Ингилиш 2",
+        "year": 2011,
+        "confidence": "high",
+        "answer": "Ushbu videodagi lavha 2011-yilda suratga olingan «Jonni Inglish: Qaytadan» (Johnny English Reborn) komediya filmidan olingan.",
+        "sourceIndexes": [
+          0,
+          1,
+          4
+        ],
+        "language": "uz",
+        "summary": "Jonni Inglish maxfiy agentlikka qaytib, yovuz niyatli tashkilotni fosh qilish uchun kurashadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 4,
+            "sourceQuote": "He pursues Ambrose down the mountainside, and they fight in a cable car.",
+            "explanation": "Jonni Inglish va Saymon Ambrose osma kanat yo'li vagonida (cable car) jang qilmoqda.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 1,
+            "sourceQuote": "Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West).",
+            "explanation": "Jonni Inglish vagon ichida qurol o'qtalib 'It's all over, Ambrose' deb aytmoqda.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "cable car fight scene Rowan Atkinson Dominic West movie scene",
+      "organic": [
+        {
+          "title": "💀 THOUGHT: He has a will of steel. During a high-altitude cable car ...",
+          "link": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › Dbyy7UQTTfI",
+          "snippet": "The scene comes from the 2011 spy comedy Johnny English Reborn, directed by Oliver Parker. Starring Rowan Atkinson alongside Dominic West, the ...",
+          "position": 1
+        },
+        {
+          "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+          "link": "https://www.youtube.com/watch?v=4x1rlz-IYUk",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "... CLIP DESCRIPTION: Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West). FILM DESCRIPTION: When a team ...",
+          "position": 2
+        },
+        {
+          "title": "For the action scenes, Rowan Atkinson insisted on doing many of his own ...",
+          "link": "https://www.instagram.com/reel/DVQgAv-EeM7/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DVQgAv-EeM7",
+          "snippet": "This edit splices together his intense, deadpan martial-arts training in the mountains with a later fight scene aboard a gondola/cable car. My ...",
+          "position": 3
+        },
+        {
+          "title": "Mr Bean best comedy scene Hindi [Jonny english reborn] ...",
+          "link": "https://www.facebook.com/61587156126532/videos/mr-bean-best-comedy-scene-hindi-jonny-english-reborn-mr-bean-to-correct-his-mist/973800022209461/",
+          "displayedLink": "https://www.facebook.com › 61587156126532 › ... › 973800022209461",
+          "snippet": "The video then cuts to the cable-car fight sequence from the same movie, where Johnny English struggles awkwardly while another agent says ...",
+          "position": 4
+        },
+        {
+          "title": "Johnny English Reborn",
+          "link": "https://en.wikipedia.org/wiki/Johnny_English_Reborn",
+          "displayedLink": "https://en.wikipedia.org › wiki › Johnny_English_Reborn",
+          "snippet": "He pursues Ambrose down the mountainside, and they fight in a cable car. ... \"Gillian Anderson, Dominic West and Join Rowan Atkinson in 'Johnny English Reborn'\".",
+          "position": 5
+        },
+        {
+          "title": "Johnny English Reborn: Working Hard Vs Working Smart Scene With ...",
+          "link": "https://www.facebook.com/chrismwalkerentrepreneur/videos/johnny-english-reborn-is-a-2011-british-spy-comedy-film-directed-by-oliver-parke/1618589479468705/",
+          "displayedLink": "https://www.facebook.com › chrismwalkerentrepreneur › ... › 1618589479468705",
+          "snippet": "The scene takes place in an upscale restaurant where Johnny English (Rowan Atkinson) meets agent Simon Ambrose (Dominic West). On-screen ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:10:22.335Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Johnny English Reborn",
+    "titleUz": "Jonni Inglish: Qaytadan",
+    "titleRu": "Агент Джонни Ингилиш 2",
+    "year": 2011,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "💀 THOUGHT: He has a will of steel. During a high-altitude cable car ...",
+        "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+      },
+      {
+        "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+        "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+      },
+      {
+        "title": "Johnny English Reborn",
+        "url": "https://en.wikipedia.org/wiki/Johnny_English_Reborn"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "💀 THOUGHT: He has a will of steel. During a high-altitude cable car ...",
+        "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+      },
+      {
+        "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+        "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+      },
+      {
+        "title": "Johnny English Reborn",
+        "url": "https://en.wikipedia.org/wiki/Johnny_English_Reborn"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Jonni Inglish maxfiy agentlikka qaytib, yovuz niyatli tashkilotni fosh qilish uchun kurashadi.",
+        "sources": [
+          {
+            "title": "💀 THOUGHT: He has a will of steel. During a high-altitude cable car ...",
+            "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+          },
+          {
+            "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+            "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+          },
+          {
+            "title": "Johnny English Reborn",
+            "url": "https://en.wikipedia.org/wiki/Johnny_English_Reborn"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:11:04.189Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:11:05.577Z",
+  "reportedCredits": 1
+}

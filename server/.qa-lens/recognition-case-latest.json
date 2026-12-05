@@ -1,88 +1,124 @@
 {
   "calls": [
     {
-      "elapsedMs": 8616,
+      "elapsedMs": 2874,
       "result": {
         "moments": [
           {
-            "seconds": 0,
-            "observation": "A close-up shows a large, weathered adult hand pulling at the shoelace of a toddler sitting on the floor.",
-            "dialogue": "So'roq"
-          },
-          {
-            "seconds": 2,
-            "observation": "A man with short blonde hair and a black leather jacket makes an expressive face while looking towards the side.",
+            "seconds": 0.5,
+            "observation": "An animated hand opens a wooden door revealing a snowy outdoor outhouse toilet.",
             "dialogue": null
           },
           {
-            "seconds": 3,
-            "observation": "A detailed close-up of a gorilla's face looking directly forward.",
+            "seconds": 5,
+            "observation": "A frightened animated man wrapped in a dark blanket shivers inside the wooden shack.",
             "dialogue": null
           },
           {
-            "seconds": 11,
-            "observation": "A toddler wearing denim overalls and a striped shirt sits outside near a cage.",
-            "dialogue": "O'zgaryapti"
+            "seconds": 7.5,
+            "observation": "Bare feet standing on wooden floorboards looking down into a deep pit.",
+            "dialogue": null
           },
           {
-            "seconds": 21,
-            "observation": "The toddler sits outdoors, pointing forward and crying while reaching out towards something.",
-            "dialogue": "Qo'rqyapti"
-          },
-          {
-            "seconds": 42,
-            "observation": "A man in a fedora hat holds up his hand as another man touches or examines his fingers.",
+            "seconds": 10.5,
+            "observation": "The man slips and falls along a snow-covered wooden path outside.",
             "dialogue": null
           }
         ],
         "clues": [
-          "A toddler in denim overalls and a striped long-sleeve shirt sitting near a large animal enclosure.",
-          "A large gorilla behind bars interacting with people and observing a toddler.",
-          "Adult men visiting a zoo or enclosure area, reacting to the gorilla.",
-          "Emotional close-ups of the toddler crying, pointing, and smiling."
+          "Animated short film depicting a cold winter morning journey to an outdoor rustic toilet",
+          "A shivering blond man wrapped in a blanket",
+          "A rickety wooden outhouse built on a snowy slope",
+          "Sliding down a snowy wooden path in bare feet"
         ],
+        "visualMedium": "animation",
         "searchAnchors": [
-          "toddler in denim overalls striped shirt near gorilla cage",
-          "gorilla behind bars at zoo with small child",
-          "men interacting at animal enclosure in film"
+          "man going to outdoor outhouse in winter animation",
+          "animated man shivering in blanket winter toilet",
+          "snowy outdoor wooden restroom cartoon"
         ],
         "actorHypotheses": [],
-        "sceneQuery": "gorilla cage zoo toddler in denim overalls and striped shirt",
-        "recoveryQuery": "zoo animal enclosure baby gorilla interaction movie scene",
+        "sceneQuery": "animated man going to outdoor toilet in winter",
+        "recoveryQuery": "animated character winter outhouse comedy short film",
         "titleIsGuess": false,
         "titles": [],
         "year": null,
-        "query": "gorilla cage zoo toddler in denim overalls and striped shirt",
-        "searchable": true,
+        "query": "animated man going to outdoor toilet in winter",
+        "searchable": false,
         "language": "uz"
       }
     },
     {
-      "elapsedMs": 2501,
+      "elapsedMs": 2177,
+      "result": {
+        "visualStyle": "Stylized 3D computer animation with a hand-painted illustrative texture, featuring exaggerated caricature proportions and rustic wooden environment aesthetics.",
+        "characterDescriptions": [
+          "A slim male character with exaggerated facial features, wide fearful eyes, a prominent bulbous nose, wavy blonde hair, and sideburns, wrapped in a dark cloak or blanket."
+        ],
+        "hypotheses": [],
+        "characterQuery": "stylized 3d cartoon man with blonde hair and wide frightened eyes in a rustic wooden outhouse"
+      }
+    },
+    {
+      "elapsedMs": 6865,
+      "result": {
+        "visualStyle": "Stylized 2D animation featuring volumetric lighting and digital shading over traditional hand-drawn character design, with angular wooden textures and a muted cool-toned color palette.",
+        "characterDescriptions": [
+          "Jesper: Lanky male with light brown/blonde tufted hair, prominent reddish nose, fair skin, wide expressive eyes, wearing a dark heavy coat in a cold environment."
+        ],
+        "hypotheses": [
+          {
+            "title": "Klaus",
+            "character": "Jesper Johansen",
+            "confidence": "high",
+            "visibleSupport": "Features Jesper with his distinct long nose, blonde hair, lanky hands, and coat, inside the Smeerensburg outhouse rendered in the unique lit 2D animation style of SPA Studios."
+          }
+        ],
+        "characterQuery": "blonde lanky man long nose shivering cold outhouse klaus 2d animation"
+      }
+    },
+    {
+      "elapsedMs": 1567,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi animatsion lavha internetdagi hazilomuz videolardan olingan bo'lib, uning aniq rasmiy filmi yoki multfilmi manbalarda topilmadi. Qo'shimcha ma'lumot yoki boshqa sahna kerak.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2072,
       "result": {
         "matched": true,
-        "title": "Baby's Day Out",
+        "title": "Klaus",
         "titleUz": null,
-        "titleRu": "Младенец на прогулке",
-        "year": 1994,
+        "titleRu": "Klaus",
+        "year": 2019,
         "confidence": "high",
-        "answer": "Ushbu videodagi kadrlar 1994-yilda suratga olingan «Baby's Day Out» (Mладенец на прогулке) komediya filmiga tegishli.",
+        "answer": "Bu sahna 2019-yilda chiqarilgan \"Klaus\" (Klaus) nomli animatsion filmdan olingan.",
         "sourceIndexes": [
-          0,
           1,
-          3,
           5
         ],
         "language": "uz",
-        "summary": "Kichkintoy Bink o'zining uddaburon enaqalaridan qochib, shahardagi hayvonot bog'ida gorilla bilan uchrashadi va qiziqarli sarguzashtlarga duch keladi.",
+        "summary": "Jesper Johansen is a spoiled postman sent to a frozen, gloomy northern island town where he unexpectedly encounters a reclusive toy maker named Klaus.",
         "mediaType": "movie",
         "visualFit": "consistent",
         "evidence": [
           {
-            "momentIndex": 3,
-            "sourceIndex": 3,
-            "sourceQuote": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers.",
-            "explanation": "Videoda chaqaloq Binkning jinsi kombinezon va chiziqli ko'ylakda gorilla qafasining ichida o'tirgani ko'rsatilgan.",
+            "momentIndex": 1,
+            "sourceIndex": 1,
+            "sourceQuote": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+            "explanation": "The character shown shivering wrapped in a blanket is Jesper Johansen from the animated film Klaus.",
             "distinctive": true
           }
         ]
@@ -91,101 +127,135 @@
   ],
   "searches": [
     {
-      "query": "gorilla cage zoo toddler in denim overalls and striped shirt movie scene",
+      "query": "animated man going to outdoor toilet in winter movie scene",
       "organic": [
         {
-          "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
-          "link": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/",
-          "displayedLink": "https://www.facebook.com › lynette.davis.397 › ... › 563125053413634",
-          "snippet": "The clip shows a blonde toddler in a red-striped shirt and blue denim overalls sitting on the floor inside what appears to be a zoo enclosure, ...",
+          "title": "Winter's Coldest Betrayal 🥶 Bruh… that first toilet sit in winter hits harder than heartbreak 😭❄️ We've all been there — one second peace, next second full-body shock 💀 Tag your fr | The Plot Twist",
+          "link": "https://www.facebook.com/61581992464499/videos/winters-coldest-betrayal-bruh-that-first-toilet-sit-in-winter-hits-harder-than-h/1100780182130483/",
+          "displayedLink": "https://www.facebook.com › 61581992464499 › ... › 1100780182130483",
+          "snippet": "The central clip shows a shirtless young Black man outdoors against a plain wall, holding a green plastic bucket. He is visibly shivering ...",
           "position": 1
         },
         {
-          "title": "Baby's Day Out (1994) Movie Clip: Baby Escapes and Gorilla Chase | Cinema lovers",
-          "link": "https://www.facebook.com/cinemalovers.981/videos/babys-day-out1994-cinemalovers-cinema-movie-movieclips-movietime-moviequotes-cin/1330937145075752/",
-          "displayedLink": "https://www.facebook.com › cinemalovers.981 › ... › 1330937145075752",
+          "title": "Wanderlust Toilet Scene",
+          "link": "https://www.youtube.com/watch?v=V8JxeA8SwwU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Wanderlust Toilet Scene @baskaniyet159 likes70K views14 years ago. Judy with Darth Vader and Obi. Family Guy Roasting Men - Saturday Night Live",
           "position": 2
         },
         {
-          "title": "baby's day out movie clips | 𝐓𝐨𝐨𝐧 𝐌𝐚𝐝𝐧𝐞𝐬𝐬 𝐃𝐚𝐢𝐥𝐲",
-          "link": "https://www.facebook.com/ToonmadneSsDaily/videos/babys-day-out-movie-clips-foryoupage%E3%82%B7-viralreelschallenge-movieclips-viralreels/4401952233376364/",
-          "displayedLink": "https://www.facebook.com › ToonmadneSsDaily › ... › 4401952233376364",
+          "title": "Escaping the Men's Toilet at Christmas: Let It Snow on Netflix",
+          "link": "https://www.facebook.com/NetflixANZ/videos/let-it-snow-clip-netflix/930105188755813/",
+          "displayedLink": "https://www.facebook.com › NetflixANZ › ... › 930105188755813",
           "position": 3
         },
         {
-          "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
-          "link": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/",
-          "displayedLink": "https://www.facebook.com › industryofcoolfilms › ... › 1661178228984320",
-          "snippet": "The sequence shows baby Bink, dressed in denim overalls, inside a zoo gorilla enclosure after escaping his three bumbling kidnappers.",
+          "title": "Look Who's Talking - Mr. Toilet Man",
+          "link": "https://www.youtube.com/watch?v=cjTd2nLDr9Y",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Terrifying Talking TOILET Demands PEE-PEE! The Potty Song Scene (3/9) Playing in the Park Scene (5/9)",
           "position": 4
         },
         {
-          "title": "Baby's Day Out Part 2 | FEU Peers",
-          "link": "https://www.facebook.com/feupeers/videos/babys-day-out-part-2/1931391767367795/",
-          "displayedLink": "https://www.facebook.com › feupeers › ... › 1931391767367795",
+          "title": "The Iron Giant - Bathroom Scene",
+          "link": "https://www.youtube.com/watch?v=-pEmgQx3C_c",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Iron Giant - Bathroom Scene. Starred Demation Kent Mansley, Work For The Government.",
           "position": 5
         },
         {
-          "title": "Baby's Day Out (1994): Gorilla Confronts Eddie Scene | Vikash Kumar",
-          "link": "https://www.facebook.com/100093335959847/videos/babys-day-out-1994-gorilla-dont-you-dare-bully-this-baby-movie-babys-day-out1994/2413828839127656/",
-          "displayedLink": "https://www.facebook.com › 100093335959847 › ... › 2413828839127656",
+          "title": "When winter hits and the toilet seat is literally frozen! 🥶🚽 Freeze mode: activated! | Bubu & Dudu",
+          "link": "https://www.facebook.com/61589992697173/videos/when-winter-hits-and-the-toilet-seat-is-literally-frozen-freeze-mode-activated-f/1750427436255838/",
+          "displayedLink": "https://www.facebook.com › 61589992697173 › ... › 1750427436255838",
+          "snippet": "This is a short, humorous animated video featuring a cute panda character. The panda is shown standing on a toilet, which is frozen solid, ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Klaus\" Jesper Johansen animated film character",
+      "organic": [
+        {
+          "title": "Jesper Johansson | Heroes Wiki - Fandom",
+          "link": "https://hero.fandom.com/wiki/Jesper_Johansson",
+          "displayedLink": "https://hero.fandom.com › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of Netflix Animation's 1st full-length feature film Klaus. He was the lazy and spoiled (but big hearted) son of the ...",
+          "position": 1
+        },
+        {
+          "title": "Klaus (film)",
+          "link": "https://en.wikipedia.org/wiki/Klaus_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Klaus_(film)",
+          "snippet": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+          "position": 2
+        },
+        {
+          "title": "Klaus | Official Trailer | Netflix",
+          "link": "https://www.youtube.com/watch?v=taE3PwurhYM",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "This holiday season, discover the unlikely friendship that launched a legend. Watch Klaus on #Netflix November 15th, 2019.",
+          "position": 3
+        },
+        {
+          "title": "Klaus (2019) - Full cast & crew",
+          "link": "https://www.imdb.com/title/tt4729430/fullcredits/",
+          "displayedLink": "https://www.imdb.com › title › tt4729430 › fullcredits",
+          "snippet": "Cast ; Jason Schwartzman · Jesper. (voice) ; J.K. Simmons · Klaus. (voice) ; Rashida Jones · Alva. (voice) ; Will Sasso · Mr. Ellingboe. (voice) ; Neda Margrethe Labba.",
+          "position": 4
+        },
+        {
+          "title": "How Jesper Johansen Invented the Naughty List in Klaus 2019",
+          "link": "https://www.facebook.com/61595923245512/videos/untitled-video/1841551447091009/",
+          "displayedLink": "https://www.facebook.com › 61595923245512 › ... › 1841551447091009",
+          "position": 5
+        },
+        {
+          "title": "Jesper Johansson - Sexypedia",
+          "link": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson",
+          "displayedLink": "https://sexypedia.miraheze.org › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of the animated movie Klaus (2019). Jesper is lazy and spoiled, but still has a big heart, and lives a life of ...",
           "position": 6
         }
       ],
       "credits": 1
     }
   ],
-  "started": "2026-12-05T13:25:59.298Z",
+  "started": "2026-12-05T14:12:04.115Z",
   "metadata": {
-    "durationSeconds": 48.19,
-    "sizeBytes": 4001264,
-    "width": 564,
-    "height": 718,
-    "mimeType": "video/webm",
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
     "hasAudio": true
   },
   "result": {
-    "title": "Baby's Day Out",
+    "title": "Klaus",
     "titleUz": null,
-    "titleRu": "Младенец на прогулке",
-    "year": 1994,
+    "titleRu": "Klaus",
+    "year": 2019,
     "confidence": "high",
     "mediaType": "movie",
     "language": "uz",
     "sources": [
       {
-        "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
-        "url": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/"
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
       },
       {
-        "title": "Baby's Day Out (1994) Movie Clip: Baby Escapes and Gorilla Chase | Cinema lovers",
-        "url": "https://www.facebook.com/cinemalovers.981/videos/babys-day-out1994-cinemalovers-cinema-movie-movieclips-movietime-moviequotes-cin/1330937145075752/"
-      },
-      {
-        "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
-        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
-      },
-      {
-        "title": "Baby's Day Out (1994): Gorilla Confronts Eddie Scene | Vikash Kumar",
-        "url": "https://www.facebook.com/100093335959847/videos/babys-day-out-1994-gorilla-dont-you-dare-bully-this-baby-movie-babys-day-out1994/2413828839127656/"
+        "title": "Jesper Johansson - Sexypedia",
+        "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
       }
     ],
     "identitySources": [
       {
-        "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
-        "url": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/"
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
       },
       {
-        "title": "Baby's Day Out (1994) Movie Clip: Baby Escapes and Gorilla Chase | Cinema lovers",
-        "url": "https://www.facebook.com/cinemalovers.981/videos/babys-day-out1994-cinemalovers-cinema-movie-movieclips-movietime-moviequotes-cin/1330937145075752/"
-      },
-      {
-        "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
-        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
-      },
-      {
-        "title": "Baby's Day Out (1994): Gorilla Confronts Eddie Scene | Vikash Kumar",
-        "url": "https://www.facebook.com/100093335959847/videos/babys-day-out-1994-gorilla-dont-you-dare-bully-this-baby-movie-babys-day-out1994/2413828839127656/"
+        "title": "Jesper Johansson - Sexypedia",
+        "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
       }
     ],
     "details": {
@@ -210,23 +280,15 @@
         "sources": []
       },
       "synopsis": {
-        "value": "Kichkintoy Bink o'zining uddaburon enaqalaridan qochib, shahardagi hayvonot bog'ida gorilla bilan uchrashadi va qiziqarli sarguzashtlarga duch keladi.",
+        "value": "Jesper Johansen is a spoiled postman sent to a frozen, gloomy northern island town where he unexpectedly encounters a reclusive toy maker named Klaus.",
         "sources": [
           {
-            "title": "( Baby's Day Out ) Pt.1 | Lynette Davis",
-            "url": "https://www.facebook.com/lynette.davis.397/videos/babys-day-out-pt1/563125053413634/"
+            "title": "Klaus (film)",
+            "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
           },
           {
-            "title": "Baby's Day Out (1994) Movie Clip: Baby Escapes and Gorilla Chase | Cinema lovers",
-            "url": "https://www.facebook.com/cinemalovers.981/videos/babys-day-out1994-cinemalovers-cinema-movie-movieclips-movietime-moviequotes-cin/1330937145075752/"
-          },
-          {
-            "title": "Baby's Day Out 1994 One of the most memorable moments was Baby Bink's unexpected friendship with the gorilla, but that gorilla was much more than a simple costume! The character wa",
-            "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
-          },
-          {
-            "title": "Baby's Day Out (1994): Gorilla Confronts Eddie Scene | Vikash Kumar",
-            "url": "https://www.facebook.com/100093335959847/videos/babys-day-out-1994-gorilla-dont-you-dare-bully-this-baby-movie-babys-day-out1994/2413828839127656/"
+            "title": "Jesper Johansson - Sexypedia",
+            "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
           }
         ]
       },
@@ -260,12 +322,12 @@
       },
       "cast": [],
       "characters": [],
-      "checkedAt": "2026-12-05T13:26:40.167Z"
+      "checkedAt": "2026-12-05T14:12:40.046Z"
     },
     "posters": [],
     "sourceResearchComplete": false
   },
   "outcome": "identity_validated",
-  "finished": "2026-12-05T13:26:41.318Z",
-  "reportedCredits": 1
+  "finished": "2026-12-05T14:12:41.089Z",
+  "reportedCredits": 2
 }

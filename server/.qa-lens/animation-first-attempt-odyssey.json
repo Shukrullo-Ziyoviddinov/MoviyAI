@@ -1,0 +1,240 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3109,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "Ancient Greek soldiers in helmets and cloaks run through a pine forest as giant armored warriors approach them.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A leader in a crested helmet shouts orders as soldiers retreat and face the towering giant warriors in armor.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "Enormous armored giants attack the smaller human soldiers in the forest, striking them down with huge weapons.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "Battle on a sandy beach near the water as soldiers flee toward boats while being pursued by the giant armored warriors.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "ancient Greek soldiers fighting giant armored warriors",
+          "soldiers fleeing through a pine forest from giant foes",
+          "battle between normal humans and towering armored giants",
+          "beach combat near wooden boats"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "ancient Greek soldiers fighting giant armored warriors",
+          "soldiers fleeing through pine forest from giants",
+          "beach battle with giant armored soldiers"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "ancient greek soldiers fighting giant armored warriors in forest",
+        "recoveryQuery": "epic fantasy battle ancient soldiers versus giant armor monsters beach",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 1806,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan maxsus yoki sun'iy intellekt yordamida yaratilgan kontent (masalan, Christopher Nolan nomidan foydalanib tayyorlangan xayoliy loyiha treyleri) bo'lib, haqiqiy kinofilm emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 1846,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda keng tarqalgan sun'iy intellekt (AI) yordamida yaratilgan konseptual videorolik yoki fan-art lavhasi bo'lib, haqiqiy film emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3354,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "The Odyssey",
+            "year": null,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              0,
+              1,
+              2,
+              6,
+              7,
+              8
+            ],
+            "observedMatch": "Depicts AI-styled or concept fan footage representing an encounter with Laestrygonian giants from Homer's Odyssey.",
+            "contradictions": [
+              "The sources describe fictional AI concept clips, speculative fan trailers, or upcoming speculative projects rather than a released feature film."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "synthetic",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt yordamida yaratilgan yoki tarmoqlarda tarqalgan fantastik/konseptual lavha (masalan, Odisseya afsonasiga bag'ishlangan fan-treyler) bo'lib, rasmiy to'liq metrajli film emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "ancient greek soldiers fighting giant armored warriors in forest movie scene",
+      "organic": [
+        {
+          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
+          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
+          "snippet": "The Laestrygonians explained. Warriors, giants and cannibals with a taste for unwary mariners: Hilary Mitchell reveals the ancient story behind ...",
+          "date": "Aug 18, 2026",
+          "position": 1
+        },
+        {
+          "title": "Watch this epic moment! ⚔️🎬 Brought to life by Film Odyssey! | Tasmim Ahmed",
+          "link": "https://www.facebook.com/1290291510/videos/watch-this-epic-moment-brought-to-life-by-film-odyssey-filmodyssey-epicvideo-cin/3221266664723519/",
+          "displayedLink": "https://www.facebook.com › 1290291510 › ... › 3221266664723519",
+          "snippet": "The video presents a cinematic battle scene set in a foggy forest. Two forces of ancient warriors, clad in metal armor and helmets with crests, ...",
+          "position": 2
+        },
+        {
+          "title": "300 Laestrygonians (Odyssey) vs Leonidas and his 300 Spartans (Live action films)",
+          "link": "https://www.reddit.com/r/powerscales/comments/1vr6vuu/300_laestrygonians_odyssey_vs_leonidas_and_his/",
+          "displayedLink": "https://www.reddit.com › r › ... › 300_laestrygonians_odyssey_...",
+          "position": 3
+        },
+        {
+          "title": "Odysseus falls into an ambush set by the Laestrygonians giants | The Odyssey 2026",
+          "link": "https://www.youtube.com/watch?v=unTv6muTRS0",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Odysseus falls into an ambush set by the Laestrygonians giants. Full Fight Scene | Street Fighter Movie Clips",
+          "position": 4
+        },
+        {
+          "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+          "link": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html",
+          "displayedLink": "https://www.yahoo.com › entertainment › ... › matt-damon-explains-odyssey...",
+          "snippet": "The Laestrygonian scene is just one example of how Nolan utilised practical effects. The director achieved the Cyclops scene using a giant ...",
+          "date": "Jul 21, 2026",
+          "position": 5
+        },
+        {
+          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
+          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
+          "snippet": "The Laestrygonians attack scene was shot largely in the Culbin forest, using a combination of innovative practical effects: forced perspective, wire work and ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "ancient Greek soldiers fighting giant armored warriors soldiers fleeing through pine forest from giants movie scene",
+      "organic": [
+        {
+          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
+          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
+          "snippet": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained. Warriors, giants and cannibals with a taste for unwary mariners: ...",
+          "date": "Aug 18, 2026",
+          "position": 1
+        },
+        {
+          "title": "Watch this epic moment! ⚔️🎬 Brought to life by Film Odyssey! | Tasmim Ahmed",
+          "link": "https://www.facebook.com/1290291510/videos/watch-this-epic-moment-brought-to-life-by-film-odyssey-filmodyssey-epicvideo-cin/3221266664723519/",
+          "displayedLink": "https://www.facebook.com › 1290291510 › ... › 3221266664723519",
+          "snippet": "The video is a cinematic, AI-styled depiction of an ancient warrior delivering a battle rally. in a misty pine forest holding a spear. Greek or ...",
+          "position": 2
+        },
+        {
+          "title": "Odyssey Battle of the Giants | Alex Santo",
+          "link": "https://www.facebook.com/100004222064576/videos/odyssey-battle-of-the-giants/1510437890397372/",
+          "displayedLink": "https://www.facebook.com › 100004222064576 › ... › 1510437890397372",
+          "position": 3
+        },
+        {
+          "title": "300 Laestrygonians (Odyssey) vs Leonidas and his 300 Spartans (Live action films)",
+          "link": "https://www.reddit.com/r/powerscales/comments/1vr6vuu/300_laestrygonians_odyssey_vs_leonidas_and_his/",
+          "displayedLink": "https://www.reddit.com › r › ... › 300_laestrygonians_odyssey_...",
+          "position": 4
+        },
+        {
+          "title": "The Laestrygonians Are Downright Impressive",
+          "link": "https://www.instagram.com/reel/DbE5Oyfpi6w/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DbE5Oyfpi6w",
+          "position": 5
+        },
+        {
+          "title": "The Terrifying Giants in The Odyssey: Monsters in Armor | podcut Chronicles",
+          "link": "https://www.facebook.com/61592120244260/videos/these-giants-were-terrifying-the-giants-in-the-odyssey-wore-armor-and-looked-lik/2404941880274593/",
+          "displayedLink": "https://www.facebook.com › 61592120244260 › ... › 2404941880274593",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:59:36.685Z",
+  "metadata": {
+    "durationSeconds": 19.305,
+    "sizeBytes": 1041717,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T14:00:11.644Z",
+  "reportedCredits": 2
+}

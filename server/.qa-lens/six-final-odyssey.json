@@ -1,0 +1,361 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4837,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "Ancient Greek soldiers in helmets and cloaks run through a pine forest as dust and fog rise around them.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "Massive armored giant soldiers with glowing red eye slits approach the Greek warriors in the forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 9,
+            "observation": "Greek soldiers fight fiercely against the towering giants in close combat among the trees.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "A large-scale battle takes place on a sandy beach near boats as soldiers retreat and fight towering armored foes.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Greek warriors fighting towering armored giants",
+          "Battle in a pine forest with smoke and mist",
+          "Armored giant soldiers with glowing red visor eyes",
+          "Combat on a sandy beach with ancient rowing boats"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "Greek soldiers fighting armored giants",
+          "battle against giant warriors in forest",
+          "ancient warriors beach battle"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "Greek soldiers fight armored giants in forest and beach battle",
+        "recoveryQuery": "ancient warriors battle giant armored soldiers in a forest",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2148,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavhalar sun'iy intellekt (AI) yordamida yaratilgan yoki fan-art syujet bo'lib, haqiqiy kinofilmga tegishli emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2508,
+      "result": {
+        "matched": false,
+        "title": "The Odyssey",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda keng tarqalgan sun'iy intellekt (AI) yoki fan-feyk (mashhur filmlar yoki rejissyorlar nomi bilan atalgan xayoliy loyiha, masalan Christopher Nolan'ning 'The Odyssey') treyleri bo'lib ko'rinadi. Bunday rasmiy yoki real kino mavjud emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3334,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "The Odyssey",
+            "year": null,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "observedMatch": "Greek soldiers fighting giant Laestrygonians in a pine forest and on a beach.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": true,
+        "title": "The Odyssey",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar Kristofer Nolan tomonidan suratga olingan «The Odyssey» (Odissey) filmidagi Laestrigonlar (gigantlar) bilan jang sahnasidan olingan.",
+        "sourceIndexes": [
+          2,
+          3
+        ],
+        "language": "uz",
+        "summary": "Odissey va uning jangchilari o'rmonda gigant Laestrigonlarga qarshi jang qilishmoqda.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 2,
+            "sourceQuote": "But during one quick stop, the men walk into a tall forest only to be met with an army of giants known as Laestrygonians.",
+            "explanation": "Yunon jangchilarining o'rmon bo'ylab yugurishi va ulkan gigantlar bilan uchrashishi sahbasi tasvirlangan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 2,
+            "sourceIndex": 3,
+            "sourceQuote": "One of the standout battle sequences is the forest fight against the ... giant, heavily armored soldiers with massive swords, attack the Odysseus's men.",
+            "explanation": "Odissey odamlari va zirhli gigantlar o'rtasidagi o'rmondagi shiddatli jang.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Greek soldiers fight armored giants in forest and beach battle movie scene",
+      "organic": [
+        {
+          "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian ...",
+          "link": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html",
+          "displayedLink": "https://www.yahoo.com › entertainment › ... › matt-damon-explains-odyssey...",
+          "snippet": "The Odyssey star Matt Damon says the giant attack scene was very much real.",
+          "date": "Jul 21, 2026",
+          "position": 1
+        },
+        {
+          "title": "THE FIGHT WE ALL REALLY WANTED TO SEE  What if ...",
+          "link": "https://www.facebook.com/Big3Deezy/videos/%EF%B8%8F-the-fight-we-all-really-wanted-to-see-%EF%B8%8Fwhat-if-agamemnon-faced-a-laestrygonian/27931103566485105/",
+          "displayedLink": "https://www.facebook.com › Big3Deezy › ... › 27931103566485105",
+          "position": 2
+        },
+        {
+          "title": "300 Laestrygonians (Odyssey) vs Leonidas and his 300 Spartans (Live ...",
+          "link": "https://www.reddit.com/r/powerscales/comments/1vr6vuu/300_laestrygonians_odyssey_vs_leonidas_and_his/",
+          "displayedLink": "https://www.reddit.com › r › ... › 300_laestrygonians_odyssey_...",
+          "position": 3
+        },
+        {
+          "title": "The Laestrygonians Are Downright Impressive",
+          "link": "https://www.instagram.com/reel/DbE5Oyfpi6w/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DbE5Oyfpi6w",
+          "position": 4
+        },
+        {
+          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
+          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
+          "snippet": "The choreography of the fight in the forest, where the Greeks are surrounded by the Laestrygonians, is a direct and confessed tribute by Nolan to the master of ...",
+          "position": 5
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Greek soldiers fighting armored giants battle against giant warriors in forest movie scene",
+      "organic": [
+        {
+          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
+          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
+          "snippet": "The Laestrygonians explained. Warriors, giants and cannibals with a taste for unwary mariners: Hilary Mitchell reveals the ancient story behind ...",
+          "date": "Aug 18, 2026",
+          "position": 1
+        },
+        {
+          "title": "The Laestrygonians Are Downright Impressive",
+          "link": "https://www.instagram.com/reel/DbE5Oyfpi6w/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DbE5Oyfpi6w",
+          "position": 2
+        },
+        {
+          "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+          "link": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html",
+          "displayedLink": "https://www.yahoo.com › entertainment › ... › matt-damon-explains-odyssey...",
+          "snippet": "But during one quick stop, the men walk into a tall forest only to be met with an army of giants known as Laestrygonians. However, even though ...",
+          "date": "Jul 21, 2026",
+          "position": 3
+        },
+        {
+          "title": "The Odyssey Movie Ancient Greek Battle Scenes",
+          "link": "https://www.facebook.com/fb-answers/the-odyssey-movie-ancient-greek-battle-scenes/",
+          "displayedLink": "https://www.facebook.com › fb-answers › the-odyssey-movie-ancient-g...",
+          "snippet": "One of the standout battle sequences is the forest fight against the ... giant, heavily armored soldiers with massive swords, attack the Odysseus's men.",
+          "position": 4
+        },
+        {
+          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
+          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
+          "snippet": "The Laestrygonians attack scene was shot largely in the Culbin forest, using a combination of innovative practical effects: forced perspective, wire work and ...",
+          "position": 5
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:09:11.953Z",
+  "metadata": {
+    "durationSeconds": 19.305,
+    "sizeBytes": 1041717,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Odyssey",
+    "titleUz": null,
+    "titleRu": null,
+    "year": null,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+        "url": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/"
+      },
+      {
+        "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+        "url": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html"
+      },
+      {
+        "title": "The Odyssey Movie Ancient Greek Battle Scenes",
+        "url": "https://www.facebook.com/fb-answers/the-odyssey-movie-ancient-greek-battle-scenes/"
+      },
+      {
+        "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+        "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+        "url": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/"
+      },
+      {
+        "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+        "url": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html"
+      },
+      {
+        "title": "The Odyssey Movie Ancient Greek Battle Scenes",
+        "url": "https://www.facebook.com/fb-answers/the-odyssey-movie-ancient-greek-battle-scenes/"
+      },
+      {
+        "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+        "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Odissey va uning jangchilari o'rmonda gigant Laestrigonlarga qarshi jang qilishmoqda.",
+        "sources": [
+          {
+            "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+            "url": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/"
+          },
+          {
+            "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+            "url": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html"
+          },
+          {
+            "title": "The Odyssey Movie Ancient Greek Battle Scenes",
+            "url": "https://www.facebook.com/fb-answers/the-odyssey-movie-ancient-greek-battle-scenes/"
+          },
+          {
+            "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+            "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:09:50.276Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:09:51.530Z",
+  "reportedCredits": 2
+}

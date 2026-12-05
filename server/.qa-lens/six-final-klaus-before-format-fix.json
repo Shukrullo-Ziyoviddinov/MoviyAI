@@ -1,0 +1,244 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4203,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0.5,
+            "observation": "An animated character opens a wooden door of an outhouse in a snowy environment.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "View of the broken interior of the outdoor toilet with snow and an open toilet seat.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A cold, miserable-looking animated man wrapped in a blanket inside the ruined outhouse.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7,
+            "observation": "Bare feet of the man standing on the edge of the broken wooden flooring overlooking a deep snowy ravine.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "The man slips or leaps across the snowy landscape and wooden plank bridge, reacting in panic.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Animated short film style with stylized character design.",
+          "A man wrapped in a blanket facing extreme cold in an outdoor wooden toilet.",
+          "Snowy mountain landscape with fragile wooden structures and bridges.",
+          "Humorous slapstick animation depicting winter struggles."
+        ],
+        "visualMedium": "animation",
+        "searchAnchors": [
+          "animated man wrapped in blanket winter outhouse",
+          "man walking on snow plank bridge cartoon",
+          "freezing cold outdoor toilet animation"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "animated man winter outhouse freezing snow cartoon scene",
+        "recoveryQuery": "cartoon character winter outdoor toilet comedy animation",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "animated man winter outhouse freezing snow cartoon scene",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2018,
+      "result": {
+        "visualStyle": "Stylized 3D computer animation with exaggerated caricature proportions and painterly textures, featuring dramatic lighting and a wintry outdoor shed setting.",
+        "characterDescriptions": [
+          "A male character with exaggerated facial features, including a very large bulbous nose, wide fearful eyes, tousled blonde hair, sideburns, and a worried expression. He wears a dark blanket or coat wrapped around his shoulders and has slender, long-fingered hands."
+        ],
+        "hypotheses": [],
+        "characterQuery": "animated man with large nose and blonde hair wrapped in a blanket shivering in an outdoor wooden outhouse"
+      }
+    },
+    {
+      "elapsedMs": 1760,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu multfilm yoki qisqa animatsion video uchun yetarli rasmiy ma'lumotlar topilmadi. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3346,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kechirasiz, taqdim etilgan manbalar ushbu animatsion videoning asl nomi yoki manbasini tasdiqlash uchun yetarli emas. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2399,
+      "result": {
+        "candidateChecks": [],
+        "mediaOrigin": "unknown",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi animatsion lavhani aniqlash uchun yetarli manba va ma'lumot topilmadi. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "animated man winter outhouse freezing snow cartoon scene movie scene",
+      "organic": [
+        {
+          "title": "Animated Winter Scene: Man Brushing Teeth Then Frozen in Snowy Village | Bokachoda Rescue",
+          "link": "https://www.facebook.com/61596250243804/videos/winter-treading-shrtsvideo/928458293592684/",
+          "displayedLink": "https://www.facebook.com › 61596250243804 › ... › 928458293592684",
+          "snippet": "Animated Man Brushes Teeth in Snow Then Freezes in Ice Bucket ... The video shows an animated winter scene in front of a snow-covered cottage.",
+          "position": 1
+        },
+        {
+          "title": "Frosty the Snowman",
+          "link": "https://www.youtube.com/watch?v=SgpplemuGDQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The classic animated Frosty the Snowman television special is updated to include Global Warming and Al Gore.",
+          "position": 2
+        },
+        {
+          "title": "[TOMT] Old cartoon episode about animals surviving winter. : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/188n0mk/tomt_old_cartoon_episode_about_animals_surviving/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_old_cartoon_episode_ab...",
+          "snippet": "Old cartoon episode about animals surviving winter. creatures in a forest watch winter take over. runs, scared and sad about the snow and the ...",
+          "position": 3
+        },
+        {
+          "title": "Snow Use (1929) | Classic Cartoon Comedy Short | Oswald the Lucky Rabbit",
+          "link": "https://www.youtube.com/watch?v=0XmQysgf7EY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Oswald battles winter chaos as he treks through deep snow with improvised “snowshoes,” then rockets into slapstick mayhem on a sled—dodging ...",
+          "position": 4
+        },
+        {
+          "title": "Animated Christmas Scene with Snowfall | Только, Умно, Не",
+          "link": "https://ru.pinterest.com/pin/645774034047343194/",
+          "displayedLink": "https://ru.pinterest.com › pin › 645774034047343194",
+          "snippet": "Experience the magic of Christmas with this animated scene featuring snow falling on the ground and beautifully lit up houses in the background.",
+          "position": 5
+        },
+        {
+          "title": "#Snowman nostalgia at its finest with the iconic Walking in the Air!",
+          "link": "https://www.facebook.com/OfficialSnowman/videos/snowman-nostalgia/212443701055370/",
+          "displayedLink": "https://www.facebook.com › OfficialSnowman › ... › 212443701055370",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "animated man wrapped in blanket winter outhouse man walking on snow plank bridge cartoon movie scene",
+      "organic": [
+        {
+          "title": "Animated Bedding Characters Walking in Snowy Winter Village | Hist Humour",
+          "link": "https://www.facebook.com/61593803607316/videos/happy-winter/1078550798541440/",
+          "displayedLink": "https://www.facebook.com › 61593803607316 › ... › 1078550798541440",
+          "snippet": "This is a short, 3D animated video with a cozy winter theme. It features a scene of anthropomorphic characters, including a snowman, walking ...",
+          "position": 1
+        },
+        {
+          "title": "[TOMT] Animated movie scene where giant snow blanket all falls at once. : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/1cvuak3/tomt_animated_movie_scene_where_giant_snow/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_animated_movie_scene_w...",
+          "snippet": "I was POSITIVE this was a scene from Over the Hedge, but after skimming the whole movie, I could not find the scene anywhere. It is definitely ...",
+          "sitelinks": [
+            {
+              "title": "[TOMT][MOVIE][1990s] Animated movie where “people” are searching snow/winterr/tipofmytongue·6 comments·2y",
+              "link": "https://www.reddit.com/r/tipofmytongue/comments/1ev2ejn/tomtmovie1990s_animated_movie_where_people_are/"
+            },
+            {
+              "title": "An old animation where a fairy (or some kind of glittering entity) lays a blanket over a dying man in a forest to make him immortal : r/whatsthemoviecalledr/whatsthemoviecalled·4 comments·2y",
+              "link": "https://www.reddit.com/r/whatsthemoviecalled/comments/1f8owfo/an_old_animation_where_a_fairy_or_some_kind_of/"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "title": "The Snowman (1982): Timeless Holiday Classic Animation by Raymond Briggs | I Spot Santa",
+          "link": "https://www.facebook.com/iSpotSanta/videos/the-snowman-1982-a-timeless-classic-sharing-a-magical-moment-from-the-snowman-19/1612576959333836/",
+          "displayedLink": "https://www.facebook.com › iSpotSanta › ... › 1612576959333836",
+          "position": 3
+        },
+        {
+          "title": "Classic Animated Scenes Enjoy this cozy compilation of beautiful winter scenes from classic Disney movies! It's the perfect mix of snow, nostalgia, and beloved characters to g",
+          "link": "https://www.instagram.com/reel/DSI9X99jAx2/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DSI9X99jAx2",
+          "position": 4
+        },
+        {
+          "title": "Under The Winter Sun | Award Winning Stop-motion Animated Short Film",
+          "link": "https://www.youtube.com/watch?v=rTYAZulxGsg",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "A lonely snowman builds himself a friend, but their friendship is not to last... Winner - National Academy of Television Arts and Sciences ...",
+          "position": 5
+        },
+        {
+          "title": "Balto Classic Animated Movie for Your Next Movie Night | Wonder Project",
+          "link": "https://www.facebook.com/WatchWonder/videos/this-one-takes-us-back/3680459312110925/",
+          "displayedLink": "https://www.facebook.com › WatchWonder › ... › 3680459312110925",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:07:24.003Z",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T14:08:09.289Z",
+  "reportedCredits": 2
+}

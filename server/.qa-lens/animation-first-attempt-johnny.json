@@ -1,0 +1,20 @@
+{
+  "calls": [],
+  "searches": [],
+  "started": "2026-12-05T14:00:39.280Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "provider_unavailable",
+    "status": null
+  },
+  "finished": "2026-12-05T14:01:26.247Z",
+  "reportedCredits": 0
+}

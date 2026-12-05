@@ -1,0 +1,253 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4896,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man in a light blue shirt and tie is fighting another man in a suit inside a moving vehicle or carriage.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The man in the light blue shirt makes a yawning face while hanging onto overhead straps.",
+            "dialogue": "Ooh."
+          },
+          {
+            "seconds": 16,
+            "observation": "A monk walks across burning hot coals barefoot.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 25,
+            "observation": "A monk in orange robes pulls a large heavy rock tied to a rope.",
+            "dialogue": "When mind is master of the body, you will be warrior once more."
+          },
+          {
+            "seconds": 47,
+            "observation": "The man in the light blue shirt puts his hands together in prayer and concentrates intensely.",
+            "dialogue": null
+          },
+          {
+            "seconds": 57,
+            "observation": "The man in the light blue shirt aims a handgun forward and speaks.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "AI face-swap meme video featuring Rowan Atkinson's face grafted onto action scenes.",
+          "A scene set inside a moving cable car or train cabin with hanging grab straps.",
+          "Monk training sequences with coals and heavy stones.",
+          "Character named Ambrose referenced in dialogue."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man fighting in cable car",
+          "monk walking on hot coals",
+          "man pulling stone with rope",
+          "man holding gun in train cabin"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Sean Harris",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Johnny English Reborn cable car fight scene Sean Harris Rowan Atkinson",
+        "recoveryQuery": "train cable car fight action movie scene",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Reborn"
+        ],
+        "year": 2011,
+        "query": "Johnny English Reborn 2011 cable car fight scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2052,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda yaratilgan hazilomuz (deepfake/montaj) video bo'lib, Rowan Atkinson va boshqa aktyorlarning turli sahnalari hamda obrazlari birlashtirilgan. Uni aniq bitta film deb atab bo'lmaydi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2861,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda keng tarqalgan, yuzlari sun'iy ravishda o'zgartirilgan (deepfake/AI) montaj rolik bo'lib, unda Rowan Atkinson (Mister Bin) va boshqa aktyorlarning qiyofasi turli kadrlar ustiga qo'yilgan. Taqdim etilgan manbalarda ushbu montaj qilingan kadrlar uchun haqiqiy to'liq metrajli film nomi tasdiqlanmagan.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 4281,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "The Incredible Burt Wonderstone",
+            "year": 2013,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              0,
+              3
+            ],
+            "observedMatch": "Mentions hot coals stunt",
+            "contradictions": [
+              "The uploaded video contains AI-generated or edited face-swapped deepfake content featuring Rowan Atkinson, not Jim Carrey"
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Cable Guy",
+            "year": 1996,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              2,
+              6
+            ],
+            "observedMatch": "Mentioned in search snippets along with Rowan Atkinson",
+            "contradictions": [
+              "The scene does not match the medieval times battle from The Cable Guy"
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Bulletproof Monk",
+            "year": 2003,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              4
+            ],
+            "observedMatch": "Features monk training/fighting elements",
+            "contradictions": [
+              "The video features deepfaked Rowan Atkinson in monastic settings, not Seann William Scott"
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt orqali o'zgartirilgan (deepfake) yoki montaj qilingan kadrlar to'plami bo'lib, unda Rowan Atkinson yuzidan foydalanilgan. Taqdim etilgan manbalar orqali aniq bir kino nomi tasdiqlanmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "cable car fight scene Sean Harris Rowan Atkinson movie scene",
+      "organic": [
+        {
+          "title": "The Cable Guy - The Movie - Great Scenes",
+          "link": "https://www.youtube.com/watch?v=FstQjZkg4FI",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Cable Guy - The Movie - Great Scenes. The Dirty Medieval Fight | The Cable Guy (Jim Carrey, Matthew Broderick) Rowan Atkinson at His ...",
+          "position": 1
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "man fighting in cable car monk walking on hot coals movie scene",
+      "organic": [
+        {
+          "title": "The Incredible Burt Wonderstone Clip - Red Hot Coals",
+          "link": "https://www.youtube.com/watch?v=D42vVFPaTSo",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Jim Carrey's red hot coals trick from The Incredible Burt Wonderstone. Full Fight Scene | Street Fighter Movie Clips",
+          "position": 1
+        },
+        {
+          "title": "Man on mission Fauladi - Action Movie | B4U PLUS",
+          "link": "https://www.facebook.com/THEB4UPLUS/videos/man-on-mission-fauladi_movie-part-01/869879604264783/",
+          "displayedLink": "https://www.facebook.com › THEB4UPLUS › ... › 869879604264783",
+          "snippet": "The video follows 'Johnny' as he undergoes an intense and brutal martial arts training program in a monastery setting, facing absurd challenges ...",
+          "position": 2
+        },
+        {
+          "title": "The Cable Guy: Medieval Times Battle (HD Clip)",
+          "link": "https://www.youtube.com/watch?v=fC_1qaIcETo",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Cable Guy (Jim Carrey) and Steven (Matthew Broderick) battle it out at Medieval Times. Medieval Fight | The Cable Guy (Jim Carrey, Matthew ...",
+          "position": 3
+        },
+        {
+          "title": "FUNNY SCENE: Jim Carrey was COMPLETELY UNHINGED in THE INCREDIBLE BURT ...",
+          "link": "https://www.instagram.com/reel/DZUjQx1Cftc/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZUjQx1Cftc",
+          "position": 4
+        },
+        {
+          "title": "Bulletproof Monk (2003) - Pipe Fight Scene (3/11) | Movieclips",
+          "link": "https://www.youtube.com/watch?v=DHXHxop1gPw",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Bulletproof Monk - Pipe Fight: Kar (Seann William Scott) shows off his pipe fighting skills. Cast: Marcus Jean Pirae, Seann William Scott",
+          "position": 5
+        },
+        {
+          "title": "In his movie 'The Legend of the Drunken Master,” Jackie Chan fell backwards onto a bed of actual hot coals for a stunt in the final fight of the movie. : r/interestingasfuck",
+          "link": "https://www.reddit.com/r/interestingasfuck/comments/ug8nu7/in_his_movie_the_legend_of_the_drunken_master/",
+          "displayedLink": "https://www.reddit.com › r › ... › in_his_movie_the_legend_of_...",
+          "snippet": "In his movie 'The Legend of the Drunken Master,” Jackie Chan fell backwards onto a bed of actual hot coals for a stunt in the final fight of the ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:03:28.117Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T14:04:16.259Z",
+  "reportedCredits": 2
+}

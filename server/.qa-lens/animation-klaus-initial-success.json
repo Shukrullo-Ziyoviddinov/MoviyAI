@@ -1,0 +1,399 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2592,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0.5,
+            "observation": "An animated character opens a wooden door of a rustic outdoor outhouse during winter.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "The view inside the dilapidated snowy outhouse shows a toilet seat amidst broken wooden walls.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A blond man with a worried expression wrapped in a blanket sits inside the freezing outhouse.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.5,
+            "observation": "A close-up of bare feet stepping out onto a narrow icy wooden plank over deep snow.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10.5,
+            "observation": "The man slips and slides rapidly along the precarious wooden walkway across the snowy landscape.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Animated winter comedy scene involving an outdoor wooden outhouse",
+          "Blond male character wrapped in a blanket feeling cold",
+          "Narrow wooden plank bridge across heavy snowdrifts",
+          "Sliding and slipping comedic animation style"
+        ],
+        "visualMedium": "animation",
+        "searchAnchors": [
+          "animated outdoor outhouse winter",
+          "character wrapped in blanket freezing",
+          "slipping on icy wooden plank bridge"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "animated short film character winter outhouse blanket snow",
+        "recoveryQuery": "cartoon man winter outdoor toilet snow slide plank",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "animated short film character winter outhouse blanket snow",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2521,
+      "result": {
+        "visualStyle": "Stylized 3D computer animation with exaggerated caricature proportions, painterly texture shading, and a comedic cartoon aesthetic.",
+        "characterDescriptions": [
+          "A male character with expressive, wide eyes, a prominent bulbous nose, sideburns, and spiky blonde hair. He is wrapped in a dark cloak or blanket and appears apprehensive or cold."
+        ],
+        "hypotheses": [],
+        "characterQuery": "stylized 3d cartoon man with big nose and blonde hair wrapped in blanket cold expression"
+      }
+    },
+    {
+      "elapsedMs": 7430,
+      "result": {
+        "visualStyle": "2D animated feature film using innovative volumetric shading and lighting over stylized hand-drawn animation, featuring angular graphic shapes, textured painted backgrounds, and cinematic atmosphere.",
+        "characterDescriptions": [
+          "A lanky young man with messy tufted blonde hair, a long drooping pink nose, large expressive eyes, big ears, and thin limbs, wrapped shivering in a heavy dark coat inside a freezing wooden outhouse."
+        ],
+        "hypotheses": [
+          {
+            "title": "Klaus",
+            "character": "Jesper Johansson",
+            "confidence": "high",
+            "visibleSupport": "The character design matches Jesper Johansson with his distinctive angular face, long pink nose, tufted blonde hair, skinny proportions, and the signature 2D volumetric shading visual style of SPA Studios in the cold outhouse setting."
+          }
+        ],
+        "characterQuery": "lanky blonde postman long pink nose wooden outhouse Klaus animation"
+      }
+    },
+    {
+      "elapsedMs": 2624,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kechirasiz, taqdim etilgan manbalar orqali ushbu animatsion videoning aniq nomini aniqlash imkoni bo'lmadi. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot bering.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 1704,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu multfilm bo'yicha ma'lumotlar yetarli emas. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 5112,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Klaus",
+            "year": 2019,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              2
+            ],
+            "observedMatch": "The animated character Jesper Johansson matches the blond, worried character wrapped in a blanket facing freezing outdoor conditions.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": true,
+        "title": "Klaus",
+        "titleUz": null,
+        "titleRu": "Клаус",
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu videodagi animatsion film 2019 yilda suratga olingan «Klaus» (Klaus) filmi.",
+        "sourceIndexes": [
+          0,
+          1,
+          2
+        ],
+        "language": "uz",
+        "summary": "Egoist va dangasa yosh pochtiyachi Jesper o'ta sovuq va olis Smeerensburg shaharchasiga yuboriladi va u yerda o'z hayotini o'zgartiruvchi kutilmagan voqelarga duch keladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 1,
+            "sourceQuote": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+            "explanation": "Videodagi bosh qahramon Jesper Johanssonning sovuq sharoitdagi ko'rinishi va tashqi qiyofasi 'Klaus' animatsion filmiga to'liq mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "animated film character winter outhouse blanket snow",
+      "organic": [
+        {
+          "title": "[TOMT] Animated movie scene where giant snow blanket all falls at once. : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/1cvuak3/tomt_animated_movie_scene_where_giant_snow/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_animated_movie_scene_w...",
+          "snippet": "I was POSITIVE this was a scene from Over the Hedge, but after skimming the whole movie, I could not find the scene anywhere. It is definitely ...",
+          "sitelinks": [
+            {
+              "title": "[TOMT] Pre-2000 animated Christmas short about weather : r/tipofmytonguer/tipofmytongue·10+ comments·1y",
+              "link": "https://www.reddit.com/r/tipofmytongue/comments/1hlqzim/tomt_pre2000_animated_christmas_short_about/"
+            },
+            {
+              "title": "Animated (short)movie about a blue-white striped blanket in a winter settingr/HelpMeFind·2 comments·2y",
+              "link": "https://www.reddit.com/r/HelpMeFind/comments/1efwoz9/animated_shortmovie_about_a_bluewhite_striped/"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "title": "Animated Bedding Characters Walking in Snowy Winter Village | Hist Humour",
+          "link": "https://www.facebook.com/61593803607316/videos/happy-winter/1078550798541440/",
+          "displayedLink": "https://www.facebook.com › 61593803607316 › ... › 1078550798541440",
+          "snippet": "The characters, including a red sweater and a blanket with a heater, are shown in realistic 3D motion with no speech, walking towards the camera ...",
+          "position": 2
+        },
+        {
+          "title": "A Walt Disney Winter: Top Ten Snow Scenes in Disney Animated Features - - ArtInsights",
+          "link": "https://artinsights.com/a-walt-disney-winter-top-ten-snow-scenes-in-disney-animated-features/",
+          "displayedLink": "https://artinsights.com › a-walt-disney-winter-top-te...",
+          "snippet": "Baby, it's cold outside. That means it's time to consider snow and Disney. Here are the top ten snow scenes in Disney animated features.",
+          "date": "Feb 18, 2021",
+          "position": 3
+        },
+        {
+          "title": "Which one is you favorite? Let us know!  | Tundra Comics",
+          "link": "https://www.facebook.com/tundracomics/videos/which-one-is-you-favorite-let-us-know-tundracomic-comic-tundra-webcomic-funny-co/3902206946696310/",
+          "displayedLink": "https://www.facebook.com › tundracomics › ... › 3902206946696310",
+          "position": 4
+        },
+        {
+          "title": "SNOW BEAR - A Hand-Drawn Animated Short Film (4K) by Aaron Blaise",
+          "link": "https://www.youtube.com/watch?v=xOXolSQcEb4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Snow Bear is a hand-drawn animated short film by Oscar-nominated director Aaron Blaise. Featuring over 11,000 traditional drawings, the film ...",
+          "position": 5
+        },
+        {
+          "title": "Boonie Bears: A Mystical Winter | Full Family Animated Adventure Movie",
+          "link": "https://www.youtube.com/watch?v=lFb6P_Vyq7Q",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Boonie Bears: A Mystical Winter is a fascinating tale about the test of friendship and overcoming your fears. 2015 | Stars: Jenny Ansell, Rick ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Klaus\" Jesper Johansson animated film character",
+      "organic": [
+        {
+          "title": "Jesper Johansson | Heroes Wiki - Fandom",
+          "link": "https://hero.fandom.com/wiki/Jesper_Johansson",
+          "displayedLink": "https://hero.fandom.com › wiki › Jesper_Johansson",
+          "snippet": "In the 2019 animated Christmas film Klaus, Jesper Johansson, the spoiled son of the Postmaster General, evolves into a responsible postman. His alliance with ...",
+          "position": 1
+        },
+        {
+          "title": "Klaus (film)",
+          "link": "https://en.wikipedia.org/wiki/Klaus_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Klaus_(film)",
+          "snippet": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+          "position": 2
+        },
+        {
+          "title": "Jesper Johansson - Sexypedia",
+          "link": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson",
+          "displayedLink": "https://sexypedia.miraheze.org › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of the animated movie Klaus (2019). Jesper is lazy and spoiled, but still has a big heart, and lives a life of ...",
+          "position": 3
+        },
+        {
+          "title": "Klaus I Meet Jesper! I Netflix",
+          "link": "https://www.youtube.com/watch?v=tm4iai8Pyio",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "When Jesper forms an unlikely friendship with the carpenter KLAUS, they transform their town. Catch Netflix's first animated film, KLAUS ...",
+          "position": 4
+        },
+        {
+          "title": "Klaus (2019) - Full cast & crew",
+          "link": "https://www.imdb.com/title/tt4729430/fullcredits/",
+          "displayedLink": "https://www.imdb.com › title › tt4729430 › fullcredits",
+          "snippet": "Cast ; Jason Schwartzman · Jesper. (voice) ; J.K. Simmons · Klaus. (voice) ; Rashida Jones · Alva. (voice) ; Will Sasso · Mr. Ellingboe. (voice) ; Neda Margrethe Labba.",
+          "position": 5
+        },
+        {
+          "title": "Klaus christmas movie characters, Animated, Cartoon fan art",
+          "link": "https://www.pinterest.com/pin/23995810508476211/",
+          "displayedLink": "https://www.pinterest.com › pin › 23995810508476211",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:56:38.550Z",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Klaus",
+    "titleUz": null,
+    "titleRu": "Клаус",
+    "year": 2019,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Jesper Johansson | Heroes Wiki - Fandom",
+        "url": "https://hero.fandom.com/wiki/Jesper_Johansson"
+      },
+      {
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+      },
+      {
+        "title": "Jesper Johansson - Sexypedia",
+        "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Jesper Johansson | Heroes Wiki - Fandom",
+        "url": "https://hero.fandom.com/wiki/Jesper_Johansson"
+      },
+      {
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+      },
+      {
+        "title": "Jesper Johansson - Sexypedia",
+        "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Egoist va dangasa yosh pochtiyachi Jesper o'ta sovuq va olis Smeerensburg shaharchasiga yuboriladi va u yerda o'z hayotini o'zgartiruvchi kutilmagan voqelarga duch keladi.",
+        "sources": [
+          {
+            "title": "Jesper Johansson | Heroes Wiki - Fandom",
+            "url": "https://hero.fandom.com/wiki/Jesper_Johansson"
+          },
+          {
+            "title": "Klaus (film)",
+            "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+          },
+          {
+            "title": "Jesper Johansson - Sexypedia",
+            "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:57:26.724Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:57:28.307Z",
+  "reportedCredits": 2
+}

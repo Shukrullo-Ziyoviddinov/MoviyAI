@@ -7,13 +7,15 @@ import {videoTools} from '../video-import/config/video-tools.config.js';
 import {runVideoProcess} from '../video-import/services/video-process.service.js';
 import {createVideoWorkspace} from '../video-import/services/video-workspace.service.js';
 
-export function reviewFrameTimes(seconds:number){
+export function reviewFrameTimes(seconds:number,preferred?:number[]){
  if(!Number.isFinite(seconds)||seconds<=0||seconds>180)return [];
+ const supplied=(preferred??[]).filter(time=>Number.isFinite(time)&&time>=0&&time<seconds);
+ if(supplied.length)return [...new Set(supplied.map(time=>Math.floor(time*1000)/1000))].slice(0,4);
  return [...new Set([0.08,0.33,0.62,0.88].map(fraction=>Math.floor(seconds*fraction*1000)/1000))];
 }
 /** Local bounded JPEGs; FFmpeg never receives a remote URL or application secrets. */
-export async function extractLocalReviewFrames(path:string,seconds:number,signal:AbortSignal):Promise<Part[]>{
- const times=reviewFrameTimes(seconds);if(!times.length)return [];
+export async function extractLocalReviewFrames(path:string,seconds:number,signal:AbortSignal,preferred?:number[]):Promise<Part[]>{
+ const times=reviewFrameTimes(seconds,preferred);if(!times.length)return [];
  const workspace=await createVideoWorkspace();
  try{
   const parts:Part[]=[];
@@ -29,9 +31,9 @@ export async function extractLocalReviewFrames(path:string,seconds:number,signal
  }finally{await workspace.cleanup();}
 }
 /** Only the private media object already accepted by our upload flow is eligible. */
-export async function videoReviewFrames(uri:string,mime:string,seconds:number,signal:AbortSignal):Promise<Part[]>{
+export async function videoReviewFrames(uri:string,mime:string,seconds:number,signal:AbortSignal,preferred?:number[]):Promise<Part[]>{
  const source=trustedR2VideoSource(uri,mime);if(!source||!reviewFrameTimes(seconds).length)return [];
  const release=await acquireVideoUploadSlot(signal);let local:Awaited<ReturnType<typeof copyR2Video>>|undefined;
- try{local=await copyR2Video(source,signal);return await extractLocalReviewFrames(local.path,seconds,signal);}
+ try{local=await copyR2Video(source,signal);return await extractLocalReviewFrames(local.path,seconds,signal,preferred);}
  finally{try{await local?.cleanup();}finally{release();}}
 }

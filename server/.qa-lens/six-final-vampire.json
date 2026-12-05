@@ -1,0 +1,267 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2913,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A dark-haired man wearing a black leather jacket turns around in a misty, dark forest at night.",
+            "dialogue": null
+          },
+          {
+            "seconds": 1,
+            "observation": "A young woman with long hair approaches the man from behind.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The man and woman embrace tightly in the dark forest while background music plays.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man and woman hugging in a dark forest at night",
+          "Man wearing a black leather jacket",
+          "Melodramatic scene in a misty wooded setting"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "man in black leather jacket embracing woman",
+          "dark forest night hug scene"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev hugging in the dark forest scene",
+        "recoveryQuery": "man and woman embracing in dark forest night television scene",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest hug scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2419,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Ushbu video \"Vampir kundaliklari\" (The Vampire Diaries) teleserialidan olingan bo'lib, unda Ian Somerhalder va Nina Dobrev (Deymon va Yelena obrazlarida) qorong'i o'rmonda quchoqlashayotgani tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "Mistik serial shaharni va uning aholisini xavf ostiga qo'yadigan o'lik va supernatural kuchlar qurshovidagi ikki vampir aka-uka va oddiy qiz o'rtasidagi munosabatlar haqida.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 0,
+            "sourceQuote": "The clips show them sharing tender moments, including hugging in a dark forest and embracing in a dimly lit room",
+            "explanation": "Deymon va Yelena qorong'i o'rmonda quchoqlashayotgan sahnasi manbada keltirilgan tavsifga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev hugging in the dark forest scene movie scene",
+      "organic": [
+        {
+          "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+          "link": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-%EF%B8%8F-thevampirediaries-ninadobrev/3323824271122955/",
+          "displayedLink": "https://www.facebook.com › MovieQuoTe0s › ... › 3323824271122955",
+          "snippet": "The clips show them sharing tender moments, including hugging in a dark forest and embracing in a dimly lit room, with text revealing they had ...",
+          "position": 1
+        },
+        {
+          "title": "Intense Scene Featuring Ian Somerhalder and Nina Dobrev",
+          "link": "https://www.tiktok.com/@damonsalvatores_wife_/video/7010192884829834502",
+          "displayedLink": "https://www.tiktok.com › @damonsalvatores_wife_ › video › 7010192884829834502",
+          "position": 2
+        },
+        {
+          "title": "Nina Dobrev & Ian Somerhalder The Vampire Diaries Scene",
+          "link": "https://www.tiktok.com/@katherinepiercevideos/video/7431315027652594976",
+          "displayedLink": "https://www.tiktok.com › @katherinepiercevideos › video › 7431315027652594976",
+          "position": 3
+        },
+        {
+          "title": "Damon and Elena hugging - scene pack",
+          "link": "https://www.youtube.com/watch?v=Ej2tvEJMX5Y",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Damon and Elena hugging - scene pack … damon and elena scene pack | best moments",
+          "position": 4
+        },
+        {
+          "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+          "link": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-thevampirediaries-ninadobrev-q/3323824271122955/",
+          "displayedLink": "https://www.facebook.com › MovieQuoTe0s › ... › 3323824271122955",
+          "snippet": "This is a clip from the TV show \"The Vampire Diaries\" featuring a pivotal scene between the main character, Nina Dobrev, and a vampire.",
+          "position": 5
+        },
+        {
+          "title": "Damon and Elena Hug Scene | The Vampire Diaries Edit",
+          "link": "https://www.tiktok.com/@voidzed/video/7232382011116162311",
+          "displayedLink": "https://www.tiktok.com › @voidzed › video › 7232382011116162311",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:09:52.009Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+        "url": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-%EF%B8%8F-thevampirediaries-ninadobrev/3323824271122955/"
+      },
+      {
+        "title": "Damon and Elena hugging - scene pack",
+        "url": "https://www.youtube.com/watch?v=Ej2tvEJMX5Y"
+      },
+      {
+        "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+        "url": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-thevampirediaries-ninadobrev-q/3323824271122955/"
+      },
+      {
+        "title": "Damon and Elena Hug Scene | The Vampire Diaries Edit",
+        "url": "https://www.tiktok.com/@voidzed/video/7232382011116162311"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+        "url": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-%EF%B8%8F-thevampirediaries-ninadobrev/3323824271122955/"
+      },
+      {
+        "title": "Damon and Elena hugging - scene pack",
+        "url": "https://www.youtube.com/watch?v=Ej2tvEJMX5Y"
+      },
+      {
+        "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+        "url": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-thevampirediaries-ninadobrev-q/3323824271122955/"
+      },
+      {
+        "title": "Damon and Elena Hug Scene | The Vampire Diaries Edit",
+        "url": "https://www.tiktok.com/@voidzed/video/7232382011116162311"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik serial shaharni va uning aholisini xavf ostiga qo'yadigan o'lik va supernatural kuchlar qurshovidagi ikki vampir aka-uka va oddiy qiz o'rtasidagi munosabatlar haqida.",
+        "sources": [
+          {
+            "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+            "url": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-%EF%B8%8F-thevampirediaries-ninadobrev/3323824271122955/"
+          },
+          {
+            "title": "Damon and Elena hugging - scene pack",
+            "url": "https://www.youtube.com/watch?v=Ej2tvEJMX5Y"
+          },
+          {
+            "title": "The Vampire Diaries 🍿 Follow Movie QuoTe-s For more ❤️",
+            "url": "https://www.facebook.com/MovieQuoTe0s/videos/the-vampire-diaries-follow-movie-quote-s-for-more-thevampirediaries-ninadobrev-q/3323824271122955/"
+          },
+          {
+            "title": "Damon and Elena Hug Scene | The Vampire Diaries Edit",
+            "url": "https://www.tiktok.com/@voidzed/video/7232382011116162311"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:10:20.710Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:10:21.849Z",
+  "reportedCredits": 1
+}

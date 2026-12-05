@@ -1,0 +1,313 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 13127,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A close-up shot shows a man's finger tied to a string attached to a toddler's shoe.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2,
+            "observation": "A man in a black leather jacket reacts with an animated facial expression.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A close-up of a gorilla looking around inside an enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler wearing denim overalls and a striped shirt sitting near metal bars.",
+            "dialogue": null
+          },
+          {
+            "seconds": 25,
+            "observation": "A gorilla reaches out towards the toddler near a bowl of fruit and mandorlas.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The gorilla pulls the string attached to the toddler's shoe, causing the men outside the bars to mimic the tugging sensation.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A toddler in denim overalls tied by a shoelace string to people outside",
+          "A gorilla in an enclosure interacting with the string",
+          "Men reacting to the tugging of the string as if it's tied to their mouths or fingers",
+          "Humorous comedy scene involving telepathic or physical string connection between a baby, gorilla, and zoo visitors"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "gorilla baby shoe string zoo comedy",
+          "men tethered by string to baby shoe",
+          "gorilla pulls string attached to toddler shoe"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "gorilla baby shoe string zoo comedy scene",
+        "recoveryQuery": "zoo gorilla pulls string attached to baby shoe comedy",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "gorilla baby shoe string zoo comedy scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3065,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": "Chaqaloq sayrda",
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Bu kadrlar 1994-yilda suratga olingan \"Baby's Day Out\" (Chaqaloq sayrda) komediya filmidan olingan bo'lib, unda chaqaloq zooparkdagi gorilla qafasiga kirib qolgani va gorillaning u bilan do'stlashib, o'g'rilardan himoya qilgani ko'rsatilgan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "O'g'irlab ketilgan chaqaloq shahar bo'ylab sarguzashtlar qilib, oxir-oqibat zooparkdagi gorilla qafasiga tushib qoladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 5,
+            "sourceQuote": "This is a clip from the 1994 family comedy film 'Baby's Day Out.' The scene takes place in a zoo gorilla enclosure. Baby Bink, wearing denim ...",
+            "explanation": "Chaqaloq (Baby Bink) jinsi kombinezon va chiziqli ko'ylakda gorilla qafasida o'tirgani ko'rsatilgan kadr.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 0,
+            "sourceQuote": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him.",
+            "explanation": "Gorilla qafas ichida mevalar yonida chaqaloqqa yaqinlashayotgan sahna.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 2,
+            "sourceQuote": "Baby's day out gorilla funny scene.",
+            "explanation": "Gorilla chaqaloqning poyabzalidagi ipdan tortib, qafas tashqarisidagi o'g'rilarni hayron qoldirayotgan kulgili lahza.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "gorilla baby shoe string zoo comedy scene movie scene",
+      "organic": [
+        {
+          "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+          "link": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZA3vS2zhzx",
+          "snippet": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him. hilarious mix of ...",
+          "position": 1
+        },
+        {
+          "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a ...",
+          "link": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DNdgQjczW7c",
+          "position": 2
+        },
+        {
+          "title": "Baby's day out gorilla funny scene",
+          "link": "https://www.youtube.com/watch?v=O7SaEsMdYmA",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Baby's day out gorilla funny scene. Movie || Akhil Escaping From Sudhakar Comedy Scene",
+          "position": 3
+        },
+        {
+          "title": "Baby's Day Out: Gorilla Saves Baby - Iconic Scene",
+          "link": "https://www.tiktok.com/@jairosuntaxic/video/7621034709035896082",
+          "displayedLink": "https://www.tiktok.com › @jairosuntaxic › video › 7621034709035896082",
+          "position": 4
+        },
+        {
+          "title": "Bro Thought He Could Steal The Baby… The Gorilla Said Nope  This ...",
+          "link": "https://www.instagram.com/reel/DZVSRuQP9ke/",
+          "displayedLink": "https://www.instagram.com › reel › DZVSRuQP9ke",
+          "position": 5
+        },
+        {
+          "title": "Day.Out.1994 Baby and Gorilla Become Friends | Alberto York",
+          "link": "https://www.facebook.com/61583095737707/videos/dayout1994-baby-and-gorilla-become-friends-movie-foryou-shorts-edit/834538822764914/",
+          "displayedLink": "https://www.facebook.com › 61583095737707 › ... › 834538822764914",
+          "snippet": "This is a clip from the 1994 family comedy film 'Baby's Day Out.' The scene takes place in a zoo gorilla enclosure. Baby Bink, wearing denim ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:01:26.897Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": "Chaqaloq sayrda",
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      },
+      {
+        "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a ...",
+        "url": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en"
+      },
+      {
+        "title": "Baby's day out gorilla funny scene",
+        "url": "https://www.youtube.com/watch?v=O7SaEsMdYmA"
+      },
+      {
+        "title": "Baby's Day Out: Gorilla Saves Baby - Iconic Scene",
+        "url": "https://www.tiktok.com/@jairosuntaxic/video/7621034709035896082"
+      },
+      {
+        "title": "Bro Thought He Could Steal The Baby… The Gorilla Said Nope  This ...",
+        "url": "https://www.instagram.com/reel/DZVSRuQP9ke/"
+      },
+      {
+        "title": "Day.Out.1994 Baby and Gorilla Become Friends | Alberto York",
+        "url": "https://www.facebook.com/61583095737707/videos/dayout1994-baby-and-gorilla-become-friends-movie-foryou-shorts-edit/834538822764914/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      },
+      {
+        "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a ...",
+        "url": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en"
+      },
+      {
+        "title": "Baby's day out gorilla funny scene",
+        "url": "https://www.youtube.com/watch?v=O7SaEsMdYmA"
+      },
+      {
+        "title": "Baby's Day Out: Gorilla Saves Baby - Iconic Scene",
+        "url": "https://www.tiktok.com/@jairosuntaxic/video/7621034709035896082"
+      },
+      {
+        "title": "Bro Thought He Could Steal The Baby… The Gorilla Said Nope  This ...",
+        "url": "https://www.instagram.com/reel/DZVSRuQP9ke/"
+      },
+      {
+        "title": "Day.Out.1994 Baby and Gorilla Become Friends | Alberto York",
+        "url": "https://www.facebook.com/61583095737707/videos/dayout1994-baby-and-gorilla-become-friends-movie-foryou-shorts-edit/834538822764914/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "O'g'irlab ketilgan chaqaloq shahar bo'ylab sarguzashtlar qilib, oxir-oqibat zooparkdagi gorilla qafasiga tushib qoladi.",
+        "sources": [
+          {
+            "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+            "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+          },
+          {
+            "title": "Baby's Day Out (1994) In Baby's Day Out, chaos turns hilarious when a ...",
+            "url": "https://www.instagram.com/reel/DNdgQjczW7c/?hl=en"
+          },
+          {
+            "title": "Baby's day out gorilla funny scene",
+            "url": "https://www.youtube.com/watch?v=O7SaEsMdYmA"
+          },
+          {
+            "title": "Baby's Day Out: Gorilla Saves Baby - Iconic Scene",
+            "url": "https://www.tiktok.com/@jairosuntaxic/video/7621034709035896082"
+          },
+          {
+            "title": "Bro Thought He Could Steal The Baby… The Gorilla Said Nope  This ...",
+            "url": "https://www.instagram.com/reel/DZVSRuQP9ke/"
+          },
+          {
+            "title": "Day.Out.1994 Baby and Gorilla Become Friends | Alberto York",
+            "url": "https://www.facebook.com/61583095737707/videos/dayout1994-baby-and-gorilla-become-friends-movie-foryou-shorts-edit/834538822764914/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:02:14.466Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:02:16.313Z",
+  "reportedCredits": 1
+}

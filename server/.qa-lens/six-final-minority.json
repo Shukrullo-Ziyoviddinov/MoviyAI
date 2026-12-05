@@ -1,0 +1,286 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 8215,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man's eye is being held open by metal retractors during an operation.",
+            "dialogue": "Men ko'zimni oldirib"
+          },
+          {
+            "seconds": 7,
+            "observation": "A man with a white bandage over his eyes removes it, revealing injuries on his face and arm.",
+            "dialogue": null
+          },
+          {
+            "seconds": 15,
+            "observation": "A blindfolded man lies on a bed holding a rope as mechanical surveillance spiders crawl into the room.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "Futuristic heavily armed soldiers in helmets scan buildings using a specialized holographic device.",
+            "dialogue": null
+          },
+          {
+            "seconds": 103,
+            "observation": "A blindfolded man submerges himself underwater in a bathtub filled with ice blocks to lower his body temperature.",
+            "dialogue": null
+          },
+          {
+            "seconds": 128,
+            "observation": "A mechanical spider creeps across the floor while robotic searchers scan the building.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A fugitive with a blindfold and high-tech implants hides from mechanical spider-like tracking drones",
+          "Futuristic soldiers wearing advanced helmet displays sweep a building for a target",
+          "A man submerges himself in ice water to evade thermal scanning and heat detection",
+          "Sci-fi thriller featuring artificial eyes, high-tech surveillance robots, and tactical squads"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "blindfolded man hiding from mechanical spider drones",
+          "ice water bath thermal evasion sci fi",
+          "futuristic soldiers scanning building with holographic screen"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "man with blindfold hides from mechanical spider drones and ice water bath sci fi movie scene",
+        "recoveryQuery": "sci fi thriller fugitive hides from tracking spiders thermal evasion",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "sci fi thriller fugitive hides from tracking spiders thermal evasion",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 4945,
+      "result": {
+        "matched": true,
+        "title": "Minority Report",
+        "titleUz": null,
+        "titleRu": "Особое мнение",
+        "year": 2002,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar \"Minority Report\" (2002) filmiga tegishli bo'lib, unda bosh qahramon Jon Anderton politsiya va mexanik o'rgimchak-dronlardan qochish uchun muzli suv solingan vannaga yashirinadi.",
+        "sourceIndexes": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "language": "uz",
+        "summary": "Kelajakda jinoyatlarni sodir etilishidan oldin oldini oluvchi PreCrime departamenti xodimi o'ziga qo'yilgan ayblovdan qochib, haqiqatni yuzaga chiqarishga harakat qiladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 0,
+            "sourceQuote": "John Anderton (Tom Cruse) demonstrates he can hold his breath a really long time while hiding from the spider-robots in the bathtub scene.",
+            "explanation": "Kadrda ko'rsatilgan ko'zi bog'langan bosh qahramonning vannaga yashirinishi va mexanik o'rgimchak robotlarning kelishi sahgasi filmdagi voqealarga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man with blindfold hides from mechanical spider drones and ice water bath sci fi movie scene",
+      "organic": [
+        {
+          "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_movie_man_hiding_from_...",
+          "snippet": "John Anderton (Tom Cruse) demonstrates he can hold his breath a really long time while hiding from the spider-robots in the bathtub scene.",
+          "sitelinks": [
+            {
+              "title": "[TOMT][MOVIE] 90s/2000s movie containing a robotic spider with a human headr/tipofmytongue·10+ comments·4y",
+              "link": "https://www.reddit.com/r/tipofmytongue/comments/w7hipn/tomtmovie_90s2000s_movie_containing_a_robotic/"
+            },
+            {
+              "title": "Wild Wild West (1999) whoever made the decision to put a giant mechanical spider in this western should never be allowed to work in Hollywood again : r/badMoviesr/badMovies·150+ comments·3y",
+              "link": "https://www.reddit.com/r/badMovies/comments/14mmxbw/wild_wild_west_1999_whoever_made_the_decision_to/"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+          "link": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/",
+          "displayedLink": "https://www.facebook.com › Fkmovieadda › ... › 1792555908644687",
+          "snippet": "Knowing they are after him, the blinded man jams a towel under the bathroom door, carries ice to the bathtub, fills it with freezing water, and ...",
+          "position": 2
+        },
+        {
+          "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+          "link": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/",
+          "displayedLink": "https://www.facebook.com › 61584848545608 › ... › 122142480159161618",
+          "snippet": "This clip from the movie 'Minority Report' depicts a high-stakes escape from futuristic surveillance. The protagonist, having just received ...",
+          "position": 3
+        },
+        {
+          "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+          "link": "https://www.youtube.com/watch?v=EQ55c87m4_4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Of all the technologies showcased in Minority Report, this spider thing was the creepiest and most intrusive.",
+          "position": 4
+        },
+        {
+          "title": "He did not want to be found, so he hid in ice water and tried not to make a sound. The team sent in small robot spiders that can check the heat in a room and scan eyes to know who you a | Spark White",
+          "link": "https://www.facebook.com/chukwukeluonyeka9/videos/he-did-not-want-to-be-found-so-he-hid-in-ice-water-and-tried-not-to-make-a-sound/3431524693696139/",
+          "displayedLink": "https://www.facebook.com › chukwukeluonyeka9 › ... › 3431524693696139",
+          "snippet": "Tom's character hiding underwater in ice to evade police, Mechanical spider drones detect his location, deliver electric shocks, and force him ...",
+          "position": 5
+        },
+        {
+          "title": "This man hides in ice water to avoid thermal scans #movie... #Shorts #michaelmovies5",
+          "link": "https://www.youtube.com/shorts/47mD9eLTqZA",
+          "displayedLink": "https://www.youtube.com › shorts › 47mD9eLTqZA",
+          "snippet": "This man hides in ice water to avoid thermal scans #movie... #Shorts #michaelmovies5",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T14:08:09.898Z",
+  "metadata": {
+    "durationSeconds": 100.017,
+    "sizeBytes": 12721910,
+    "width": 720,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Minority Report",
+    "titleUz": null,
+    "titleRu": "Особое мнение",
+    "year": 2002,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      },
+      {
+        "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+        "url": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/"
+      },
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      },
+      {
+        "title": "He did not want to be found, so he hid in ice water and tried not to make a sound. The team sent in small robot spiders that can check the heat in a room and scan eyes to know who you a | Spark White",
+        "url": "https://www.facebook.com/chukwukeluonyeka9/videos/he-did-not-want-to-be-found-so-he-hid-in-ice-water-and-tried-not-to-make-a-sound/3431524693696139/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      },
+      {
+        "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+        "url": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/"
+      },
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      },
+      {
+        "title": "He did not want to be found, so he hid in ice water and tried not to make a sound. The team sent in small robot spiders that can check the heat in a room and scan eyes to know who you a | Spark White",
+        "url": "https://www.facebook.com/chukwukeluonyeka9/videos/he-did-not-want-to-be-found-so-he-hid-in-ice-water-and-tried-not-to-make-a-sound/3431524693696139/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Kelajakda jinoyatlarni sodir etilishidan oldin oldini oluvchi PreCrime departamenti xodimi o'ziga qo'yilgan ayblovdan qochib, haqiqatni yuzaga chiqarishga harakat qiladi.",
+        "sources": [
+          {
+            "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+            "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+          },
+          {
+            "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+            "url": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/"
+          },
+          {
+            "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+            "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+          },
+          {
+            "title": "He did not want to be found, so he hid in ice water and tried not to make a sound. The team sent in small robot spiders that can check the heat in a room and scan eyes to know who you a | Spark White",
+            "url": "https://www.facebook.com/chukwukeluonyeka9/videos/he-did-not-want-to-be-found-so-he-hid-in-ice-water-and-tried-not-to-make-a-sound/3431524693696139/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T14:09:10.143Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T14:09:11.374Z",
+  "reportedCredits": 1
+}

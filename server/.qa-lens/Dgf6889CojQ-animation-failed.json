@@ -1,0 +1,217 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 15715,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A hand opens a wooden door revealing a snowy outdoor toilet shack.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "An animated blond man wrapped in a blanket looks apprehensive inside a dark room.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7,
+            "observation": "Bare feet step out onto freezing wooden planks and deep snow.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "The man leaps across a snowy gap towards an outdoor shack.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Animated short film style with stylized character design.",
+          "A blond male character wrapped in a dark blanket or coat.",
+          "Deep winter snow scene with a dilapidated outdoor toilet.",
+          "Humorous slapstick situation involving cold winter weather."
+        ],
+        "searchAnchors": [
+          "animated character winter snow outdoor toilet",
+          "man wrapped in blanket freezing winter cartoon"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "animated man winter snow outdoor toilet short film",
+        "recoveryQuery": "animated comedy short outdoor toilet snow winter",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "animated man winter snow outdoor toilet short film",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 1735,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Keltirilgan manbalar va ma'lumotlar ushbu animatsion videoni aniqlash uchun yetarli emas. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot bering.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2922,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Keltirilgan ma'lumotlar va manbalar asosida ushbu animatsion videoning aniq nomini va muallifini topish imkonsiz. Bu internetda tarqalgan mustaqil 2D animatsiya yoki qisqa hajmli hazil videolardan biri bo'lishi mumkin. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 4968,
+      "result": {
+        "candidateChecks": [],
+        "mediaOrigin": "edited",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan animatsion meme yoki qisqa hajviy rolik (short animation) bo'lib, biron-bir rasmiy to'liq metrajli kino yoki serialga tegishli ekanligi tasdiqlanmagan.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "animated man winter snow outdoor toilet short film",
+      "organic": [
+        {
+          "title": "Under The Winter Sun | Award Winning Stop-motion Animated Short Film",
+          "link": "https://www.youtube.com/watch?v=rTYAZulxGsg",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "A lonely snowman builds himself a friend, but their friendship is not to last... Stream by Thomas Bolles and Ethan. Stop-motion Animated Short ...",
+          "position": 1
+        },
+        {
+          "title": "❄️ Krampus is cooking up holiday mischief in Something's Awry Productions' short film, \"Crunch Time,\" created with #MaxonOne. 🔍 See more 👉 maxonvfx.com/3BeIfsu | Maxon",
+          "link": "https://www.facebook.com/MaxonVFX/videos/krampus-is-cooking-up-holiday-mischief-in-somethings-awry-productions-short-film/8866381723428582/",
+          "displayedLink": "https://www.facebook.com › MaxonVFX › ... › 8866381723428582",
+          "snippet": "The video is titled 'Crystal Moonbeam presents KRAMPUS Part 2' and is a dark fantasy animation set on a snowy Christmas night under a full moon.",
+          "position": 2
+        },
+        {
+          "title": "SNOW BEAR - A Hand-Drawn Animated Short Film (4K) by Aaron Blaise",
+          "link": "https://www.youtube.com/watch?v=xOXolSQcEb4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Snow Bear is a hand-drawn story about empathy, nature, family, and the rapidly changing Arctic. SNOW BEAR - A Hand-Drawn Animated Short Film",
+          "position": 3
+        },
+        {
+          "title": "Still a better love story than Twilight  via ViralHog | Metro",
+          "link": "https://www.facebook.com/MetroUK/videos/stan-the-snow-man/198484798440768/",
+          "displayedLink": "https://www.facebook.com › MetroUK › ... › 198484798440768",
+          "position": 4
+        },
+        {
+          "title": "Short Film: The Snow Man (USA, 1940) - A Wasted Life - Blogger",
+          "link": "http://bryininberlin.blogspot.com/2019/01/short-film-snow-man-usa-1940.html",
+          "displayedLink": "http://bryininberlin.blogspot.com › 2019 › 01 › short-film-snow-man-usa-194...",
+          "snippet": "In theory, this film is set in the summer month of July, but snow is snow is snow, and snow is needed to make a snowman. Even an evil snowman.",
+          "date": "Jan 24, 2019",
+          "position": 5
+        },
+        {
+          "title": "**Award Winning** CGI 3D Animated Short Film \"Hey Deer!\" by Ors Barczy | CGMeetup",
+          "link": "https://www.youtube.com/watch?v=O1C9zOQpKG4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Short Animated Film about an adorable, cocoa-drinking deer who is eager to tidy and shoveling in front of his house every day.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "animated character winter snow outdoor toilet man wrapped in blanket freezing winter cartoon movie scene",
+      "organic": [
+        {
+          "title": "Winter Toilet Shock: Cold Water Comedy Cartoon Moment",
+          "link": "https://www.facebook.com/bakusk.bakusk.9/videos/winter-toilet-shock-cold-water-be-like-wintercomedy-funnymoments-toiletcomedy/2230987771134996/",
+          "displayedLink": "https://www.facebook.com › bakusk.bakusk.9 › ... › 2230987771134996",
+          "snippet": "The scene shows a blue cartoon toon sitting in a toilet, which suddenly fills with water and freezes, illustrating the relatable experience of ...",
+          "position": 1
+        },
+        {
+          "title": "Stickman Winter Bath Time Gone Wrong Funny 2D Cartoon Short",
+          "link": "https://www.facebook.com/toonvibeBD/videos/winter-day-bath-time-sticker-bathtime-2dcartoon-toonvibebd-fbreels/2678064702635852/",
+          "displayedLink": "https://www.facebook.com › toonvibeBD › ... › 2678064702635852",
+          "position": 2
+        },
+        {
+          "title": "When winter hits and the toilet seat is literally frozen! 🥶🚽 Freeze mode",
+          "link": "https://www.facebook.com/61589992697173/videos/when-winter-hits-and-the-toilet-seat-is-literally-frozen-freeze-mode-activated-f/1750427436255838/",
+          "displayedLink": "https://www.facebook.com › 61589992697173 › ... › 1750427436255838",
+          "snippet": "This is a short, humorous animated video featuring a cute panda character. The panda is shown standing on a toilet, which is frozen solid, ...",
+          "position": 3
+        },
+        {
+          "title": "Winter Problems - The Cold Toilet Seat Stickman Animation | RobErt Teron",
+          "link": "https://www.facebook.com/bertkim.linho/videos/the-cold-seat-winter-is-here-comment-down-who-has-ever-faced-it-fbreels-winter-t/2683221315527440/",
+          "displayedLink": "https://www.facebook.com › bertkim.linho › ... › 2683221315527440",
+          "position": 4
+        },
+        {
+          "title": "[TOMT] Animated movie scene where giant snow blanket all falls at once.",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/1cvuak3/tomt_animated_movie_scene_where_giant_snow/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_animated_movie_scene_w...",
+          "snippet": "I was POSITIVE this was a scene from Over the Hedge, but after skimming the whole movie, I could not find the scene anywhere. It is definitely ...",
+          "position": 5
+        },
+        {
+          "title": "Sitting on a Cold Toilet Seat in Winter Be Like 2D Animation | Footy funny",
+          "link": "https://www.facebook.com/61591024324666/videos/sitting-on-a-toilet-seat-in-winter-be-like-winterstruggles-coldtoiletseat-2danim/1999783377357694/",
+          "displayedLink": "https://www.facebook.com › 61591024324666 › ... › 1999783377357694",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:40:35.909Z",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T13:41:32.743Z",
+  "reportedCredits": 2
+}

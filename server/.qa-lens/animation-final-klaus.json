@@ -1,0 +1,351 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3645,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0.5,
+            "observation": "An animated man with blonde hair and a blanket wrapped around him opens a wooden door of an outdoor outhouse covered in deep snow.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "Inside the dilapidated wooden outhouse, a toilet bowl is visible amid falling snow and creaking boards.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "Close-up of the cold, shivering man with large brown eyes wrapped in his blanket inside the freezing structure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.5,
+            "observation": "A low-angle shot showing the man's bare feet standing on wooden floorboards looking out into a snowy canyon landscape.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10.5,
+            "observation": "The man jumps out of the precarious outdoor outhouse across a deep snowy ravine.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Animated short film in 3D computer graphics style",
+          "A shivering blonde man in a blanket visiting an outdoor wooden outhouse in deep winter",
+          "A snowy mountain or canyon landscape with wooden structures"
+        ],
+        "visualMedium": "animation",
+        "searchAnchors": [
+          "animated man wrapped in blanket outdoor toilet winter",
+          "freezing outhouse in snowy mountains animation"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "animated man winter outdoor outhouse freezing cold",
+        "recoveryQuery": "animated short winter toilet snow cold",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "animated man winter outdoor outhouse freezing cold",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2242,
+      "result": {
+        "visualStyle": "Styled 3D computer animation featuring highly stylized, exaggerated cartoon proportions with soft shading and textured wooden surfaces.",
+        "characterDescriptions": [
+          "A male character with an elongated face, a large bulbous pink nose, big round eyes showing a fearful or apprehensive expression, messy blonde hair, and sideburns. He wears a dark blanket or cloak wrapped tightly around his thin frame."
+        ],
+        "hypotheses": [],
+        "characterQuery": "stylized 3d animated man with blonde hair big nose wrapped in blanket looking at outdoor outhouse in winter"
+      }
+    },
+    {
+      "elapsedMs": 8287,
+      "result": {
+        "visualStyle": "Stylized 2D traditional digital animation utilizing advanced volumetric lighting and soft directional shading, giving flat hand-drawn character designs a 3D painted depth.",
+        "characterDescriptions": [
+          "Jesper Johansen: Slender build with long thin fingers, wavy blonde-brown hair, a large elongated pink nose, wide expressive eyes, and prominent ears, wrapped in a dark coat or blanket against the cold."
+        ],
+        "hypotheses": [
+          {
+            "title": "Klaus",
+            "character": "Jesper Johansen",
+            "confidence": "high",
+            "visibleSupport": "The character design perfectly matches Jesper from Netflix's 2019 film Klaus, featuring SPA Studios' signature volumetric hand-drawn 2D animation style in the snowbound Smeerensburg setting."
+          }
+        ],
+        "characterQuery": "Klaus 2019 Jesper postman freezing snow outhouse latrine volumetric 2D animation"
+      }
+    },
+    {
+      "elapsedMs": 2037,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kechirasiz, taqdim etilgan manbalar va ma'lumotlar orqali ushbu animatsion videoning rasmiy nomini aniqlash imkoni bo'lmadi. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 1847,
+      "result": {
+        "matched": true,
+        "title": "Klaus",
+        "titleUz": null,
+        "titleRu": "Klaus",
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu videodagi animatsion film \"Klaus\" (2019) deb nomlanadi.",
+        "sourceIndexes": [
+          1,
+          3,
+          4
+        ],
+        "language": "uz",
+        "summary": "A selfish postman stationed in a frozen northern town accidentally crosses paths with a secretive toymaker, leading to an unlikely friendship that brings joy to a gloomy town.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 1,
+            "sourceQuote": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+            "explanation": "The animated sequence features Jesper Johansen living in a cold, snowy environment characteristic of the movie's setting.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "animated man winter outdoor outhouse freezing cold movie scene",
+      "organic": [
+        {
+          "title": "Cartoonville - The Argument / Hank's Dinner (Audio & Clips)",
+          "link": "https://www.youtube.com/watch?v=nHFQpb3Gtc0",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Cartoonville - The Argument / Hank's Dinner (Audio & Clips). @ethant.schusterfilms2008 6 likes 109 views 1mo ago. more. Subscribe ...",
+          "position": 1
+        },
+        {
+          "title": "Spelunky 2 - Ice caves and chill",
+          "link": "https://www.youtube.com/watch?v=ulxekX86QXU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Do you ever just go to chill and have fun in the Ice caves? (No pun intented). I've had so many funny and random moments there in co-op too.",
+          "position": 2
+        },
+        {
+          "title": "Open season bubblegum 2 2",
+          "link": "https://www.youtube.com/watch?v=gIe_wGnwJtQ",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "OPEN SEASON 2 Clip - \"S'mores Scene\" (2008). JoBlo Animation 4K · 274K views ; The Angry Birds Movie (2016) Final Battle with healthbars 1/4 ( ...",
+          "position": 3
+        },
+        {
+          "title": "The Lighthouse Boy | Episode 3: The Storm (Sad Animated Story)",
+          "link": "https://www.youtube.com/watch?v=VL_71y4ruMo",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "THE LIGHTHOUSE BOY | Episode 3: The Storm An original animated drama about a boy, his father, and a light by the sea.",
+          "position": 4
+        },
+        {
+          "title": "Opening & Closing To: Colin & Wednesday: The Movie (2001 VHS)",
+          "link": "https://www.youtube.com/watch?v=i9vH6mtTlIA",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Made Using: Wondershare Filmora 14.0.8 Note: Fake & Fanmade, and The Music Used in The Ice Age Trailer Does Not Belong To Me.",
+          "position": 5
+        },
+        {
+          "title": "Monster House DVD Tv Spot Commercial",
+          "link": "https://www.youtube.com/watch?v=l4ObPLsBK1s",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Bloodthirsty House Awakens Scene | MONSTER HOUSE (2006) Movie CLIP 4K. JoBlo Animation 4K · 522K views ; Monster House - All Bosses & Cutscenes.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Klaus\" Jesper Johansen animated film character",
+      "organic": [
+        {
+          "title": "Jesper Johansson | Heroes Wiki - Fandom",
+          "link": "https://hero.fandom.com/wiki/Jesper_Johansson",
+          "displayedLink": "https://hero.fandom.com › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of Netflix Animation's 1st full-length feature film Klaus. He was the lazy and spoiled (but big hearted) son of the ...",
+          "position": 1
+        },
+        {
+          "title": "Klaus (film)",
+          "link": "https://en.wikipedia.org/wiki/Klaus_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Klaus_(film)",
+          "snippet": "Jason Schwartzman as Jesper Johansen, a young postman who befriends Klaus and helps bring much-needed happiness to Smeerensburg while getting accustomed to a ...",
+          "position": 2
+        },
+        {
+          "title": "Klaus I Meet Jesper! I Netflix",
+          "link": "https://www.youtube.com/watch?v=tm4iai8Pyio",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "When Jesper forms an unlikely friendship with the carpenter KLAUS, they transform their town. Catch Netflix's first animated film, KLAUS ...",
+          "position": 3
+        },
+        {
+          "title": "Jesper Johansson - Sexypedia",
+          "link": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson",
+          "displayedLink": "https://sexypedia.miraheze.org › wiki › Jesper_Johansson",
+          "snippet": "Jesper Johansson is the main protagonist of the animated movie Klaus (2019). Jesper is lazy and spoiled, but still has a big heart, and lives a life of ...",
+          "position": 4
+        },
+        {
+          "title": "Klaus (2019) - Full cast & crew",
+          "link": "https://www.imdb.com/title/tt4729430/fullcredits/",
+          "displayedLink": "https://www.imdb.com › title › tt4729430 › fullcredits",
+          "snippet": "Cast ; Jason Schwartzman · Jesper. (voice) ; J.K. Simmons · Klaus. (voice) ; Rashida Jones · Alva. (voice) ; Will Sasso · Mr. Ellingboe. (voice) ; Neda Margrethe Labba.",
+          "position": 5
+        },
+        {
+          "title": "Klaus | Official Trailer | Netflix",
+          "link": "https://www.youtube.com/watch?v=taE3PwurhYM",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "This holiday season, discover the unlikely friendship that launched a legend. Watch Klaus on #Netflix November 15th, 2019.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:57:58.518Z",
+  "metadata": {
+    "durationSeconds": 14.114875,
+    "sizeBytes": 1596026,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Klaus",
+    "titleUz": null,
+    "titleRu": "Klaus",
+    "year": 2019,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+      },
+      {
+        "title": "Jesper Johansson - Sexypedia",
+        "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
+      },
+      {
+        "title": "Klaus (2019) - Full cast & crew",
+        "url": "https://www.imdb.com/title/tt4729430/fullcredits/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Klaus (film)",
+        "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+      },
+      {
+        "title": "Jesper Johansson - Sexypedia",
+        "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
+      },
+      {
+        "title": "Klaus (2019) - Full cast & crew",
+        "url": "https://www.imdb.com/title/tt4729430/fullcredits/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "A selfish postman stationed in a frozen northern town accidentally crosses paths with a secretive toymaker, leading to an unlikely friendship that brings joy to a gloomy town.",
+        "sources": [
+          {
+            "title": "Klaus (film)",
+            "url": "https://en.wikipedia.org/wiki/Klaus_(film)"
+          },
+          {
+            "title": "Jesper Johansson - Sexypedia",
+            "url": "https://sexypedia.miraheze.org/wiki/Jesper_Johansson"
+          },
+          {
+            "title": "Klaus (2019) - Full cast & crew",
+            "url": "https://www.imdb.com/title/tt4729430/fullcredits/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:58:45.669Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:58:46.901Z",
+  "reportedCredits": 2
+}

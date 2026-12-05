@@ -42,6 +42,17 @@ test('unknown title uses original dialogue and then later observed actions',()=>
  assert.equal(plan.primary,'"We must get this to the hospital." movie film');
  assert.match(plan.recovery,/medical container/);
 });
+
+test('a short name-bearing original line can recover from an actor-contaminated first search',()=>{
+ const plan=videoSearchPlan({query:'Wrong title',sceneQuery:'Wrong Actor cable car fight movie',searchAnchors:['cable car fight','walking on coals'],
+  moments:[{seconds:16,observation:'A monk walks on coals',dialogue:'Strong mind can separate the body from its suffering.'},
+   {seconds:57,observation:'A man aims a gun',dialogue:"It's all over, Ambrose."}]},60);
+ assert.equal(plan.recovery,'"It\'s all over, Ambrose." movie film');
+ assert.doesNotMatch(plan.recovery,/Wrong Actor/);
+ const longVoiceover='The narrator describes a character called Someone and continues explaining events in a very long voiceover passage.';
+ const generic=videoSearchPlan({query:'',sceneQuery:'a car chase movie',searchAnchors:['medical delivery','car chase'],moments:[{seconds:1,observation:'A car',dialogue:longVoiceover}]},40);
+ assert.doesNotMatch(generic.recovery,/Someone/);
+});
 test('actor hypotheses aid discovery without carrying over an old film title',()=>{
  const plan=videoSearchPlan({query:'Wrong movie 2022',titles:['Wrong movie'],sceneQuery:'two couriers pursued in a car movie',
   actorHypotheses:[{name:'Actor One',confidence:'high'},{name:'Uncertain Actor',confidence:'low'}]},30);

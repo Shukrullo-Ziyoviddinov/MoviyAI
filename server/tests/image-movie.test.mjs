@@ -2,7 +2,8 @@ import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
 import {createGoogleVideoTransport} from '../dist/ai/transport/google-video.transport.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
 import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
-const serviceFunction=(...args)=>new Function('createGoogleVideoTransport','moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(operationHelpers),...args).bind(null,createGoogleVideoTransport,moviePosterQuery,...Object.values(videoPolicy),...Object.values(operationHelpers));
+import * as animationPolicy from '../dist/ai/utils/animation-discovery.js';
+const serviceFunction=(...args)=>new Function('createGoogleVideoTransport','moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,createGoogleVideoTransport,moviePosterQuery,...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
 
 test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
  const h=harness({matchOverride:{visualFit:'consistent'}});
@@ -38,9 +39,10 @@ import { dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier } from
 
 const source = readFileSync(new URL('../dist/ai/services/image-movie.service.js', import.meta.url), 'utf8')
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
-function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reconciledReview = null, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
+function harness({ strongAnimationClues=null, animationClues=null, fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reconciledReview = null, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
   const answers = [
-    { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],searchAnchors:[],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
+    { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],visualMedium:'unknown',searchAnchors:[],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
+    ...(animationClues?[animationClues]:[]), ...(strongAnimationClues&&animationClues&&!animationPolicy.animationHypotheses(animationClues).length?[strongAnimationClues]:[]),
     ...(cachedMovie && !fresh ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low',...cacheOverride}] : []),
     { matched: searchable, title: 'Interstellar', titleUz: null, titleRu: null, year: 2014, confidence: 'high',
       answer: searchable ? 'Interstellar (2014). Siz izlagan kino shumi?' : 'Boshqa kadr yuboring.', sourceIndexes: badSource ? [9] : [0], language:'uz',visualFit:'consistent',evidence:[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'The observed wormhole mission matches this plot.',distinctive:true}],...matchOverride },
@@ -67,11 +69,39 @@ function harness({ fresh=false, searchable = true, badSource = false, posterErro
  const evidence=[...sources];
  for(const query of ['film production','production budget','site:kinopoisk','IMDb rating']){try{for(const item of (await searchWeb(query)).organic??[]){const previous=evidence.find(source=>source.url===item.link);if(previous)previous.snippet+=' '+item.snippet;else evidence.push({title:item.title,url:item.link,snippet:item.snippet});}}catch{}}
  return extract(evidence,details);
- },'Extract only sourced facts',uzbekReleaseTitle, GoogleGenAI, z, { apiKey: 'test', models: { image: 'gemini-3.5-flash-lite' } }, AiServiceError, searchWeb, searchImages, dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier, async()=>({videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Interstellar trailer',channel:'Warner Bros.',kind:'trailer'}),async()=>[{title:'Interstellar Uzbek',url:'https://uzmovi.net/123-interstellar.html',site:'uzmovi.net'}], async()=>cachedMovie&&++lookups===1?[cachedMovie]:[]);
+ },'Extract only sourced facts',uzbekReleaseTitle, GoogleGenAI, z, { apiKey: 'test', models: { image: 'gemini-3.5-flash-lite',video:'gemini-3.5-flash-lite',animationDiscovery:strongAnimationClues?'gemini-3.5-flash':undefined } }, AiServiceError, searchWeb, searchImages, dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier, async()=>({videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Interstellar trailer',channel:'Warner Bros.',kind:'trailer'}),async()=>[{title:'Interstellar Uzbek',url:'https://uzmovi.net/123-interstellar.html',site:'uzmovi.net'}], async()=>cachedMovie&&++lookups===1?[cachedMovie]:[]);
   return { ...api,findMovieFromImages:(text,images,onDelta,signal,mode='full',onProgress)=>api.findMovieFromImages(text,images,onDelta,signal,mode,onProgress), calls, searchQueries, retryDelays, searches: () => searches, posters: () => posters };
 }
 function completeDossier(){const d=emptyDossier(),sources=[{title:'Verified film',url:'https://example.com/film'}];for(const key of ['countries','genres','directors'])d[key]={value:['Known'],sources};d.runtimeMinutes={value:100,sources};d.synopsis={value:'Known plot',sources};d.cast=[{name:'Actor',originalName:'Actor',role:'Hero',sources}];return d;}
 const images = [{ mimeType: 'image/jpeg', data: Buffer.from([255, 216, 255]) }];
+
+test('animation character hints preserve independent visual verification and reuse extracted frames',async()=>{
+ let extracted=0;
+ const h=harness({clueOverride:{visualMedium:'animation',sceneQuery:'animated short film snow scene',searchAnchors:['animated short film snowy setting']},
+  animationClues:{visualStyle:'Shaded drawing',characterDescriptions:['Distinctive face'],hypotheses:[{title:'Example Film',character:'Example Character',confidence:'high',visibleSupport:'Distinctive face, hair and clothing.'}],characterQuery:'animated man snow'},
+  matchOverride:{matched:false,sourceIndexes:[],evidence:[]},reviewFrames:async()=>{extracted++;return [{inlineData:{mimeType:'image/jpeg',data:'test'}}];}});
+ await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
+ assert.equal(extracted,1);assert.equal(h.searches(),2);assert.equal(h.posters(),0);
+ assert.equal(h.searchQueries[0],'animated film snow scene');
+ assert.equal(h.searchQueries[1],'"Example Film" Example Character animated film character');
+});
+
+test('the authorized stronger model is restricted to missing animation character hypotheses',async()=>{
+ const unknown={visualStyle:'Unknown drawing',characterDescriptions:['A visible face'],hypotheses:[],characterQuery:'animated man in snow'};
+ const known={...unknown,hypotheses:[{title:'Example Animation',character:'Example Character',confidence:'high',visibleSupport:'Distinctive visible face and hairstyle.'}]};
+ const malformed={...unknown,characterDescriptions:['x'.repeat(251)]};
+ for(const weak of [unknown,known,malformed]){
+  let extracted=0;
+  const h=harness({clueOverride:{visualMedium:'animation',sceneQuery:'animated short film winter scene'},animationClues:weak,strongAnimationClues:known,
+   matchOverride:{matched:false,sourceIndexes:[],evidence:[]},reviewFrames:async()=>{extracted++;return [{inlineData:{mimeType:'image/jpeg',data:'test'}}];}});
+  await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
+  assert.equal(extracted,1);assert.equal(h.searches(),2);assert.equal(h.posters(),0);
+  const strongCalls=h.calls.filter(call=>call.model==='gemini-3.5-flash');
+  assert.equal(strongCalls.length,weak===known?0:1);
+  assert.ok(h.calls.filter(call=>!strongCalls.includes(call)).every(call=>call.model==='gemini-3.5-flash-lite'));
+  assert.equal(h.searchQueries[1],'"Example Animation" Example Character animated film character');
+ }
+});
 
 test('literal anchors keep the second search independent from a conflicting first title',async()=>{
  const h=harness({clueOverride:{searchAnchors:['unusual medical procedure','specific hiding place'],sceneQuery:'observed action movie'},
