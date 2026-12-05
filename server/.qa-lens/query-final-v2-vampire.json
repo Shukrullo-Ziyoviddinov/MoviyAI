@@ -1,0 +1,255 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2945,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A dark-haired man in a black leather jacket standing in a misty, dark forest at night.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A long-haired woman approaches the man in the leather jacket and they embrace closely in the forest.",
+            "dialogue": "I know that you love me."
+          },
+          {
+            "seconds": 12,
+            "observation": "The man and woman continue holding each other tightly while standing among the misty trees.",
+            "dialogue": "You don't need to remind me."
+          }
+        ],
+        "clues": [
+          "A man and a woman embracing in a misty dark forest at night",
+          "Characters wearing dark leather jackets",
+          "An intimate conversation between a young man and woman in a wooded area",
+          "Melancholic and dramatic mood with dim lighting"
+        ],
+        "searchAnchors": [
+          "man and woman embracing in dark forest",
+          "leather jacket couple night woods",
+          "romantic dramatic scene in misty forest"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev embrace in the dark forest night scene",
+        "recoveryQuery": "couple embracing in dark misty forest night drama",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries",
+          "Dambula kundaliklari"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest hug scene Ian Somerhalder Nina Dobrev",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 4929,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Ushbu videodagi lavha \"Vampir kundaliklari\" (The Vampire Diaries) serialidan olingan bo'lib, unda Damon va Elena obrazlarini gavdalantirgan Ian Somerhalder va Nina Dobrev tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          2,
+          5
+        ],
+        "language": "uz",
+        "summary": "Mistik va sirlarga boy shaharchada yuz beruvchi voqealar, vampirlar hamda insonlar orasidagi munosabatlar haqidagi mashhur serial.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 0,
+            "sourceQuote": "Damon looking concerned outdoors, the pair embracing in darkness",
+            "explanation": "Ian Somerhalder as Damon is shown standing outdoors in the dark forest wearing a black leather jacket.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev embrace in the dark forest night scene movie scene",
+      "organic": [
+        {
+          "title": "The Vampire Diaries Scene Edit Shorts From TVD Universe Daily",
+          "link": "https://www.facebook.com/61590202095290/videos/thevampirediaries/1688444479447153/",
+          "displayedLink": "https://www.facebook.com › 61590202095290 › ... › 1688444479447153",
+          "snippet": "Damon looking concerned outdoors, the pair embracing in darkness, the two are in bed together in an intimate embrace.",
+          "position": 1
+        },
+        {
+          "title": "Best Delena Scene: Compelled to Forget Him Moment from The Vampire Diaries",
+          "link": "https://www.facebook.com/61572377052927/videos/i-just-dont-remember-it-compelled-to-forget-him-he-had-to-watchbest-delena-scene/1171967952442672/",
+          "displayedLink": "https://www.facebook.com › 61572377052927 › ... › 1171967952442672",
+          "position": 2
+        },
+        {
+          "title": "Be proud of your partner no secret🥰🥰✌️ #secretrelationship eww | NiNz Emer Zam",
+          "link": "https://www.facebook.com/nino.zamora.31/videos/be-proud-of-your-partner-no-secret-secretrelationship-eww-vampirediaries-vampire/2386748732138419/",
+          "displayedLink": "https://www.facebook.com › nino.zamora.31 › ... › 2386748732138419",
+          "snippet": "This is a romantic fan-edit video set to dramatic orchestral music, featuring actors Ian Somerhalder and Nina Dobrev. The primary scene takes",
+          "position": 3
+        },
+        {
+          "title": "Damon & Elena Scene from The Vampire Diaries: Favorite TVD Moment | The Cozyy Creative",
+          "link": "https://www.facebook.com/thecozyycreative/videos/forever-my-favorite-damon-elena-scene-whats-your-favorite-tvd-scene-fallseason-c/1133709812335141/",
+          "displayedLink": "https://www.facebook.com › thecozyycreative › ... › 1133709812335141",
+          "position": 4
+        },
+        {
+          "title": "Ian Somerhalder and Nina Dobrev Vampire Diaries Love Scenes",
+          "link": "https://www.tiktok.com/@popfeudhub/video/7681505275739737374",
+          "displayedLink": "https://www.tiktok.com › @popfeudhub › video › 7681505275739737374",
+          "position": 5
+        },
+        {
+          "title": "The Vampire Diaries 2009 | Boy akz and Mis kim Channel",
+          "link": "https://www.facebook.com/theboggeyman46/videos/the-vampire-diaries-2009-thevampirediaries-tvd-tvduniverse/2074663019802132/",
+          "displayedLink": "https://www.facebook.com › theboggeyman46 › ... › 2074663019802132",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:24:03.573Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "The Vampire Diaries Scene Edit Shorts From TVD Universe Daily",
+        "url": "https://www.facebook.com/61590202095290/videos/thevampirediaries/1688444479447153/"
+      },
+      {
+        "title": "Be proud of your partner no secret🥰🥰✌️ #secretrelationship eww | NiNz Emer Zam",
+        "url": "https://www.facebook.com/nino.zamora.31/videos/be-proud-of-your-partner-no-secret-secretrelationship-eww-vampirediaries-vampire/2386748732138419/"
+      },
+      {
+        "title": "The Vampire Diaries 2009 | Boy akz and Mis kim Channel",
+        "url": "https://www.facebook.com/theboggeyman46/videos/the-vampire-diaries-2009-thevampirediaries-tvd-tvduniverse/2074663019802132/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "The Vampire Diaries Scene Edit Shorts From TVD Universe Daily",
+        "url": "https://www.facebook.com/61590202095290/videos/thevampirediaries/1688444479447153/"
+      },
+      {
+        "title": "Be proud of your partner no secret🥰🥰✌️ #secretrelationship eww | NiNz Emer Zam",
+        "url": "https://www.facebook.com/nino.zamora.31/videos/be-proud-of-your-partner-no-secret-secretrelationship-eww-vampirediaries-vampire/2386748732138419/"
+      },
+      {
+        "title": "The Vampire Diaries 2009 | Boy akz and Mis kim Channel",
+        "url": "https://www.facebook.com/theboggeyman46/videos/the-vampire-diaries-2009-thevampirediaries-tvd-tvduniverse/2074663019802132/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik va sirlarga boy shaharchada yuz beruvchi voqealar, vampirlar hamda insonlar orasidagi munosabatlar haqidagi mashhur serial.",
+        "sources": [
+          {
+            "title": "The Vampire Diaries Scene Edit Shorts From TVD Universe Daily",
+            "url": "https://www.facebook.com/61590202095290/videos/thevampirediaries/1688444479447153/"
+          },
+          {
+            "title": "Be proud of your partner no secret🥰🥰✌️ #secretrelationship eww | NiNz Emer Zam",
+            "url": "https://www.facebook.com/nino.zamora.31/videos/be-proud-of-your-partner-no-secret-secretrelationship-eww-vampirediaries-vampire/2386748732138419/"
+          },
+          {
+            "title": "The Vampire Diaries 2009 | Boy akz and Mis kim Channel",
+            "url": "https://www.facebook.com/theboggeyman46/videos/the-vampire-diaries-2009-thevampirediaries-tvd-tvduniverse/2074663019802132/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:24:35.183Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:24:36.393Z",
+  "reportedCredits": 1
+}

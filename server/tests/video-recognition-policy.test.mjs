@@ -29,10 +29,12 @@ test('a confident but wrong title cannot control video discovery',()=>{
  assert.doesNotMatch(plan.primary,/Wrong film|2022/);
  assert.equal(plan.recovery,'Passenger and driver escape a pursuing SUV movie film');
 });
-test('title contamination is removed literally and an out-of-range moment is not searched',()=>{
+test('invalid timestamps become untrusted search hints and never timed match evidence',()=>{
  const plan=videoSearchPlan({query:'Guess',titles:['Film (Part 2)'],sceneQuery:'Film (Part 2) car chase',moments:[
   {seconds:55,observation:'Not in this clip',dialogue:'Not in this clip either'}]},40);
- assert.equal(plan.primary,'car chase');assert.equal(plan.recovery,undefined);assert.equal(plan.moments.length,0);
+ assert.equal(plan.primary,'car chase movie scene');assert.equal(plan.moments.length,0);
+ assert.deepEqual(plan.untimedObservations,['Not in this clip']);
+ assert.equal(plan.recovery,'Not in this clip movie film');
 });
 test('unknown title uses original dialogue and then later observed actions',()=>{
  const plan=videoSearchPlan({query:'',titles:[],moments:[{seconds:1,observation:'Door opens',dialogue:null},
@@ -48,7 +50,19 @@ test('actor hypotheses aid discovery without carrying over an old film title',()
 });
 test('removing a guessed title does not corrupt a longer observation word',()=>{
  const plan=videoSearchPlan({query:'Drive',titles:['Drive'],sceneQuery:'driver and passenger fleeing in car'},30);
- assert.equal(plan.primary,'driver and passenger fleeing in car');
+ assert.equal(plan.primary,'driver and passenger fleeing in car movie scene');
+});
+
+test('specific visible mechanisms survive broad scene summaries with at most two query choices',()=>{
+ const plan=videoSearchPlan({query:'Wrong title',titles:['Wrong title'],sceneQuery:'futuristic soldiers hunting a man',
+  searchAnchors:['eye transplant','robotic spiders','ice water bathtub'],recoveryQuery:'iris scan robot spiders movie',
+  moments:[{seconds:1,observation:'A man undergoing eye surgery',dialogue:null},{seconds:113,observation:'The man hides under ice water in a bathtub',dialogue:null}]},100.132);
+ assert.equal(plan.primary,'futuristic soldiers hunting a man movie scene');
+ assert.equal(plan.recovery,'eye transplant robotic spiders movie scene');
+ assert.equal(plan.moments.length,1);assert.equal(plan.moments[0].seconds,1);
+ assert.deepEqual(plan.untimedObservations,['The man hides under ice water in a bathtub']);
+ assert.equal(hasVideoMatchEvidence({visualFit:'consistent',sourceIndexes:[0],evidence:[{momentIndex:1,sourceIndex:0,
+  sourceQuote:'The man hides in a bathtub',explanation:'A potential scene',distinctive:true}]},plan.moments,[{title:'Candidate',snippet:'The man hides in a bathtub'}]),false);
 });
 test('recovery researches a web-discovered candidate rather than quoting generic dubbed dialogue',()=>{
  const match={title:'New Film',year:2026,sourceIndexes:[0]};

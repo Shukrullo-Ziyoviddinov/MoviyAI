@@ -1,0 +1,306 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4973,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "Rowan Atkinson wearing a light blue shirt and tie fights in a vehicle with another man in a suit.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "Rowan Atkinson dressed as a monk in traditional orange robes in a martial arts courtyard.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "A monk walking barefoot over burning red-hot coals.",
+            "dialogue": "Strong mind can separate the body from its suffering."
+          },
+          {
+            "seconds": 26,
+            "observation": "A monk dragging a large heavy rock tied to a rope from his waist across the dirt ground.",
+            "dialogue": "When mind is master of the body, you will be warrior once more."
+          },
+          {
+            "seconds": 41,
+            "observation": "Rowan Atkinson holding onto vehicle ceiling straps and swinging violently to kick his opponent.",
+            "dialogue": null
+          },
+          {
+            "seconds": 57,
+            "observation": "Rowan Atkinson pointing a handgun forward inside a vehicle cabin.",
+            "dialogue": "It's all over, Ambrose."
+          }
+        ],
+        "clues": [
+          "Rowan Atkinson performing comedy action stunts inside a moving vehicle",
+          "Flashbacks to Shaolin monk training involving walking on hot coals and pulling stones",
+          "Character named Ambrose in dialogue",
+          "On-screen caption reading HE HAS A WILL OF STEEL!"
+        ],
+        "searchAnchors": [
+          "Rowan Atkinson fighting in vehicle",
+          "monk training hot coals stone pulling",
+          "Johnny English rolling vehicle fight"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Rowan Atkinson",
+            "confidence": "high"
+          },
+          {
+            "name": "Dominic West",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Johnny English Reborn train cable car fight Rowan Atkinson Dominic West",
+        "recoveryQuery": "Johnny English agent fight in vehicle train cabin",
+        "titleIsGuess": false,
+        "titles": [
+          "Johnny English Reborn"
+        ],
+        "year": 2011,
+        "query": "Johnny English Reborn 2011 train fight scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 9707,
+      "result": {
+        "matched": true,
+        "title": "Johnny English Reborn",
+        "titleUz": "Jonni Inglis: Qaytish",
+        "titleRu": "Агент Джонни Инглич: Перезагрузка",
+        "year": 2011,
+        "confidence": "high",
+        "answer": "Ushbu videodagi sahna \"Jonni Inglis: Qaytish\" (Johnny English Reborn, 2011) filmidan olingan.",
+        "sourceIndexes": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "language": "uz",
+        "summary": "MI7 agenti Jonni Inglis o'zining Tбет monastirida olgan maxsus mashg'ulotlari va iroda kuchi yordamida raqibi Saymon Ambrosega qarshi kurashadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 1,
+            "sourceQuote": "During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching.",
+            "explanation": "Jonni Inglis kabel vagonida raqibi bilan jangga kirishmoqda.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 5,
+            "sourceIndex": 0,
+            "sourceQuote": "Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West).",
+            "explanation": "Jonni Inglis qurol o'qtalib, Ambroesga qarshi turibdi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "train cable car fight Rowan Atkinson Dominic West movie scene",
+      "organic": [
+        {
+          "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+          "link": "https://www.youtube.com/watch?v=4x1rlz-IYUk",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Johnny English (Rowan Atkinson) has an explosive showdown with Simon Ambrose (Dominic West). Rosamund Pike. CLIP - You Can't Get Away (2011)",
+          "position": 1
+        },
+        {
+          "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+          "link": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › Dbyy7UQTTfI",
+          "snippet": "The scene comes from the 2011 spy comedy Johnny English Reborn, directed by Oliver Parker. Starring Rowan Atkinson alongside Dominic West, the ...",
+          "position": 2
+        },
+        {
+          "title": "🎬Movie name: Johnny English Reborn (2011) ☀️Genre: Action / Comedy / Parody ⏳ ...",
+          "link": "https://www.instagram.com/reel/Dd2bNhgyEwD/",
+          "displayedLink": "https://www.instagram.com › reel › Dd2bNhgyEwD",
+          "snippet": "The video features the iconic cable car fight scene between Johnny English (Rowan Atkinson) and Simon Ambrose (Dominic West).",
+          "position": 3
+        },
+        {
+          "title": "Johnny English Reborn In this hilarious mountain chase scene, MI7 agent ...",
+          "link": "https://www.instagram.com/reel/DbHb1gquowx/",
+          "displayedLink": "https://www.instagram.com › reel › DbHb1gquowx",
+          "snippet": "Johnny English (Rowan Atkinson) he accidentally fires a missile that takes out the enemy assassin on the cable car.",
+          "position": 4
+        },
+        {
+          "title": "🎬 Movie: Johnny English Reborn (2011) ⭐ Genre: Action ...",
+          "link": "https://www.instagram.com/reel/DcFXbYgqrpE/",
+          "displayedLink": "https://www.instagram.com › reel › DcFXbYgqrpE",
+          "snippet": "The video features the iconic cable car fight scene between Johnny English (Rowan Atkinson) and Simon Ambrose (Dominic West). It flashes back to English's ...",
+          "position": 5
+        },
+        {
+          "title": "🎥 Johnny English Reborn (2011) 🎭 Genre: Action | Adventure | Comedy ⭐ IMDb: 6.3/10 ...",
+          "link": "https://www.facebook.com/61591522748575/videos/johnny-english-reborn-2011-genre-action-adventure-comedy-imdb-6310-johnny-englis/1085602521082173/",
+          "displayedLink": "https://www.facebook.com › 61591522748575 › ... › 1085602521082173",
+          "snippet": "The video then cuts to the climactic train fight against villain Simon (Dominic West). Using his 'strong mind' concentration, English endures ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:17:30.616Z",
+  "metadata": {
+    "durationSeconds": 59.511338,
+    "sizeBytes": 8417770,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Johnny English Reborn",
+    "titleUz": "Jonni Inglis: Qaytish",
+    "titleRu": "Агент Джонни Инглич: Перезагрузка",
+    "year": 2011,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+        "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+      },
+      {
+        "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+        "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+      },
+      {
+        "title": "🎬Movie name: Johnny English Reborn (2011) ☀️Genre: Action / Comedy / Parody ⏳ ...",
+        "url": "https://www.instagram.com/reel/Dd2bNhgyEwD/"
+      },
+      {
+        "title": "🎬 Movie: Johnny English Reborn (2011) ⭐ Genre: Action ...",
+        "url": "https://www.instagram.com/reel/DcFXbYgqrpE/"
+      },
+      {
+        "title": "🎥 Johnny English Reborn (2011) 🎭 Genre: Action | Adventure | Comedy ⭐ IMDb: 6.3/10 ...",
+        "url": "https://www.facebook.com/61591522748575/videos/johnny-english-reborn-2011-genre-action-adventure-comedy-imdb-6310-johnny-englis/1085602521082173/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+        "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+      },
+      {
+        "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+        "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+      },
+      {
+        "title": "🎬Movie name: Johnny English Reborn (2011) ☀️Genre: Action / Comedy / Parody ⏳ ...",
+        "url": "https://www.instagram.com/reel/Dd2bNhgyEwD/"
+      },
+      {
+        "title": "🎬 Movie: Johnny English Reborn (2011) ⭐ Genre: Action ...",
+        "url": "https://www.instagram.com/reel/DcFXbYgqrpE/"
+      },
+      {
+        "title": "🎥 Johnny English Reborn (2011) 🎭 Genre: Action | Adventure | Comedy ⭐ IMDb: 6.3/10 ...",
+        "url": "https://www.facebook.com/61591522748575/videos/johnny-english-reborn-2011-genre-action-adventure-comedy-imdb-6310-johnny-englis/1085602521082173/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "MI7 agenti Jonni Inglis o'zining Tбет monastirida olgan maxsus mashg'ulotlari va iroda kuchi yordamida raqibi Saymon Ambrosega qarshi kurashadi.",
+        "sources": [
+          {
+            "title": "Johnny English Reborn (10/10) Movie CLIP - You Can't Get Away (2011) HD",
+            "url": "https://www.youtube.com/watch?v=4x1rlz-IYUk"
+          },
+          {
+            "title": "He has a will of steel. During a high-altitude cable car showdown, Johnny English uses his specialized Tibetan monastery training to absorb a direct blow to the groin without flinching. Co",
+            "url": "https://www.instagram.com/reel/Dbyy7UQTTfI/?hl=en"
+          },
+          {
+            "title": "🎬Movie name: Johnny English Reborn (2011) ☀️Genre: Action / Comedy / Parody ⏳ ...",
+            "url": "https://www.instagram.com/reel/Dd2bNhgyEwD/"
+          },
+          {
+            "title": "🎬 Movie: Johnny English Reborn (2011) ⭐ Genre: Action ...",
+            "url": "https://www.instagram.com/reel/DcFXbYgqrpE/"
+          },
+          {
+            "title": "🎥 Johnny English Reborn (2011) 🎭 Genre: Action | Adventure | Comedy ⭐ IMDb: 6.3/10 ...",
+            "url": "https://www.facebook.com/61591522748575/videos/johnny-english-reborn-2011-genre-action-adventure-comedy-imdb-6310-johnny-englis/1085602521082173/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:18:20.114Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:18:21.254Z",
+  "reportedCredits": 1
+}

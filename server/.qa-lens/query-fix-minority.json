@@ -1,0 +1,257 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 8054,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man's eye is being held open by metal retractors during an eye procedure.",
+            "dialogue": "Men ikkigi ko'zimni oldirib, ularning o'rniga yuqori texnologiyali sun'iy ko'zlar qo'ydirdim."
+          },
+          {
+            "seconds": 7,
+            "observation": "A blindfolded man pulls off a bandage or checks his bandaged eyes in a dimly lit room.",
+            "dialogue": "Operatsiyadan keyin shifokor kamida 12 soat o'tmaguncha bog'lamlarni yechib bo'lmasligini bir necha bor eslatdi."
+          },
+          {
+            "seconds": 29,
+            "observation": "A futuristic flying ship descends between tall buildings in a city street.",
+            "dialogue": "Shunda vaziyat keskin o'zgardi. Bir guruh askarlar nishonni taqib qilayotgan edi."
+          },
+          {
+            "seconds": 33,
+            "observation": "A soldier in high-tech futuristic gear uses a scanner device to map the area.",
+            "dialogue": "Bu qurilmalar issiqlik izini aniqlab, keyin ko'z rangdor pardasini tanish, Iris recognition orqali inson shaxsini tasdiqlay olardi."
+          },
+          {
+            "seconds": 102,
+            "observation": "A blindfolded man in a tank top dumps bags of ice into a bathtub filled with water.",
+            "dialogue": "Muz bo'laklarining barini vannaga to'kdim va biror marta ham qimirlamay butun tanamni muzdek suvga botirdim."
+          },
+          {
+            "seconds": 122,
+            "observation": "A futuristic soldier looks at a scanning screen showing signal lost and red alerts.",
+            "dialogue": "U g'ayritabiiy hech narsa sezmadi va endi uzoqlashmoqchi edi."
+          }
+        ],
+        "clues": [
+          "A man receives high-tech artificial eyes and must remain blindfolded for 12 hours.",
+          "Mechanical spider-like surveillance drones search rooms and track heat signatures.",
+          "The protagonist hides in a bathtub filled with ice water to evade thermal scanners.",
+          "Futuristic soldiers equipped with helmets and scanners hunt for the protagonist in a building."
+        ],
+        "searchAnchors": [
+          "artificial eyes bandage bathtub ice water",
+          "mechanical spider surveillance drone scanner",
+          "futuristic soldiers building scan",
+          "blindfolded man hiding in ice bath"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "man with artificial eyes hiding in ice bath from spider drones and futuristic soldiers",
+        "recoveryQuery": "sci fi thriller man hiding in ice water from mechanical spider robots and scanners",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 5118,
+      "result": {
+        "matched": true,
+        "title": "Minority Report",
+        "titleUz": null,
+        "titleRu": "Особое мнение",
+        "year": 2002,
+        "confidence": "high",
+        "answer": "Ushbu video Steven Spielberg tomonidan suratga olingan 2002-yilgi \"Minority Report\" (Osoboe mneniye) ilmiy-fantastik filvidan olingan bo'lib, unda bosh qahramon John Anderton (Tom Cruise) taqibchilardan qochib yurgan sahnasi tasvirlangan.",
+        "sourceIndexes": [
+          1,
+          4
+        ],
+        "language": "uz",
+        "summary": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim xodimi o'ziga qo'yilgan jinoyat ayblovidan qochishga majbur bo'ladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 1,
+            "sourceQuote": "John Anderton (Tom Cruse) demonstrates he can hold his breath a really long time while hiding from the spider-robots in the bathtub scene.",
+            "explanation": "Videoda ko'rsatilgan qahramon ko'zlari bog'langan holda vanna suviga botib, o'rgimchak-dronlardan yashirinishga harakat qilishi 'Minority Report' filmidagi John Anderton sahnasiga to'liq mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "artificial eyes bandage bathtub ice water mechanical spider surveillance drone scanner futuristic soldiers building scan blindfolded man hiding in ice bath movie scene",
+      "organic": [
+        {
+          "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+          "link": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/",
+          "displayedLink": "https://www.facebook.com › Fkmovieadda › ... › 1792555908644687",
+          "snippet": "Knowing they are after him, the blinded man jams a towel under the bathroom door, carries ice to the bathtub, fills it with freezing water, and ...",
+          "position": 1
+        },
+        {
+          "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_movie_man_hiding_from_...",
+          "snippet": "John Anderton (Tom Cruse) demonstrates he can hold his breath a really long time while hiding from the spider-robots in the bathtub scene.",
+          "sitelinks": [
+            {
+              "title": "[TOMT][movie] action movie, where main character breaks in using fake eyes with an eye scanner : r/tipofmytonguer/tipofmytongue·3 comments·9y",
+              "link": "https://www.reddit.com/r/tipofmytongue/comments/5t4fl3/tomtmovie_action_movie_where_main_character/"
+            },
+            {
+              "title": "What movie does a guy wake up in an ice bath? I'm thinking maybe minority report?r/movies·20+ comments·11y",
+              "link": "https://www.reddit.com/r/movies/comments/30j2w5/what_movie_does_a_guy_wake_up_in_an_ice_bath_im/"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "title": "Soldier Discovers AI Child in The Creator: Scary Tech Twist | Netflix",
+          "link": "https://www.facebook.com/netflixph/videos/its-both-scary-and-amazing-what-technology-can-do/2139284999964070/",
+          "displayedLink": "https://www.facebook.com › netflixph › ... › 2139284999964070",
+          "position": 3
+        },
+        {
+          "title": "Spider Man can save an entire city, but apparently bathroom privacy is beyond his powers. ...",
+          "link": "https://www.instagram.com/reel/DewxM6NOqWz/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DewxM6NOqWz",
+          "position": 4
+        },
+        {
+          "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+          "link": "https://www.youtube.com/watch?v=EQ55c87m4_4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Of all the technologies showcased in Minority Report, this spider thing was the creepiest and most intrusive.",
+          "position": 5
+        },
+        {
+          "title": "The Signal (2014) is absolutely insane … | Netflix",
+          "link": "https://www.facebook.com/netflixcanada/videos/the-signal-robotic-legs-netflix/809493097696776/",
+          "displayedLink": "https://www.facebook.com › netflixcanada › ... › 809493097696776",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:10:10.888Z",
+  "metadata": {
+    "durationSeconds": 100.017,
+    "sizeBytes": 12721910,
+    "width": 720,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Minority Report",
+    "titleUz": null,
+    "titleRu": "Особое мнение",
+    "year": 2002,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      },
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      },
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim xodimi o'ziga qo'yilgan jinoyat ayblovidan qochishga majbur bo'ladi.",
+        "sources": [
+          {
+            "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+            "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+          },
+          {
+            "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+            "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:11:07.121Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:11:08.534Z",
+  "reportedCredits": 1
+}

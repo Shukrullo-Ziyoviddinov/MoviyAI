@@ -1,0 +1,279 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 4197,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A hand pulls at the shoelace of a toddler sitting outdoors near a bowl of fruit and a gorilla enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2,
+            "observation": "A man in a leather jacket reacts with facial expressions as he looks toward the gorilla exhibit.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler in denim overalls and a striped shirt sits behind bars near a gorilla.",
+            "dialogue": null
+          },
+          {
+            "seconds": 20,
+            "observation": "The toddler reaches out through the bars and makes crying gestures.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The gorilla gestures toward the visitors while interacting with them across the barrier.",
+            "dialogue": null
+          },
+          {
+            "seconds": 44,
+            "observation": "The toddler smiles and reacts happily, covering its face and laughing.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A toddler in striped shirt and denim overalls interacting with a gorilla at a zoo",
+          "Zoo visitors making expressive faces behind metal bars",
+          "A gorilla mimicking human gestures and facial expressions",
+          "Humorous comedy film style featuring a gorilla and visitors"
+        ],
+        "searchAnchors": [
+          "toddler in overalls at gorilla enclosure",
+          "gorilla mimicking zoo visitors behind bars",
+          "zoo comedy scene with gorilla and baby"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "gorilla zoo enclosure baby visitor comedy scene",
+        "recoveryQuery": "zoo gorilla mimics visitor comedy movie",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3902,
+      "result": {
+        "matched": true,
+        "title": "Baby's Day Out",
+        "titleUz": null,
+        "titleRu": "Младенец на прогулке",
+        "year": 1994,
+        "confidence": "high",
+        "answer": "Ushbu videodagi lavha 1994-yilda suratga olingan «Baby's Day Out» (Mладенец на прогулке) komediya filmidan olingan bo'lib, unda go'dak zooparkdagi gorilla qafasiga kirib qolgan mashhur sahna tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "language": "uz",
+        "summary": "Bolakay Bink o'zining boy ota-onasining uyidan yo'qolib qoladi va shahar bo'ylab sarguzashtlarga boy qiziqarli sayohatni boshlaydi, shu jumladan zooparkdagi gorilla qafasiga ham kirib qoladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 0,
+            "sourceQuote": "This clip is from the 1994 family comedy 'Baby's Day Out.' A blonde toddler in striped shirt and denim overalls is inside a zoo gorilla ...",
+            "explanation": "Videoda chiziqli ko'ylak va jinsi kombinezon kiygan chaqaloq zooparkdagi gorilla qafas ichida o'tirgani ko'rsatilgan.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 0,
+            "sourceIndex": 5,
+            "sourceQuote": "This clip is from the 1994 comedy film 'Baby's Day Out.' A toddler in denim overalls and red shoes sits inside a zoo gorilla enclosure next to a ...",
+            "explanation": "Kadrda qizil poyabzal kiygan go'dakning oyoqlari va gorilla atrofigagi voqealar tasvirlangan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "gorilla zoo enclosure baby visitor comedy scene movie scene",
+      "organic": [
+        {
+          "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment",
+          "link": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/",
+          "displayedLink": "https://www.facebook.com › 61590534479644 › ... › 1514658573642931",
+          "snippet": "This clip is from the 1994 family comedy 'Baby's Day Out.' A blonde toddler in striped shirt and denim overalls is inside a zoo gorilla ...",
+          "position": 1
+        },
+        {
+          "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+          "link": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZA3vS2zhzx",
+          "snippet": "Baby Bink accidentally crawls into the zoo's gorilla enclosure while three bumbling kidnappers desperately try to catch him.",
+          "position": 2
+        },
+        {
+          "title": "Bro Thought He Could Steal The Baby… The Gorilla Said Nope  This ...",
+          "link": "https://www.instagram.com/reel/DZVSRuQP9ke/",
+          "displayedLink": "https://www.instagram.com › reel › DZVSRuQP9ke",
+          "position": 3
+        },
+        {
+          "title": "This famous scene is from the 1994 classic family comedy movie Baby's ...",
+          "link": "https://www.facebook.com/61590641188308/posts/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/122120782875354706/",
+          "displayedLink": "https://www.facebook.com › 61590641188308 › ... › 122120782875354706",
+          "position": 4
+        },
+        {
+          "title": "Ever seen a zoo visit turn into a nightmare?  In Baby's Day Out ...",
+          "link": "https://www.instagram.com/reel/DeVtqbDNdv7/",
+          "displayedLink": "https://www.instagram.com › reel › DeVtqbDNdv7",
+          "position": 5
+        },
+        {
+          "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+          "link": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/",
+          "displayedLink": "https://www.facebook.com › industryofcoolfilms › ... › 1661178228984320",
+          "snippet": "This clip is from the 1994 comedy film 'Baby's Day Out.' A toddler in denim overalls and red shoes sits inside a zoo gorilla enclosure next to a ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:13:27.729Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Baby's Day Out",
+    "titleUz": null,
+    "titleRu": "Младенец на прогулке",
+    "year": 1994,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment",
+        "url": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/"
+      },
+      {
+        "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      },
+      {
+        "title": "This famous scene is from the 1994 classic family comedy movie Baby's ...",
+        "url": "https://www.facebook.com/61590641188308/posts/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/122120782875354706/"
+      },
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment",
+        "url": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/"
+      },
+      {
+        "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+        "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+      },
+      {
+        "title": "This famous scene is from the 1994 classic family comedy movie Baby's ...",
+        "url": "https://www.facebook.com/61590641188308/posts/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/122120782875354706/"
+      },
+      {
+        "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+        "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Bolakay Bink o'zining boy ota-onasining uyidan yo'qolib qoladi va shahar bo'ylab sarguzashtlarga boy qiziqarli sayohatni boshlaydi, shu jumladan zooparkdagi gorilla qafasiga ham kirib qoladi.",
+        "sources": [
+          {
+            "title": "Baby in Gorilla Cage Zoo Scene With Long Arms Moment",
+            "url": "https://www.facebook.com/61590534479644/videos/you-got-a-long-arms-babys-day-out/1514658573642931/"
+          },
+          {
+            "title": "🎬 Baby's Day Out 📖 One of the most unforgettable moments ...",
+            "url": "https://www.instagram.com/reel/DZA3vS2zhzx/?hl=en"
+          },
+          {
+            "title": "This famous scene is from the 1994 classic family comedy movie Baby's ...",
+            "url": "https://www.facebook.com/61590641188308/posts/this-famous-scene-is-from-the-1994-classic-family-comedy-movie-babys-day-out-sce/122120782875354706/"
+          },
+          {
+            "title": "Baby's Day Out 1994 One of the most memorable moments was ...",
+            "url": "https://www.facebook.com/industryofcoolfilms/videos/babys-day-out-1994-one-of-the-most-memorable-moments-was-baby-binks-unexpected-f/1661178228984320/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:14:08.485Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:14:09.608Z",
+  "reportedCredits": 1
+}

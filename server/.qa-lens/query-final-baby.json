@@ -1,0 +1,354 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 5914,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A close-up of a finger holding a shoelace of a baby's red shoe.",
+            "dialogue": null
+          },
+          {
+            "seconds": 2,
+            "observation": "A man in a black leather jacket makes a funny face.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "A gorilla looks forward with a calm expression.",
+            "dialogue": null
+          },
+          {
+            "seconds": 11,
+            "observation": "A toddler wearing denim overalls and a striped shirt sits behind bars near a gorilla enclosure.",
+            "dialogue": null
+          },
+          {
+            "seconds": 21,
+            "observation": "The toddler reaches out crying towards the front.",
+            "dialogue": null
+          },
+          {
+            "seconds": 44,
+            "observation": "The toddler laughs and covers its face with hands happily.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A toddler in denim overalls interacting through bars with a gorilla in an enclosure",
+          "Men visiting a zoo and watching a gorilla and a baby",
+          "Slapstick comedic interaction between zoo visitors and a large gorilla"
+        ],
+        "searchAnchors": [
+          "toddler in overalls at zoo",
+          "gorilla in enclosure with baby",
+          "zoo visitors comedy scene"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "zoo visitors baby gorilla enclosure comedy",
+        "recoveryQuery": "gorilla baby zoo scene comedy movie",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2848,
+      "result": {
+        "matched": true,
+        "title": "Bad Trip",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2021,
+        "confidence": "high",
+        "answer": "Bu sahna Netflix'ning \"Bad Trip\" komediya filmidan olingan.",
+        "sourceIndexes": [
+          0,
+          4
+        ],
+        "language": "uz",
+        "summary": "Ikki do'st Florida shtatidan Nyu-Yorkka sayohat qilishi davomida yashirin kamera usulida suratga olingan ko'plab kulgili va shokka soluvchi vaziyatlarga tushishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 0,
+            "sourceQuote": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live",
+            "explanation": "Videoda ko'rsatilgan gorilla qafasidagi bola va hayratlangan odamlar reaksiyasi sahnalari 'Bad Trip' filmidagi mashhur zootagi prank sahnasiga to'g'ri keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 2235,
+      "result": {
+        "matched": true,
+        "title": "Bad Trip",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2021,
+        "confidence": "high",
+        "answer": "Bu video \"Bad Trip\" (2021) komediya filmidagi hayvonot bog'ida maxfiy kamera yordamida olingan mashhur sahnadir.",
+        "sourceIndexes": [
+          6
+        ],
+        "language": "uz",
+        "summary": "Ikki do'stning sayohati va hayvonot bog'ida maxfiy kamera ostida suratga olingan hazil sahnasini o'z ichiga olgan komediya filmi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 3,
+            "sourceIndex": 6,
+            "sourceQuote": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live",
+            "explanation": "Videoda hayvonot bog'idagi gorillaning kafes oldidagi sahna va odamlarning reaksiyasi ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 7237,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Bad Trip",
+            "year": 2021,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6
+            ],
+            "observedMatch": "The video clip features the hidden-camera prank gorilla enclosure scene from the comedy movie Bad Trip, starring Eric André and Lil Rel Howery.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": true,
+        "title": "Bad Trip",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2021,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 2021-yilda chiqqan “Bad Trip” komediyasidir.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": " ikki do'stning Florida dan o'tgan road-trip sarguzashtlari va yashirin kamera hazillari aks etgan komediya film.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 6,
+            "sourceQuote": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live",
+            "explanation": "Videoda gorilla ishtirokidagi maxfiy kamera sahnasi aniq ko'rsatilgan bo'lib, u Bad Trip filmiga to'g'ri keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 6,
+            "sourceQuote": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live",
+            "explanation": "Hayvonot bog'idagi panjara ortidagi voqealar va odamlarning munosabati Bad Trip filmidagi mashhur sahna bilan mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 3115,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Bad Trip",
+            "year": 2021,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              6
+            ],
+            "observedMatch": "The clip features the hidden-camera prank gorilla enclosure scene from the comedy film Bad Trip.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": true,
+        "title": "Bad Trip",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2021,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 2021-yilda chiqqan \"Bad Trip\" komediyasidir.",
+        "sourceIndexes": [
+          0,
+          1,
+          6
+        ],
+        "language": "uz",
+        "summary": "Ikki do'stning sarguzashtlari va yashirin kamera hazillari aks etgan komediya film.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 6,
+            "sourceQuote": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live",
+            "explanation": "Videoda gorilla ishtirokidagi maxfiy kamera sahnasi aniq ko'rsatilgan bo'lib, u Bad Trip filmiga to'g'ri keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 6,
+            "sourceQuote": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live",
+            "explanation": "Hayvonot bog'idagi panjara ortidagi voqealar va odamlarning munosabati Bad Trip filmidagi mashhur sahna bilan mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "zoo visitors baby gorilla enclosure comedy movie scene",
+      "organic": [
+        {
+          "title": "Can't stop laughing at the faces of the unsuspecting real people who thought they were just gonna have a nice day at the zoo but ended up seeing Bad Trip's gorilla scene being filmed live | Netflix",
+          "link": "https://www.facebook.com/netflixus/videos/gorilla-scene-bad-trip/480642019848196/",
+          "displayedLink": "https://www.facebook.com › netflixus › ... › 480642019848196",
+          "snippet": "This is a promotional clip for the Netflix comedy series \"Bad Trip.\" The scene shows a group of zoo visitors arriving at the enclosure for a ...",
+          "position": 1
+        },
+        {
+          "title": "Man Reacts to Hilarious Gorilla and Baby Gorilla Interaction | xlengee",
+          "link": "https://www.facebook.com/100085037453117/videos/hilarious-/1478333410843825/",
+          "displayedLink": "https://www.facebook.com › 100085037453117 › ... › 1478333410843825",
+          "position": 2
+        },
+        {
+          "title": "Baby Gorilla Invites Dad to Play at Utah's Hogle Zoo",
+          "link": "https://www.facebook.com/HogleZoo/videos/dad-come-play-with-me-utahshoglezoo-hoglezoo-gorilla/1895193165161768/",
+          "displayedLink": "https://www.facebook.com › HogleZoo › ... › 1895193165161768",
+          "position": 3
+        },
+        {
+          "title": "We traumatized that kangaroo 🦘",
+          "link": "https://www.instagram.com/reel/C92txFTBBDz/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › C92txFTBBDz",
+          "snippet": "When family drama gets a little too real in the gorilla enclosure! Have you ever witnessed something like this in person? #Gorilla # ...",
+          "position": 4
+        },
+        {
+          "title": "Bad Trip (film)",
+          "link": "https://en.wikipedia.org/wiki/Bad_Trip_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Bad_Trip_(film)",
+          "snippet": "... zoo where Chris is raped by a gorilla after breaking into its enclosure to take a selfie with it. They later crash Trina's car and get into a big argument ...",
+          "position": 5
+        },
+        {
+          "title": "Young Gorilla Kayembe's Hilarious Slip and Fall at Cleveland Metroparks Zoo",
+          "link": "https://www.facebook.com/HungryHappenings/videos/gorillas-greatest-wipeout-hilarious-video-of-a-young-gorilla-kayembe-having-a-co/469605176079204/",
+          "displayedLink": "https://www.facebook.com › HungryHappenings › ... › 469605176079204",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "\"Bad Trip\" 2021 movie plot synopsis",
+      "organic": [
+        {
+          "title": "Bad Trip (film)",
+          "link": "https://en.wikipedia.org/wiki/Bad_Trip_(film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Bad_Trip_(film)",
+          "snippet": "Bad Trip is a 2021 American hidden camera comedy film directed by Kitao Sakurai. The film follows two best friends who take a road trip from Florida to New ...",
+          "position": 1
+        },
+        {
+          "title": "Bad Trip (2021)",
+          "link": "https://m.imdb.com/title/tt9684220/",
+          "displayedLink": "https://m.imdb.com › title › tt9684220",
+          "snippet": "Bad Trip: Directed by Kitao Sakurai. With Eric André, Michaela Conlin, Lil Rel Howery, Tiffany Haddish. This mix of a scripted buddy comedy road movie and a ...",
+          "position": 2
+        },
+        {
+          "title": "Official Discussion - Bad Trip [SPOILERS] : r/movies",
+          "link": "https://www.reddit.com/r/movies/comments/me44dl/official_discussion_bad_trip_spoilers/",
+          "displayedLink": "https://www.reddit.com › r › ... › official_discussion_bad_tri...",
+          "snippet": "Bad Trip is miles above Borat 2 creatively. That whack “show everyone how stupid Americans are” is so played out. Bad Trip works in a couple ...",
+          "sitelinks": [
+            {
+              "title": "Bad Trip is a fantastic movier/movies·20+ comments·4y",
+              "link": "https://www.reddit.com/r/movies/comments/s1szkf/bad_trip_is_a_fantastic_movie/"
+            },
+            {
+              "title": "Bad Trip (2021) : r/Screenwritingr/Screenwriting·5y",
+              "link": "https://www.reddit.com/r/Screenwriting/comments/mgedxp/bad_trip_2021/"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "title": "Bad Trip",
+          "link": "https://www.rottentomatoes.com/m/bad_trip_2020",
+          "displayedLink": "https://www.rottentomatoes.com › m › bad_trip_2020",
+          "snippet": "With ingeniously gross hidden-camera bits that often find their unsuspecting marks at their best, Bad Trip turns out to be a surprisingly uplifting ride. Read ...",
+          "position": 4
+        },
+        {
+          "title": "Review: Eric André's 'Bad Trip' Has its Heart in the Right Place, but Lands ...",
+          "link": "https://www.themoviebuff.net/2021/04/review-eric-andres-bad-trip-has-its-heart-in-the-right-place-but-lands-lower-than-it-hoped/",
+          "displayedLink": "https://www.themoviebuff.net › 2021 › 04 › review-eric-andres-bad-trip...",
+          "snippet": "“Bad Trip” follows Chris (Eric André) and his friend Bud (Lil Rel Howery) as they go on a road trip to see Chris' high school crush. With no ...",
+          "date": "Apr 2, 2021",
+          "position": 5
+        },
+        {
+          "title": "'Bad Trip' Movie Review",
+          "link": "https://lights-camera-jackson.com/bad-trip-movie-review/",
+          "displayedLink": "https://lights-camera-jackson.com › bad-trip-movie-review",
+          "snippet": "The hidden camera/prank/buddy road comedy \"Bad Trip\", starring Eric Andre, Lil Rel Howery and Tiffany Haddish, debuts on Netflix March 26th.",
+          "date": "Mar 26, 2021",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:18:31.536Z",
+  "metadata": {
+    "durationSeconds": 48.19,
+    "sizeBytes": 4001264,
+    "width": 564,
+    "height": 718,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T13:19:26.664Z",
+  "reportedCredits": 2
+}

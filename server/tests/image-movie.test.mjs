@@ -40,7 +40,7 @@ const source = readFileSync(new URL('../dist/ai/services/image-movie.service.js'
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
 function harness({ fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reconciledReview = null, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
   const answers = [
-    { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
+    { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],searchAnchors:[],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
     ...(cachedMovie && !fresh ? [{id:verifyCache?cachedMovie.catalogId:null,confidence:verifyCache?'high':'low',...cacheOverride}] : []),
     { matched: searchable, title: 'Interstellar', titleUz: null, titleRu: null, year: 2014, confidence: 'high',
       answer: searchable ? 'Interstellar (2014). Siz izlagan kino shumi?' : 'Boshqa kadr yuboring.', sourceIndexes: badSource ? [9] : [0], language:'uz',visualFit:'consistent',evidence:[{momentIndex:0,sourceIndex:0,sourceQuote:'Astronauts travel through a wormhole to save humanity.',explanation:'The observed wormhole mission matches this plot.',distinctive:true}],...matchOverride },
@@ -72,6 +72,15 @@ function harness({ fresh=false, searchable = true, badSource = false, posterErro
 }
 function completeDossier(){const d=emptyDossier(),sources=[{title:'Verified film',url:'https://example.com/film'}];for(const key of ['countries','genres','directors'])d[key]={value:['Known'],sources};d.runtimeMinutes={value:100,sources};d.synopsis={value:'Known plot',sources};d.cast=[{name:'Actor',originalName:'Actor',role:'Hero',sources}];return d;}
 const images = [{ mimeType: 'image/jpeg', data: Buffer.from([255, 216, 255]) }];
+
+test('literal anchors keep the second search independent from a conflicting first title',async()=>{
+ const h=harness({clueOverride:{searchAnchors:['unusual medical procedure','specific hiding place'],sceneQuery:'observed action movie'},
+  matchOverride:{visualFit:'conflicting'}});
+ await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
+ assert.equal(h.searchQueries[1],'unusual medical procedure specific hiding place movie scene');
+ assert.equal(h.searches(),2);assert.equal(h.posters(),0);
+ assert.doesNotMatch(h.searchQueries[1],/Interstellar|2014|plot synopsis/);
+});
 
 test('failed video verification gets one still-frame review with existing sources and no third search',async()=>{
  let extractions=0;
@@ -136,6 +145,18 @@ test('a positive final label cannot bypass weak, conflicting or invalid per-cand
   await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
   assert.equal(h.posters(),0);assert.equal(h.searches(),2);assert.equal(h.calls.length,4);
  }
+});
+
+test('title-only quotations get one repair using existing source snippets, not another search',async()=>{
+ const failed={matched:false,visualFit:'uncertain',sourceIndexes:[],evidence:[]};
+ const evidence=[{momentIndex:0,sourceIndex:0,sourceQuote:'Interstellar (2014)',explanation:'The scene matches.',distinctive:true}];
+ const review={matched:true,title:'Interstellar',titleUz:null,titleRu:null,year:2014,confidence:'high',language:'uz',answer:'Found',sourceIndexes:[0],visualFit:'consistent',
+  candidateChecks:[{title:'Interstellar',year:2014,sceneFit:'consistent',sceneConfidence:'high',sourceIndexes:[0],observedMatch:'Wormhole mission',contradictions:[],evidenceIndexes:[0]}],mediaOrigin:'edited',evidence};
+ const repaired={...review,evidence:[{...evidence[0],sourceQuote:'Astronauts travel through a wormhole to save humanity.'}]};
+ const h=harness({matchOverride:failed,recoveryMatch:failed,reviewMatch:review,reconciledReview:repaired,reviewFrames:async()=>[{inlineData:{mimeType:'image/jpeg',data:'test'}}]});
+ const result=await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief');
+ assert.equal(result.movie.title,'Interstellar');assert.equal(h.calls.length,5);assert.equal(h.searches(),2);
+ assert.ok(h.calls.at(-1).config.systemInstruction.includes('TITLE instead of its SNIPPET'));
 });
 
 test('503 retries only the failed identity call with 2s and 5s backoff',async()=>{
@@ -236,7 +257,7 @@ test('unrecognizable images request more evidence without unnecessary searches',
 test('unknown video title still searches observed scene despite searchable=false',async()=>{
  const h=harness({searchable:false,clueOverride:{query:'',titles:[],sceneQuery:'young woman finds couple in apartment doorway'},matchOverride:{matched:false,sourceIndexes:[]}});
  await assert.rejects(()=>h.findMovieFromImages('Find movie',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:44}]),error=>error.failureCode==='identity_unconfirmed');
- assert.equal(h.searchQueries[0],'young woman finds couple in apartment doorway');
+ assert.equal(h.searchQueries[0],'young woman finds couple in apartment doorway movie scene');
  assert.equal(h.searches(),1);assert.equal(h.posters(),0);
 });
 
@@ -250,10 +271,12 @@ test('video dialogue query preserves original words and sends timed observations
  assert.ok(h.calls[0].config.systemInstruction.includes('Never invent, paraphrase, translate or reconstruct dialogue'));
 });
 
-test('out of clip timestamps cannot create a video fallback query',async()=>{
+test('out of clip timestamps retain search descriptions but cannot authorize an identity',async()=>{
  const h=harness({searchable:false,clueOverride:{query:'',titles:[],moments:[{seconds:90,observation:'Unobserved scene',dialogue:null}]}});
- await assert.rejects(()=>h.findMovieFromImages('Find movie',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:44}]),error=>error.failureCode==='insufficient_evidence');
- assert.equal(h.searches(),0);
+ await assert.rejects(()=>h.findMovieFromImages('Find movie',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:44}]),error=>error.failureCode==='identity_unconfirmed');
+ assert.equal(h.searches(),2);assert.equal(h.posters(),0);
+ const payload=JSON.parse(h.calls[1].contents[0].parts.at(-1).text);
+ assert.deepEqual(payload.moments,[]);assert.deepEqual(payload.untimedObservations,['Unobserved scene']);
 });
 test('unsupported model match cannot be presented as a verified movie', async () => {
   const h = harness({ badSource: true });await assert.rejects(()=>h.findMovieFromImages('Find movie', images),error=>error.failureCode==='identity_unconfirmed');assert.equal(h.posters(),0);

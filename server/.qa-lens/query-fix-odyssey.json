@@ -1,0 +1,224 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3729,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "Greek soldiers with crested helmets and shields stand in a misty pine forest facing a group of massive armored giants.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A bearded Greek leader in armor watches as massive, heavily armored giant warriors approach through the trees.",
+            "dialogue": null
+          },
+          {
+            "seconds": 9.5,
+            "observation": "Tall, metallic-armored giant warriors with horned helmets engage in combat with smaller soldiers in a forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "Battling soldiers and giants retreat towards boats on a sandy beach near the ocean.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Greek or Trojan soldiers in ancient armour fighting giant metallic warriors in a forest",
+          "On-screen caption in Uzbek reads ODYSSEYA GIGANTLARGA QARSHI",
+          "Large metallic-armored giants with horned visors fighting normal-sized men",
+          "Beach battle scene with ancient boats and retreating warriors"
+        ],
+        "searchAnchors": [
+          "Greek soldiers fighting armored giants",
+          "ancient warriors battle giant armored foes forest",
+          "Odysseus against giants"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "Greek soldiers fighting giant armored warriors in a forest ancient battle",
+        "recoveryQuery": "ancient greek warriors fight metal giants forest battle movie scene",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2194,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan maxsus tayyorlangan (fan-made / AI / konceptual) montaj yoki tizer bo'lib, rasmiy yoki aniq bir kinoga tegishli emas. Videodagi lavhalar turlicha talqin qilingan mifologik lavhalardan iborat.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 1948,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan AI (sun'iy intellekt) yordamida yaratilgan yoki maxsus montaj qilingan feyk (konseptual) videorolik bo'lib, u biron-bir rasmiy yoki mavjud filmga tegishli emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3936,
+      "result": {
+        "candidateChecks": [],
+        "mediaOrigin": "synthetic",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video internetda tarqalgan sun'iy intellekt (AI) yoki maxsus effektlar yordamida tayyorlangan montaj/vizual edit bo'lib, biron-bir rasmiy badiiy film yoki serial parchasi emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Greek soldiers fighting armored giants ancient warriors battle giant armored foes forest Odysseus against giants movie scene",
+      "organic": [
+        {
+          "title": "Seen in The Odyssey with The Giant Soldiers",
+          "link": "https://www.tiktok.com/discover/seen-in-the-odyssey-with-the-giant-soldiers",
+          "displayedLink": "https://www.tiktok.com › discover › seen-in-the-odyssey-with-th...",
+          "snippet": "An epic ancient Greek fantasy battle where towering giants clash with fearless warriors in a cinematic showdown. Keywords: Greek mythology, The ...",
+          "date": "Nov 16, 2026",
+          "position": 1
+        },
+        {
+          "title": "Imagine seeing giant soldiers emerging from the fog  ​This viral cinematic edit ...",
+          "link": "https://www.instagram.com/reel/Dbr0LkpOaEz/",
+          "displayedLink": "https://www.instagram.com › reel › Dbr0LkpOaEz",
+          "position": 2
+        },
+        {
+          "title": "Odyssey Movie Giant Soldiers",
+          "link": "https://www.tiktok.com/discover/odyssey-movie-giant-soldiers",
+          "displayedLink": "https://www.tiktok.com › discover › odyssey-movie-giant-soldiers",
+          "snippet": "The Odyssey's giant soldiers, their battles, A reimagined scene Odysseus and his men against the Laestrygonians giants. Matt Damon's Odysseus. ...",
+          "date": "Nov 2, 2026",
+          "position": 3
+        },
+        {
+          "title": "Laestrygonians in the Odyssey Movie Scene",
+          "link": "https://www.facebook.com/fb-answers/laestrygonians-in-the-odyssey-movie-scene/",
+          "displayedLink": "https://www.facebook.com › fb-answers › laestrygonians-in-the-odyss...",
+          "snippet": "Nolan's Odyssey reimagines the Laestrygonians as 7-foot armored giants played by real stunt performers using forced perspective, not CGI. The scene...",
+          "position": 4
+        },
+        {
+          "title": "Forest Giants Odyssey",
+          "link": "https://www.tiktok.com/discover/forest-giants-odyssey",
+          "displayedLink": "https://www.tiktok.com › discover › forest-giants-odyssey",
+          "snippet": "One of The Odyssey's most talked-about sequences follows Odysseus and his men confronting towering armored giants in a snow-covered forest, ...",
+          "date": "Oct 26, 2026",
+          "position": 5
+        },
+        {
+          "title": "Agamemnon Vs Giants Scene Name",
+          "link": "https://www.tiktok.com/discover/agamemnon-vs-giants-scene-name",
+          "displayedLink": "https://www.tiktok.com › discover › agamemnon-vs-giants-scene-name",
+          "snippet": "The Agamemnon vs Laestrygonians scene from the Odyssey film shows Agamemnon confidently facing an army of giants. He's depicted in black armor ...",
+          "date": "Oct 26, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Greek soldiers fighting armored giants ancient warriors battle giant armored foes forest movie scene",
+      "organic": [
+        {
+          "title": "Giant Soldiers in the Odyssey: Myth Vs. Movie",
+          "link": "https://www.facebook.com/fb-answers/the-giant-soldiers-in-the-odyssey/",
+          "displayedLink": "https://www.facebook.com › fb-answers › the-giant-soldiers-in-the-o...",
+          "snippet": "The Odyssey features giants like the Cyclops Polyphemus and the Aloadae, but the film adaptation focuses more on Odysseus's journey than on literal giants.",
+          "position": 1
+        },
+        {
+          "title": "Ancient Greek Warfare Cinematic Scenes",
+          "link": "https://www.facebook.com/fb-answers/ancient-greek-warfare-cinematic-scenes/",
+          "displayedLink": "https://www.facebook.com › fb-answers › ancient-greek-warfare-cinem...",
+          "snippet": "For cinematic ancient Greek warfare, *300* and *Troy* dominate the visuals, with *300* recreating Thermopylae and *Troy* showing Achilles' duels.",
+          "position": 2
+        },
+        {
+          "title": "Epic battle scene with ancient warriors",
+          "link": "https://www.facebook.com/groups/1514920969709952/posts/1803381824197197/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 1803381824197197",
+          "snippet": "It opens with close-ups of massive, heavily armored giant orcs standing before thousands of troops, followed by a female warrior riding a ...",
+          "position": 3
+        },
+        {
+          "title": ": A handful of fearless warriors stand their ground against an unstoppable enemy in one of the most thrilling battle scenes ever shown on screen. From powerful sword fights to unforgettable heroic",
+          "link": "https://www.facebook.com/61551098845847/posts/a-handful-of-fearless-warriors-stand-their-ground-against-an-unstoppable-enemy-i/122261684042036628/",
+          "displayedLink": "https://www.facebook.com › 61551098845847 › ... › 122261684042036628",
+          "snippet": "With its gripping battles and fierce confrontations, the film showcases some of the most intense and dramatic fight scenes in cinematic history.",
+          "position": 4
+        },
+        {
+          "title": "Laestrygonians in the Odyssey Movie Scene",
+          "link": "https://www.facebook.com/fb-answers/laestrygonians-in-the-odyssey-movie-scene/",
+          "displayedLink": "https://www.facebook.com › fb-answers › laestrygonians-in-the-odyss...",
+          "snippet": "Nolan's Odyssey reimagines the Laestrygonians as 7-foot armored giants played by real stunt performers using forced perspective, not CGI. The scene trades ...",
+          "position": 5
+        },
+        {
+          "title": "Top Ancient Massive Battle  Movies | Best Battle Tactics",
+          "link": "https://www.youtube.com/watch?v=kYo7lkSwYuE",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Watch for the best tactics in the Top Ancient Massive Battle Movies… armies clash just like in the Greek and Roman mythological days. We ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:11:09.150Z",
+  "metadata": {
+    "durationSeconds": 19.305,
+    "sizeBytes": 1041717,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T13:11:49.099Z",
+  "reportedCredits": 2
+}

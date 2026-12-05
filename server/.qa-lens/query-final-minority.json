@@ -1,0 +1,250 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 6318,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A man's eye is being held open with metal retractors during an eye procedure.",
+            "dialogue": "Men ikkoni ko'zimni oldirib, ularning o'rniga yuqori texnologiyali sun'iy ko'zlar qo'ydirdim."
+          },
+          {
+            "seconds": 7,
+            "observation": "A blindfolded man with a bandaged head holds his wrists.",
+            "dialogue": "Operatsiyadan keyin shifokor kamida 12 soat o'tmaguncha bog'lamlarni yechib bo'lmasligini bir necha bor eslatdi."
+          },
+          {
+            "seconds": 29,
+            "observation": "A futuristic flying ship descends between tall brick buildings at night.",
+            "dialogue": "Shunda vaziyat keskin o'zgardi, bir guruh askarlar nishonni taqib qilayotgan edi va har bir qavatni skanerlab shaxsni aniqlash uchun butun bino bo'ylab kuchli mexanik o'rgimchaklar flotini joylashtirdi."
+          },
+          {
+            "seconds": 111,
+            "observation": "A blindfolded man submerged underwater in a bathtub filled with ice water.",
+            "dialogue": "Muz bo'laklarining barini vannaga to'ktim va biror marta ham qimirlamay butun tanamni muzdek suvga botirdim."
+          }
+        ],
+        "clues": [
+          "A man receives high-tech artificial eyes and must remain blindfolded for 12 hours.",
+          "Mechanical spider-like surveillance devices search a building for a target.",
+          "A blindfolded protagonist hides in a bathtub filled with ice water to evade thermal/iris detection.",
+          "Futuristic soldiers wearing helmets with glowing blue visors scan rooms."
+        ],
+        "searchAnchors": [
+          "blindfolded man submerged in ice water bathtub",
+          "mechanical spider surveillance robots",
+          "futuristic soldiers with glowing blue visors scanning rooms",
+          "artificial eyes replacement surgery"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "blindfolded man hiding in ice water bathtub from mechanical spider robots",
+        "recoveryQuery": "sci-fi short film blind man hides in ice water from robotic spiders",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "blindfolded man hiding in ice water bathtub from mechanical spider robots",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2601,
+      "result": {
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavhalar sun'iy intellekt (AI) yordamida yaratilgan yoki qayta ishlangan bo'lib, aniq bir rasmiy kinoga to'g'ri kelmaydi. Tavsiflangan syujet va kadrlar bo'yicha aniq filmni aniqlash imkonsiz.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 3777,
+      "result": {
+        "matched": true,
+        "title": "Minority Report",
+        "titleUz": null,
+        "titleRu": "Особое мнение",
+        "year": 2002,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar 2002-yilda suratga olingan rejissyor Steven Spielberigning \"Minority Report\" (Osoboe mnenie) ilmiy-fantastik filmidan olingan.",
+        "sourceIndexes": [
+          1,
+          2
+        ],
+        "language": "uz",
+        "summary": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan PreCrime bo'limi xodimi o'ziga qo'yilgan ayblovdan qochish uchun ko'zlarini almashtirib, robot-o'rgimchaklardan yashirinishga majbur bo'ladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 2,
+            "sourceQuote": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+            "explanation": "Videoda bosh qahramonning ko'zini almashtirish jarayoni va qochish sahnasi ko'rsatilgan bo'lib, bu Minority Report filmiga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "elapsedMs": 3977,
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Minority Report",
+            "year": 2002,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              1,
+              2
+            ],
+            "observedMatch": "The clip depicts the famous scene where spider robots scan an apartment building and the fugitive hides in a bathtub filled with ice water.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "matched": true,
+        "title": "Minority Report",
+        "titleUz": null,
+        "titleRu": "Особое мнение",
+        "year": 2002,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino \"Minority Report\" (2002).",
+        "sourceIndexes": [
+          1,
+          2
+        ],
+        "language": "uz",
+        "summary": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim va undan qochib yurgan bosh qahramon haqidagi ilmiy-fantastik triller.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 2,
+            "sourceQuote": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+            "explanation": "Videodagi mexanik o'rgimchaklar va bino bo'ylab qidiruv sahnalari \"Minority Report\" filmidagi voqealarga mos keladi.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "blindfolded man hiding in ice water bathtub from mechanical spider robots movie scene",
+      "organic": [
+        {
+          "title": "This man disguised himself as a robot to avoid being discovered. . . #fyp #movie #film #foryou #viraltiktok #viralvideo #tiktok #filmcommentary #movieexplained #tvshowrecap #underrated",
+          "link": "https://www.facebook.com/61574198604104/videos/this-man-disguised-himself-as-a-robot-to-avoid-being-discoveredfyp-movie-film-fo/1722422458709735/",
+          "displayedLink": "https://www.facebook.com › 61574198604104 › ... › 1722422458709735",
+          "snippet": "This is a cinematic, AI-generated video depicting a scene from the 1986 sci-fi horror movie \"Cyborg\". The clip shows a cyborg robot with glowing ...",
+          "position": 1
+        },
+        {
+          "title": "Liquid Metal Robot T1000: The Terminator 2 Chase Scene Explained",
+          "link": "https://www.tiktok.com/@michaelmovies5/video/7598601031227870478",
+          "displayedLink": "https://www.tiktok.com › @michaelmovies5 › video › 7598601031227870478",
+          "position": 2
+        },
+        {
+          "title": "Boy Frozen Beneath the Sea for 2000 Years Awakens to a World Without Humans",
+          "link": "https://www.youtube.com/watch?v=dYGHhbsd26I",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Welcome to the Sci-fi movie Recap channel. This Video Is All About Explaining The Movie From Our Own Point Of View. Sci-Fi Full Movie#SciFiMovie",
+          "position": 3
+        },
+        {
+          "title": "The Runaway Robot : r/RetroFuturism",
+          "link": "https://www.reddit.com/r/RetroFuturism/comments/1aw25uk/the_runaway_robot/",
+          "displayedLink": "https://www.reddit.com › r › ... › the_runaway_robot",
+          "snippet": "There's a neat scene in Runaway Robot where he stows away on a freighter, is discovered by the crew and they take him in. Robot spiders and ...",
+          "position": 4
+        },
+        {
+          "title": "Runaway movie review and robot predictions",
+          "link": "https://www.facebook.com/groups/movie.talk.club/posts/2151793005595438/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 2151793005595438",
+          "snippet": "Anyone other than me fan of this movie? Just watched again last night on Tubi. Seen as a kid on tbs all the time. I still love it noticed a lot of ...",
+          "position": 5
+        },
+        {
+          "title": "Runaway",
+          "link": "https://www.facebook.com/groups/288415079410335/posts/1500398148212016/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 1500398148212016",
+          "snippet": "when the lady cop is in the bathroom and gets killed by the mechanical spider, it was actually chilling.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "blindfolded man submerged in ice water bathtub mechanical spider surveillance robots movie scene",
+      "organic": [
+        {
+          "title": "He Went Blind to Survive… But These Killer Robots Found Him! 😱 #shorts",
+          "link": "https://m.youtube.com/shorts/UCXglUeamSY",
+          "displayedLink": "https://m.youtube.com › shorts › UCXglUeamSY",
+          "snippet": "With nowhere to hide, he submerges himself in freezing ice water to avoid detection. But when one tiny air bubble gives away his position, the ...",
+          "position": 1
+        },
+        {
+          "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+          "link": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/",
+          "displayedLink": "https://www.facebook.com › 61584848545608 › ... › 122142480159161618",
+          "snippet": "This clip from the movie 'Minority Report' depicts a high-stakes escape from futuristic surveillance. mechanical spiders. He attempts to hide ...",
+          "position": 2
+        },
+        {
+          "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+          "link": "https://www.youtube.com/watch?v=EQ55c87m4_4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Of all the technologies showcased in Minority Report, this spider thing was the creepiest and most intrusive. A whole lot of people are deathly ...",
+          "position": 3
+        },
+        {
+          "title": "Sci-Fi Short Film ARZOK: A Mysterious Forest Survival Story | DUST",
+          "link": "https://www.facebook.com/watchdust/videos/sci-fi-short-film-arzok/1803527997694996/",
+          "displayedLink": "https://www.facebook.com › watchdust › ... › 1803527997694996",
+          "position": 4
+        },
+        {
+          "title": "Blind for 12 Hours... But Deadly Robot Spiders Found Him!  | SAGOR FACTS",
+          "link": "https://www.facebook.com/61575318012009/videos/%EF%B8%8F%EF%B8%8F-blind-for-12-hours-but-deadly-robot-spiders-found-him-%EF%B8%8F/1054696597460715/",
+          "displayedLink": "https://www.facebook.com › 61575318012009 › ... › 1054696597460715",
+          "position": 5
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:14:59.197Z",
+  "metadata": {
+    "durationSeconds": 100.017,
+    "sizeBytes": 12721910,
+    "width": 720,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-05T13:16:15.487Z",
+  "reportedCredits": 2
+}

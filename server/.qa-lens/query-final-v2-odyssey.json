@@ -1,0 +1,356 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3001,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1,
+            "observation": "Ancient Greek soldiers in crested helmets stand in a pine forest, facing a group of tall armored giants emerging from dust and smoke.",
+            "dialogue": null
+          },
+          {
+            "seconds": 3,
+            "observation": "The soldiers in armor and cloaks face towering heavily armored giants in a misty forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 9,
+            "observation": "Close-up of a massive armored giant wearing a stylized helmet with visor slits in a forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10,
+            "observation": "A giant warrior tackles and strikes a smaller soldier to the ground in the woods.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "Soldiers retreat toward boats on a sandy beach while pursued by giants near the water.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Ancient Greek style soldiers with crested helmets and cloaks",
+          "Towering giant warriors in full metal plate armor",
+          "Battle scene set in a pine forest and on a sandy beach with small boats",
+          "On-screen caption reads ODYSSEYA GIGANTLARGA QARSHI"
+        ],
+        "searchAnchors": [
+          "Greek soldiers fighting armored giants in forest",
+          "ancient warriors battling giant armored enemies on beach",
+          "Odysseus against giants"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "ancient greek soldiers fighting armored giants in forest beach",
+        "recoveryQuery": "odysseus fighting giants movie scene",
+        "titleIsGuess": true,
+        "titles": [
+          "Odysseus & the Isle of Mists",
+          "The Odyssey",
+          "Odyssey"
+        ],
+        "year": null,
+        "query": "Odysseus & the Isle of Mists",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2166,
+      "result": {
+        "matched": false,
+        "title": "The Odyssey",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video sun'iy intellekt (AI) yordamida yaratilgan yoki fan-art/konsepsiya videolari qatoriga kiradi (masalan, Kristofer Nolan rejissyorligidagi xayoliy \"The Odyssey\" filmi uchun tayyorlangan fan-tizer). Bunday rasmiy yoki chiqarilgan film mavjud emas.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 4041,
+      "result": {
+        "matched": true,
+        "title": "The Odyssey",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2026,
+        "confidence": "high",
+        "answer": "Ushbu video Kristofer Nolanning 2026-yilda suratga olingan «The Odyssey» (Odisseya) filmidan olingan bo'lib, unda qahramonlar Lestrygonlar (zirhli gigantlar) bilan jang qilmoqda.",
+        "sourceIndexes": [
+          4,
+          5,
+          7,
+          9
+        ],
+        "language": "uz",
+        "summary": "Gomerning dostoniga asoslangan ushbu epik filmda Odisseya va uning jamoasi o'z sayohatlari davomida dahshatli qurollangan gigantlar — Lestrygonlarga duch kelishadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 4,
+            "sourceQuote": "The Laestrygonians are minor antagonists of Christopher Nolan's 2026 epic action fantasy film The Odyssey",
+            "explanation": "Qadimgi yunon askarlari o'rmonda ulkan zirhli gigantlar (Lestrygonlar) bilan to'qnash kelayotgan sahna.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 4,
+            "sourceIndex": 3,
+            "sourceQuote": "Agamemnon vs Giants: Epic Battle Scene in the Forest and Beach",
+            "explanation": "Askarlarning jangdan so'ng qirg'oqdagi kemalarga chekinayotgani aks etgan sahna.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "ancient greek soldiers fighting armored giants in forest beach movie scene",
+      "organic": [
+        {
+          "title": "Information about the island of armored giants : r/TheOdysseyMovie",
+          "link": "https://www.reddit.com/r/TheOdysseyMovie/comments/1v28c0k/information_about_the_island_of_armored_giants/",
+          "displayedLink": "https://www.reddit.com › r › ... › information_about_the_islan...",
+          "snippet": "I've admittedly not visited this tale in a while but i genuinely didnt understand the scene with the armored giants.",
+          "sitelinks": [
+            {
+              "title": "I'm not familiar with Greek mythology, can someone explain who these giants were? And also why were they so agressive? : r/ChristopherNolanr/ChristopherNolan·540+ comments·4mo",
+              "link": "https://www.reddit.com/r/ChristopherNolan/comments/1v970t6/im_not_familiar_with_greek_mythology_can_someone/"
+            },
+            {
+              "title": "300 Laestrygonians (Odyssey) vs Leonidas and his 300 Spartans (Live action films)r/powerscales·130+ comments·3mo",
+              "link": "https://www.reddit.com/r/powerscales/comments/1vr6vuu/300_laestrygonians_odyssey_vs_leonidas_and_his/"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "title": "THE ODYSSEY - Creating The Laestrygonians Scene",
+          "link": "https://www.youtube.com/watch?v=dYtrPmSU02U",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Creating the Laestrygonians scene in Christopher Nolan's The Odyssey. In this video essay, I discuss how Christopher Nolan filmed the ...",
+          "position": 2
+        },
+        {
+          "title": "The giants in The Odyssey were created with a combination of practical effects, forced perspective and VFX/CGI to sell the scale and interactions",
+          "link": "https://www.instagram.com/reel/DbD4ujiKld9/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DbD4ujiKld9",
+          "position": 3
+        },
+        {
+          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
+          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
+          "snippet": "The Laestrygonians attack scene was shot largely in the Culbin forest, using a combination of innovative practical effects: forced perspective, wire work and ...",
+          "position": 4
+        },
+        {
+          "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+          "link": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/",
+          "displayedLink": "https://www.empireonline.com › movies › news › odyssey-christopher-nolan-b...",
+          "snippet": "Christopher Nolan Teases 'Brutality' Of The Odyssey's Laestrygonian Fight: 'It Leaves Them Shaken'. The Odyssey – behind-the-scenes exclusive.",
+          "date": "Jun 25, 2026",
+          "position": 5
+        },
+        {
+          "title": "Agamemnon vs the Laestrygons: Greek Myth Battle Edit | En Vy",
+          "link": "https://www.facebook.com/en.vy.68841/videos/agamemnon-vs-the-giants-fyp-odysseus-odyssey-agamemnon-edit/878495625129117/",
+          "displayedLink": "https://www.facebook.com › en.vy.68841 › ... › 878495625129117",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Greek soldiers fighting armored giants in forest ancient warriors battling giant armored enemies on beach movie scene",
+      "organic": [
+        {
+          "title": "Achilles in the Battle on the Beach of Troy | Movie Clip | Warner Bros. Entertainment",
+          "link": "https://www.youtube.com/watch?v=ENUAWyC9P60",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Troy (2004) movie clip featuring Achilles (Brad Pitt) leading his Myrmidons in the legendary assault on the beaches of Troy.",
+          "position": 1
+        },
+        {
+          "title": "Who are those giant soldiers in The Odyssey? The Laestrygonians explained",
+          "link": "https://www.historyextra.com/period/ancient-greece/odyssey-giant-soldiers-laestrygonians-christopher-nolan/",
+          "displayedLink": "https://www.historyextra.com › period › ancient-greece › odyssey-giant-soldiers-laes...",
+          "snippet": "The film leaves their identity largely unexplained, but Homer's original Odyssey tells us much more, and gives them a name: the Laestrygonians.",
+          "date": "Aug 18, 2026",
+          "position": 2
+        },
+        {
+          "title": "300 Laestrygonians (Odyssey) vs Leonidas and his 300 Spartans (Live action films)",
+          "link": "https://www.reddit.com/r/powerscales/comments/1vr6vuu/300_laestrygonians_odyssey_vs_leonidas_and_his/",
+          "displayedLink": "https://www.reddit.com › r › ... › 300_laestrygonians_odyssey_...",
+          "position": 3
+        },
+        {
+          "title": "Agamemnon vs Giants: Epic Battle Scene in the Forest and Beach | Benhur Newton",
+          "link": "https://www.facebook.com/benhur.newton/videos/agamemnon-against-the-giants-history-wouldve-needed-a-rewrite/1532564531234991/",
+          "displayedLink": "https://www.facebook.com › benhur.newton › ... › 1532564531234991",
+          "position": 4
+        },
+        {
+          "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+          "link": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)",
+          "displayedLink": "https://villains.fandom.com › wiki › Laestrygonians_(Christopher...",
+          "snippet": "The Laestrygonians are minor antagonists of Christopher Nolan's 2026 epic action fantasy film The Odyssey, based on Homer's epic poem of the same name.",
+          "position": 5
+        },
+        {
+          "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+          "link": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html",
+          "displayedLink": "https://www.yahoo.com › entertainment › ... › matt-damon-explains-odyssey...",
+          "snippet": "The Odyssey star Matt Damon says the giant attack scene was very much real.",
+          "date": "Jul 21, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:23:23.836Z",
+  "metadata": {
+    "durationSeconds": 19.305,
+    "sizeBytes": 1041717,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Odyssey",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2026,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+        "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+      },
+      {
+        "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+        "url": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html"
+      },
+      {
+        "title": "THE ODYSSEY - Creating The Laestrygonians Scene",
+        "url": "https://www.youtube.com/watch?v=dYtrPmSU02U"
+      },
+      {
+        "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+        "url": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+        "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+      },
+      {
+        "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+        "url": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html"
+      },
+      {
+        "title": "THE ODYSSEY - Creating The Laestrygonians Scene",
+        "url": "https://www.youtube.com/watch?v=dYtrPmSU02U"
+      },
+      {
+        "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+        "url": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Gomerning dostoniga asoslangan ushbu epik filmda Odisseya va uning jamoasi o'z sayohatlari davomida dahshatli qurollangan gigantlar — Lestrygonlarga duch kelishadi.",
+        "sources": [
+          {
+            "title": "Laestrygonians (Christopher Nolan) - Villains Wiki - Fandom",
+            "url": "https://villains.fandom.com/wiki/Laestrygonians_(Christopher_Nolan)"
+          },
+          {
+            "title": "Matt Damon explains how The Odyssey filmed the Laestrygonian attack practically, and it's giving The Lord o...",
+            "url": "https://www.yahoo.com/entertainment/movies/articles/matt-damon-explains-odyssey-filmed-101420799.html"
+          },
+          {
+            "title": "THE ODYSSEY - Creating The Laestrygonians Scene",
+            "url": "https://www.youtube.com/watch?v=dYtrPmSU02U"
+          },
+          {
+            "title": "The Odyssey's Laestrygonian Fight Will Show The Giants 'Brutality' - Empire",
+            "url": "https://www.empireonline.com/movies/news/odyssey-christopher-nolan-brutality-odysseys-laestrygonian-fight-exclusive/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:24:01.830Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:24:03.032Z",
+  "reportedCredits": 2
+}

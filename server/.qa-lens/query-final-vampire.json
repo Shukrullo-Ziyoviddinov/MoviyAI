@@ -1,0 +1,254 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 2589,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A dark-haired man wearing a black leather jacket stands alone in a misty forest at night, turning to look.",
+            "dialogue": null
+          },
+          {
+            "seconds": 1,
+            "observation": "A long-haired young woman approaches the man from behind in the dark forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The man and woman embrace each other tightly in the misty woods under dim lighting.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A man in a black leather jacket in a dark, foggy forest at night.",
+          "A young woman with long hair embracing him.",
+          "Moody, atmospheric lighting typical of a supernatural teen drama series."
+        ],
+        "searchAnchors": [
+          "man in black leather jacket forest night",
+          "couple embracing in misty woods"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder and Nina Dobrev hugging in forest at night",
+        "recoveryQuery": "vampire drama couple embracing in dark woods at night",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest scene Ian Somerhalder Nina Dobrev",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3170,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Bu video \"Vampir kundaliklari\" (The Vampire Diaries) teleserialidan olingan bo'lib, unda Ian Somerhalder (Damon Salvatore) va Nina Dobrev (Elena Gilbert) tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1,
+          4
+        ],
+        "language": "uz",
+        "summary": "Mistik hodisalar va vampirlar bilan bog'liq sirlarga boy kichik shaharchada yuzaga keladigan sevgi va sinovlar haqidagi mashhur serial.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 2,
+            "sourceIndex": 0,
+            "sourceQuote": "This is a fan edit of a romantic scene from the TV show \"The Vampire Diaries.\" The clip features the characters Nina Dobrev and Stefano ...",
+            "explanation": "Videoda Ian Somerhalder va Nina Dobrev o'rmonda quchoqlashayotgani \"The Vampire Diaries\" serialidagi sahna ekanligi tasdiqlangan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder and Nina Dobrev hugging in forest at night movie scene",
+      "organic": [
+        {
+          "title": "It's not about the movie, it's about the memories. ✨ Ian Somerhalder and Nina Dobrev perfectly capturing that \"sit in the back and cause trouble\" energy. 🍿🎥",
+          "link": "https://www.facebook.com/ItsKatherinePierce/posts/its-not-about-the-movie-its-about-the-memories-ian-somerhalder-and-nina-dobrev-p/1378930930940680/",
+          "displayedLink": "https://www.facebook.com › ItsKatherinePierce › ... › 1378930930940680",
+          "snippet": "This is a fan edit of a romantic scene from the TV show \"The Vampire Diaries.\" The clip features the characters Nina Dobrev and Stefano ...",
+          "position": 1
+        },
+        {
+          "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+          "link": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/",
+          "displayedLink": "https://www.facebook.com › Originalsvatores › ... › 1208345186939195",
+          "position": 2
+        },
+        {
+          "title": "Nian Moments!! (Nina Dobrev and Ian Somerholder)",
+          "link": "https://www.youtube.com/watch?v=E3YOCJzCkuU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "This is a complication of clips from interviews with Nina Dobrev and Ian Somerhalder. Ian Somerhalder hugging me in a Panel",
+          "position": 3
+        },
+        {
+          "title": "Delena Hugging on the Beach - Quotes Vampire Diaries",
+          "link": "https://www.pinterest.com/pin/delena-hugging-on-the-beach--11962755253109049/",
+          "displayedLink": "https://www.pinterest.com › pin › delena-hugging-on-the-beach...",
+          "snippet": "Experience a heartwarming moment as Delena embraces each other on the beautiful beach. This touching scene captures the love and connection between the two.",
+          "position": 4
+        },
+        {
+          "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+          "link": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en",
+          "displayedLink": "https://www.instagram.com › p › DeDSdy2FDXX",
+          "snippet": "Ian Somerhalder and Nina Dobrev behind the scenes of “The Vampire Diaries”, a supernatural romance that became the emotional core of the show ...",
+          "position": 5
+        },
+        {
+          "title": "Ian Somerhalder and Nina Dobrev Vampire Diaries Love Scenes",
+          "link": "https://www.tiktok.com/@popfeudhub/video/7681505275739737374",
+          "displayedLink": "https://www.tiktok.com › @popfeudhub › video › 7681505275739737374",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:16:54.507Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "It's not about the movie, it's about the memories. ✨ Ian Somerhalder and Nina Dobrev perfectly capturing that \"sit in the back and cause trouble\" energy. 🍿🎥",
+        "url": "https://www.facebook.com/ItsKatherinePierce/posts/its-not-about-the-movie-its-about-the-memories-ian-somerhalder-and-nina-dobrev-p/1378930930940680/"
+      },
+      {
+        "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+        "url": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/"
+      },
+      {
+        "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+        "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "It's not about the movie, it's about the memories. ✨ Ian Somerhalder and Nina Dobrev perfectly capturing that \"sit in the back and cause trouble\" energy. 🍿🎥",
+        "url": "https://www.facebook.com/ItsKatherinePierce/posts/its-not-about-the-movie-its-about-the-memories-ian-somerhalder-and-nina-dobrev-p/1378930930940680/"
+      },
+      {
+        "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+        "url": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/"
+      },
+      {
+        "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+        "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik hodisalar va vampirlar bilan bog'liq sirlarga boy kichik shaharchada yuzaga keladigan sevgi va sinovlar haqidagi mashhur serial.",
+        "sources": [
+          {
+            "title": "It's not about the movie, it's about the memories. ✨ Ian Somerhalder and Nina Dobrev perfectly capturing that \"sit in the back and cause trouble\" energy. 🍿🎥",
+            "url": "https://www.facebook.com/ItsKatherinePierce/posts/its-not-about-the-movie-its-about-the-memories-ian-somerhalder-and-nina-dobrev-p/1378930930940680/"
+          },
+          {
+            "title": "Delena Christmas Tree Moment: Damon and Elena in The Vampire Diaries | Mikaelsons X Salvatores",
+            "url": "https://www.facebook.com/Originalsvatores/videos/delena-the-vampire-diaries-ian-somerhalder-nina-dobrev-tvd-thevampirediaries-the/1208345186939195/"
+          },
+          {
+            "title": "nina dobrev & ian somerhalder behind the scenes of the vampire diaries. ...",
+            "url": "https://www.instagram.com/p/DeDSdy2FDXX/?hl=en"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:17:27.861Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:17:30.064Z",
+  "reportedCredits": 1
+}

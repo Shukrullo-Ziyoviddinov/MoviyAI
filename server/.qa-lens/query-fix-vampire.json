@@ -1,0 +1,238 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 3706,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A dark-haired man wearing a black leather jacket stands alone in a misty forest at night.",
+            "dialogue": null
+          },
+          {
+            "seconds": 1,
+            "observation": "A long-haired woman approaches the man from behind in the dark forest.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The man and woman embrace tightly in the gloomy woods while soft music plays.",
+            "dialogue": "I know that you love me, but you don't need to remind me. Put it all behind me."
+          }
+        ],
+        "clues": [
+          "A man in a black leather jacket standing in a dark, misty forest",
+          "A long-haired woman embracing the man in a dramatic scene",
+          "Melancholic nighttime woodland setting with dramatic backlighting",
+          "Dialogue about love, memory, and moving on"
+        ],
+        "searchAnchors": [
+          "man in black leather jacket forest night",
+          "woman embracing man in dark woods",
+          "night forest dramatic couple hug"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Ian Somerhalder",
+            "confidence": "high"
+          },
+          {
+            "name": "Nina Dobrev",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Ian Somerhalder Nina Dobrev forest hug leather jacket night",
+        "recoveryQuery": "vampire drama couple embracing in dark forest night",
+        "titleIsGuess": false,
+        "titles": [
+          "The Vampire Diaries",
+          "Дневники вампира"
+        ],
+        "year": 2009,
+        "query": "The Vampire Diaries forest scene leather jacket hug",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 3843,
+      "result": {
+        "matched": true,
+        "title": "The Vampire Diaries",
+        "titleUz": "Vampir kundaliklari",
+        "titleRu": "Дневники вампира",
+        "year": 2009,
+        "confidence": "high",
+        "answer": "Ushbu video \"Vampir kundaliklari\" (The Vampire Diaries) teleserialidan olingan bo'lib, unda Ian Somerhalder o'ynagan Damon Salvatore va Nina Dobrev o'ynagan Elena Gilbert qahramonlari tasvirlangan.",
+        "sourceIndexes": [
+          0,
+          1
+        ],
+        "language": "uz",
+        "summary": "Mistik serial ikki vampir aka-uka va oddiy o'rta maktab o'quvchisi o'rtasidagi sevgi uchburchagi va sirlarga boy voqealarni hikoya qiladi.",
+        "mediaType": "series",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 0,
+            "sourceQuote": "Ian Somerhalder as Damon Salvatore at night outdoors. turns sharply as a man in a black leather jacket approaches.",
+            "explanation": "Ian Somerhalder qora charm kiyingan holda tunda qorong'i o'rmonda Damon Salvatore rolida ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Ian Somerhalder man in black leather jacket forest night woman embracing man in dark woods night forest dramatic couple hug movie scene",
+      "organic": [
+        {
+          "title": "Jacob James Mailes on Reels",
+          "link": "https://www.facebook.com/Jacobjacob.88/videos/2487697721641615/",
+          "displayedLink": "https://www.facebook.com › Jacobjacob.88 › videos › 2487697721641615",
+          "snippet": "Ian Somerhalder as Damon Salvatore at night outdoors. turns sharply as a man in a black leather jacket approaches. embracing in a dry grassy ...",
+          "position": 1
+        },
+        {
+          "title": "A love that consumes you.  Happy birthday Ian Somerhalder!",
+          "link": "https://www.instagram.com/reel/DSADgEEkrC-/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DSADgEEkrC-",
+          "position": 2
+        },
+        {
+          "title": "Do you like Damon 💋? | Sumaiiya",
+          "link": "https://www.facebook.com/Ajijul000/videos/do-you-like-damon/31602829199332226/",
+          "displayedLink": "https://www.facebook.com › Ajijul000 › ... › 31602829199332226",
+          "snippet": "It features characters Damon Salvatore (Ian Somerhalder) and Elena Gilbert (Nina Dobrev) in a dark, intimate bedroom scene at night. Damon is ...",
+          "position": 3
+        },
+        {
+          "title": "Ian Somerhalder cuddling with kittens! Spend Halloween with him.",
+          "link": "https://www.youtube.com/watch?v=MUGsJevJLyc",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Ian Somerhalder is cuddling and kissing little kittens. He's also inviting you to spend Halloween night with him in Atlanta!",
+          "position": 4
+        },
+        {
+          "title": "Mondays… Staring the week like… 5:37 AM Monday morning somewhere in Georgia a long ...",
+          "link": "https://www.instagram.com/p/CUDM9yKJ5Fg/?hl=en",
+          "displayedLink": "https://www.instagram.com › p › CUDM9yKJ5Fg",
+          "snippet": "I met and hugged @iansomerhalder it was so worth the 3 hour wait!!! His bourbon is amazing and he's the sweetest person ever! Thank you Ian ...",
+          "position": 5
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:11:49.591Z",
+  "metadata": {
+    "durationSeconds": 17.726,
+    "sizeBytes": 888645,
+    "width": 716,
+    "height": 534,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Vampire Diaries",
+    "titleUz": "Vampir kundaliklari",
+    "titleRu": "Дневники вампира",
+    "year": 2009,
+    "confidence": "high",
+    "mediaType": "series",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Jacob James Mailes on Reels",
+        "url": "https://www.facebook.com/Jacobjacob.88/videos/2487697721641615/"
+      },
+      {
+        "title": "A love that consumes you.  Happy birthday Ian Somerhalder!",
+        "url": "https://www.instagram.com/reel/DSADgEEkrC-/?hl=en"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Jacob James Mailes on Reels",
+        "url": "https://www.facebook.com/Jacobjacob.88/videos/2487697721641615/"
+      },
+      {
+        "title": "A love that consumes you.  Happy birthday Ian Somerhalder!",
+        "url": "https://www.instagram.com/reel/DSADgEEkrC-/?hl=en"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Mistik serial ikki vampir aka-uka va oddiy o'rta maktab o'quvchisi o'rtasidagi sevgi uchburchagi va sirlarga boy voqealarni hikoya qiladi.",
+        "sources": [
+          {
+            "title": "Jacob James Mailes on Reels",
+            "url": "https://www.facebook.com/Jacobjacob.88/videos/2487697721641615/"
+          },
+          {
+            "title": "A love that consumes you.  Happy birthday Ian Somerhalder!",
+            "url": "https://www.instagram.com/reel/DSADgEEkrC-/?hl=en"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:12:30.619Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:12:33.483Z",
+  "reportedCredits": 1
+}

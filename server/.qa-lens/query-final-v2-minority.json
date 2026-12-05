@@ -1,0 +1,358 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 7362,
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A person has artificial mechanical eyes inserted with instruments while wearing a head apparatus.",
+            "dialogue": "Men ikkoni ko'zimni oldirib, ularning o'rniga yuqori texnologiyali sun'iy ko'zlar qo'ydirdim."
+          },
+          {
+            "seconds": 6,
+            "observation": "A blindfolded man with a bandaged face adjusts himself in a dark room.",
+            "dialogue": "Operatsiyadan keyin shifokor kamida 12 soat o'tmaguncha bog'lamlarni yechib bo'lmasligini bir necha bor eslatdi."
+          },
+          {
+            "seconds": 22,
+            "observation": "A blindfolded man in a tank top takes food from a refrigerator.",
+            "dialogue": "Oddiy ishlarni o'zim bajara olishim uchun shifokor chiqib ketishdan oldin xonada ikkita arqon qoldirdi."
+          },
+          {
+            "seconds": 29,
+            "observation": "Futuristic flying vehicle hovers outside multi-story brick buildings at night.",
+            "dialogue": "Shunda vaziyat keskin o'zgardi. Bir guruh askarlar nishonni taqib qilayotgan edi."
+          },
+          {
+            "seconds": 103,
+            "observation": "A blindfolded man submerges himself in a bathtub filled with ice and water.",
+            "dialogue": "Arqonni paypaslab hammomga yetib bordim. Muz bo'laklarining barini vannaga to'ktim va biror marta ham qimirlamay butun tanamni muzdek suvga botirdim."
+          },
+          {
+            "seconds": 134,
+            "observation": "Mechanical spider-like surveillance probes search the hallway while the blindfolded man rests in the ice bath.",
+            "dialogue": "Hududdagi har bir mexanik o'rgimchak joyida qotib qoldi va vanna tomonga yaqinlasha boshladi."
+          }
+        ],
+        "clues": [
+          "A man with an eye replacement surgery wears a white bandage blindfold over his eyes.",
+          "Small spider-like mechanical probes crawl on the floor searching for targets.",
+          "A man hides submerged in an ice-water bathtub to evade mechanical scanners.",
+          "Futuristic soldiers wearing helmets with glowing blue visors scan buildings."
+        ],
+        "searchAnchors": [
+          "blindfolded man submerged in ice bath",
+          "spider-like mechanical surveillance probes",
+          "futuristic soldiers with helmet visors scanning rooms",
+          "artificial eye replacement surgery sci-fi"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "sci-fi blindfolded man hiding in ice bath from mechanical spider probes",
+        "recoveryQuery": "science fiction man hiding underwater from robot spiders",
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "elapsedMs": 2635,
+      "result": {
+        "matched": false,
+        "title": "Unknown",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Ushbu video tasvirlari sun'iy intellekt (AI) yordamida yaratilgan yoki internetdagi mustaqil qisqa metrajli loyiha/treyler bo'lib ko'rinmoqda. Taqdim etilgan manbalarda bu lavhalarga mos keladigan aniq rasmiy film topilmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "elapsedMs": 2919,
+      "result": {
+        "matched": true,
+        "title": "Minority Report",
+        "titleUz": null,
+        "titleRu": "Особое мнение",
+        "year": 2002,
+        "confidence": "high",
+        "answer": "Bu videodagi sahnalar 2002-yilda suratga olingan «Minority Report» (Osobennoe mnenie) nomli ilmiy-fantastik filmga tegishli. Bosh qahramon Jon Anderton ta'qibdan qochish uchun ko'zlarini almashtirib, muzli suv solingan vannada yashirinishga majbur bo'ladi.",
+        "sourceIndexes": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "language": "uz",
+        "summary": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim xodimi Jon Anderton o'ziga qo'yilgan jinoyat ayblovidan qochib, haqiqatni yuzaga chiqarishga harakat qiladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 5,
+            "sourceQuote": "This clip from the movie 'Minority Report' depicts a high-stakes escape from futuristic surveillance.",
+            "explanation": "Videoda qahramonning ko'zlarini almashtirish jarayoni va yuqori texnologiyali skanerlash lavhalari 'Minority Report' filmiga mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 1,
+            "sourceIndex": 1,
+            "sourceQuote": "With nowhere to hide, he submerges himself in freezing ice water to avoid detection.",
+            "explanation": "Qahramon boshini bog'lab, muzli suvga tushib o'rgimchak-dronlardan yashirinayotgan sahnasi filmdagi mashhur epizoddir.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "sci-fi blindfolded man hiding in ice bath from mechanical spider probes movie scene",
+      "organic": [
+        {
+          "title": "Giant spider robot movie with red eye",
+          "link": "https://www.facebook.com/groups/119441938068660/posts/2769593596386801/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 2769593596386801",
+          "snippet": "I'm looking for help finding an old movie. When I was little, my uncle watched a movie with giant spider robots (?). They were huge, black, and had a giant ...",
+          "position": 1
+        },
+        {
+          "title": "The Man Who Paused the World ⏳ | Full Sci-Fi Mystery Movie | MYSTERYNOVA",
+          "link": "https://www.youtube.com/watch?v=TWd8X4Xt1Ag",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "In \"The Man Who Paused the World,\" one man discovers an unbelievable power to freeze time itself. But stopping the clock comes with hidden ...",
+          "position": 2
+        },
+        {
+          "title": "THE MAN WITH NO HEAD - Sci-fi Romance Noir Short Film | NO AI",
+          "link": "https://www.youtube.com/watch?v=e6vHunv-XNI",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "A depressed, lonely man wanders a familiar urban jungle, which grinds on without him. He encounters phantoms of animal personality, trapped ...",
+          "position": 3
+        },
+        {
+          "title": "A giant mechanical spider emerges from an abandoned subway tunnel! Discover how ...",
+          "link": "https://www.instagram.com/reel/DgK7I82nrjs/",
+          "displayedLink": "https://www.instagram.com › reel › DgK7I82nrjs",
+          "snippet": "A giant mechanical spider emerges from an abandoned subway tunnel! turn a real soundstage into a terrifying sci-fi movie scene.",
+          "position": 4
+        },
+        {
+          "title": "Giant Ice Spider: Behind the Scenes vs Final Movie Scene VFX",
+          "link": "https://www.facebook.com/moviesbts12/posts/a-giant-ice-spider-invading-the-set-would-be-terrifying-enough-but-wait-until-yo/122110026009448819/",
+          "displayedLink": "https://www.facebook.com › moviesbts12 › ... › 122110026009448819",
+          "snippet": "This video provides a behind-the-scenes look at the filming of a fantasy scene on a large indoor soundstage designed to look like an icy cavern.",
+          "position": 5
+        },
+        {
+          "title": "Everyone Froze… But Then They ALL Looked at Him  #Shorts",
+          "link": "https://www.youtube.com/shorts/t3Z34rur05E",
+          "displayedLink": "https://www.youtube.com › shorts › t3Z34rur05E",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "blindfolded man submerged in ice bath spider-like mechanical surveillance probes movie scene",
+      "organic": [
+        {
+          "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomt_movie_man_hiding_from_...",
+          "snippet": "John Anderton (Tom Cruse) demonstrates he can hold his breath a really long time while hiding from the spider-robots in the bathtub scene.",
+          "sitelinks": [
+            {
+              "title": "In Minority Report (2002) John Anderton (Tom Cruse) demonstrates he can hold his breath a ...r/MovieDetails·40+ comments·6y",
+              "link": "https://www.reddit.com/r/MovieDetails/comments/g9c4rl/in_minority_report_2002_john_anderton_tom_cruse/"
+            },
+            {
+              "title": "What movie does a guy wake up in an ice bath? I'm thinking maybe minority report? - Redditr/movies·20+ comments·11y",
+              "link": "https://www.reddit.com/r/movies/comments/30j2w5/what_movie_does_a_guy_wake_up_in_an_ice_bath_im/"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "title": "He Went Blind to Survive… But These Killer Robots Found Him! 😱 #shorts",
+          "link": "https://m.youtube.com/shorts/UCXglUeamSY",
+          "displayedLink": "https://m.youtube.com › shorts › UCXglUeamSY",
+          "snippet": "of high-tech mechanical spiders. With nowhere to hide, he submerges himself in freezing ice water to avoid detection. But when one tiny air ...",
+          "position": 2
+        },
+        {
+          "title": "Mechanical Spiders Identity Scan: Sci-Fi Thriller Recap With Tense Air Bubble Scene | Movie adda 96",
+          "link": "https://www.facebook.com/Fkmovieadda/videos/one-tiny-air-bubble-almost-gave-everything-away-would-you-have-survived-this-ten/1792555908644687/",
+          "displayedLink": "https://www.facebook.com › Fkmovieadda › ... › 1792555908644687",
+          "snippet": "blinded man jams a towel under the bathroom door, carries ice to the bathtub, fills it with freezing water, and submerges himself to hide his ...",
+          "position": 3
+        },
+        {
+          "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+          "link": "https://www.youtube.com/watch?v=EQ55c87m4_4",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Of all the technologies showcased in Minority Report, this spider thing was the creepiest and most intrusive.",
+          "position": 4
+        },
+        {
+          "title": "This man hides in ice water to avoid thermal scans #movie... #Shorts #michaelmovies5",
+          "link": "https://www.youtube.com/shorts/47mD9eLTqZA",
+          "displayedLink": "https://www.youtube.com › shorts › 47mD9eLTqZA",
+          "snippet": "This man hides in ice water to avoid thermal scans #Shorts #michaelmovies5",
+          "position": 5
+        },
+        {
+          "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+          "link": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/",
+          "displayedLink": "https://www.facebook.com › 61584848545608 › ... › 122142480159161618",
+          "snippet": "This clip from the movie 'Minority Report' depicts a high-stakes escape from futuristic surveillance. The protagonist, having just received ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-05T13:22:26.570Z",
+  "metadata": {
+    "durationSeconds": 100.017,
+    "sizeBytes": 12721910,
+    "width": 720,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Minority Report",
+    "titleUz": null,
+    "titleRu": "Особое мнение",
+    "year": 2002,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      },
+      {
+        "title": "He Went Blind to Survive… But These Killer Robots Found Him! 😱 #shorts",
+        "url": "https://m.youtube.com/shorts/UCXglUeamSY"
+      },
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      },
+      {
+        "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+        "url": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+        "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+      },
+      {
+        "title": "He Went Blind to Survive… But These Killer Robots Found Him! 😱 #shorts",
+        "url": "https://m.youtube.com/shorts/UCXglUeamSY"
+      },
+      {
+        "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+        "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+      },
+      {
+        "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+        "url": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Kelajakda jinoyatlarni sodir etilishidan oldin aniqlaydigan maxsus bo'lim xodimi Jon Anderton o'ziga qo'yilgan jinoyat ayblovidan qochib, haqiqatni yuzaga chiqarishga harakat qiladi.",
+        "sources": [
+          {
+            "title": "[TOMT] [Movie] Man hiding from a Robot/drone in Bathtub : r/tipofmytongue",
+            "url": "https://www.reddit.com/r/tipofmytongue/comments/3e84kk/tomt_movie_man_hiding_from_a_robotdrone_in_bathtub/"
+          },
+          {
+            "title": "He Went Blind to Survive… But These Killer Robots Found Him! 😱 #shorts",
+            "url": "https://m.youtube.com/shorts/UCXglUeamSY"
+          },
+          {
+            "title": "MINORITY REPORT Clip - \"Spider Robots\" (2002)",
+            "url": "https://www.youtube.com/watch?v=EQ55c87m4_4"
+          },
+          {
+            "title": "This man hid in the bathtub to escape the robots chasing him!🛁🚀🧊",
+            "url": "https://www.facebook.com/61584848545608/posts/this-man-hid-in-the-bathtub-to-escape-the-robots-chasing-himshortsmovie-video/122142480159161618/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-05T13:23:22.067Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-05T13:23:23.277Z",
+  "reportedCredits": 2
+}
