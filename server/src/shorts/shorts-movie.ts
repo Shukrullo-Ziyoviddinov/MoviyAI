@@ -1,4 +1,6 @@
 import { Movie } from '../models/Movie.js';
+import {findCatalogChatCandidates} from '../ai/services/catalog-chat-lookup.service.js';
+import {verifiedCatalogMatch} from '../ai/utils/verified-catalog-match.js';
 import { catalogNameKeys, identityIds } from '../ai/catalog/utils/catalog-identity.js';
 import { catalogMatcher, movieMatchInput } from '../ai/catalog/services/catalog-match.service.js';
 import { prepareCatalogDraft } from '../ai/catalog/mappers/movie.mapper.js';
@@ -7,9 +9,10 @@ type Candidate = { id: number; title?: { uz?: string | null; ru?: string | null 
 const defaults = {
   get: (id: number) => Movie.findOne({ id }).select('id title specs.year catalogIdentity').lean() as Promise<Candidate | null>,
   match: (movie: MovieSearchResult) => catalogMatcher.movie(movieMatchInput(prepareCatalogDraft(movie, { language: movie.language ?? 'uz' }))),
+  candidates: (movie:MovieSearchResult)=>findCatalogChatCandidates([movie.title,movie.titleUz??'',movie.titleRu??''],movie.year,movie.language??'uz'),
 };
 /** A remembered numeric ID is a hint, not permission to attach an unrelated film. */
-export async function resolveShortMovie(movie: MovieSearchResult, deps = defaults): Promise<number | null> {
+export async function resolveShortMovie(movie: MovieSearchResult, deps:Omit<typeof defaults,'candidates'>&Partial<Pick<typeof defaults,'candidates'>> = defaults): Promise<number | null> {
   if (movie.catalogId) {
     const row = await deps.get(movie.catalogId);
     const names = catalogNameKeys([movie.title, movie.titleUz, movie.titleRu]);
@@ -20,5 +23,10 @@ export async function resolveShortMovie(movie: MovieSearchResult, deps = default
       && catalogNameKeys([row.title?.uz, row.title?.ru, row.catalogIdentity?.originalTitle]).some(name => names.includes(name))) return row.id;
   }
   const match = await deps.match(movie);
-  return match.status === 'existing' ? match.id : null;
+  if(match.status==='existing')return match.id;
+  if(match.status!=='conflict'&&deps.candidates){
+    const candidates=await deps.candidates(movie);
+    if(candidates.length===1&&verifiedCatalogMatch(movie,candidates[0]))return candidates[0].catalogId!;
+  }
+  return null;
 }

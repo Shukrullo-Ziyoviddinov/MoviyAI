@@ -22,9 +22,13 @@ export async function extractLocalReviewFrames(path:string,seconds:number,signal
   for(const [index,time] of times.entries()){
    signal.throwIfAborted();const target=join(workspace.directory,`frame-${index}.jpg`);
    await runVideoProcess(videoTools().ffmpeg,['-nostdin','-hide_banner','-loglevel','error','-threads','1','-protocol_whitelist','file',
-    '-ss',String(time),'-i',path,'-frames:v','1','-an','-sn','-dn','-vf','scale=640:640:force_original_aspect_ratio=decrease',
+    '-ss',String(time),'-i',path,'-frames:v','1','-an','-sn','-dn','-vf','scale=640:640:force_original_aspect_ratio=decrease,format=yuvj420p',
     '-filter_threads','1','-threads','1','-q:v','3','-y',target],{cwd:dirname(target),signal,timeoutMs:8000});
-   const size=(await stat(target)).size;if(size<16||size>512*1024)throw Error('INVALID_REVIEW_FRAME');
+   // Audio may outlast the final video frame. Keep earlier decoded frames when
+   // FFmpeg reaches EOF successfully without producing this final JPEG.
+   const output=await stat(target).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+   if(!output)continue;
+   const size=output.size;if(size<16||size>512*1024)throw Error('INVALID_REVIEW_FRAME');
    parts.push({text:`Review frame ${index}, video time ${time} seconds.`},{inlineData:{mimeType:'image/jpeg',data:(await readFile(target)).toString('base64')}});
   }
   return parts;

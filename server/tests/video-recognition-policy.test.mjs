@@ -1,6 +1,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+import {recognitionReviewFrameTimes,actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+
+test('review frames include a short final reveal as well as the chosen observed action',()=>{
+ const moments=[{seconds:2,observation:'Parents leave',dialogue:null},{seconds:33,observation:'The man looks below a table',dialogue:null}];
+ const times=recognitionReviewFrameTimes(moments,35.884,1);
+ assert.ok(times.includes(33));assert.ok(times.some(time=>time>35.5));assert.ok(times.includes(2));assert.ok(times.length<=4);
+ for(const duration of [0.001,1,36,180])for(const index of [null,1,1.5,9]){
+  const points=recognitionReviewFrameTimes(moments,duration,index);
+  assert.ok(points.length>0&&points.length<=4);assert.ok(points.every(time=>time>=0&&time<duration));assert.equal(new Set(points).size,points.length);
+ }
+ for(const invalid of [0,-1,181,NaN,Infinity])assert.deepEqual(recognitionReviewFrameTimes(moments,invalid),[]);
+});
 
 test('a first title guess found through the same actor guess requires independent review',()=>{
  const clues={titles:['Example Movie'],actorHypotheses:[{name:'Actor Example',confidence:'high'}]};

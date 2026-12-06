@@ -2,6 +2,18 @@
 export function recognitionVideoFps(seconds:number) { return seconds<=60?2:1; }
 
 type VideoMoment={seconds:number;observation:string;dialogue:string|null};
+/** Include the decisive moment, a neighbouring instant, and the reveal at the end. */
+export function recognitionReviewFrameTimes(moments:VideoMoment[],seconds:number,focusIndex?:number|null){
+ if(!Number.isFinite(seconds)||seconds<=0||seconds>180)return [];
+ const valid=moments.filter(item=>Number.isFinite(item.seconds)&&item.seconds>=0&&item.seconds<seconds);
+ const focus=typeof focusIndex==='number'&&Number.isInteger(focusIndex)&&focusIndex>=0?moments[focusIndex]:undefined;
+ const end=Math.max(0,seconds-Math.min(0.35,seconds/10));
+ const focused=focus&&valid.includes(focus);
+ const times=focused?[focus.seconds,Math.min(focus.seconds+0.35,end),end,
+  valid.find(item=>Math.abs(item.seconds-focus.seconds)>1)?.seconds??seconds*0.33]:
+  [valid[0]?.seconds??seconds*0.08,valid[Math.floor(valid.length/2)]?.seconds??seconds*0.33,valid.at(-1)?.seconds??seconds*0.62,end];
+ return [...new Set(times.filter(time=>time>=0&&time<seconds).map(time=>Math.floor(time*1000)/1000))].slice(0,4);
+}
 /** Explicit references prevent timestamps (e.g. 5 seconds) being used as array indexes. */
 export function indexedVideoMoments(moments:VideoMoment[]){
  return moments.map((moment,momentIndex)=>({momentIndex,...moment}));
