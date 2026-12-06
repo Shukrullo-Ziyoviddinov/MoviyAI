@@ -1,0 +1,241 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 17300,
+      "usage": {
+        "promptTokenCount": 6326,
+        "candidatesTokenCount": 540,
+        "totalTokenCount": 8480,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 5433
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 893
+          }
+        ],
+        "thoughtsTokenCount": 1614,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 2,
+            "observation": "Parents put a young girl into bed and leave the bedroom with the door left slightly ajar.",
+            "dialogue": null
+          },
+          {
+            "seconds": 9,
+            "observation": "The young girl gets out of bed in the dark room and walks toward the door.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17,
+            "observation": "A girl in a purple hoodie holding an ice cream tub looks toward the entryway as a woman in a black dress walks in.",
+            "dialogue": null
+          },
+          {
+            "seconds": 21,
+            "observation": "A pair of black high heels hovers above the wooden floor without touching the ground.",
+            "dialogue": null
+          },
+          {
+            "seconds": 27,
+            "observation": "A man with a beard enters a sunlit, smoky kitchen.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The man looks underneath the dining table and sees a woman hanging upside down attached to the bottom of the table, smiling creepily.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Young girl in purple hoodie holding an ice cream tub",
+          "Woman wearing black dress and high heels floating above wooden floor",
+          "Woman clinging upside down to the underside of a wooden dining table",
+          "Bearded man looking under kitchen table in surprise",
+          "Dark bedroom at night transitioning to brightly lit house interior"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "high heels floating above floor",
+          "woman clinging upside down under table",
+          "girl holding ice cream tub",
+          "man looks under table horror"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "horror scene woman high heels floating upside down under dining table",
+        "recoveryQuery": "woman floating high heels upside down under table horror short film",
+        "titleIsGuess": true,
+        "titles": [],
+        "year": null,
+        "query": "woman floating high heels upside down under dining table horror film",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 7953,
+      "usage": {
+        "promptTokenCount": 7243,
+        "candidatesTokenCount": 174,
+        "totalTokenCount": 8364,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1810
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 5433
+          }
+        ],
+        "thoughtsTokenCount": 947,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "matched": false,
+        "title": "Unknown",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Keltirilgan manbalar va ma'lumotlar asosida ushbu sahna muayyan film yoki serial bilan aniq moslashtirilmadi. Iltimos, film nomini aniqlash uchun boshqa epizod, kadr yoki qo'shimcha tafsilotlarni taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "horror scene woman high heels floating upside down under dining table movie scene",
+      "organic": [
+        {
+          "title": "What was a scene from a movie that absolutely had you frozen. Intoxicated or not I want to hear what it was and the specific moment. : r/horror",
+          "link": "https://www.reddit.com/r/horror/comments/1ls2m04/what_was_a_scene_from_a_movie_that_absolutely_had/",
+          "displayedLink": "https://www.reddit.com › r › ... › what_was_a_scene_from_a_mov...",
+          "snippet": "First time watching the footage on the tape from The Ring. The hair being pulled out the throat, the nails peeling, the floating upside down ...",
+          "sitelinks": [
+            {
+              "title": "Trying to remember a horror movie about a set of legs or feet on top of a table of some sortr/horror·10+ comments·1y",
+              "link": "https://www.reddit.com/r/horror/comments/1ls1hhb/trying_to_remember_a_horror_movie_about_a_set_of/"
+            },
+            {
+              "title": "Looking for a horror movie scene: man finds his girlfriend “Laura” in the bathroom being thrown by an invisible force - Redditr/HorrorMovies·10+ comments·1y",
+              "link": "https://www.reddit.com/r/HorrorMovies/comments/1op9281/looking_for_a_horror_movie_scene_man_finds_his/"
+            }
+          ],
+          "position": 1
+        },
+        {
+          "title": "This scene from Hereditary (2018) haunts every horror fan, possessed Annie violently ...",
+          "link": "https://www.instagram.com/reel/DQcOTUOjifU/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DQcOTUOjifU",
+          "position": 2
+        },
+        {
+          "title": "Legion Diner Scene: The Old Lady's Vicious Curse",
+          "link": "https://www.tiktok.com/@shyyygirl.movie/video/7394331402705095957?lang=en",
+          "displayedLink": "https://www.tiktok.com › @shyyygirl.movie › video › 7394331402705095957",
+          "position": 3
+        },
+        {
+          "title": "Get Out (2017) - The Sunken Place Scene (1/10) | Movieclips",
+          "link": "https://www.youtube.com/watch?v=kBwVWrBk_uo",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Get Out - The Sunken Place: Chris (Daniel Kaluuya) is hypnotized by his girlfriend's mother (Catherine Keener). BUY THE MOVIE: ...",
+          "position": 4
+        },
+        {
+          "title": "People Shared The Horror Movie Scene That Disturbed Them The Most And Yikes, Y'all",
+          "link": "https://www.buzzfeed.com/alliehayes/disturbing-horror-movie-scenes-flipped",
+          "displayedLink": "https://www.buzzfeed.com › alliehayes › disturbing-horror-movie-sce...",
+          "snippet": "\"The scene where she unhinges her jaw to swallow a little girl's head is wild. I saw that movie four years ago and I still remember that part ...",
+          "date": "Jan 9, 2020",
+          "position": 5
+        },
+        {
+          "title": "📝 Description A chilling horror scene where a woman is dragged into a twisted dinner setup that's far from normal. What looks like an ordinary table quickly turns into a nightmare as the true intentio",
+          "link": "https://www.instagram.com/reel/DUA230tiIf0/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DUA230tiIf0",
+          "snippet": "A chilling horror scene where a woman is dragged into a twisted dinner setup that's far from normal. What looks like an ordinary table quickly ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "high heels floating above floor woman clinging upside down under table movie scene",
+      "organic": [
+        {
+          "title": "Movie Clip | 2002 Film: Hot Scene, Footsie Under The Table (vague title)",
+          "link": "https://www.youtube.com/watch?v=jYi_S07_V5I",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Movie Clip | 2002 Film: Hot Scene, Footsie Under The Table (vague title) George Gets Seduced by a Woman in a Subway",
+          "position": 1
+        },
+        {
+          "title": "[TOMT][Movie] what is that movie where the waitress is wearing heels so the guy realizes it's a fake diner or something?? : r/tipofmytongue",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/18cy8sa/tomtmovie_what_is_that_movie_where_the_waitress/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomtmovie_what_is_that_movi...",
+          "snippet": "It was some kind of action movie where the guy is in a diner and the waitress has heels on and then I think a shootout starts maybe? He tells ...",
+          "position": 2
+        },
+        {
+          "title": "Monte Carlo 2011 Movie Scene: High Heels & Wine Chaos",
+          "link": "https://www.tiktok.com/@rayya74x304/video/7268257615887600929",
+          "displayedLink": "https://www.tiktok.com › @rayya74x304 › video › 7268257615887600929",
+          "position": 3
+        },
+        {
+          "title": "High Heels in Movies & TV",
+          "link": "https://www.youtube.com/channel/UCI_zGwibEx0X7f1aJdDp6Ig",
+          "displayedLink": "https://www.youtube.com › channel › UCI_zGwibEx0X7f1aJdDp6Ig",
+          "snippet": "The Rescuers - Madame Medusa - All High Heel + Boot + Feet Scenes. The House on Telegraph Hill (1951) - High Heels Scenes (Valentina Cortese) The Wedding ...",
+          "position": 4
+        },
+        {
+          "title": "Footsie under the table movie scene pantyhose feet and toes",
+          "link": "https://www.youtube.com/watch?v=67Wibbp2nC0",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Footsie under the table movie scene pantyhose feet and toes. Footsie Under Table from Caren Kaye",
+          "position": 5
+        },
+        {
+          "title": "\"“Wrong table, sweetheart.” The table jolted beneath the lieutenant's boot, its metal legs ...",
+          "link": "https://www.instagram.com/reel/DdEmqQeIBo0/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DdEmqQeIBo0",
+          "snippet": "The table jolted beneath the lieutenant's boot, its metal legs screeching across the cafeteria floor as the older woman's tray tipped over and ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-06T07:53:13.862Z",
+  "model": "gemini-3.6-flash",
+  "metadata": {
+    "durationSeconds": 35.884,
+    "sizeBytes": 2337071,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-06T07:54:28.083Z",
+  "reportedCredits": 2
+}

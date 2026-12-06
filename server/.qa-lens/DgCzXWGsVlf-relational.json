@@ -1,0 +1,158 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.6-flash",
+      "elapsedMs": 19087,
+      "usage": {
+        "promptTokenCount": 6441,
+        "candidatesTokenCount": 576,
+        "totalTokenCount": 9023,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 5433
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1008
+          }
+        ],
+        "thoughtsTokenCount": 2006,
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 2,
+            "observation": "Parents tuck a young girl into bed in her bedroom and leave the door slightly open.",
+            "dialogue": null
+          },
+          {
+            "seconds": 9,
+            "observation": "The young girl gets out of bed in the dark room and turns toward the doorway.",
+            "dialogue": null
+          },
+          {
+            "seconds": 18,
+            "observation": "A woman with dark hair and bangs enters while a young girl holding an ice cream tub watches her.",
+            "dialogue": null
+          },
+          {
+            "seconds": 21,
+            "observation": "A close-up of the woman's feet in black high heels hovering in mid-air above the wooden floor.",
+            "dialogue": null
+          },
+          {
+            "seconds": 27,
+            "observation": "A bearded man wearing a brown shirt walks into a smoky kitchen and looks around.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The man leans down to look under the kitchen table and sees the woman contorted upside down beneath the table, smiling creepily at him.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Girl sleeping in bedroom with door cracked open",
+          "Girl holding ice cream tub in living room",
+          "Woman wearing black dress and high heels floating above wooden floor",
+          "Bearded man in brown shirt walking into a smoky kitchen",
+          "Woman contorted upside down clinging to underside of wooden table with a creepy smile",
+          "Man recoils in terror after looking under table"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "woman floating in high heels",
+          "woman upside down under table creepy smile",
+          "looking under table woman hanging upside down",
+          "creepy woman clinging under wooden table"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "woman floating in high heels hanging upside down under kitchen table creepy smile horror movie",
+        "recoveryQuery": "man looks under table woman hanging upside down",
+        "recoveryMomentIndex": 5,
+        "titleIsGuess": true,
+        "titles": [],
+        "year": null,
+        "query": "woman floating high heels upside down under table creepy smile movie scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "woman floating in high heels hanging upside down under kitchen table creepy smile horror movie",
+      "organic": [
+        {
+          "title": "Smile (2022 film)",
+          "link": "https://en.wikipedia.org/wiki/Smile_(2022_film)",
+          "displayedLink": "https://en.wikipedia.org › wiki › Smile_(2022_film)",
+          "snippet": "The site's critical consensus reads: \"Deeply creepy visuals and a standout Sosie Bacon further elevate Smile's unsettling exploration of trauma, adding up to ...",
+          "position": 1
+        },
+        {
+          "title": "Replying to @kewest11 The Scariest Scene in Smile #smile #smilemovie ...",
+          "link": "https://www.tiktok.com/@moviefactspro/video/7187637267530386730?lang=en",
+          "displayedLink": "https://www.tiktok.com › @moviefactspro › video › 7187637267530386730",
+          "position": 2
+        },
+        {
+          "title": "Smile | Official Trailer (2022 Movie)",
+          "link": "https://www.youtube.com/watch?v=BcDK7lkzzsU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Smile 2 | Official Trailer (2024 Movie) - Naomi Scott, Lukas Gage. Paramount Pictures · 15M views ; Smiles have never been this scary 4K.",
+          "position": 3
+        },
+        {
+          "title": "It's fun to be creepy.  See Other Mommy in theatres October 9. Get ...",
+          "link": "https://www.facebook.com/UniversalPicturesCanada/videos/its-fun-to-be-creepy-see-other-mommy-in-theatres-october-9-get-tickets-now/1075875315343462/",
+          "displayedLink": "https://www.facebook.com › UniversalPicturesCanada › ... › 1075875315343462",
+          "position": 4
+        },
+        {
+          "title": "The Creepiest Scene in the Smile Movie",
+          "link": "https://www.tiktok.com/@scarymoviereview/video/7187963239261687082",
+          "displayedLink": "https://www.tiktok.com › @scarymoviereview › video › 7187963239261687082",
+          "position": 5
+        },
+        {
+          "title": "Smile fandom, what was THE scene in one of those movies that scared you?",
+          "link": "https://www.reddit.com/r/SmileMovie/comments/1i6xzdz/smile_fandom_what_was_the_scene_in_one_of_those/",
+          "displayedLink": "https://www.reddit.com › r › ... › smile_fandom_what_was_the_s...",
+          "snippet": "Scariest scenes from Smile movies. Clear ... Smile 2022 is the scariest movie I've ever seen and I wish all scary movies were like that.",
+          "sitelinks": [
+            {
+              "title": "Smile | Official Trailer (2022 Movie) : r/horror - Redditr/horror·180+ comments·4y",
+              "link": "https://www.reddit.com/r/horror/comments/vi51ly/smile_official_trailer_2022_movie/"
+            },
+            {
+              "title": "Your favorite WTF moment in horror movies - Redditr/horror·560+ comments·2y",
+              "link": "https://www.reddit.com/r/horror/comments/1f9vcm5/your_favorite_wtf_moment_in_horror_movies/"
+            }
+          ],
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-06T08:00:32.143Z",
+  "model": "gemini-3.6-flash",
+  "metadata": {
+    "durationSeconds": 35.884,
+    "sizeBytes": 2337071,
+    "width": 960,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "timeout",
+    "status": null
+  },
+  "finished": "2026-12-06T08:03:50.308Z",
+  "reportedCredits": 1
+}

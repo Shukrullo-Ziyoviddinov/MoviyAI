@@ -7,7 +7,7 @@ export function indexedVideoMoments(moments:VideoMoment[]){
  return moments.map((moment,momentIndex)=>({momentIndex,...moment}));
 }
 /** Actor/title guesses never decide which web candidates the video is allowed to see. */
-export function videoSearchPlan(clues:{searchAnchors?:string[];sceneQuery?:string;recoveryQuery?:string;query:string;titles?:string[];moments?:VideoMoment[];actorHypotheses?:Array<{name:string;confidence:string}>},seconds:number){
+export function videoSearchPlan(clues:{searchAnchors?:string[];sceneQuery?:string;recoveryQuery?:string;recoveryMomentIndex?:number|null;query:string;titles?:string[];moments?:VideoMoment[];actorHypotheses?:Array<{name:string;confidence:string}>},seconds:number){
  const moments=(clues.moments??[]).filter(item=>item.seconds>=0&&item.seconds<=seconds);
  // Preserve the visual description as a search hint, never as a valid timestamp/evidence index.
  const untimedObservations=(clues.moments??[]).filter(item=>!Number.isFinite(item.seconds)||item.seconds<0||item.seconds>seconds)
@@ -37,10 +37,20 @@ export function videoSearchPlan(clues:{searchAnchors?:string[];sceneQuery?:strin
   .some(word=>word.index!>0&&!sentenceWords.has(word[0])&&!/['’]/.test(line[word.index!+word[0].length]??'')));
  const dialogue=namedDialogue??dialogueLines[0];
  const spoken=dialogue?`"${dialogue.replace(/["\r\n]/g,' ')}" movie film`:'';
- const primary=asFilmQuery(scene)||(anchored?asFilmQuery([...actorNames.slice(0,1),anchors].join(' ').slice(0,335)):'')||
+ const defaultPrimary=asFilmQuery(scene)||(anchored?asFilmQuery([...actorNames.slice(0,1),anchors].join(' ').slice(0,335)):'')||
   spoken||(observations?`${observations} movie film`.slice(0,350):'');
  const independent=clean(clues.recoveryQuery??'');
- const recovery=[namedDialogue?spoken:'',anchored,focused,asFilmQuery(independent),observations?`${observations} movie film`.slice(0,350):'',spoken].find(query=>query&&query.toLowerCase()!==primary.toLowerCase());
+ // A complete, grounded action can be more searchable than concatenated object labels.
+ // Only prioritize it when it references an actual timed moment and preserves its details.
+ const focusIndex=clues.recoveryMomentIndex;
+ const focus=typeof focusIndex==='number'&&Number.isInteger(focusIndex)&&focusIndex>=0?(clues.moments??[])[focusIndex]:undefined;
+ const stop=new Set(['woman','young','girl','with','from','there','their','looks','looking','scene','movie','film','man','into','that','this','wearing']);
+ const words=(value:string)=>new Set((value.toLowerCase().match(/[a-z]{4,}/g)??[]).filter(word=>!stop.has(word)));
+ const details=focus?words(focus.observation):new Set<string>();
+ const groundedAction=!!focus&&Number.isFinite(focus.seconds)&&focus.seconds>=0&&focus.seconds<=seconds&&
+  [...words(independent)].filter(word=>details.has(word)).length>=2;
+ const primary=groundedAction?asFilmQuery(independent):defaultPrimary;
+ const recovery=[namedDialogue?spoken:'',groundedAction?defaultPrimary:'',anchored,focused,asFilmQuery(independent),observations?`${observations} movie film`.slice(0,350):'',spoken].find(query=>query&&query.toLowerCase()!==primary.toLowerCase());
  return {moments,untimedObservations,primary,recovery};
 }
 

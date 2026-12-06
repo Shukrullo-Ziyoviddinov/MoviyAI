@@ -101,6 +101,22 @@ test('specific visible mechanisms survive broad scene summaries with at most two
  assert.equal(hasVideoMatchEvidence({visualFit:'consistent',sourceIndexes:[0],evidence:[{momentIndex:1,sourceIndex:0,
   sourceQuote:'The man hides in a bathtub',explanation:'A potential scene',distinctive:true}]},plan.moments,[{title:'Candidate',snippet:'The man hides in a bathtub'}]),false);
 });
+
+test('a grounded relational action leads discovery before isolated object labels',()=>{
+ const clues={query:'',sceneQuery:'floating high heels horror movie',searchAnchors:['high heels floating above floor','woman upside down under table'],
+ recoveryQuery:'woman hanging upside down beneath kitchen table smiling at man horror movie',recoveryMomentIndex:1,
+ moments:[{seconds:2,observation:'Black heels hover above floor',dialogue:null},
+ {seconds:20,observation:'A woman hanging upside down beneath the kitchen table is smiling at a man',dialogue:null}]};
+ const plan=videoSearchPlan(clues,36);
+ assert.equal(plan.primary,clues.recoveryQuery);
+ assert.equal(plan.recovery,clues.sceneQuery);
+ for(const patch of [{recoveryMomentIndex:9},{recoveryMomentIndex:0.5},{moments:[clues.moments[0],{...clues.moments[1],seconds:80}]},
+  {recoveryQuery:'a completely unrelated imaginary story movie'}]){
+  const fallback=videoSearchPlan({...clues,...patch},36);
+  assert.equal(fallback.primary,clues.sceneQuery);
+  assert.match(fallback.recovery,/high heels floating above floor woman upside down/);
+ }
+});
 test('recovery researches a web-discovered candidate rather than quoting generic dubbed dialogue',()=>{
  const match={title:'New Film',year:2026,sourceIndexes:[0]};
  const sources=[{title:'Actor talks about New Film',snippet:'Two couriers are chased during a medical delivery.'}];
