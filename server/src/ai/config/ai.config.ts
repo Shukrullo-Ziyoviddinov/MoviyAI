@@ -2,8 +2,8 @@ import 'dotenv/config';
 
 export const AI_CONFIG = {
   models: {
-    image: "gemini-3.6-flash",
-    video: "gemini-3.6-flash",
+    image: "gemini-3.5-flash-lite",
+    video: "gemini-3.5-flash-lite",
 
     text: "gemma-4-26b-a4b-it",
     chat: "gemma-4-26b-a4b-it",
