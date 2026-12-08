@@ -2,18 +2,17 @@
 import 'dotenv/config';
 import {setServers} from 'node:dns';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
-import {setTimeout as pause} from 'node:timers/promises';
-import {GoogleGenAI} from '@google/genai';
+import {OpenAIProvider} from '../dist/ai/services/openai-provider.js';
+import {prepareLocalOpenAIVideo} from '../dist/ai/transport/openai-media-source.js';
 import {AI_CONFIG} from '../dist/ai/config/ai.config.js';
 import {videoDownloader} from '../dist/ai/video-import/services/video-downloader.service.js';
 import {searchWeb,searchImages} from '../dist/ai/services/serper.service.js';
 import {videoSearchPlan} from '../dist/ai/utils/video-recognition-policy.js';
-import {extractLocalReviewFrames} from '../dist/ai/services/video-review-frames.service.js';
 setServers(['1.1.1.1','8.8.8.8']);
 const url=process.argv[2];if(!url)throw Error('Video URL required');
 const trialModel=process.argv.find(value=>value.startsWith('--model='))?.slice('--model='.length);
 if(trialModel){
- if(!['gemini-3.6-flash','gemini-3.8-flash','gemini-4-hydrogen'].includes(trialModel))throw Error('INVALID_TRIAL_MODEL');
+ if(!['gpt-6.2-sol'].includes(trialModel))throw Error('INVALID_TRIAL_MODEL');
  // Process-local override only; never edits the production configuration or environment.
  AI_CONFIG.models.video=trialModel;
 }
@@ -22,9 +21,9 @@ const replayArg=process.argv.find(value=>value.startsWith('--replay-observations
 const replay=replayArg?JSON.parse(await readFile(replayArg.slice('--replay-observations='.length),'utf8')):null;
 let replayed=false;
 const report={calls:[],searches:[],started:new Date().toISOString(),model:AI_CONFIG.models.video};
-const ai=new GoogleGenAI({apiKey:AI_CONFIG.apiKey});
+let localVideo;
 globalThis.__diagnosticAi=(options)=>{
- const instance=new GoogleGenAI(options),original=instance.models.generateContent.bind(instance.models);
+ const instance=new OpenAIProvider(options,{fetch:globalThis.fetch,prepareVideo:async(_part,signal)=>prepareLocalOpenAIVideo(localVideo.filePath,localVideo.metadata.durationSeconds,signal)}),original=instance.models.generateContent.bind(instance.models);
  instance.models.generateContent=async function(request){
  if(replay&&!replayed&&request.config?.responseJsonSchema?.properties?.moments){
   const result=replay.calls.find(call=>Array.isArray(call.result?.moments))?.result;
@@ -56,19 +55,17 @@ globalThis.__diagnosticAi=(options)=>{
 };
 const moduleUrl=new URL('../dist/ai/services/image-movie.service.js',import.meta.url);
 globalThis.__diagnosticBrief=async movie=>({text:'',movie});
-const source=(await readFile(moduleUrl,'utf8')).replace(/from\s+(['"])([^'"]+)\1/g,(_,quote,spec)=>`from ${quote}${spec.startsWith('.')?new URL(spec,moduleUrl).href:import.meta.resolve(spec)}${quote}`).replace('new GoogleGenAI(', 'globalThis.__diagnosticAi(').replaceAll('await briefMovieResponse(', 'await globalThis.__diagnosticBrief(');
+const source=(await readFile(moduleUrl,'utf8')).replace(/from\s+(['"])([^'"]+)\1/g,(_,quote,spec)=>`from ${quote}${spec.startsWith('.')?new URL(spec,moduleUrl).href:import.meta.resolve(spec)}${quote}`).replace('new OpenAIProvider(', 'globalThis.__diagnosticAi(').replaceAll('await briefMovieResponse(', 'await globalThis.__diagnosticBrief(');
 const {createImageMovieSearch}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
-let uploaded;
+
 try{
  await videoDownloader.withVideo(url,async video=>{
   report.metadata=video.metadata;console.log(JSON.stringify({stage:'downloaded',metadata:video.metadata}));
-  let file=await ai.files.upload({file:video.filePath,config:{mimeType:video.metadata.mimeType}});uploaded=file.name;
+  localVideo=video;
   const deadline=AbortSignal.timeout(180000);
-  while(file.state==='PROCESSING'){await pause(1500,undefined,{signal:deadline});file=await ai.files.get({name:uploaded});}
-  if(file.state!=='ACTIVE'||!file.uri)throw Error('FILE_NOT_ACTIVE');
-  const find=createImageMovieSearch({reviewFrames:async(_uri,_mime,seconds,signal,preferred)=>extractLocalReviewFrames(video.filePath,seconds,signal,preferred),searchWeb:async(query,options)=>{const entry={query};const useReplay=replay&&process.argv.includes('--replay-first-search')&&!report.searches.length;report.searches.push(entry);const response=useReplay?{organic:replay.searches[0].organic,credits:0}:await searchWeb(query,options);if(useReplay)entry.replayed=true;entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:useReplay?'replayed-search':'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
-  const result=await find('Ushbu videodagi kinoni toping.',[{mimeType:video.metadata.mimeType,fileUri:file.uri,durationSeconds:video.metadata.durationSeconds}],undefined,deadline,'brief');
+  const find=createImageMovieSearch({searchWeb:async(query,options)=>{const entry={query};const useReplay=replay&&process.argv.includes('--replay-first-search')&&!report.searches.length;report.searches.push(entry);const response=useReplay?{organic:replay.searches[0].organic,credits:0}:await searchWeb(query,options);if(useReplay)entry.replayed=true;entry.organic=response.organic;entry.credits=response.credits;console.log(JSON.stringify({stage:useReplay?'replayed-search':'search',query,credits:response.credits,titles:response.organic?.map(x=>x.title)}));return response;},searchImages});
+  const result=await find('Ushbu videodagi kinoni toping.',[{mimeType:video.metadata.mimeType,fileUri:video.source.canonicalUrl,durationSeconds:video.metadata.durationSeconds}],undefined,deadline,'brief');
   report.result=result.movie;report.outcome='identity_validated';
  });
 }catch(error){report.failure={name:error.name,code:error.code??error.failureCode??null,status:error.status??null};}
-finally{delete globalThis.__diagnosticAi;delete globalThis.__diagnosticBrief;if(uploaded)await ai.files.delete({name:uploaded}).catch(()=>{});report.finished=new Date().toISOString();report.reportedCredits=report.searches.reduce((sum,item)=>sum+(item.credits??0),0);await mkdir('.qa-lens',{recursive:true});await writeFile('.qa-lens/recognition-case-latest.json',JSON.stringify(report,null,2));console.log(JSON.stringify({stage:'finished',outcome:report.outcome,title:report.result?.title,year:report.result?.year,reportedCredits:report.reportedCredits,failure:report.failure}));}
+finally{delete globalThis.__diagnosticAi;delete globalThis.__diagnosticBrief;report.finished=new Date().toISOString();report.reportedCredits=report.searches.reduce((sum,item)=>sum+(item.credits??0),0);await mkdir('.qa-lens',{recursive:true});await writeFile('.qa-lens/recognition-case-latest.json',JSON.stringify(report,null,2));console.log(JSON.stringify({stage:'finished',outcome:report.outcome,title:report.result?.title,year:report.result?.year,reportedCredits:report.reportedCredits,failure:report.failure}));}

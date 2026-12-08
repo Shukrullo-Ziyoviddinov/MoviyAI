@@ -1,5 +1,5 @@
 import {serperStage} from '../../utils/serper-usage.js';
-export type CatalogProvider = 'google' | 'serper' | 'r2' | 'image-source' | 'mongodb' | 'internal';
+export type CatalogProvider = 'openai' | 'serper' | 'r2' | 'image-source' | 'mongodb' | 'internal';
 export type CatalogStage = 'movie-evidence' | 'movie-facts' | 'translation' | 'poster-search' |
   'actor-evidence' | 'actor-facts' | 'actor-image-search' | 'franchise-search' | 'franchise-facts' |
   'trailer-search' | 'watch-search' | 'image-download' | 'image-upload' | 'duplicate-check' |

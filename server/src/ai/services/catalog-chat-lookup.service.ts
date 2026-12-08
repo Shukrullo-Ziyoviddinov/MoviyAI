@@ -7,7 +7,7 @@ import { youtubeVideoId } from './movie-trailer.service.js';
 import type { MovieSearchResult } from '../types/movie-search.types.js';
 import { watchOptions } from '../../utils/watch-options.js';
 
-/** Only exact names are candidates. Gemini must still verify the uploaded frame. */
+/** Only exact names are candidates. The vision model must still verify the uploaded frame. */
 export async function findCatalogChatCandidates(titles: string[], year: number | null, language: 'uz'|'ru'|'en') {
   const keys = catalogNameKeys(titles);
   if (!keys.length) return [];

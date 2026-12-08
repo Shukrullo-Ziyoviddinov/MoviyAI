@@ -1,4 +1,4 @@
-import { chatWithGemma } from '../ai/services/gemma.service.js';
+import { chatWithAI } from '../ai/services/chat.service.js';
 import { findMovieFromImages } from '../ai/services/image-movie.service.js';
 import { findMovieFromVideo } from '../ai/services/video-movie.service.js';
 import { findMovieFromText, isNamedMovieSearch } from '../ai/services/text-movie.service.js';
@@ -26,7 +26,7 @@ export async function answerBot(text: string, media: ChatImageUrl[], history: Ai
   } else {
     // Match the web/native streaming transport. Collect the completed answer
     // server-side; Telegram receives no partial messages or token-by-token edits.
-    result = await chatWithGemma({ text, history }, () => {});
+    result = await chatWithAI({ text, history }, () => {});
   }
   result.characterImages = result.movie && !result.movie.linksOnly && !['brief', 'trailer', 'details'].includes(result.movie.presentation ?? '')
     ? await findCharacterImages(result.text, result.movie).catch(() => []) : [];

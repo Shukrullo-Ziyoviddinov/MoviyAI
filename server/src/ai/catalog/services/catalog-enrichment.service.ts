@@ -1,5 +1,5 @@
 import {researchMovieSources,createMovieSourceResearch,readMovieSource,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from '../../services/movie-source-research.service.js';
-import { GoogleGenAI } from '@google/genai';
+import { OpenAIProvider } from '../../services/openai-provider.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../../config/ai.config.js';
 import { searchWeb, searchImages } from '../../services/serper.service.js';
@@ -35,15 +35,15 @@ export interface CatalogStructuredGenerator {
   (schema: z.ZodType, payload: unknown, instruction: string, signal: AbortSignal): Promise<unknown>;
 }
 const generate: CatalogStructuredGenerator = async (schema, payload, instruction, signal) => {
-  if (!AI_CONFIG.apiKey) throw new Error('CATALOG_GOOGLE_KEY_MISSING');
-  const ai = new GoogleGenAI({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 30000, retryOptions: { attempts: 1 } } });
+  if (!AI_CONFIG.apiKey) throw new Error('CATALOG_OPENAI_KEY_MISSING');
+  const ai = new OpenAIProvider({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 30000, retryOptions: { attempts: 1 } } });
   for(let attempt=0;attempt<2;attempt++)try{
   const response = await ai.models.generateContent({ model: AI_CONFIG.models.image, contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
     config: { systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(schema), maxOutputTokens: 6000,
       abortSignal: AbortSignal.any([signal, AbortSignal.timeout(30000)]) } });
   return JSON.parse(response.text ?? '');
   }catch(error){signal.throwIfAborted();if(attempt||![429,500,502,503,504].includes((error as {status?:number}).status??0))throw error;await delay(1000,undefined,{signal});}
-  throw Error('CATALOG_GOOGLE_UNAVAILABLE');
+  throw Error('CATALOG_OPENAI_UNAVAILABLE');
 };
 function known<T>(fact?: MovieFact<T>): fact is MovieFact<T> & { value: T } {
   return fact?.value !== undefined && fact.value !== null && !(typeof fact.value === 'string' && !fact.value.trim()) &&
@@ -59,7 +59,7 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
   const rawGenerate = deps.generate;
   deps = { ...deps, generate: (schema,payload,instruction,signal) => {
     const stage = schema === actorSchema ? 'actor-facts' : schema === filmSchema ? 'movie-facts' : 'translation';
-    return catalogOperation({provider:'google',stage,model:AI_CONFIG.models.image},async()=>schema.parse(await rawGenerate(schema,payload,instruction,signal)));
+    return catalogOperation({provider:'openai',stage,model:AI_CONFIG.models.image},async()=>schema.parse(await rawGenerate(schema,payload,instruction,signal)));
   } };
   async function webEvidence(queries: string[], stage: CatalogStage = 'movie-evidence'): Promise<MovieSource[]> {
     const results = await Promise.allSettled(queries.map(query => catalogOperation({provider:'serper',stage},()=>deps.searchWeb(query, { num: 5 }))));

@@ -1,0 +1,329 @@
+{
+  "calls": [
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 26064,
+      "usage": {
+        "promptTokenCount": 9066,
+        "candidatesTokenCount": 591,
+        "totalTokenCount": 9657
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 3.46364325,
+            "observation": "A dark-haired girl sits in a white bathtub with her eyes closed and chin raised. Shampoo foam coats her wet hair.",
+            "dialogue": null
+          },
+          {
+            "seconds": 10.39092975,
+            "observation": "In a close-up, a gray, finger-like shape is visible among the strands of wet hair behind the girl's ear.",
+            "dialogue": null
+          },
+          {
+            "seconds": 24.24550275,
+            "observation": "A brown-haired woman in a teal long-sleeved top looks intently at a dark-haired boy seated across from her in a dim room.",
+            "dialogue": null
+          },
+          {
+            "seconds": 45.02736225,
+            "observation": "The girl's face is below the bathwater, her mouth open as bubbles and ripples obscure her features.",
+            "dialogue": null
+          },
+          {
+            "seconds": 58.88193525,
+            "observation": "The woman wraps a blue towel around the wet girl beside the bathtub. The girl stares ahead with her mouth open.",
+            "dialogue": null
+          },
+          {
+            "seconds": 79.66379475,
+            "observation": "The woman raises her arm as a gray, claw-like hand extending from a ragged sleeve grips her wrist.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Uzbek overlay: “BU KINONI YOLG‘IZ KO‘RMANG” and “KINO KODI 831.”",
+          "The upper-left watermark reads “kino_novaa.”",
+          "A boy wearing a gray raglan shirt with dark sleeves and a green dinosaur graphic watches from the bathroom doorway.",
+          "The bathroom has a white freestanding tub, lace curtains, and blue bath mats."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "gray fingers in shampoo-covered hair",
+          "girl submerged in freestanding bathtub",
+          "boy in green dinosaur shirt at doorway",
+          "ragged-sleeved claw gripping woman's wrist"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Linda Cardellini",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Linda Cardellini horror bathtub scene girl with shampoo in her hair underwater boy dinosaur shirt blue towel",
+        "recoveryQuery": "horror movie bathroom scene gray claw-like hand from ragged sleeve grips woman's raised wrist",
+        "recoveryMomentIndex": 5,
+        "titleIsGuess": true,
+        "titles": [
+          "The Curse of La Llorona",
+          "Проклятие плачущей"
+        ],
+        "year": 2019,
+        "query": "The Curse of La Llorona 2019 bathtub scene girl shampoo Linda Cardellini",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 15406,
+      "usage": {
+        "promptTokenCount": 4030,
+        "candidatesTokenCount": 442,
+        "totalTokenCount": 4472
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Scary Movie 4",
+            "year": 2006,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              1
+            ],
+            "observedMatch": "Manba dushdagi qo‘shimcha qo‘lni tilga oladi. Videoda esa qiz vannada, keyinroq kulrang panja ayolning bilagidan ushlaydi. Manba aynan shu ketma-ketlikni tasvirlamaydi.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Haunting",
+            "year": 1999,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              3
+            ],
+            "observedMatch": "Forumdagi savolda vanna va panjaga o‘xshash qo‘l tilga olingan, ammo film nomi taxmin sifatida keltirilgan. Qizning suv ostida qolishi va ayolning bilagidan ushlash sahnasi tasdiqlanmagan.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Filmni hozircha aniqlay olmadim. Topilgan manbalar vannadagi qiz va ayolning bilagidan ushlagan kulrang panja sahnasini tasdiqlamaydi. Dialog eshitiladigan qisqa parcha yoki boshqa sahnadan kadr yubora olasizmi?",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 1394,
+      "usage": {
+        "promptTokenCount": 898,
+        "candidatesTokenCount": 56,
+        "totalTokenCount": 954
+      },
+      "result": {
+        "discoveryLead": {
+          "sourceIndex": 4,
+          "momentIndex": 3,
+          "sourceQuote": "Freddy's clawed glove breaks through the surface of the water between her open legs, pulling her down into a murky ocean of water."
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 21307,
+      "usage": {
+        "promptTokenCount": 4340,
+        "candidatesTokenCount": 642,
+        "totalTokenCount": 4982
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "A Nightmare on Elm Street",
+            "year": 1984,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1,
+              2
+            ],
+            "observedMatch": "Vannadagi qiz va changalsimon qo‘l manbalardagi sahnaga yuzaki o‘xshaydi.",
+            "contradictions": [
+              "Manbada Freddining metall tirnoqli qo‘lqopi Nensining oyoqlari orasidan suv yuzasiga chiqadi. Klipda esa kulrang barmoqlar qizning qulog‘i ortida ko‘rinadi.",
+              "Keyingi kadrda yirtiq yengdan chiqqan changalsimon qo‘l qizning emas, katta yoshli ayolning bilagidan ushlaydi."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Scary Movie 4",
+            "year": 2006,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              7
+            ],
+            "observedMatch": "Manba sarlavhasida dushdagi qo‘shimcha qo‘l tilga olinadi. Klipda esa qiz vannada, keyin ayolning bilagidan changalsimon qo‘l ushlaydi. Manba bu harakatlar ketma-ketligini tasdiqlamaydi.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "The Haunting",
+            "year": 1999,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              9
+            ],
+            "observedMatch": "Forumda vannadagi changal haqida so‘ralgan va film taxmin sifatida keltirilgan. Qizning suv ostida qolishi va ayolning uni ko‘k sochiqqa o‘rashi bu filmga tegishli ekani tasdiqlanmagan.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Bu klipdagi filmni berilgan manbalar asosida aniqlay olmadim. «Kino kodi 831» yozuvi film nomini tasdiqlamaydi. Aktyorning yuzi aniq ko‘rinadigan boshqa kadrni yoki dialogdan bir-ikki jumlani yubora olasizmi?",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "horror movie bathroom scene gray claw-like hand from ragged sleeve grips woman's raised wrist",
+      "organic": [
+        {
+          "title": "Wife Just Wanted to Use the Bathroom—But a Creepy Hand Reached Out from the Toilet! | Cinematic Moments",
+          "link": "https://www.facebook.com/61579298546379/videos/wife-just-wanted-to-use-the-bathroombut-a-creepy-hand-reached-out-from-the-toile/866450102558605/",
+          "displayedLink": "https://www.facebook.com › 61579298546379 › ... › 866450102558605",
+          "snippet": "A horror short film follows a couple at home when the wife enters the bathroom and lifts the toilet lid, only for a decayed, claw-like hand ...",
+          "position": 1
+        },
+        {
+          "title": "Extra Hand in the Shower | Scary Movie 4 (2006) Clip HD",
+          "link": "https://www.youtube.com/watch?v=udQR7YGCTPU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Extra Hand in the Shower | Scary Movie 4 (2006) Clip HD",
+          "position": 2
+        },
+        {
+          "title": "Wife Uses Bathroom But Cursed Hand Drags Husband Into Toilet #movie | Cinematic Moments",
+          "link": "https://www.facebook.com/61579298546379/videos/wife-just-wanted-to-use-the-bathroombut-a-creepy-hand-reached-out-from-the-toile/1575368743955806/",
+          "displayedLink": "https://www.facebook.com › 61579298546379 › ... › 1575368743955806",
+          "snippet": "A woman in a black dress with sheer sleeves rushes to use a restroom and is shocked to see a strange, dark, claw-like hand emerging from the ...",
+          "position": 3
+        },
+        {
+          "title": "Movie about a claw/hand in the bathtub? : r/whatmoviewasthat",
+          "link": "https://www.reddit.com/r/whatmoviewasthat/comments/1g09151/movie_about_a_clawhand_in_the_bathtub/",
+          "displayedLink": "https://www.reddit.com › r › ... › movie_about_a_clawhand_in_t...",
+          "snippet": "a claw/hand in the bathtub? scene of a large claw or some kind of hand in a bathtub. The Haunting (1999) with Liam Neeson? Nightmare on Elm ...",
+          "position": 4
+        },
+        {
+          "title": "11 Scariest Horror Movie Bath Scenes, Ranked",
+          "link": "https://horror.land/11-scariest-bath-scenes-in-horror-movie-history/",
+          "displayedLink": "https://horror.land › 11-scariest-bath-scenes-in-...",
+          "snippet": "Freddy's clawed glove breaks through the surface of the water between her open legs, pulling her down into a murky ocean of water. It's a ...",
+          "date": "Aug 10, 2018",
+          "position": 5
+        },
+        {
+          "title": "Wife Wants Bathroom But Creepy Hand Grabs From Toilet Movie Scene | The Final Cut",
+          "link": "https://www.facebook.com/61579278412943/videos/wife-just-wanted-to-use-the-bathroombut-a-creepy-hand-reached-out-from-the-toile/1446254770714410/",
+          "displayedLink": "https://www.facebook.com › 61579278412943 › ... › 1446254770714410",
+          "snippet": "This is a movie-explainer short narrated by a woman who begins by saying she was locked inside a bathroom with an iron chain around her neck.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Freddy's clawed glove breaks through the surface of the water between her open legs, pulling her down into a murky ocean of water. film title",
+      "organic": [
+        {
+          "title": "11 Scariest Horror Movie Bath Scenes, Ranked",
+          "link": "https://horror.land/11-scariest-bath-scenes-in-horror-movie-history/",
+          "displayedLink": "https://horror.land › 11-scariest-bath-scenes-in-...",
+          "snippet": "As Nancy (Heather Langenkamp) closes her eyes, resting comfortably in a warm bath, Freddy's clawed glove breaks through the surface of the water ...",
+          "date": "Aug 10, 2018",
+          "position": 1
+        },
+        {
+          "title": "A Nightmare On Elm Street (1984) - The Bathtub scene | The Night is Dark and Full of Terrors",
+          "link": "https://www.facebook.com/nightdarkterror/videos/a-nightmare-on-elm-street-1984-the-bathtub-scene/568980550235874/",
+          "displayedLink": "https://www.facebook.com › nightdarkterror › ... › 568980550235874",
+          "snippet": "Freddy Krueger's signature metal-clawed glove slowly emerges from the water between her legs. The glove lunges toward her, she screams and ...",
+          "position": 2
+        },
+        {
+          "title": "In A Nightmare on Elm Street (1984), the bathtub scene used a bottomless tub built over a water tank. The Hand in the Water",
+          "link": "https://x.com/SceneinCinema/status/2024491141618675741",
+          "displayedLink": "https://x.com › SceneinCinema › status › 2024491141618675741",
+          "snippet": "The Hand in the Water: Special effects designer Jim Doyle wearing scuba gear sat under the tub and pushed Freddy's glove up when signaled.",
+          "position": 3
+        },
+        {
+          "title": "'A Nightmare On Elm Street' Trivia: Freddy Krueger's Glove Was A Huge Pain",
+          "link": "https://atomtickets.com/movie-news/a-nightmare-on-elm-street-trivia/",
+          "displayedLink": "https://atomtickets.com › movie-news › a-nightmare-on-elm-street-t...",
+          "snippet": "The knife glove is known for two specific things in the movie: the teeth-on-edge screeching sound it makes when Freddy's claws slide over a ...",
+          "date": "Oct 23, 2020",
+          "position": 4
+        },
+        {
+          "title": "One of the most terrifying scenes ever filmed without CGI. A Nightmare on Elm Street (1984) ...",
+          "link": "https://www.instagram.com/reel/DZp3MmSgepY/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DZp3MmSgepY",
+          "position": 5
+        },
+        {
+          "title": "Watching a nightmare kn elm street Two great moment where Freddy Krueger meets Heather langenksmp and Amanda wyss in their sleep | John Andrew Christie",
+          "link": "https://www.facebook.com/johnandrew.christie.3/videos/watching-a-nightmare-kn-elm-street-two-great-moment-where-freddy-krueger-meets-h/1890282274967419/",
+          "displayedLink": "https://www.facebook.com › johnandrew.christie.3 › ... › 1890282274967419",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-08T11:55:34.888Z",
+  "model": "gpt-6.2-sol",
+  "metadata": {
+    "durationSeconds": 83.127438,
+    "sizeBytes": 5283692,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-08T11:56:59.648Z",
+  "reportedCredits": 2
+}

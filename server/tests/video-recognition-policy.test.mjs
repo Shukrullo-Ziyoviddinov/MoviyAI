@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {recognitionReviewFrameTimes,actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
+import {namedVideoSearchHint,recognitionReviewFrameTimes,actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence} from '../dist/ai/utils/video-recognition-policy.js';
 
 test('review frames include a short final reveal as well as the chosen observed action',()=>{
  const moments=[{seconds:2,observation:'Parents leave',dialogue:null},{seconds:33,observation:'The man looks below a table',dialogue:null}];
@@ -151,6 +151,16 @@ const supported={visualFit:'consistent',sourceIndexes:[0],evidence:[{momentIndex
 test('one actual scene/source connection is sufficient without adding a search',()=>{
  assert.equal(hasVideoMatchEvidence(supported,moments,sources),true);
 });
+
+test('a scene-descriptive source heading is evidence even with no snippet',()=>{
+ const title='He delivers medical cargo while pursued by a cartel in The Example Film';
+ const match={...supported,title:'The Example Film',evidence:[{...supported.evidence[0],sourceQuote:title}]};
+ assert.equal(hasVideoMatchEvidence(match,moments,[{title,snippet:''}]),true);
+ for(const quote of ['The Example Film','Actor Example','Invented scene description not in source']){
+  assert.equal(hasVideoMatchEvidence({...match,evidence:[{...match.evidence[0],sourceQuote:quote}]},moments,[{title,snippet:''}]),false);
+ }
+ assert.equal(hasVideoMatchEvidence({...match,evidence:[{...match.evidence[0],distinctive:false}]},moments,[{title,snippet:''}]),false);
+});
 test('actor-only resemblance, invented quotes and invalid references cannot authorize publication',()=>{
  for(const change of [{distinctive:false},{sourceQuote:'Invented exact plot about this clip'},
   {momentIndex:9},{sourceIndex:9},{explanation:''}]){
@@ -159,4 +169,12 @@ test('actor-only resemblance, invented quotes and invalid references cannot auth
  assert.equal(hasVideoMatchEvidence({...supported,evidence:[]},moments,sources),false);
  assert.equal(hasVideoMatchEvidence({...supported,visualFit:'uncertain'},moments,sources),false);
  assert.equal(hasVideoMatchEvidence({...supported,sourceIndexes:[1]},moments,sources),false);
+});
+
+test('a named hypothesis is searched only when its query also preserves literal observed scene details',()=>{
+ const clues={query:'Example Film 2020 bathroom shampoo scene',titles:['Example Film'],moments:[{seconds:3,observation:'A child with shampoo in a bathroom',dialogue:null}],actorHypotheses:[]};
+ assert.equal(namedVideoSearchHint(clues),clues.query);
+ assert.equal(namedVideoSearchHint({...clues,query:'Example Film 2020 movie'}),undefined);
+ assert.equal(namedVideoSearchHint({...clues,query:'Example Film Actor Name',actorHypotheses:[{name:'Actor Name'}]}),undefined);
+ assert.equal(namedVideoSearchHint({...clues,titles:['Another Film']}),undefined);
 });

@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import { OpenAIProvider } from '../../services/openai-provider.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../../config/ai.config.js';
 import { searchWeb } from '../../services/serper.service.js';
@@ -14,8 +14,8 @@ const indexes = z.array(z.number().int().min(0)).max(5);
 const schema = z.object({ seriesName: z.string().max(200).nullable(), sourceIndexes: indexes,
   members: z.array(z.object({ title: z.string().min(1).max(200), year: z.number().int().min(1880).max(2100), sourceIndexes: indexes })).max(12) });
 const generate: CatalogStructuredGenerator = async (format, payload, instruction, signal) => {
-  if (!AI_CONFIG.apiKey) throw new Error('CATALOG_GOOGLE_KEY_MISSING');
-  const ai = new GoogleGenAI({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 20000, retryOptions: { attempts: 1 } } });
+  if (!AI_CONFIG.apiKey) throw new Error('CATALOG_OPENAI_KEY_MISSING');
+  const ai = new OpenAIProvider({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 20000, retryOptions: { attempts: 1 } } });
   const response = await ai.models.generateContent({ model: AI_CONFIG.models.image, contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }], config: {
     systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(format), maxOutputTokens: 2000,
     abortSignal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
@@ -26,7 +26,7 @@ export function createCatalogFranchiseResearch(deps:{searchWeb:typeof searchWeb;
   const raw=deps;
   deps={...raw,
     searchWeb:(...args)=>catalogOperation({provider:'serper',stage:'franchise-search'},()=>raw.searchWeb(...args)),
-    generate:(...args)=>catalogOperation({provider:'google',stage:'franchise-facts',model:AI_CONFIG.models.image},()=>raw.generate(...args)),
+    generate:(...args)=>catalogOperation({provider:'openai',stage:'franchise-facts',model:AI_CONFIG.models.image},()=>raw.generate(...args)),
   };
   return async function researchFranchise(input: CatalogDraft, signal: AbortSignal): Promise<CatalogDraft> {
     if (input.franchiseCandidates !== undefined) return input;

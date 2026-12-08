@@ -1,244 +1,296 @@
 {
   "calls": [
     {
-      "model": "gemini-3.6-flash",
-      "elapsedMs": 17202,
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 28896,
       "usage": {
-        "promptTokenCount": 6441,
-        "candidatesTokenCount": 573,
-        "totalTokenCount": 9556,
-        "promptTokensDetails": [
-          {
-            "modality": "VIDEO",
-            "tokenCount": 5433
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 1008
-          }
-        ],
-        "thoughtsTokenCount": 2542,
-        "serviceTier": "standard"
+        "promptTokenCount": 12183,
+        "candidatesTokenCount": 780,
+        "totalTokenCount": 12963
       },
       "result": {
         "moments": [
           {
-            "seconds": 1,
-            "observation": "A young girl lies in bed as her parents tuck her in and leave the door slightly ajar.",
+            "seconds": 1.497,
+            "observation": "A bald, stubbled man lies on his back between dark pillows, staring upward in a charcoal pajama shirt with white piping.",
             "dialogue": null
           },
           {
-            "seconds": 9,
-            "observation": "The girl gets out of bed in the dark room and walks toward the door.",
+            "seconds": 4.491,
+            "observation": "Still in pajamas, the man stirs a bowl at a glossy kitchen island with eggs and bottles on it. A dark blue sports car is visible through the glass wall behind him.",
             "dialogue": null
           },
           {
-            "seconds": 17,
-            "observation": "The girl stands holding a tub of ice cream as a woman in black clothing enters the house.",
+            "seconds": 7.485,
+            "observation": "Now wearing a long dark coat, he walks toward the blue sports car, passing a black motorcycle with a round blue-and-white BMW badge on its side.",
             "dialogue": null
           },
           {
-            "seconds": 20,
-            "observation": "A woman wearing black high heels is seen floating above the wooden floor.",
+            "seconds": 13.474,
+            "observation": "In close-up, he holds a smartphone to his ear. He wears a blue suit, a pale blue shirt and a dark dotted tie.",
             "dialogue": null
           },
           {
-            "seconds": 25,
-            "observation": "A bearded man walks into a smoky kitchen area near the staircase.",
+            "seconds": 28.445,
+            "observation": "In a black tuxedo jacket, the man turns with a green champagne bottle in one hand as another man recoils beside him. A rack of clear torso mannequins dressed in lingerie stands next to them.",
             "dialogue": null
           },
           {
-            "seconds": 33,
-            "observation": "The man looks under the wooden dining table and sees a woman hanging inverted beneath it with a creepy smile.",
+            "seconds": 34.433,
+            "observation": "The man holds the green champagne bottle aloft by its gold-foiled neck and looks off to the side. His black jacket has broad satin lapels.",
             "dialogue": null
           }
         ],
         "clues": [
-          "Young girl holding a tub of ice cream in a sunlit living room",
-          "Woman wearing black dress and high heels floating above the wooden floor",
-          "Man looking under a wooden dining table",
-          "Woman contorted upside down clinging beneath the dining table with an eerie smile",
-          "Smoky kitchen setting with a bearded man in a brown shirt"
+          "An overhead shot of the man in white-piped pajamas cuts to a glass-walled kitchen overlooking a blue sports car.",
+          "A black BMW motorcycle is parked beside the sports car against a glossy black brick wall.",
+          "The man is shown from behind under a black umbrella in heavy rain.",
+          "In the red-lit venue, a younger bearded man wears a metallic striped dinner jacket over an open-collar patterned shirt.",
+          "The champagne bottle remains in the tuxedoed man's hand during the scuffle beside the lingerie display.",
+          "The recurring watermark reads JR SARIKMEDIA."
         ],
         "visualMedium": "live_action",
         "searchAnchors": [
-          "woman floating in high heels",
-          "woman upside down under dining table",
-          "girl holding ice cream tub horror",
-          "man looks under table upside down woman"
+          "white-piped pajamas and eggs at a glossy kitchen island",
+          "blue sports car behind kitchen glass beside a BMW motorcycle",
+          "champagne bottle scuffle beside clear lingerie mannequins"
         ],
         "actorHypotheses": [
           {
-            "name": "Jessica Chastain",
-            "confidence": "medium"
+            "name": "Jason Statham",
+            "confidence": "high"
           }
         ],
-        "sceneQuery": "man looks under dining table woman upside down hanging beneath creepy smile floating heels",
-        "recoveryQuery": "man looks under dining table woman upside down hanging beneath",
-        "recoveryMomentIndex": 5,
+        "sceneQuery": "Jason Statham pajamas glass-walled kitchen blue sports car BMW motorcycle tuxedo champagne bottle fight beside lingerie mannequins",
+        "recoveryQuery": "tuxedoed man grips champagne bottle as another man recoils beside a rack of clear lingerie mannequins",
+        "recoveryMomentIndex": 4,
         "titleIsGuess": true,
-        "titles": [],
-        "year": null,
-        "query": "woman upside down hanging under dining table horror scene",
+        "titles": [
+          "Fast & Furious Presents: Hobbs & Shaw",
+          "Forsaj: Hobbs va Shou",
+          "Форсаж: Хоббс и Шоу"
+        ],
+        "year": 2019,
+        "query": "Fast & Furious Presents Hobbs & Shaw 2019 Jason Statham opening champagne bottle fight",
         "searchable": true,
         "language": "uz"
       }
     },
     {
-      "model": "gemini-3.6-flash",
-      "elapsedMs": 7378,
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 16248,
       "usage": {
-        "promptTokenCount": 7210,
-        "candidatesTokenCount": 162,
-        "totalTokenCount": 8442,
-        "promptTokensDetails": [
-          {
-            "modality": "VIDEO",
-            "tokenCount": 5433
-          },
-          {
-            "modality": "TEXT",
-            "tokenCount": 1777
-          }
-        ],
-        "thoughtsTokenCount": 1070,
-        "serviceTier": "standard"
+        "promptTokenCount": 13477,
+        "candidatesTokenCount": 442,
+        "totalTokenCount": 13919
       },
       "result": {
-        "matched": false,
-        "title": "Uncertain",
+        "candidateChecks": [
+          {
+            "title": "Fast & Furious Presents: Hobbs & Shaw",
+            "year": 2019,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              1,
+              2,
+              5
+            ],
+            "observedMatch": "Qora smoking kiygan qahramon jang paytida yashil shampan shishasini qo‘lida tutadi va keyin uni ko‘taradi. Bu sharhda tasvirlangan Stathamning shampan shishasi bilan jang qilish sahnasiga mos keladi.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Fast & Furious Presents: Hobbs & Shaw",
         "titleUz": null,
         "titleRu": null,
-        "year": null,
-        "confidence": "low",
-        "answer": "Keltirilgan manbalar yordamida ushbu videolavhadagi film aniqlanmadi. Iltimos, qo'shimcha kadrlar yoki epizod haqida batafsilroq ma'lumot taqdim eting.",
-        "sourceIndexes": [],
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Bu — «Fast & Furious Presents: Hobbs & Shaw» (2019) filmi. Uni Jeyson Statham ijro etgan Dekard Shouning shampan shishasi bilan jang qiladigan sahnasidan tanib olish mumkin.",
+        "sourceIndexes": [
+          1,
+          2,
+          5
+        ],
         "language": "uz",
         "summary": null,
         "mediaType": "movie",
-        "visualFit": "uncertain",
-        "evidence": []
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 1,
+            "sourceQuote": "Statham get the job done with a champagne bottle",
+            "explanation": "Kadrda qora smokingdagi qahramon shampan shishasini ushlab buriladi, yonidagi raqib esa orqaga tisariladi. Sharh aynan Stathamning jangda shampan shishasidan foydalanishini qayd etadi.",
+            "distinctive": true
+          }
+        ]
       }
     }
   ],
   "searches": [
     {
-      "query": "man looks under dining table woman upside down hanging beneath movie scene",
+      "query": "Fast & Furious Presents Hobbs & Shaw 2019 Jason Statham opening champagne bottle fight",
       "organic": [
         {
-          "title": "Anyone recognize this scene? What movie could it be? : r/horror",
-          "link": "https://www.reddit.com/r/horror/comments/d30nw0/anyone_recognize_this_scene_what_movie_could_it_be/",
-          "displayedLink": "https://www.reddit.com › r › ... › anyone_recognize_this_scene...",
-          "snippet": "A man finds himself strapped down on a metal table. He experiences torture, including the table gradually heating up and roasting him.",
-          "sitelinks": [
-            {
-              "title": "Anyone remember this 90's movie with peeling wallpaper scene - Redditr/HorrorMovies·10+ comments·4y",
-              "link": "https://www.reddit.com/r/HorrorMovies/comments/xensa8/anyone_remember_this_90s_movie_with_peeling/"
-            },
-            {
-              "title": "[TOMT] [MOVIE] Movie where a spilt drink reveals hiders under floorboardsr/tipofmytongue·6 comments·1y",
-              "link": "https://www.reddit.com/r/tipofmytongue/comments/1m0tqa2/tomt_movie_movie_where_a_spilt_drink_reveals/"
-            }
-          ],
+          "title": "HOBBS & SHAW on the big screen and get your tickets here 👉 # ...",
+          "link": "https://www.facebook.com/UniversalPicturesNZ/videos/fast-furious-hobbs-shaw-in-cinemas-now/442946812967527/?locale=ms_MY",
+          "displayedLink": "https://www.facebook.com › UniversalPicturesNZ › ... › 442946812967527",
+          "snippet": "This is a social-media edit of a scene from the 2019 film 'Fast & Furious Presents: Hobbs & Shaw.' The video is framed with static promotional ...",
           "position": 1
         },
         {
-          "title": "'IT FOLLOWS' THIS SCENE LITERALLY FREAKED ME THE ...",
-          "link": "https://www.tiktok.com/@horrorqueennn00/video/7239469038211222830?lang=en",
-          "displayedLink": "https://www.tiktok.com › @horrorqueennn00 › video › 7239469038211222830",
+          "title": "Fast & Furious Presents: Hobbs & Shaw movie review",
+          "link": "https://www.rogerebert.com/reviews/fast-and-furious-presents-hobbs-and-shaw-2019",
+          "displayedLink": "https://www.rogerebert.com › reviews › fast-and-furious-presents-h...",
+          "snippet": "It's incredibly simplistic to have Johnson beat up a man with a tattoo needle and Statham get the job done with a champagne bottle, but there's ...",
+          "date": "Jul 31, 2019",
           "position": 2
         },
         {
-          "title": "I'm Thinking of Ending Things (2020)",
-          "link": "https://www.youtube.com/watch?v=YNsK3HdSg8E",
-          "displayedLink": "https://www.youtube.com › watch",
-          "snippet": "Join Dixon, Ryan, and John as they attempt to navigate I'm Thinking of Ending Things (2020), the unsettling Charlie Kaufman horror / thriller / ...",
+          "title": "Hobbs & Shaw on Instagram: \"He's what you call a champagne problem. ...",
+          "link": "https://www.instagram.com/reel/BtRUKQcgz6h/",
+          "displayedLink": "https://www.instagram.com › reel › BtRUKQcgz6h",
+          "snippet": "He's what you call a champagne problem. @JasonStatham returns as Deckard Shaw in Fast & Furious Presents: @HobbsAndShaw.",
           "position": 3
         },
         {
-          "title": "This Scene Gave Us Chills... 👀🔥 | Core Virtual Mall",
-          "link": "https://www.facebook.com/core.virtualmall/videos/this-scene-gave-us-chills/1159802389309788/",
-          "displayedLink": "https://www.facebook.com › core.virtualmall › ... › 1159802389309788",
-          "snippet": "This is a clip from a Hollywood horror-action film, presented as a social media reel titled 'This Terrifying Scene Will Give You Chills!' The ...",
+          "title": "Hobbs & Shaw Movie exists cuz of this scene… : r/fastandfurious",
+          "link": "https://www.reddit.com/r/fastandfurious/comments/1u940l5/hobbs_shaw_movie_exists_cuz_of_this_scene/",
+          "displayedLink": "https://www.reddit.com › r › ... › hobbs_shaw_movie_exists_cuz...",
           "position": 4
         },
         {
-          "title": "Neal and Annabelle's Dinner and A Movie review Exhuma",
-          "link": "https://www.youtube.com/watch?v=fFT81QB9scU",
-          "displayedLink": "https://www.youtube.com › watch",
-          "snippet": "Reviewing the new Korean horror film Neal and Annabelle's Dinner and A Movie review Exhuma",
+          "title": "Dwayne Johnson and Jason Statham vs. Idris Elba in 'Hobbs & Shaw' Trailer",
+          "link": "https://www.nytimes.com/2019/02/01/movies/dwayne-johnson-fast-furious-hobbs-shaw.html",
+          "displayedLink": "https://www.nytimes.com › 2019 › ... › dwayne-johnson-fast-furious...",
+          "snippet": "Dwayne Johnson, left, and Jason Statham in a scene from the trailer for “Fast & Furious Presents: Hobbs & Shaw.” ... Shaw, who uses a champagne ...",
+          "date": "Feb 1, 2019",
           "position": 5
         },
         {
-          "title": "What movie scene is this from?",
-          "link": "https://www.facebook.com/groups/495507144114546/posts/2445266549138586/",
-          "displayedLink": "https://www.facebook.com › groups › ... › 2445266549138586",
-          "snippet": "The movie \"Titanic\" has a scene with a woman, Rose, looking sad after a dramatic event, the sinking of the ship.",
-          "position": 6
-        }
-      ],
-      "credits": 1
-    },
-    {
-      "query": "Jessica Chastain man looks under dining table woman upside down hanging beneath creepy smile floating heels movie scene",
-      "organic": [
-        {
-          "title": "Other Mommy 2026: Jessica Chastain in One of the Most Disgusting Horror Scenes Ever",
-          "link": "https://www.facebook.com/61588635202539/videos/one-of-the-most-disgusting-horror-scenes-ever-eight-year-old-bela-bonds-with-a-s/3644191789079839/",
-          "displayedLink": "https://www.facebook.com › 61588635202539 › ... › 3644191789079839",
-          "snippet": "Trailer clips show Jessica Chastain with a creepy smile under a table ... !!', he reverses his opinion, calling it possibly the scariest movie of ...",
-          "position": 1
-        },
-        {
-          "title": "Jessica Chastain, the Figure Who Likes Crawling Under Tables | Other Mommy",
-          "link": "https://www.youtube.com/shorts/biLZV4gPedU",
-          "displayedLink": "https://www.youtube.com › shorts › biLZV4gPedU",
-          "position": 2
-        },
-        {
-          "title": "Who Is Other Mommy? Universal Pictures Film Coming Soon October 9",
-          "link": "https://www.facebook.com/UniversalPicturesIreland/videos/who-is-other-mommy-only-in-cinemas-october-9-book-tickets-now/1106219948931341/",
-          "displayedLink": "https://www.facebook.com › UniversalPicturesIreland › ... › 1106219948931341",
-          "position": 3
-        },
-        {
-          "title": "She's twisted, insidious AND primal  #OTHERMOMMY is coming to cinemas October 9 | Universal Horror",
-          "link": "https://www.facebook.com/UniversalHorrorUK/videos/shes-twisted-insidious-and-primal-othermommy-is-coming-to-cinemas-october-9/2341119113299624/",
-          "displayedLink": "https://www.facebook.com › UniversalHorrorUK › ... › 2341119113299624",
-          "position": 4
-        },
-        {
-          "title": "Over Mommy Horror Thriller Starring Jessica Chastain Opens Friday at Roadhouse Cinemas Tucson",
-          "link": "https://www.facebook.com/RoadHouseCinemas/videos/opening-friday-jessica-chastain-stars-in-new-horror-thriller-over-mommy-bela-an/2645905479184867/",
-          "displayedLink": "https://www.facebook.com › RoadHouseCinemas › ... › 2645905479184867",
-          "position": 5
-        },
-        {
-          "title": "The nightmare is coming home. Will you let her in?🩸Other Mommy is available to watch at home now. | Universal Pictures",
-          "link": "https://www.facebook.com/universalpicturesuk/videos/other-mommy/1822308632311025/",
-          "displayedLink": "https://www.facebook.com › universalpicturesuk › ... › 1822308632311025",
-          "snippet": "This video is a promotional compilation for the 2024 horror movie 'Smile 2'. It showcases the film's signature 'creepy smile' motif through ...",
+          "title": "Hobbs & Shaw",
+          "link": "https://en.wikipedia.org/wiki/Hobbs_%26_Shaw",
+          "displayedLink": "https://en.wikipedia.org › wiki › Hobbs_&_Shaw",
+          "snippet": "Fast & Furious Presents: Hobbs & Shaw is a 2019 American buddy action film directed by David Leitch from a script by Chris Morgan and Drew Pearce.",
           "position": 6
         }
       ],
       "credits": 1
     }
   ],
-  "started": "2026-12-06T08:33:41.970Z",
-  "model": "gemini-3.6-flash",
+  "started": "2026-12-08T12:02:18.258Z",
+  "model": "gpt-6.2-sol",
   "metadata": {
-    "durationSeconds": 35.884,
-    "sizeBytes": 2337071,
-    "width": 960,
+    "durationSeconds": 35.93,
+    "sizeBytes": 6415401,
+    "width": 920,
     "height": 720,
     "mimeType": "video/webm",
     "hasAudio": true
   },
-  "failure": {
-    "name": "ChatFailure",
-    "code": "rate_limited",
-    "status": null
+  "result": {
+    "title": "Fast & Furious Presents: Hobbs & Shaw",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2019,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Fast & Furious Presents: Hobbs & Shaw movie review",
+        "url": "https://www.rogerebert.com/reviews/fast-and-furious-presents-hobbs-and-shaw-2019"
+      },
+      {
+        "title": "Hobbs & Shaw on Instagram: \"He's what you call a champagne problem. ...",
+        "url": "https://www.instagram.com/reel/BtRUKQcgz6h/"
+      },
+      {
+        "title": "Hobbs & Shaw",
+        "url": "https://en.wikipedia.org/wiki/Hobbs_%26_Shaw"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Fast & Furious Presents: Hobbs & Shaw movie review",
+        "url": "https://www.rogerebert.com/reviews/fast-and-furious-presents-hobbs-and-shaw-2019"
+      },
+      {
+        "title": "Hobbs & Shaw on Instagram: \"He's what you call a champagne problem. ...",
+        "url": "https://www.instagram.com/reel/BtRUKQcgz6h/"
+      },
+      {
+        "title": "Hobbs & Shaw",
+        "url": "https://en.wikipedia.org/wiki/Hobbs_%26_Shaw"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": null,
+        "sources": []
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-08T12:03:17.213Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
   },
-  "finished": "2026-12-06T08:34:33.216Z",
-  "reportedCredits": 2
+  "outcome": "identity_validated",
+  "finished": "2026-12-08T12:03:17.218Z",
+  "reportedCredits": 1
 }

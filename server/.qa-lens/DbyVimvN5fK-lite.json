@@ -1,0 +1,464 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 6057,
+      "usage": {
+        "promptTokenCount": 6442,
+        "candidatesTokenCount": 620,
+        "totalTokenCount": 7062,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 5434
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1008
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 5,
+            "observation": "A bald man wearing pajamas flips an omelet in a frying pan inside a modern kitchen.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "A man in a suit speaks on a smartphone outside near a table with a drink.",
+            "dialogue": "Qayerda?"
+          },
+          {
+            "seconds": 16,
+            "observation": "The man steps out of a modern sports car with butterfly doors outside a venue.",
+            "dialogue": null
+          },
+          {
+            "seconds": 23,
+            "observation": "A man in a golden jacket stands in a doorway looking serious.",
+            "dialogue": "Sen kimsan?"
+          },
+          {
+            "seconds": 26,
+            "observation": "A bald man in a dark suit engages in a physical fight inside a room with several opponents.",
+            "dialogue": null
+          },
+          {
+            "seconds": 33,
+            "observation": "The man holds a champagne bottle and looks around after a fight.",
+            "dialogue": "Qasam ichaman"
+          }
+        ],
+        "clues": [
+          "A bald actor resembling Jason Statham is the main character.",
+          "He wakes up in a luxury bedroom, cooks in a sleek kitchen, and drives a dark supercar.",
+          "He receives a phone call, drives to an upscale venue, and enters a room where he confronts a group of men.",
+          "A fast-paced fight scene occurs inside a stylish lounge or dressing area.",
+          "He uses martial arts and a champagne bottle during the brawl.",
+          "Prominent watermarked logo 'SARIKMEDIA' appears in the corner throughout the clip."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "bald man cooking omelet in kitchen",
+          "man driving dark supercar with butterfly doors",
+          "bald man fighting opponents in a lounge",
+          "man holding champagne bottle after fight"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Jason Statham",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Jason Statham action scene fighting men in a stylish room",
+        "recoveryQuery": "Jason Statham fight scene champagne bottle",
+        "recoveryMomentIndex": 5,
+        "titleIsGuess": true,
+        "titles": [],
+        "year": null,
+        "query": "Jason Statham action scene fighting men in a stylish room",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 4976,
+      "usage": {
+        "promptTokenCount": 6302,
+        "candidatesTokenCount": 724,
+        "totalTokenCount": 7026,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2010
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Fast & Furious Presents: Hobbs & Shaw",
+            "year": 2019,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1
+            ],
+            "observedMatch": "Jason Statham as Deckard Shaw in a modern kitchen, stepping out of a sports car with butterfly doors, and holding a champagne bottle in a fight scene.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          },
+          {
+            "title": "Homefront",
+            "year": 2013,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              2
+            ],
+            "observedMatch": "Features Jason Statham.",
+            "contradictions": [
+              "Takes place in a rural gas station and small-town setting, unlike the modern luxury kitchen and sports car seen in the clip."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Redemption",
+            "year": 2013,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              3,
+              4
+            ],
+            "observedMatch": "Features Jason Statham.",
+            "contradictions": [
+              "Set in gritty London streets and apartments, not matching the modern glass kitchen and luxury estate."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": {
+          "sourceIndex": 1,
+          "momentIndex": 5,
+          "sourceQuote": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw."
+        },
+        "matched": true,
+        "title": "Fast & Furious Presents: Hobbs & Shaw",
+        "titleUz": null,
+        "titleRu": "Форсаж: Хоббс и Шоу",
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar \"Fast & Furious Presents: Hobbs & Shaw\" (Fast & Furious Presents: Hobbs & Shaw, 2019) filmidan olingan bo'lib, unda Jeyson Stethem Deckard Shaw rolini ijro etgan.",
+        "sourceIndexes": [
+          0,
+          1
+        ],
+        "language": "uz",
+        "summary": "Lawman Luke Hobbs and outcast Deckard Shaw form an unlikely alliance when a cyber-genetically enhanced villain threatens humanity's future.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 1,
+            "sourceQuote": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw.",
+            "explanation": "Jason Statham as Deckard Shaw holding a champagne bottle in a fight scene matches the precise promotional description and scene from Hobbs & Shaw.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 3485,
+      "usage": {
+        "promptTokenCount": 7059,
+        "candidatesTokenCount": 728,
+        "totalTokenCount": 7787,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2767
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Fast & Furious Presents: Hobbs & Shaw",
+            "year": 2019,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              1
+            ],
+            "observedMatch": "Jason Statham as Deckard Shaw in a modern kitchen, stepping out of a luxury sports car with butterfly doors, and handling a champagne bottle during a fight scene.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          },
+          {
+            "title": "Homefront",
+            "year": 2013,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              2
+            ],
+            "observedMatch": "Features Jason Statham.",
+            "contradictions": [
+              "Takes place in a rural gas station and small-town setting, unlike the modern luxury kitchen and sports car seen in the clip."
+            ],
+            "evidenceIndexes": []
+          },
+          {
+            "title": "Redemption",
+            "year": 2013,
+            "sceneFit": "conflicting",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              3,
+              4
+            ],
+            "observedMatch": "Features Jason Statham.",
+            "contradictions": [
+              "Set in gritty London streets and apartments, not matching the modern glass kitchen and luxury estate."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": {
+          "sourceIndex": 1,
+          "momentIndex": 5,
+          "sourceQuote": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw."
+        },
+        "matched": true,
+        "title": "Fast & Furious Presents: Hobbs & Shaw",
+        "titleUz": null,
+        "titleRu": "Форсаж: Хоббс и Шоу",
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kadrlar \"Fast & Furious Presents: Hobbs & Shaw\" (2019) filmidan olingan bo'lib, unda Jeyson Stethem Deckard Shaw rolini ijro etgan.",
+        "sourceIndexes": [
+          0,
+          1
+        ],
+        "language": "uz",
+        "summary": "Lawman Luke Hobbs and outcast Deckard Shaw form an unlikely alliance when a cyber-genetically enhanced villain threatens humanity's future.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 1,
+            "sourceQuote": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw.",
+            "explanation": "Jason Statham as Deckard Shaw holding a champagne bottle in a fight scene matches the precise promotional description and scene from Hobbs & Shaw.",
+            "distinctive": true
+          }
+        ]
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 2709,
+      "usage": {
+        "promptTokenCount": 6666,
+        "candidatesTokenCount": 522,
+        "totalTokenCount": 7188,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2374
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Fast & Furious Presents: Hobbs & Shaw",
+            "year": 2019,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              6
+            ],
+            "observedMatch": "The clip features Jason Statham as Deckard Shaw holding a champagne bottle in a modern upscale environment, matching the promotional quote 'He's what you call a champagne problem. Jason Statham returns as Deckard Shaw'.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": {
+          "sourceIndex": 6,
+          "momentIndex": 5,
+          "sourceQuote": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw."
+        },
+        "matched": true,
+        "title": "Fast & Furious Presents: Hobbs & Shaw",
+        "titleUz": "Fast & Furious taqdim etadi: Hobbs va Shou",
+        "titleRu": "Форсаж: Хоббс и Шоу",
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Ushbu videodagi kino 'Fast & Furious Presents: Hobbs & Shaw' (2019) filmi bo'lib, unda Jason Statham Deckard Shaw rolini o'ynagan.",
+        "sourceIndexes": [
+          6
+        ],
+        "language": "uz",
+        "summary": "Lawman Luke Hobbs and outcast Deckard Shaw form an unlikely alliance when a cyber-genetically enhanced villain threatens the future of humanity.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 5,
+            "sourceIndex": 6,
+            "sourceQuote": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw.",
+            "explanation": "Jason Statham is shown holding a champagne bottle after a fight sequence, corresponding directly to the promotional quote referencing his character Deckard Shaw and champagne.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Jason Statham fight scene champagne bottle movie scene",
+      "organic": [
+        {
+          "title": "Jason Statham Amazing Fight Scene | Los Nogales Dirt Track",
+          "link": "https://www.facebook.com/losnogalesdirttrack/videos/jason-statham-amazing-fight-scene/932714475069005/",
+          "displayedLink": "https://www.facebook.com › losnogalesdirttrack › ... › 932714475069005",
+          "snippet": "He uses his surroundings aggressively, grabbing a champagne bottle, striking opponents, and controlling one man by the collar. The climax ...",
+          "position": 1
+        },
+        {
+          "title": "He's what you call a champagne problem. Jason.Statham returns as Deckard Shaw in Fast & Furious Presents: Hobbs & Shaw. | Universal Pictures",
+          "link": "https://www.facebook.com/universalpictures/videos/jason-statham-is-deckard-shaw/527724121054587/",
+          "displayedLink": "https://www.facebook.com › universalpictures › ... › 527724121054587",
+          "position": 2
+        },
+        {
+          "title": "Jason Statham Gas Station Fight Scene | Homefront (2013) | Movie Clip 4K",
+          "link": "https://www.youtube.com/watch?v=QQKk-8693rY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Jason Statham Gas Station Fight Scene | Homefront (2013) | Movie Clip 4K @VVSFilms 56K likes 14M views 2y ago",
+          "position": 3
+        },
+        {
+          "title": "JASON STATHAM Movie Clips",
+          "link": "https://www.youtube.com/playlist?list=PLE1jmfjvNa-k5wYa0IdeXgUKb0lVS_YBI",
+          "displayedLink": "https://www.youtube.com › playlist",
+          "snippet": "Jason Statham Fight Scene | Redemption (2013) | Jason Statham | Movie Clip 4K ... Jason Statham's Best Fight Scenes | 4K. VVS Films. 159K views • 6 months ago.",
+          "position": 4
+        },
+        {
+          "title": "Jason Statham Fight Scene | Redemption (2013) | Jason Statham | Movie Clip 4K",
+          "link": "https://www.youtube.com/watch?v=2Xi0kCayMIc",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Reeling from a traumatic tour of duty in Afghanistan, Joey, a former special forces soldier, returns to London to face another kind of war: ...",
+          "position": 5
+        },
+        {
+          "title": "Jason Statham's 12 Greatest Fight Scenes, Ranked",
+          "link": "https://movieweb.com/jason-statham-greatest-fight-scenes-ranked/",
+          "displayedLink": "https://movieweb.com › jason-statham-greatest-figh...",
+          "snippet": "From 'The Transporter' to ' Fast & Furious', how do the best fight scenes of Jason Statham's career stack up?",
+          "date": "May 23, 2026",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Jason Statham action scene fighting men in a stylish room movie scene",
+      "organic": [
+        {
+          "title": "Brutal Hotel Room Fight With Assassin | Parker (Jason Statham)",
+          "link": "https://www.youtube.com/watch?v=pBGlXnHnPiM",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Jason Statham In A High-Speed Mission | Hollywood Full Action Thriller English Movie | Free Movies. Hollywood Action · 37M views ; Jason Statham ...",
+          "position": 1
+        },
+        {
+          "title": "JASON STATHAM Movie Clips",
+          "link": "https://www.youtube.com/playlist?list=PLE1jmfjvNa-k5wYa0IdeXgUKb0lVS_YBI",
+          "displayedLink": "https://www.youtube.com › playlist",
+          "snippet": "Jason Statham Fight Scene | Redemption (2013) | Jason Statham | Movie Clip 4K ... Jason Statham's Best Fight Scenes | 4K. VVS Films. 159K views • 6 months ago.",
+          "position": 2
+        },
+        {
+          "title": "Jason Statham The Transporter Fight Scene Early 2000s Action | Re-Sound Studio",
+          "link": "https://www.facebook.com/EpicTony/videos/peak-early-2000s-jason-statham-energy-part-2-boosted-with-my-action-packs-check/899220946603263/",
+          "displayedLink": "https://www.facebook.com › EpicTony › ... › 899220946603263",
+          "position": 3
+        },
+        {
+          "title": "Jason Statham Bar Fight Scene with Sylvester Stallone Cameo | GOT World",
+          "link": "https://www.facebook.com/61591668022463/videos/nobody-handles-a-bar-fight-quite-like-jason-statham-watch-him-clear-the-room-whi/979102405154294/",
+          "displayedLink": "https://www.facebook.com › 61591668022463 › ... › 979102405154294",
+          "position": 4
+        },
+        {
+          "title": "Wrath of Man (2021) - Brutal Hallway Fight Scene (8/10) | Movieclips",
+          "link": "https://www.youtube.com/watch?v=KZPYjVKJndY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Wrath of Man - Brutal Hallway Fight: Hill (Jason Statham) fights the robbers.",
+          "position": 5
+        },
+        {
+          "title": "Jason Statham Amazing Fight Scene | Los Nogales Dirt Track",
+          "link": "https://www.facebook.com/losnogalesdirttrack/videos/jason-statham-amazing-fight-scene/932714475069005/",
+          "displayedLink": "https://www.facebook.com › losnogalesdirttrack › ... › 932714475069005",
+          "snippet": "The video highlights an intense confrontation where Statham's character is seen fighting and manipulating a group of men in a factory-like ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-06T13:29:29.200Z",
+  "model": "gemini-3.5-flash-lite",
+  "metadata": {
+    "durationSeconds": 35.93,
+    "sizeBytes": 6415401,
+    "width": 920,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-06T13:30:21.574Z",
+  "reportedCredits": 2
+}

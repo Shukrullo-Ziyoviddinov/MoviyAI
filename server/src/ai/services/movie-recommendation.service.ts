@@ -2,7 +2,7 @@ import {operationSignal} from '../utils/chat-operation.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../config/ai.config.js';
 import { AI_TOPIC_POLICY } from '../config/ai-policy.js';
-import { generateAiResponse } from './google-ai.service.js';
+import { generateAiResponse } from './openai.service.js';
 import { findMovieFromText } from './text-movie.service.js';
 import { isMovieDescription } from './text-movie-understanding.js';
 import type { AiHistoryMessage } from '../types/ai.types.js';

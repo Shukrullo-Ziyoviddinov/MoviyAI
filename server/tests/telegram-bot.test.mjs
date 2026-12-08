@@ -22,7 +22,7 @@ test('ordinary bot text uses the same streaming model transport as web and retur
   let streamed = false;
   const { answerBot } = load('ai', {
     isContextMovieFollowup: () => false, isMovieRecommendation: () => false, isNamedMovieSearch: () => false,
-    chatWithGemma: async (request, onDelta) => {
+    chatWithAI: async (request, onDelta) => {
       assert.equal(request.text, 'Salom'); assert.equal(typeof onDelta, 'function');
       onDelta('Salom!'); onDelta(' Qanday kino izlayapsiz?'); streamed = true;
       return { text: 'Salom! Qanday kino izlayapsiz?', model: 'same-chat-model' };
@@ -38,7 +38,7 @@ test('bot remembered-film descriptions and follow-up clues use the same text-und
  const {answerBot}=load('ai',{
   isContextMovieFollowup:()=>false,isMovieRecommendation:()=>false,isNamedMovieSearch,
   findMovieFromText:async(text,_delta,_signal,context)=>{called++;assert.equal(text,'taxminan 2010 yillarda');assert.deepEqual(context,history);return {text:'Found',model:'test'};},
-  chatWithGemma:async()=>{throw Error('must use text lookup');},
+  chatWithAI:async()=>{throw Error('must use text lookup');},
  },['answerBot']);
  assert.equal((await answerBot('taxminan 2010 yillarda',[],history)).text,'Found');assert.equal(called,1);
 });

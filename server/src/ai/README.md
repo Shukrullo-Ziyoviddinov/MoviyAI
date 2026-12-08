@@ -1,3 +1,25 @@
+# OpenAI provider migration
+
+All live AI calls now use OpenAI Responses (`gpt-6.2-sol`), configured by
+`OPENAI_API_KEY`. Google GenAI is removed. OAuth Google login is unrelated.
+Existing chat, search, catalogue and Shorts contracts are retained.
+For video, `transport/openai-media-source.ts` streams the trusted original into
+a bounded temporary workspace, extracts 12 chronological JPEG frames and optionally
+transcribes audio with `gpt-transcribe`. Temporary files are deleted after
+preparation; video bytes are never stored in MongoDB. Telegram originals remain
+in Telegram. R2 chat and Shorts object ownership/deletion rules are unchanged.
+The server now performs bounded local decoding: the old no-local-decoding video
+transport described in historical notes below no longer applies. Preparation is
+reused across model calls within one operation.
+
+Provider conversion and strict-schema/stream handling live in
+`services/openai-provider.ts`; shared text retries live in `services/openai.service.ts`.
+API refusals/incomplete responses are errors, never successful movie results.
+Serper remains the production web search provider; OpenAI hosted web search is
+used only when explicitly enabled in the separate diagnostic script.
+
+## Historical feature notes
+
 # AI chat API
 
 ## Automatic YouTube video
@@ -28,7 +50,7 @@ accepts `{requestId,images:[{hash,size,mimeType}]}` (SHA-256 hex, at most 3 imag
 PUT URLs plus the exact headers to send. Clients PUT the raw file to R2, then
 send JSON `{requestId,text,directImages:true}` to the messages endpoint.
 The server checks R2 HEAD metadata and only 12 signature bytes using a range GET;
-Gemini receives signed R2 GET URLs through `fileData`, and fetches the image itself.
+OpenAI receives signed R2 GET URLs through `fileData`, and fetches the image itself.
 Restored-message retries reuse saved object keys without uploading again.
 Conversation responses contain one-hour signed R2 URLs, so chat image bodies also
 bypass Render. Open chats renew expiring links in the background.
@@ -50,10 +72,10 @@ and up to three files named `images`. Supported formats: JPEG, PNG, WebP;
 4 MB per file and 8 MB combined. File signatures are checked before AI calls.
 The existing JSON text-chat contract is unchanged. Videos are not enabled here.
 
-Images route to `gemini-3.6-flash` for visual clues, then bounded Serper
-web/localized-name searches, Gemini source matching, and a poster search.
+Images route to `gpt-6.2-sol` for visual clues, then bounded Serper
+web/localized-name searches, OpenAI source matching, and a poster search.
 An inconclusive match asks for another frame instead of inventing a movie.
-One successful lookup can use 3 Gemini calls and up to 11 Serper searches before
+One successful lookup can use 3 OpenAI calls and up to 11 Serper searches before
 portraits: identification, localized-name search, eight parallel fact searches, and posters.
 Optional portraits add at most 10 searches (five fictional characters and five actors).
 After identification, a sourced dossier includes release/production years, countries,
@@ -111,8 +133,8 @@ This enrichment adds no model calls and up to six search credits to such answers
 ordinary answers incur no character-image calls. Existing saved answers are not
 searched automatically when reopened.
 
-`config/ai-policy.ts` supplies shared system instructions to both Gemma text chat
-and Gemini media analysis. The assistant covers cinema, series, cinema-related
+`config/ai-policy.ts` supplies shared system instructions to both OpenAI text chat
+and OpenAI media analysis. The assistant covers cinema, series, cinema-related
 people/topics, Moviy AI usage and natural social exchanges. Unrelated tasks are
 redirected toward movie/series discovery in the user's language. Greetings
 include a natural invitation to find or choose a film. Product explanations use
@@ -126,7 +148,7 @@ SSE `data:` JSON packets: `{type:"delta", text}`, then `{type:"done", data:conve
 after the answer is persisted, or `{type:"error", status, message}` on failure.
 The stream is not compressed/buffered and sends keepalive comments while waiting.
 Without that Accept header the existing JSON response is retained.
-Gemma generation uses its real streaming API for SSE requests; user/model storage
+OpenAI generation uses its real streaming API for SSE requests; user/model storage
 and retry IDs are unchanged. A disconnected client can reopen the saved conversation.
 
 All endpoints below require the existing Bearer session and scope every query to
@@ -182,7 +204,7 @@ For this legacy endpoint only, history is supplied by the caller and not stored.
 Text-only requests use `gemma-4-26b-a4b-it`. The server serializes history and
 the current message into a single user text part, labeled with User/AI roles.
 The client request and response formats stay the same.
-Any media routes the request to Gemini, keeping native multi-message history.
+Any media routes the request to OpenAI, keeping native multi-message history.
 There is no automatic model fallback, Serper invocation, or catalog write yet.
 
 Success: `{ "ok": true, "data": { "role": "model", "text": "...", "model": "...", "usage": {} } }`.
@@ -200,7 +222,7 @@ title hypotheses. The observation instruction separates scene period, actor
 resemblance and generic genre from distinctive visible objects/actions. Candidate
 verification (including the catalogue shortcut) inspects the video independently
 of search rank/title guesses. There is no fixed film-specific rule or extra
-mandatory recognition/search call. Denser sampling can increase Gemini media
+mandatory recognition/search call. Denser sampling can increase OpenAI media
 tokens; Serper cache and grouped enrichment are unchanged.
 
 Video web discovery now starts with a title-free scene/dialogue query even when
@@ -251,7 +273,7 @@ after 15 minutes rather than holding media indefinitely.
 
 Correction revisions and publication transactions fence older workers/results.
 Repeated rejections trace owner-fenced turn ancestry to the original media and
-remember rejected identities without including those titles in Gemini prompts.
+remember rejected identities without including those titles in OpenAI prompts.
 A chat/file deletion remains separate from the independent Shorts assets.
 
 Poster discovery uses `moviePosterQuery` in brief replies, full dossiers and

@@ -4,7 +4,7 @@ import {loadTelegramRecheck} from './telegram-recheck.service.js';
 import { isCountableMovieSearch } from '../../movie-popularity/policy.js';
 import { randomUUID, createHash } from 'node:crypto';
 import { Conversation, ChatTurn } from '../models/conversation.model.js';
-import { chatWithGemma } from './gemma.service.js';
+import { chatWithAI } from './chat.service.js';
 import { conversationTitle } from './conversation-title.service.js';
 import { saveCatalogWatchLinks } from '../catalog/services/catalog-watch-links.service.js';
 import type { AiHistoryMessage, AiResult } from '../types/ai.types.js';
@@ -222,7 +222,7 @@ export async function sendConversationMessage(userId: string, id: string, reques
             onDelta?.(result.text);
         } else result = searchImages.length
             ? await findMovieFromImages(analysisText, searchImages, onDelta,undefined,undefined,progress)
-            : await chatWithGemma({ text, history }, onDelta);
+            : await chatWithAI({ text, history }, onDelta);
         return result;
         };
         result=await chatCheckpoint(checkpointKey('conversation-result-v1',requestId),generateResult);

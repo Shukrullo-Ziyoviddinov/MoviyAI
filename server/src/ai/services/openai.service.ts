@@ -1,5 +1,6 @@
 import {operationSignal,chatCheckpoint,checkpointKey} from '../utils/chat-operation.js';
-import { GoogleGenAI, type Content } from '@google/genai';
+import { OpenAIProvider } from '../services/openai-provider.js';
+import type { Content } from '../types/provider.types.js';
 import { AI_CONFIG } from '../config/ai.config.js';
 import type { AiHistoryMessage, AiResult } from '../types/ai.types.js';
 import { PROVIDER_RETRY_DELAYS, waitForProviderRetry } from '../utils/provider-retry.js';
@@ -28,10 +29,10 @@ async function generateAiResponseAttempt(
   signal = operationSignal(60_000),
 ): Promise<AiResult> {
   const apiKey = AI_CONFIG.apiKey?.trim();
-  if (!apiKey) throw new AiServiceError('GOOGLE_AI_API_KEY sozlanmagan.');
+  if (!apiKey) throw new AiServiceError('OPENAI_API_KEY sozlanmagan.');
 
   try {
-    const ai = new GoogleGenAI({
+    const ai = new OpenAIProvider({
       apiKey,
       httpOptions: { timeout: 60_000, retryOptions: { attempts: 1 } },
     });
@@ -73,7 +74,7 @@ async function generateAiResponseAttempt(
     const status = (error as { status?: unknown })?.status;
     // Provider errors can contain request details; never expose them to clients.
     throw new AiServiceError(
-      'Google AI so‘rovi bajarilmadi.',
+      'OpenAI so‘rovi bajarilmadi.',
       typeof status === 'number' ? status : undefined,
     );
   }
@@ -107,5 +108,5 @@ async function generateAiResponseFresh(model: string, contents: Content[], syste
 }
 
 export function generateAiResponse(model:string,contents:Content[],systemInstruction:string,onDelta?:(text:string)=>void):Promise<AiResult>{
- return chatCheckpoint(checkpointKey('google-response-v1',[model,contents,systemInstruction]),()=>generateAiResponseFresh(model,contents,systemInstruction,onDelta));
+ return chatCheckpoint(checkpointKey('openai-response-v1',[model,contents,systemInstruction]),()=>generateAiResponseFresh(model,contents,systemInstruction,onDelta));
 }

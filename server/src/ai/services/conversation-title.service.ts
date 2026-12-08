@@ -1,5 +1,5 @@
 import {operationSignal} from '../utils/chat-operation.js';
-import { GoogleGenAI } from '@google/genai';
+import { OpenAIProvider } from '../services/openai-provider.js';
 import { AI_CONFIG } from '../config/ai.config.js';
 
 type TitleTurn = {
@@ -16,7 +16,7 @@ function cleanTitle(value: string): string {
 
 async function generateTitle(context: string): Promise<string> {
   if (!AI_CONFIG.apiKey?.trim()) return '';
-  const ai = new GoogleGenAI({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 6000, retryOptions: { attempts: 1 } } });
+  const ai = new OpenAIProvider({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 6000, retryOptions: { attempts: 1 } } });
   const response = await ai.models.generateContent({
     model: AI_CONFIG.models.chat,
     contents: [{ role: 'user', parts: [{ text: context }] }],

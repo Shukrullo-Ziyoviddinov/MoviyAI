@@ -1,0 +1,306 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 5341,
+      "usage": {
+        "promptTokenCount": 8561,
+        "candidatesTokenCount": 530,
+        "totalTokenCount": 9091,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1008
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7553
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A young girl in a bathtub with bubbles washes her face.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A pale, shadowy hand with long dark fingers reaches over the bathtub rim towards the girl.",
+            "dialogue": null
+          },
+          {
+            "seconds": 38,
+            "observation": "The girl is pulled underwater by a dark entity, then gasps for air and screams.",
+            "dialogue": null
+          },
+          {
+            "seconds": 47,
+            "observation": "A woman rushes into the bathroom and pulls the girl out of the bathtub into an embrace.",
+            "dialogue": "Sem!"
+          },
+          {
+            "seconds": 108,
+            "observation": "The pale shadowy hand rests on the edge of the bathtub while the girl looks on.",
+            "dialogue": null
+          },
+          {
+            "seconds": 118,
+            "observation": "A terrifying spirit with glowing eyes and wide-open mouth screams at the characters.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A young girl is attacked by a supernatural entity while taking a bath.",
+          "A pale, dark-fingered hand reaches over the edge of a vintage bathtub.",
+          "A mother rushes to save her daughter from a bathtub monster.",
+          "A terrifying demon-like entity attacks in the bathroom.",
+          "Uzbek subtitle text reads Kino Kodi 831."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "bathtub supernatural entity",
+          "pale shadowy hand reaching into bathtub",
+          "mother rescuing daughter from bathtub monster",
+          "scary demon scream in bathroom"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "horror movie bathtub scene demon attack",
+        "recoveryQuery": "horror movie girl bathtub monster hand",
+        "recoveryMomentIndex": 1,
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "horror movie bathtub scene demon attack",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 3386,
+      "usage": {
+        "promptTokenCount": 6549,
+        "candidatesTokenCount": 447,
+        "totalTokenCount": 6996,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2149
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "The Ring Two",
+            "year": 2005,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0
+            ],
+            "observedMatch": "The scene shows a young child in a freestanding bathtub being approached by a supernatural pale hand and attacked by a dark entity, matching the infamous bathtub sequence from The Ring Two.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "original",
+        "discoveryLead": {
+          "sourceIndex": 0,
+          "momentIndex": 1,
+          "sourceQuote": "The Bathtub Demon holds her son! The vfx in The Ring Two didn't have to go this hard"
+        },
+        "matched": true,
+        "title": "The Ring Two",
+        "titleUz": null,
+        "titleRu": "Звонок 2",
+        "year": 2005,
+        "confidence": "high",
+        "answer": "Ushbu video \"The Ring Two\" (Zvonok 2, 2005) filmidan olingan.",
+        "sourceIndexes": [
+          0
+        ],
+        "language": "uz",
+        "summary": "Qo'rqinchli triller filmidagi vanna sahjasi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 1,
+            "sourceIndex": 0,
+            "sourceQuote": "The Bathtub Demon holds her son! The vfx in The Ring Two didn't have to go this hard",
+            "explanation": "Vannaxonadagi qo'rqinchli maxluq qo'li va vanna sahnasi aniq ko'rsatilgan.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "horror movie girl bathtub monster hand",
+      "organic": [
+        {
+          "title": "The Bathtub Demon | The Ring Two | CLIP",
+          "link": "https://www.youtube.com/watch?v=agcHLQ1mdrY",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The Bathtub Demon holds her son! The vfx in The Ring Two didn't have to go this hard Buy or rent the movie NOW ➤ https://www.amazon.com.",
+          "position": 1
+        },
+        {
+          "title": "[TOMT][HORROR MOVIE][1980s] Scene where killer traps a woman in a shower.",
+          "link": "https://www.reddit.com/r/tipofmytongue/comments/1r4x76d/tomthorror_movie1980s_scene_where_killer_traps_a/",
+          "displayedLink": "https://www.reddit.com › r › ... › tomthorror_movie1980s_scene...",
+          "snippet": "Scene where killer traps a woman in a shower. He sneaks into a steamy bathroom where a woman is taking a shower. the woman freaks out.",
+          "sitelinks": [
+            {
+              "title": "[TOMT] [movie] Horror movie where lady is attacked by shower curtainr/tipofmytongue·5 comments·11y",
+              "link": "https://www.reddit.com/r/tipofmytongue/comments/3vrt49/tomt_movie_horror_movie_where_lady_is_attacked_by/"
+            },
+            {
+              "title": "[TOMT][MOVIE] horror movie bathtub scene : r/tipofmytonguer/tipofmytongue·10+ comments·4y",
+              "link": "https://www.reddit.com/r/tipofmytongue/comments/xtvyxt/tomtmovie_horror_movie_bathtub_scene/"
+            }
+          ],
+          "position": 2
+        },
+        {
+          "title": "Horror & Thriller Movie Scene: Bathtub Creature Attack",
+          "link": "https://www.facebook.com/100093048684644/posts/horror-thriller-movie-scene-hollywoodmovies-horrormovie-suspencemovie-movies-cre/1065720713206208/",
+          "displayedLink": "https://www.facebook.com › 100093048684644 › ... › 1065720713206208",
+          "snippet": "The central footage shows a woman experiencing a graphic body-horror transformation in a white-tiled bathroom. The video opens with an ...",
+          "position": 3
+        },
+        {
+          "title": "Terrifying Woman Emerging from Dirty Bathtub in Horror Film Scene, Grabbing the Tub's Edge with Dirty Hands, Expressing Intense Fear and Dread",
+          "link": "https://stock.adobe.com/images/terrifying-woman-emerging-from-dirty-bathtub-in-horror-film-scene-grabbing-the-tub-s-edge-with-dirty-hands-expressing-intense-fear-and-dread/1676113190",
+          "displayedLink": "https://stock.adobe.com › images › terrifying-woman-emerging-f... › 1676113190",
+          "snippet": "Terrifying Woman Emerging from Dirty Bathtub in Horror Film Scene, Grabbing the Tub's Edge with Dirty Hands, Expressing Intense Fear and Dread.",
+          "position": 4
+        },
+        {
+          "title": "It was a night this woman won't forget soon when a man turned up in her bathtub. Find out how this real life horror movie played out. | WESH 2 News",
+          "link": "https://www.facebook.com/wesh2news/videos/real-life-horror-movie-momentmov/10154126861378748/",
+          "displayedLink": "https://www.facebook.com › wesh2news › ... › 10154126861378748",
+          "position": 5
+        },
+        {
+          "title": "Looking for a movie around the 80's or 90's female in the shower and the shower water turns to blood. Sorry that's all I remember.",
+          "link": "https://www.facebook.com/groups/495507144114546/posts/2764289203902984/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 2764289203902984",
+          "snippet": "Looking for a movie around the 80’s or 90’s female in the shower and the shower water turns to blood. Sorry that’s all I remember.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-06T13:35:14.681Z",
+  "model": "gemini-3.5-flash-lite",
+  "metadata": {
+    "durationSeconds": 83.127438,
+    "sizeBytes": 5283692,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Ring Two",
+    "titleUz": null,
+    "titleRu": "Звонок 2",
+    "year": 2005,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "The Bathtub Demon | The Ring Two | CLIP",
+        "url": "https://www.youtube.com/watch?v=agcHLQ1mdrY"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "The Bathtub Demon | The Ring Two | CLIP",
+        "url": "https://www.youtube.com/watch?v=agcHLQ1mdrY"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Qo'rqinchli triller filmidagi vanna sahjasi.",
+        "sources": [
+          {
+            "title": "The Bathtub Demon | The Ring Two | CLIP",
+            "url": "https://www.youtube.com/watch?v=agcHLQ1mdrY"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-06T13:35:48.625Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-06T13:35:50.008Z",
+  "reportedCredits": 1
+}

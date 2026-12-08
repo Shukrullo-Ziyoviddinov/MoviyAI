@@ -1,0 +1,20 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\n  \"title\": \"Baskin\",\n  \"year\": 2015,\n  \"confidence\": \"low\",\n  \"visibleSceneEvidence\": [\n    \"dark hand with dark fingernails stretching out\",\n    \"woman with brown hair looking intently at someone\",\n    \"frightened child or boy standing in a dimly lit room\",\n    \"blurry movement shot indoors\"\n  ],\n  \"alternativeTitles\": []\n}",
+  "usage": {
+    "promptTokenCount": 4483,
+    "candidatesTokenCount": 98,
+    "totalTokenCount": 4581,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 4400
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 83
+      }
+    ],
+    "serviceTier": "standard"
+  }
+}

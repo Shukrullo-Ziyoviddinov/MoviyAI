@@ -35,7 +35,7 @@ export async function telegramMedia(id: string, update: TelegramUpdate): Promise
 }
 
 // Short-lived, signed streaming relay. Files stay in Telegram; no disk or R2 writes.
-// Google's fetch never receives the bot token embedded in Telegram's download URL.
+// The provider fetch never receives the bot token embedded in Telegram's download URL.
 export async function relayMedia(req: Request, res: Response) {
   const id = String(req.params.id), expires = String(req.query.expires ?? ''), signature = String(req.query.signature ?? '');
   if (!/^\d+$/.test(id) || !validMediaSignature(id, expires, signature)) { res.sendStatus(403); return; }

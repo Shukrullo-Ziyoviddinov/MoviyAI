@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import { z } from 'zod';
 import type { AuthRequest } from '../../middleware/requireAuth.js';
 import * as service from '../services/conversation.service.js';
-import { AiServiceError } from '../services/google-ai.service.js';
+import { AiServiceError } from '../services/openai.service.js';
 import {ChatFailure,chatFailureCode} from '../types/chat-progress.types.js';
 import { readChatImage } from '../services/chat-image.service.js';
 import { reserveImages } from '../services/direct-image.service.js';

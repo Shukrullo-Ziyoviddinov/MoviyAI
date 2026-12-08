@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import { OpenAIProvider } from '../../services/openai-provider.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../../config/ai.config.js';
 import { searchWeb } from '../../services/serper.service.js';
@@ -19,8 +19,8 @@ const schema=z.object({verified:z.boolean(),sameConcept:z.boolean(),sourceTerm:l
 type Proposal=z.infer<typeof schema>;
 type Payload=Record<string,unknown>;
 export async function proposeCatalogDictionaryEntry(payload:Payload,signal:AbortSignal):Promise<Proposal>{
-  if(!AI_CONFIG.apiKey)throw new Error('CATALOG_GOOGLE_KEY_MISSING');
-  const ai=new GoogleGenAI({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:30000,retryOptions:{attempts:1}}});
+  if(!AI_CONFIG.apiKey)throw new Error('CATALOG_OPENAI_KEY_MISSING');
+  const ai=new OpenAIProvider({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:30000,retryOptions:{attempts:1}}});
   const response=await ai.models.generateContent({model:AI_CONFIG.models.image,contents:JSON.stringify(payload),config:{
     responseMimeType:'application/json',responseJsonSchema:z.toJSONSchema(schema),maxOutputTokens:1500,
     abortSignal:AbortSignal.any([signal,AbortSignal.timeout(30000)]),
@@ -61,7 +61,7 @@ export function createCatalogDictionaryEnricher(overrides:Partial<{repository:Ca
       }
       const response=await catalogOperation({provider:'serper',stage:'dictionary-search'},()=>deps.searchWeb(`${draft.identity.originalTitle} ${draft.identity.year??''} film ${kind==='genre'?'genres':'production countries'} ${input}`,{num:8}));
       const evidence:MovieSource[]=(response.organic??[]).flatMap(row=>isPublicHttpsUrl(row.link)?[{title:row.title,url:row.link,snippet:(row.snippet??'').slice(0,1800)}]:[]);
-      const proposal=await catalogOperation({provider:'google',stage:'dictionary-verify',model:AI_CONFIG.models.image},()=>deps.generate({kind,input,film:draft.identity,
+      const proposal=await catalogOperation({provider:'openai',stage:'dictionary-verify',model:AI_CONFIG.models.image},()=>deps.generate({kind,input,film:draft.identity,
         existingGenres:snapshot.genres.map(row=>({name:row.name,nameRu:row.nameRu})),countries:kind==='country'?Object.entries(COUNTRY_REFERENCE_ALIASES).map(([code,aliases])=>({code,name:aliases[0]})):undefined,
         sources:evidence.map((row,index)=>({index,...row})),},signal));
       const sources=supported(schema.parse(proposal),evidence);

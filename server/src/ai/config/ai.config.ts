@@ -2,13 +2,14 @@ import 'dotenv/config';
 
 export const AI_CONFIG = {
   models: {
-    image: "gemini-3.5-flash-lite",
-    video: "gemini-3.5-flash-lite",
+    image: "gpt-6.2-sol",
+    video: "gpt-6.2-sol",
 
-    text: "gemma-4-26b-a4b-it",
-    chat: "gemma-4-26b-a4b-it",
+    text: "gpt-6.2-sol",
+    chat: "gpt-6.2-sol",
+    transcription: "gpt-transcribe",
   },
 
-  apiKey: process.env.GOOGLE_AI_API_KEY,
+  apiKey: process.env.OPENAI_API_KEY,
   serperApiKey: process.env.SERPER_API_KEY,
 };

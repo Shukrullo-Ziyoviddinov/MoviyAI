@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6.2-sol",
+  "elapsedMs": 18564,
+  "webEnabled": true,
+  "webCalls": 1,
+  "usage": {
+    "input_tokens": 19374,
+    "input_tokens_details": {
+      "cache_write_tokens": 15152,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 15152
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 224,
+    "output_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "total_tokens": 19598
+  },
+  "result": {
+    "title": "Fast & Furious Presents: Hobbs & Shaw",
+    "year": 2019,
+    "confidence": "high",
+    "sceneEvidence": [
+      "The excerpt opens in a high-rise bedroom overlooking London, then cuts to a garage with a BMW sport motorcycle and a dark sports car.",
+      "A man in a black tuxedo carrying a champagne bottle confronts a man in a gold-patterned jacket. A fight breaks out beside clear mannequins displaying lingerie, and the tuxedoed man is still holding the bottle at the end.",
+      "The combination of the champagne-bottle fight and the lingerie displays matches Deckard Shaw’s introductory sequence. ([thecourier.co.uk](https://www.thecourier.co.uk/lifestyle/945303/jason-statham-a-straight-up-fist-fight-gets-a-little-tedious/?utm_source=openai))"
+    ],
+    "alternatives": []
+  },
+  "sources": [
+    {
+      "title": "Jason Statham: A straight-up fist fight gets a little tedious - The Courier",
+      "url": "https://www.thecourier.co.uk/lifestyle/945303/jason-statham-a-straight-up-fist-fight-gets-a-little-tedious/?utm_source=openai"
+    }
+  ]
+}

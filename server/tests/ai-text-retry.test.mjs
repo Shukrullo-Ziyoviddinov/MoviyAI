@@ -2,17 +2,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(new URL('../dist/ai/services/google-ai.service.js', import.meta.url), 'utf8')
+const source = readFileSync(new URL('../dist/ai/services/openai.service.js', import.meta.url), 'utf8')
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
 function harness(work, onWait) {
   const controller = new AbortController(), delays = [], signals = [];
   let calls = 0;
   const execute = async (mode, params) => { signals.push(params.config.abortSignal); return work(mode, ++calls); };
-  class GoogleGenAI {
+  class OpenAIProvider {
     models = { generateContent: params => execute('normal', params), generateContentStream: params => execute('stream', params) };
   }
   const deps = {
-    GoogleGenAI, AI_CONFIG: { apiKey: 'test-only-key' },
+    OpenAIProvider, AI_CONFIG: { apiKey: 'test-only-key' },
     operationSignal: () => controller.signal,
     checkpointKey: () => 'test', chatCheckpoint: (_key, run) => run(),
     PROVIDER_RETRY_DELAYS: [2000, 5000],

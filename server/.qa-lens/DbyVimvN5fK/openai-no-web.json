@@ -1,0 +1,34 @@
+{
+  "model": "gpt-6.2-sol",
+  "elapsedMs": 18981,
+  "webEnabled": false,
+  "webCalls": 0,
+  "usage": {
+    "input_tokens": 10719,
+    "input_tokens_details": {
+      "cache_write_tokens": 10716,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 10716
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 159,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 10878
+  },
+  "result": {
+    "title": "Operation Fortune: Ruse de Guerre",
+    "year": 2023,
+    "confidence": "high",
+    "sceneEvidence": [
+      "The excerpt opens in a modern high-rise bedroom overlooking London, with the Shard visible through the floor-to-ceiling windows, then cuts to a garage with a BMW sport motorcycle and a dark supercar.",
+      "Later, a man in a black tuxedo carrying a champagne bottle confronts a man in a gold jacket and snakeskin-patterned shirt.",
+      "The confrontation turns into a fight beside racks of costumes and translucent mannequins, and the tuxedoed man is still holding the champagne bottle when it ends."
+    ],
+    "alternatives": []
+  },
+  "sources": []
+}

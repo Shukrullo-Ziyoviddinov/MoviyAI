@@ -4,7 +4,7 @@ import 'dotenv/config';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {setServers} from 'node:dns';
 import mongoose from 'mongoose';
-import {GoogleGenAI} from '@google/genai';
+import {OpenAIProvider} from '../dist/ai/services/openai-provider.js';
 import {z} from 'zod';
 import {AI_CONFIG} from '../dist/ai/config/ai.config.js';
 import {signChatImage} from '../dist/services/r2.service.js';
@@ -48,7 +48,7 @@ if(frameMode){
  for(const [path,seconds] of sets[name])mediaParts.push({text:`Actual frame at ${seconds} seconds:`},{inlineData:{mimeType:'image/jpeg',data:(await readFile(`.qa-lens/${path}`)).toString('base64')}});
 }
 const deadline=AbortSignal.timeout(240000);
-const ai=new GoogleGenAI({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:75000,retryOptions:{attempts:1}}});
+const ai=new OpenAIProvider({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:75000,retryOptions:{attempts:1}}});
 const report={sample:name,model:AI_CONFIG.models.video,duration:video.duration,transport:frameMode?'local-frames':transport,stages:[],searches:0};
 const observationsSchema=z.object({moments:z.array(z.object({seconds:z.number().min(0).max(video.duration),action:z.string().max(450),setting:z.string().max(180),visibleText:z.string().max(250).nullable(),dialogue:z.string().max(300).nullable()})).max(6),uncertainties:z.array(z.string().max(250)).max(6)});
 const queriesSchema=z.object({queries:z.array(z.string().min(5).max(280)).min(1).max(2)});
@@ -70,20 +70,7 @@ async function generate(stage,schema,parts,instruction){
  }
 }
 const started=Date.now();
-let temporaryFile;
 try{
- if(process.argv.includes('--files')){
-  if(frameMode)throw Error('Files mode requires video');
-  let file=await ai.files.upload({file:`.qa-lens/${localCopies[name].path}`,config:{mimeType:'video/mp4',abortSignal:deadline}});
-  temporaryFile=file.name;
-  while(file.state==='PROCESSING'){
-   const {setTimeout}=await import('node:timers/promises');await setTimeout(2000,undefined,{signal:deadline});
-   file=await ai.files.get({name:temporaryFile,config:{abortSignal:deadline}});
-  }
-  if(file.state!=='ACTIVE'||!file.uri)throw Error('Google file processing failed');
-  mediaParts=[{fileData:{mimeType:'video/mp4',fileUri:file.uri},videoMetadata:media.videoMetadata}];
-  report.transport='google-file';console.log(JSON.stringify({stage:'file-ready',elapsedMs:Date.now()-started}));
- }
  // Expected titles and past guesses are deliberately NEVER sent to the model.
  if(process.argv.includes('--reuse-observations')){
   const previous=JSON.parse(await readFile(`.qa-lens/evidence-trial-${name}${name==='b'?'-files':''}.json`,'utf8'));
@@ -112,8 +99,6 @@ try{
  console.log(JSON.stringify({sample:name,accepted:report.accepted,evaluation:report.evaluation}));
 }catch(error){report.error={stage:error.stage??'trial',status:error.status??null,kind:error.name};console.log(JSON.stringify({error:report.error}));process.exitCode=1;}
 finally{
- if(temporaryFile)try{await ai.files.delete({name:temporaryFile});report.temporaryFileDeleted=true;}
- catch(error){report.temporaryFileDeleted=false;console.log(JSON.stringify({stage:'file-cleanup',status:error.status??null}));}
  report.elapsedMs=Date.now()-started;
  await mkdir('.qa-lens',{recursive:true});
  await writeFile(`.qa-lens/evidence-trial-${name}${process.argv.includes('--reuse-observations')?'-recovery':frameMode?'-frames':process.argv.includes('--files')?'-files':''}.json`,JSON.stringify(report,null,2));

@@ -1,0 +1,321 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 5156,
+      "usage": {
+        "promptTokenCount": 6442,
+        "candidatesTokenCount": 529,
+        "totalTokenCount": 6971,
+        "cachedContentTokenCount": 4562,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 5434
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1008
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 713
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 3849
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A bald man wakes up in bed in a dark room next to a woman.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "The man flips an omelet in a frying pan inside a modern kitchen overlooking a city skyline.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7,
+            "observation": "The man gets into a dark sports car parked inside a garage and drives out into the rain.",
+            "dialogue": null
+          },
+          {
+            "seconds": 12,
+            "observation": "The man sits at an outdoor café table talking on his smartphone.",
+            "dialogue": null
+          },
+          {
+            "seconds": 16,
+            "observation": "The man steps out of his sports car arriving at a crowded venue.",
+            "dialogue": null
+          },
+          {
+            "seconds": 26,
+            "observation": "The man engages in a fierce brawl inside a room, fighting multiple opponents and smashing a bottle.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A bald male lead resembling Jason Statham is featured throughout the video.",
+          "The character drives a modern luxury sports car with gull-wing doors.",
+          "Action scenes involve hand-to-hand combat inside a boutique or lounge.",
+          "The character cooks, takes phone calls outdoors, and gets into physical altercations."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "bald man sports car cooking",
+          "man fighting multiple opponents in lounge",
+          "man stepping out of supercar"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Jason Statham",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Jason Statham action scene sports car fight",
+        "recoveryQuery": "man fighting multiple opponents room bottle",
+        "recoveryMomentIndex": 5,
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "",
+        "searchable": false,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 2892,
+      "usage": {
+        "promptTokenCount": 6405,
+        "candidatesTokenCount": 175,
+        "totalTokenCount": 6580,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2113
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [],
+        "mediaOrigin": "unknown",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Keltirilgan ma'lumotlar va tasvirlar asosida ushbu videodagi film aniqlanmadi. Iltimos, boshqa lavha yoki qo'shimcha ma'lumot taqdim eting.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 734,
+      "usage": {
+        "promptTokenCount": 721,
+        "candidatesTokenCount": 56,
+        "totalTokenCount": 777,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 721
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "discoveryLead": {
+          "sourceIndex": 4,
+          "momentIndex": 5,
+          "sourceQuote": "Two of Zero's assassins attack John Wick (Keanu Reeves) in the glass"
+        }
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 2354,
+      "usage": {
+        "promptTokenCount": 6754,
+        "candidatesTokenCount": 156,
+        "totalTokenCount": 6910,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4292
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2462
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [],
+        "mediaOrigin": "unknown",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kechirasiz, taqdim etilgan manbalar va kadrlar asosida bu videodagi kinoni aniqlab bo'lmadi.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "man fighting multiple opponents room bottle movie scene",
+      "organic": [
+        {
+          "title": "Man Fights Multiple Opponents in Bar Action Cinematic Scene | Conrado V DelaMasa Sr.",
+          "link": "https://www.facebook.com/61595243481536/videos/part-1-action-cinematic-bar-fighting-seen-effect-guys-good-evening/1842165463660925/",
+          "displayedLink": "https://www.facebook.com › 61595243481536 › ... › 1842165463660925",
+          "snippet": "The video shows a choreographed fight scene set inside a dimly lit bar with neon signage and liquor bottles lining the back shelf.",
+          "position": 1
+        },
+        {
+          "title": "Intense Bar Room Fight Scene Against Multiple Attackers | Taukir Shaikh",
+          "link": "https://www.facebook.com/taukir.shaikh.98478/videos/an-intense-action-sequence-unfolds-inside-this-dimly-lit-bar-room-as-the-man-fig/1821535572330306/",
+          "displayedLink": "https://www.facebook.com › taukir.shaikh.98478 › ... › 1821535572330306",
+          "snippet": "An intense action sequence unfolds inside this dimly lit bar room as the man fights off multiple attackers. What is your favorite movie fight ...",
+          "position": 2
+        },
+        {
+          "title": "Meeting Bottles",
+          "link": "https://www.youtube.com/watch?v=Y-8Wc-1hWzE",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "JoBlo Movie Clips Taking Down The Beast Scene | SHOT CALLER (2017) Movie CLIP HD",
+          "position": 3
+        },
+        {
+          "title": "Action movie where in one of the fight scenes the guy pulls out a bottle of milk and tries to waterboard the enemy with it : r/NameThatMovie",
+          "link": "https://www.reddit.com/r/NameThatMovie/comments/1g4cjxu/action_movie_where_in_one_of_the_fight_scenes_the/",
+          "displayedLink": "https://www.reddit.com › r › ... › action_movie_where_in_one_o...",
+          "snippet": "There was a movie called blackjack with dolph lundgren. He had a phobia of the color white and at one point they use milk against him as a ...",
+          "sitelinks": [
+            {
+              "title": "Movie where a guy absolutely smashes a woman's face with a can of (beans?)r/whatsthemoviecalled·5 comments·2y",
+              "link": "https://www.reddit.com/r/whatsthemoviecalled/comments/1bh57zt/movie_where_a_guy_absolutely_smashes_a_womans/"
+            },
+            {
+              "title": "Movies with fight scenes that involve multiple characters?r/movies·20+ comments·3y",
+              "link": "https://www.reddit.com/r/movies/comments/1160nug/movies_with_fight_scenes_that_involve_multiple/"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "title": "John Wick: Chapter 3 - Parabellum (2019) - Glass Room Fight Scene (8/12) | Movieclips",
+          "link": "https://www.youtube.com/watch?v=-1zLU5N6uBU",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Glass Room Fight: Two of Zero's assassins attack John Wick (Keanu Reeves) in the glass ... The next fight his opponents had honor for him, they ...",
+          "position": 5
+        },
+        {
+          "title": "The more he drinks, the stronger he gets | Drunken Master | CLIP",
+          "link": "https://www.youtube.com/watch?v=g-OLGPLl5II",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "The more he drinks, the stronger he gets | Drunken Master | CLIP. @BoxofficeMoviesScenes 695 likes 277K views 2y ago. #BoxofficeMovies.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "Two of Zero's assassins attack John Wick (Keanu Reeves) in the glass film title",
+      "organic": [
+        {
+          "title": "Chapter 3 - Parabellum (2019) - Wick vs. Zero (Glass Room Finale)",
+          "link": "https://www.youtube.com/watch?v=SL2aD5pUcyw",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Zero (Glass Room Finale): Amidst shattered glass and katanas, Wick engages in a ... Keanu Reeves Assassin Training for John Wick. Xplained•5M ...",
+          "position": 1
+        },
+        {
+          "title": "Scene of the Week: John Wick vs. Zero",
+          "link": "https://www.bulletproofaction.com/2021/10/10/scene-of-the-week-john-wick-vs-zero/",
+          "displayedLink": "https://www.bulletproofaction.com › 2021 › ... › scene-of-the-week-john-wick...",
+          "snippet": "Share. Tags: John Wick, John Wick 3, John Wick 3: Parabellum, Keanu Reeves, scene of the week, sotw ... Bullet Points: The Assassin ...",
+          "date": "Oct 10, 2021",
+          "position": 2
+        },
+        {
+          "title": "Top 10 Times John Wick Went Beast Mode - WatchMojo",
+          "link": "https://www.watchmojo.com/articles/top-10-times-john-wick-went-beast-mode",
+          "displayedLink": "https://www.watchmojo.com › articles › top-10-times-john-wick-went...",
+          "snippet": "John is accosted by various assassins, most of whom are smashed into glass displays filled with weapons. ... Library Attack, “John Wick: Chapter 3 - Parabellum” ( ...",
+          "position": 3
+        },
+        {
+          "title": "Mark Dacascos",
+          "link": "https://m.imdb.com/name/nm0001092/",
+          "displayedLink": "https://m.imdb.com › name › nm0001092",
+          "snippet": "... assassin, Zero, opposite Keanu Reeves, Halle Berry, Asia ... Assault on VA-. Assault on VA-33. 4.3. Jackson. 2021. Mark Dacascos, Kelly Hu ...",
+          "position": 4
+        },
+        {
+          "title": "JOHN WICK 3: Glass Fight Scene Breakdown",
+          "link": "https://www.youtube.com/watch?v=QVb50_EdctA",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "A Stuntman's breakdown of Keanu Reeves' fight as John Wick in the glass room ... assassin's guild -- legendary hit man John Wick finds himself ...",
+          "position": 5
+        },
+        {
+          "title": "my favorite genre is Mark Dacascos | Lionsgate",
+          "link": "https://www.facebook.com/lionsgate/videos/john-wick-chapter-3-parabellum/685146442763595/",
+          "displayedLink": "https://www.facebook.com › lionsgate › ... › 685146442763595",
+          "snippet": "This compilation depicts the defense of the Osaka Continental Hotel by John Wick, Akira, and Shimazu against an assault by High Table assassins.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-06T13:34:17.771Z",
+  "model": "gemini-3.5-flash-lite",
+  "metadata": {
+    "durationSeconds": 35.93,
+    "sizeBytes": 6415401,
+    "width": 920,
+    "height": 720,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-06T13:34:59.369Z",
+  "reportedCredits": 2
+}

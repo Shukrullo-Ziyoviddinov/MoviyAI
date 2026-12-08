@@ -1,0 +1,305 @@
+{
+  "calls": [
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 37325,
+      "usage": {
+        "promptTokenCount": 9100,
+        "candidatesTokenCount": 727,
+        "totalTokenCount": 9827
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 3.46364325,
+            "observation": "Qiz oq vannada ko‘zlarini yumib, boshini orqaga eggan. Ho‘l qora sochlarida shampun ko‘pigi bor.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17.31821625,
+            "observation": "Qora sochli bola tizzalarini bukib, qo‘llarini tizzalariga qo‘ygancha ro‘parasidagi ayolga qaraydi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 45.02736225,
+            "observation": "Suv ostidagi yaqin planda qiz og‘zini katta ochadi, yuzining oldida pufakchalar ko‘rinadi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 58.88193525,
+            "observation": "To‘q yashil koftali ayol vanna yonida ho‘l sochli qizning yelkalariga ko‘k sochiq o‘raydi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 72.73650825,
+            "observation": "Kulrang, to‘q yengli va yashil dinozavr rasmi tushirilgan ko‘ylakdagi bola eshik oldidan hammom ichiga qaraydi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 79.66379475,
+            "observation": "Ayol qo‘lini tepaga ko‘taradi; o‘ng tomondan kirgan kulrang, uzun barmoqli qo‘l uning bilagini changallab turibdi.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Yuqoridagi yozuv: “BU KINONI YOLG‘IZ KO‘RMANG”.",
+          "Pastdagi yozuv: “KINO KODI 831”; tasvir burchagida “kino_novaa” suv belgisi bor.",
+          "Oq oyoqli vanna, xrom jo‘mrak, to‘r pardalar va ko‘k gilamcha ko‘rinadi.",
+          "Vannadagi suvosti lavhasidan keyin ayol qizni ko‘k sochiqqa o‘raydi; dinozavr rasmi tushirilgan ko‘ylakdagi bola eshik oldida turadi."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "girl with shampoo foam in clawfoot bathtub",
+          "girl opens mouth underwater amid bubbles",
+          "boy in green dinosaur shirt at bathroom doorway",
+          "gray long-fingered hand grips woman's raised wrist"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Linda Cardellini",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Linda Cardellini bathroom scene girl submerged in clawfoot bathtub woman wraps her in blue towel boy in green dinosaur shirt watches from doorway",
+        "recoveryQuery": "horror bathroom scene gray long-fingered hand grips woman's raised wrist",
+        "recoveryMomentIndex": 5,
+        "titleIsGuess": true,
+        "titles": [
+          "The Curse of La Llorona",
+          "Проклятие плачущей"
+        ],
+        "year": 2019,
+        "query": "The Curse of La Llorona 2019 bathtub scene girl underwater boy dinosaur shirt Linda Cardellini",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 18770,
+      "usage": {
+        "promptTokenCount": 3999,
+        "candidatesTokenCount": 601,
+        "totalTokenCount": 4600
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "The Curse of La Llorona",
+            "year": 2019,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              3,
+              5
+            ],
+            "observedMatch": "Vannadagi qizning sochida shampun ko‘pigi bor. Keyin u suv ostida og‘zini katta ochadi, ayol esa uni ko‘k sochiqqa o‘raydi. 5-manba sarlavhasida aynan qiz sochini onasi yuvyapti deb o‘ylaydigan sahna tasvirlangan, 3-manba esa filmdagi vanna sahnasini alohida tilga oladi.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": true,
+        "title": "The Curse of La Llorona",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2019,
+        "confidence": "high",
+        "answer": "Bu — The Curse of La Llorona (2019). Vannada qiz sochini onasi yuvyapti deb o‘ylaydigan sahna videodagi lavhaga mos keladi.",
+        "sourceIndexes": [
+          3,
+          5,
+          4
+        ],
+        "language": "uz",
+        "summary": "Yolg‘iz ona ikki farzandini oq kiyimli yig‘loqi ayoldan himoya qilishga urinadi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 0,
+            "sourceIndex": 5,
+            "sourceQuote": "The Curse of La Llorona: She Thought It Was Her Mother Washing Hair Until She Realized",
+            "explanation": "Vannada ko‘zlarini yumgan qizning ho‘l sochlaridagi shampun ko‘pigi sarlavhada tasvirlangan soch yuvish sahnasiga mos keladi.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 2,
+            "sourceIndex": 3,
+            "sourceQuote": "The movie has some terrific moments… the bathtub scene, the aforementioned kids in the car scene, and a nifty bit with Sam and an umbrella.",
+            "explanation": "Sharh filmdagi vanna sahnasini alohida tilga oladi. Qizning suv ostidagi kadri shu moslikni qo‘shimcha ravishda kuchaytiradi.",
+            "distinctive": false
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "The Curse of La Llorona 2019 bathtub scene girl underwater boy dinosaur shirt Linda Cardellini",
+      "organic": [
+        {
+          "title": "The Curse of La Llorona",
+          "link": "https://en.wikipedia.org/wiki/The_Curse_of_La_Llorona",
+          "displayedLink": "https://en.wikipedia.org › wiki › The_Curse_of_La_Llorona",
+          "snippet": "Based on the Latin American folklore of La Llorona, the film stars Linda Cardellini, Raymond Cruz, and Patricia Velásquez, and follows a mother in 1973 Los ...",
+          "position": 1
+        },
+        {
+          "title": "The Curse of La Llorona (2019)",
+          "link": "https://m.imdb.com/title/tt4913966/",
+          "displayedLink": "https://m.imdb.com › title › tt4913966",
+          "snippet": "Ignoring the eerie warning of a troubled mother suspected of child endangerment, a social worker and her own small kids are soon drawn into a frightening ...",
+          "position": 2
+        },
+        {
+          "title": "The Curse of La Llorona - Parents' Guide & Movie Review",
+          "link": "https://www.commonsensemedia.org/movie-reviews/the-curse-of-la-llorona",
+          "displayedLink": "https://www.commonsensemedia.org › movie-reviews › the-curse-of-la-llorona",
+          "snippet": "Parents need to know that The Curse of La Llorona is a supernatural horror movie that's connected to the Conjuring universe.",
+          "date": "Oct 8, 2026",
+          "rating": 3,
+          "ratingCount": 14,
+          "position": 3
+        },
+        {
+          "title": "The Curse of La Llorona (2019) Review",
+          "link": "https://scariesthings.com/2019/05/16/erics-review-the-curse-of-la-llorona-2019/",
+          "displayedLink": "https://scariesthings.com › 2019 › ... › erics-review-the-curse-of-l...",
+          "snippet": "The movie has some terrific moments… the bathtub scene, the aforementioned kids in the car scene, and a nifty bit with Sam and an umbrella.",
+          "date": "May 16, 2019",
+          "position": 4
+        },
+        {
+          "title": "The Curse of La Llorona (2019)",
+          "link": "https://alexonfilm.com/2019/12/24/the-curse-of-la-llorona-2019/",
+          "displayedLink": "https://alexonfilm.com › 2019 › ... › the-curse-of-la-llorona-2019",
+          "snippet": "*. Basically single mom (Linda Cardelinni) has to protect her two young children from the weeping woman in white. Well, she works for family ...",
+          "date": "Dec 24, 2019",
+          "position": 5
+        },
+        {
+          "title": "The Curse of La Llorona: She Thought It Was Her Mother Washing Hair Until She Realized",
+          "link": "https://www.facebook.com/100068761596789/videos/the-curse-of-la-llorona-2019-takes-the-terrifying-latin-american-legend-of-the-w/2342389623239948/",
+          "displayedLink": "https://www.facebook.com › 100068761596789 › ... › 2342389623239948",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-08T11:58:53.903Z",
+  "model": "gpt-6.2-sol",
+  "metadata": {
+    "durationSeconds": 83.127438,
+    "sizeBytes": 5283692,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "The Curse of La Llorona",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2019,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "The Curse of La Llorona (2019) Review",
+        "url": "https://scariesthings.com/2019/05/16/erics-review-the-curse-of-la-llorona-2019/"
+      },
+      {
+        "title": "The Curse of La Llorona: She Thought It Was Her Mother Washing Hair Until She Realized",
+        "url": "https://www.facebook.com/100068761596789/videos/the-curse-of-la-llorona-2019-takes-the-terrifying-latin-american-legend-of-the-w/2342389623239948/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "The Curse of La Llorona (2019) Review",
+        "url": "https://scariesthings.com/2019/05/16/erics-review-the-curse-of-la-llorona-2019/"
+      },
+      {
+        "title": "The Curse of La Llorona: She Thought It Was Her Mother Washing Hair Until She Realized",
+        "url": "https://www.facebook.com/100068761596789/videos/the-curse-of-la-llorona-2019-takes-the-terrifying-latin-american-legend-of-the-w/2342389623239948/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Yolg‘iz ona ikki farzandini oq kiyimli yig‘loqi ayoldan himoya qilishga urinadi.",
+        "sources": [
+          {
+            "title": "The Curse of La Llorona (2019) Review",
+            "url": "https://scariesthings.com/2019/05/16/erics-review-the-curse-of-la-llorona-2019/"
+          },
+          {
+            "title": "The Curse of La Llorona: She Thought It Was Her Mother Washing Hair Until She Realized",
+            "url": "https://www.facebook.com/100068761596789/videos/the-curse-of-la-llorona-2019-takes-the-terrifying-latin-american-legend-of-the-w/2342389623239948/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-08T12:00:05.136Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-08T12:00:05.141Z",
+  "reportedCredits": 1
+}

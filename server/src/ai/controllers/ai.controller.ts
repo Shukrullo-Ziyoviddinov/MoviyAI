@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
 import { z } from 'zod';
-import { chatWithGemma } from '../services/gemma.service.js';
-import { analyzeWithGemini } from '../services/gemini.service.js';
-import { AiServiceError } from '../services/google-ai.service.js';
+import { chatWithAI } from '../services/chat.service.js';
+import { analyzeMedia } from '../services/media-analysis.service.js';
+import { AiServiceError } from '../services/openai.service.js';
 
 const chatSchema = z.object({
   text: z.string().trim().max(20_000).default(''),
@@ -38,11 +38,11 @@ export async function chat(req: Request, res: Response) {
   }
   try {
     const result = files.length
-      ? await analyzeWithGemini({
+      ? await analyzeMedia({
         ...parsed.data,
         media: files.map(file => ({ mimeType: file.mimetype, data: file.buffer })),
       })
-      : await chatWithGemma(parsed.data);
+      : await chatWithAI(parsed.data);
     res.json({ ok: true, data: { role: 'model', ...result } });
   } catch (error) {
     if (!(error instanceof AiServiceError)) throw error;

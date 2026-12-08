@@ -3,13 +3,14 @@ import {verifiedCatalogMatch} from '../utils/verified-catalog-match.js';
 import {animationHypotheses,animationFrameTimes,animationClueSchema,animationCandidateQuery,neutralAnimationQuery,ANIMATION_DISCOVERY_POLICY} from '../utils/animation-discovery.js';
 import {serperStage} from '../utils/serper-usage.js';
 import {moviePosterQuery} from '../utils/movie-poster-query.js';
-import {actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,VIDEO_RECONCILIATION_POLICY,VIDEO_EDITED_MEDIA_POLICY,VIDEO_FRAME_REVIEW_POLICY,recognitionReviewFrameTimes,recognitionVideoFps,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence,VIDEO_OBSERVATION_FIRST,VIDEO_INDEPENDENT_VERIFICATION,VIDEO_SOURCE_EVIDENCE} from '../utils/video-recognition-policy.js';
+import {namedVideoSearchHint,actorAnchoredVideoMatch,mergeVideoDiscoverySources,videoSourceLeadQuery,supportedReviewCandidates,VIDEO_RECONCILIATION_POLICY,VIDEO_EDITED_MEDIA_POLICY,VIDEO_FRAME_REVIEW_POLICY,recognitionReviewFrameTimes,recognitionVideoFps,indexedVideoMoments,videoSearchPlan,videoRecoveryQuery,hasVideoMatchEvidence,VIDEO_OBSERVATION_FIRST,VIDEO_INDEPENDENT_VERIFICATION,VIDEO_SOURCE_EVIDENCE} from '../utils/video-recognition-policy.js';
 import {operationSignal,chatCheckpoint,checkpointKey,isFreshRecognition,isRejectedRecognition} from '../utils/chat-operation.js';
 import {researchMovieSources,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from './movie-source-research.service.js';
-import { GoogleGenAI, type Part } from '@google/genai';
+import { OpenAIProvider } from '../services/openai-provider.js';
+import type { Part } from '../types/provider.types.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../config/ai.config.js';
-import { AiServiceError } from './google-ai.service.js';
+import { AiServiceError } from './openai.service.js';
 import { searchWeb, searchImages } from './serper.service.js';
 import type { ChatImageInput, ChatImageUrl, MovieSearchResult } from '../types/movie-search.types.js';
 import { dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier } from './movie-dossier.js';
@@ -21,7 +22,6 @@ import {briefMovieResponse} from './movie-brief.service.js';
 import {ChatFailure,chatFailureCode,type ChatProgress} from '../types/chat-progress.types.js';
 import {videoEndOffset} from '../utils/video-offset.js';
 import {isDailyProviderQuota,PROVIDER_RETRY_DELAYS,waitForProviderRetry} from '../utils/provider-retry.js';
-import {createGoogleVideoTransport} from '../transport/google-video.transport.js';
 
 const clueSchema = z.object({
   query: z.string().max(350),
@@ -88,16 +88,14 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
  const meteredsearchImages=(...args:Parameters<typeof searchImages>)=>serperStage('posters',()=>deps.searchImages(...args));
   return async function findMovieFromImages(text: string, images: (ChatImageInput | ChatImageUrl)[], onDelta?: (text: string) => void,signal?:AbortSignal,mode:'brief'|'full'=images.length?'brief':'full',onProgress?:ChatProgress) {
     const apiKey = AI_CONFIG.apiKey?.trim();
-    if (!apiKey) throw new AiServiceError('GOOGLE_AI_API_KEY sozlanmagan.');
+    if (!apiKey) throw new AiServiceError('OPENAI_API_KEY sozlanmagan.');
     const isVideo=images.some(image=>image.mimeType.startsWith('video/'));
     // Remote video retrieval/processing needs a larger per-call budget than an image.
     // Analysis and bounded verification share the existing three-minute overall deadline.
     const callTimeout=isVideo?75_000:40_000;
-    const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: callTimeout, retryOptions: { attempts: 1 } } });
+    const ai = new OpenAIProvider({ apiKey, httpOptions: { timeout: callTimeout, retryOptions: { attempts: 1 } } });
     const deadline = signal?AbortSignal.any([signal,operationSignal(180_000)]):operationSignal(180_000);
     const mediaModel=isVideo?AI_CONFIG.models.video:AI_CONFIG.models.image;
-    const videoTransport=isVideo?createGoogleVideoTransport(ai,deadline):undefined;
-    try {
     async function structuredFresh<T>(schema: z.ZodType<T>, parts: Part[], instruction: string): Promise<T> {
       let callSignal:AbortSignal|undefined;
       for(let attempt=0;attempt<=PROVIDER_RETRY_DELAYS.length;attempt++)try {
@@ -108,7 +106,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
             systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(schema),
             maxOutputTokens: (schema as unknown)===dossierSchema?8192:4096, abortSignal: callSignal,
           } };
-        const response=await (videoTransport?videoTransport.generate(request):ai.models.generateContent(request));
+        const response=await ai.models.generateContent(request);
         return schema.parse(JSON.parse(response.text ?? ''));
       } catch (error) {
         const status = (error as { status?: number })?.status;
@@ -131,7 +129,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     }
     function structured<T>(schema:z.ZodType<T>,parts:Part[],instruction:string):Promise<T>{
       const stable=parts.map(part=>part.text?{text:part.text}:part.fileData?{mime:part.fileData.mimeType,video:part.videoMetadata}:{mime:part.inlineData?.mimeType});
-      return chatCheckpoint(checkpointKey(isVideo?'structured-video-evidence-v7':'structured-v1',[instruction,stable,{model:mediaModel}]),()=>structuredFresh(schema,parts,instruction));
+      return chatCheckpoint(checkpointKey(isVideo?'structured-openai-video-v1':'structured-openai-v1',[instruction,stable,{model:mediaModel}]),()=>structuredFresh(schema,parts,instruction));
     }
     const mediaParts: Part[] = images.map(image => 'fileUri' in image
       ? { fileData: { mimeType: image.mimeType, fileUri: image.fileUri },...(image.mimeType.startsWith('video/')?{videoMetadata:{fps:recognitionVideoFps(image.analysisSeconds??image.durationSeconds??180),startOffset:'0s',endOffset:videoEndOffset(image.analysisSeconds??image.durationSeconds??180)}}:{}) }
@@ -141,7 +139,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       const video=images.find(image=>'fileUri' in image&&image.mimeType.startsWith('video/'));
       if(!video||!('fileUri' in video))return Promise.resolve([] as Part[]);
       const duration=video.analysisSeconds??video.durationSeconds??180;
-      return frameTask??=(deps.reviewFrames??videoReviewFrames)(video.fileUri,video.mimeType,duration,AbortSignal.any([deadline,operationSignal(20000)]),characterView?animationFrameTimes(clues.moments??[],duration):recognitionReviewFrameTimes(clues.moments??[],duration,'recoveryMomentIndex' in clues?clues.recoveryMomentIndex as number|null:undefined));
+      return frameTask??=(!deps.reviewFrames?ai.videoFrames?.(video.fileUri):undefined)??(deps.reviewFrames??videoReviewFrames)(video.fileUri,video.mimeType,duration,AbortSignal.any([deadline,operationSignal(20000)]),characterView?animationFrameTimes(clues.moments??[],duration):recognitionReviewFrameTimes(clues.moments??[],duration,'recoveryMomentIndex' in clues?clues.recoveryMomentIndex as number|null:undefined));
     }
     async function completeCachedLinks(movie:MovieSearchResult) {
       if(!images.length&&!movie.uzbekLinks?.length) {
@@ -179,7 +177,8 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     const plan=isVideo?videoSearchPlan(discoveryClues,images[0]&&'fileUri' in images[0]?images[0].analysisSeconds??images[0].durationSeconds??180:180):undefined;
     const moments=plan?.moments??[];
     const untimedObservations=plan?.untimedObservations??[];
-    const primaryQuery=isVideo?plan?.primary??'':clues.searchable?clues.query.trim():'';
+    const namedHint=isVideo?namedVideoSearchHint(clues):undefined;
+    const primaryQuery=isVideo?namedHint??plan?.primary??'':clues.searchable?clues.query.trim():'';
     const canSearch=Boolean(primaryQuery);
     const catalogTitles=[...new Set([...(clues.titles??[]),...animationTitles])];
     if (!isFreshRecognition() && (clues.searchable||animationTitles.length) && catalogTitles.length && deps.findCatalogChatCandidates) {
@@ -214,7 +213,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     const search = canSearch
       ? await meteredSearch(primaryQuery, { num: 6 }) : { organic: [] };
     let localizedResults: typeof search.organic = [];
-    let sceneQuery=animationRecovery??plan?.recovery;
+    let sceneQuery=animationRecovery??(namedHint?plan?.primary:plan?.recovery);
     if (!isVideo && search.organic?.length && clues.searchable) {
       try { localizedResults = (await meteredSearch(`${clues.query} o'zbek tilida kino nomi`, { num: 4, hl: 'uz', gl: 'uz' })).organic; }
       catch { /* Original sources remain usable if localized-name search fails. */ }
@@ -236,7 +235,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       let reviewed=await structured(frameReviewSchema,[...frames,{text:JSON.stringify(reviewContext)}],reviewInstruction);
       const select=(assessment:z.infer<typeof frameReviewSchema>)=>{
         const eligible=supportedReviewCandidates(assessment.candidateChecks,sources).filter(candidate=>candidate.sceneFit==='consistent'&&candidate.sceneConfidence==='high'&&
-          hasVideoMatchEvidence({visualFit:candidate.sceneFit,sourceIndexes:candidate.sourceIndexes,evidence:candidate.evidenceIndexes.flatMap(index=>assessment.evidence[index]?[assessment.evidence[index]]:[])},moments,sources));
+          hasVideoMatchEvidence({title:candidate.title,visualFit:candidate.sceneFit,sourceIndexes:candidate.sourceIndexes,evidence:candidate.evidenceIndexes.flatMap(index=>assessment.evidence[index]?[assessment.evidence[index]]:[])},moments,sources));
         if(eligible.length!==1)return null;
         const candidate=eligible[0],sameTitle=assessment.title.trim().toLowerCase()===candidate.title.trim().toLowerCase();
         return {...assessment,matched:true,title:candidate.title,year:candidate.year,confidence:'high' as const,visualFit:'consistent' as const,
@@ -391,7 +390,6 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     if (!answer.trim()) throw new AiServiceError('Kino qidiruvi javob qaytarmadi.');
     onDelta?.(answer);
     return { text: answer, model: mediaModel, movie };
-    } finally { await videoTransport?.dispose(); }
   };
 }
 export const findMovieFromImages = createImageMovieSearch();

@@ -79,10 +79,10 @@ test('provider/storage error keeps checkpoints and retries with backoff; restart
 
 test('worker retains safe provider/stage/status for a retried failure without persisting secret SDK text',async()=>{
  const h=harness();await createCatalogWorker({jobs:h.jobs,now:h.now,dispatch:async()=>0,
-  process:()=>catalogOperation({provider:'google',stage:'actor-facts',model:'test-model'},async()=>{throw Object.assign(Error('SECRET_KEY private user message'),{status:503});}),
+  process:()=>catalogOperation({provider:'openai',stage:'actor-facts',model:'test-model'},async()=>{throw Object.assign(Error('SECRET_KEY private user message'),{status:503});}),
  }).runOnce();
  assert.equal(h.row.status,'retry');assert.equal(h.row.next,30000);
- assert.match(h.row.issues[0].message,/provider=google, stage=actor-facts, status=503/);
+ assert.match(h.row.issues[0].message,/provider=openai, stage=actor-facts, status=503/);
  assert.doesNotMatch(JSON.stringify(h.row.issues),/SECRET_KEY|private user message/);
 });
 

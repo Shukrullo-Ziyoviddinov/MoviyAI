@@ -2,7 +2,7 @@
 
 ## Configuration
 
-Existing `TELEGRAM_BOT_TOKEN`, `GOOGLE_AI_API_KEY`, `SERPER_API_KEY`, `MONGODB_URI`
+Existing `TELEGRAM_BOT_TOKEN`, `OPENAI_API_KEY`, `SERPER_API_KEY`, `MONGODB_URI`
 and `PUBLIC_URL` remain server-only. Add:
 
 ```env
@@ -67,7 +67,7 @@ rejected; send them as Telegram videos instead.
 Updates are persisted before webhook acknowledgement. A database-backed per-chat
 lease and chronological queue prevent concurrent bot replies from mixing context.
 Responses are persisted before sending Telegram notifications; a delivery retry
-does not repeat Gemini analysis. Telegram `retry_after` is respected, and each
+does not repeat OpenAI analysis. Telegram `retry_after` is respected, and each
 acknowledged text chunk has a saved delivery cursor. Permanent 400/403 delivery
 errors end that update instead of blocking later requests. An ambiguous Telegram send timeout can still
 cause a duplicate notification because `sendMessage` has no idempotency key.

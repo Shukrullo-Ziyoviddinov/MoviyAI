@@ -1,7 +1,7 @@
 import { AI_CONFIG } from '../config/ai.config.js';
 import { MEDIA_ANALYSIS_POLICY } from '../config/ai-policy.js';
 import type { AiMediaRequest, AiResult } from '../types/ai.types.js';
-import { AiServiceError, generateAiResponse, historyContents } from './google-ai.service.js';
+import { AiServiceError, generateAiResponse, historyContents } from './openai.service.js';
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg', 'image/png', 'image/webp',
@@ -9,7 +9,7 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 const MAX_INLINE_BYTES = 15 * 1024 * 1024;
 
-export function analyzeWithGemini(request: AiMediaRequest): Promise<AiResult> {
+export function analyzeMedia(request: AiMediaRequest): Promise<AiResult> {
   if (!request.media.length) throw new AiServiceError('Rasm yoki video talab qilinadi.');
   let totalBytes = 0;
   for (const item of request.media) {

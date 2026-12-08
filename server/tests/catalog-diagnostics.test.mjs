@@ -5,10 +5,10 @@ import {createCatalogMediaService} from '../dist/ai/catalog/services/catalog-med
 test('nested stages preserve exact provider/model/status and discard all raw private error data',async()=>{
  const raw=Object.assign(Error('SECRET_KEY private chat https://r2.example/file?signature=SECRET'),{status:503,headers:{authorization:'SECRET'}});
  try{
-  await catalogOperation({provider:'internal',stage:'enrichment'},()=>catalogOperation({provider:'google',stage:'actor-facts',model:'configured-model'},async()=>{throw raw;}));
+  await catalogOperation({provider:'internal',stage:'enrichment'},()=>catalogOperation({provider:'openai',stage:'actor-facts',model:'configured-model'},async()=>{throw raw;}));
   assert.fail('must fail');
  }catch(error){
-  assert.deepEqual(catalogFailureDetails(error),{provider:'google',stage:'actor-facts',model:'configured-model',providerStatus:503,errorKind:'http'});
+  assert.deepEqual(catalogFailureDetails(error),{provider:'openai',stage:'actor-facts',model:'configured-model',providerStatus:503,errorKind:'http'});
   assert.doesNotMatch(JSON.stringify({error,details:catalogFailureDetails(error)}),/SECRET|private chat|signature|authorization/);
  }
 });

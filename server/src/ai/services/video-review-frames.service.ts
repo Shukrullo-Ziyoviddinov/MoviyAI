@@ -1,6 +1,6 @@
 import {readFile,stat} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
-import type {Part} from '@google/genai';
+import type {Part} from '../types/provider.types.js';
 import {copyR2Video,trustedR2VideoSource} from '../transport/r2-video-source.js';
 import {acquireVideoUploadSlot} from '../transport/video-upload-gate.js';
 import {videoTools} from '../video-import/config/video-tools.config.js';
@@ -16,13 +16,21 @@ export function reviewFrameTimes(seconds:number,preferred?:number[]){
 /** Local bounded JPEGs; FFmpeg never receives a remote URL or application secrets. */
 export async function extractLocalReviewFrames(path:string,seconds:number,signal:AbortSignal,preferred?:number[]):Promise<Part[]>{
  const times=reviewFrameTimes(seconds,preferred);if(!times.length)return [];
+ return extractFrameSet(path,times,signal,640);
+}
+/** Twelve chronological frames for the OpenAI video input, kept out of MongoDB. */
+export function extractLocalRecognitionFrames(path:string,seconds:number,signal:AbortSignal):Promise<Part[]>{
+ if(!Number.isFinite(seconds)||seconds<=0||seconds>180)return Promise.resolve([]);
+ return extractFrameSet(path,Array.from({length:12},(_,index)=>Math.max(0,seconds*(index+0.5)/12)),signal,960);
+}
+async function extractFrameSet(path:string,times:number[],signal:AbortSignal,width:number):Promise<Part[]>{
  const workspace=await createVideoWorkspace();
  try{
   const parts:Part[]=[];
   for(const [index,time] of times.entries()){
    signal.throwIfAborted();const target=join(workspace.directory,`frame-${index}.jpg`);
    await runVideoProcess(videoTools().ffmpeg,['-nostdin','-hide_banner','-loglevel','error','-threads','1','-protocol_whitelist','file',
-    '-ss',String(time),'-i',path,'-frames:v','1','-an','-sn','-dn','-vf','scale=640:640:force_original_aspect_ratio=decrease,format=yuvj420p',
+    '-ss',String(time),'-i',path,'-frames:v','1','-an','-sn','-dn','-vf',`scale=${width}:${width}:force_original_aspect_ratio=decrease,format=yuvj420p`,
     '-filter_threads','1','-threads','1','-q:v','3','-y',target],{cwd:dirname(target),signal,timeoutMs:8000});
    // Audio may outlast the final video frame. Keep earlier decoded frames when
    // FFmpeg reaches EOF successfully without producing this final JPEG.

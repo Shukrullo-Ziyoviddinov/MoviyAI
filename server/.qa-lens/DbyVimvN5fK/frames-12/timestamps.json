@@ -1,0 +1,65 @@
+{
+  "durationSeconds": 35.93,
+  "frames": [
+    {
+      "file": "frame-01.jpg",
+      "seconds": 1.847,
+      "sharpness": 693
+    },
+    {
+      "file": "frame-02.jpg",
+      "seconds": 4.141,
+      "sharpness": 1624
+    },
+    {
+      "file": "frame-03.jpg",
+      "seconds": 7.135,
+      "sharpness": 1981
+    },
+    {
+      "file": "frame-04.jpg",
+      "seconds": 10.13,
+      "sharpness": 730
+    },
+    {
+      "file": "frame-05.jpg",
+      "seconds": 13.474,
+      "sharpness": 753
+    },
+    {
+      "file": "frame-06.jpg",
+      "seconds": 16.118,
+      "sharpness": 1446
+    },
+    {
+      "file": "frame-07.jpg",
+      "seconds": 19.812,
+      "sharpness": 1233
+    },
+    {
+      "file": "frame-08.jpg",
+      "seconds": 22.806,
+      "sharpness": 1053
+    },
+    {
+      "file": "frame-09.jpg",
+      "seconds": 25.1,
+      "sharpness": 355
+    },
+    {
+      "file": "frame-10.jpg",
+      "seconds": 28.445,
+      "sharpness": 1605
+    },
+    {
+      "file": "frame-11.jpg",
+      "seconds": 31.439,
+      "sharpness": 367
+    },
+    {
+      "file": "frame-12.jpg",
+      "seconds": 34.783,
+      "sharpness": 695
+    }
+  ]
+}

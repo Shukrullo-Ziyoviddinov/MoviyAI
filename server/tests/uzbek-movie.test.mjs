@@ -53,17 +53,17 @@ test('Uzbek dub follow-ups request a real lookup; general social replies do not'
 const source=readFileSync(new URL('../dist/ai/services/uzbek-movie.service.js',import.meta.url),'utf8').replace(/^import .*;$/gm,'').replace(/\bexport /g,'');
 function harness({badYear=false,wrongFilm=false,unavailable=false,imageError=false,transientError=false,recoverAlias=false}={}){
  const calls=[];const searchQueries=[];let queries=0;
- class GoogleGenAI{models={generateContent:async request=>{if(request.config.maxOutputTokens===300)return {text:JSON.stringify({queries:[recoverAlias?'SupportedLocalName 2014':'Interstellar 2014 uzbek']})};calls.push(request);if(transientError&&calls.length===1)throw Error('Temporary provider failure');if(imageError&&request.contents[0].parts.some(part=>part.fileData))throw Error('Poster inaccessible');return {text:JSON.stringify({matches:[{index:0,title:'Interstellar',sameFilm:!wrongFilm,yearConfirmed:!badYear,identityEvidence:'Interstellar, 2014, Christopher Nolan'},{index:99,title:'Invented',sameFilm:true,yearConfirmed:true,identityEvidence:'Invented evidence string'}]})};}};}
+ class OpenAIProvider{models={generateContent:async request=>{if(request.config.maxOutputTokens===300)return {text:JSON.stringify({queries:[recoverAlias?'SupportedLocalName 2014':'Interstellar 2014 uzbek']})};calls.push(request);if(transientError&&calls.length===1)throw Error('Temporary provider failure');if(imageError&&request.contents[0].parts.some(part=>part.fileData))throw Error('Poster inaccessible');return {text:JSON.stringify({matches:[{index:0,title:'Interstellar',sameFilm:!wrongFilm,yearConfirmed:!badYear,identityEvidence:'Interstellar, 2014, Christopher Nolan'},{index:99,title:'Invented',sameFilm:true,yearConfirmed:true,identityEvidence:'Invented evidence string'}]})};}};}
  const searchWeb=async query=>{queries++;searchQueries.push(query);if(recoverAlias&&!query.includes('SupportedLocalName'))return {organic:[]};return {organic:[{title:'Movie',link:query.includes('site:uzmovi.net')?valid:'https://untrusted.example/film'}]};};
  const readPage=async url=>unavailable?null:{url,title:'Interstellar Uzbek tilida',text:'Interstellar, 2014, Christopher Nolan',posterUrl:'https://uzmovi.net/uploads/poster.jpg'};
- const api=serviceFunction('GoogleGenAI','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(GoogleGenAI,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
+ const api=serviceFunction('OpenAIProvider','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(OpenAIProvider,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
  return {api,calls,searchQueries,queries:()=>queries};
 }
 const film={title:'Interstellar',titleUz:null,titleRu:null,year:2014};
 
 for(const rejectCombined of [false,true])test(`combined discovery ${rejectCombined?'rejects a wrong film and preserves per-site fallback':'finds all five sites with one search'}`,async()=>{
  const sites=['uzmovi.net','asilmedia.org','kinochilar.com','kino-olami.uz','playuz.net'];const queries=[];const reads=[];
- class GoogleGenAI{models={generateContent:async request=>{
+ class OpenAIProvider{models={generateContent:async request=>{
   const data=JSON.parse(request.contents[0].parts.find(part=>part.text?.startsWith('{')).text);
   return {text:JSON.stringify({matches:data.pages.map((page,index)=>({index,title:'Interstellar',sameFilm:!page.text.includes('Wrong film'),yearConfirmed:true,identityEvidence:'Interstellar 2014 Christopher Nolan'}))})};
  }};}
@@ -72,7 +72,7 @@ for(const rejectCombined of [false,true])test(`combined discovery ${rejectCombin
   return {organic:(combined?sites:site?[site]:[]).map(site=>({title:'Film',link:`https://${site}/${combined&&rejectCombined?'wrong':'correct'}-film.html`}))};
  };
  const readPage=async url=>{reads.push(url);return {url,title:'Interstellar Uzbek tilida',text:url.includes('wrong')?'Wrong film':'Interstellar 2014 Christopher Nolan'};};
- const api=serviceFunction('GoogleGenAI','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(GoogleGenAI,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
+ const api=serviceFunction('OpenAIProvider','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(OpenAIProvider,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
  const links=await api({...film,titleUz:'Interstellar'});
  assert.equal(links.length,5);assert.ok(links.every(link=>link.url.includes('correct')));
  assert.equal(queries.length,rejectCombined?6:1);assert.equal(new Set(reads).size,reads.length);

@@ -84,14 +84,14 @@ test('complete actor evidence needs no Serper search and profile portraits avoid
 });
 
 test('real actor enrichment boundaries distinguish Google 503 from Serper 503',async()=>{
- for(const provider of ['google','serper']){
+ for(const provider of ['openai','serper']){
   const input=fixture();const enrich=createCatalogEnricher({readSource:async()=>null,
    generate:async(_schema,payload)=>{if(payload.actor)throw Object.assign(Error('SECRET prompt'),{status:503});return translated;},
    searchWeb:async()=>{if(provider==='serper')throw Object.assign(Error('SECRET API key'),{status:503});return {organic:[]};},
    searchImages:async()=>({images:[]}),matcher:{actor:notFound,movie:notFound},
   });
   const result=await enrich(prepareCatalogDraft(input.movie,{language:'uz'}),input,AbortSignal.timeout(1000),async()=>{});
-  const info=result.actors[0].enrichmentIssue;assert.equal(info.provider,provider);assert.equal(info.stage,provider==='google'?'actor-facts':'actor-evidence');assert.equal(info.providerStatus,503);assert.doesNotMatch(JSON.stringify(info),/SECRET/);
+  const info=result.actors[0].enrichmentIssue;assert.equal(info.provider,provider);assert.equal(info.stage,provider==='openai'?'actor-facts':'actor-evidence');assert.equal(info.providerStatus,503);assert.doesNotMatch(JSON.stringify(info),/SECRET/);
  }
 });
 

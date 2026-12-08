@@ -1,0 +1,34 @@
+{
+  "model": "gpt-6.2-sol",
+  "elapsedMs": 8261,
+  "webEnabled": false,
+  "webCalls": 0,
+  "usage": {
+    "input_tokens": 7695,
+    "input_tokens_details": {
+      "cache_write_tokens": 7692,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 7692
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 128,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7823
+  },
+  "result": {
+    "title": "The Curse of La Llorona",
+    "year": 2019,
+    "confidence": "high",
+    "sceneEvidence": [
+      "A girl washing her hair in a white clawfoot bathtub is grabbed by a gray, withered hand and forced underwater.",
+      "A boy in a gray-and-navy dinosaur shirt appears in the bathroom doorway during the attack.",
+      "A woman in a dark teal top wraps the shaken girl in a blue towel, then struggles with the apparition's arm beside the tub."
+    ],
+    "alternatives": []
+  },
+  "sources": []
+}

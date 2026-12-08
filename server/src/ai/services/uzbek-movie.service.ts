@@ -1,6 +1,7 @@
 import {serperStage} from '../utils/serper-usage.js';
 import {operationSignal,chatCheckpoint,checkpointKey} from '../utils/chat-operation.js';
-import { GoogleGenAI, type Part } from '@google/genai';
+import { OpenAIProvider } from '../services/openai-provider.js';
+import type { Part } from '../types/provider.types.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../config/ai.config.js';
 import { searchWeb } from './serper.service.js';
@@ -93,7 +94,7 @@ export function createUzbekMovieSearch(deps:{searchWeb:typeof searchWeb;readPage
  return async function lookup(film:Identity, referenceParts:Part[]=[],expanded=false):Promise<UzbekMovieLink[]>{
   const series=isSeriesIdentity(film);film={...film,mediaType:series?'series':'movie'};
   if(!AI_CONFIG.apiKey)return [];
-  const ai=new GoogleGenAI({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:20000,retryOptions:{attempts:1}}});
+  const ai=new OpenAIProvider({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:20000,retryOptions:{attempts:1}}});
   async function widerSearch():Promise<UzbekMovieLink[]> {
    if(expanded)return [];
    try {

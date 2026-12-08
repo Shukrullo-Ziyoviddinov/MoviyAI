@@ -1,0 +1,358 @@
+{
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 4496,
+      "usage": {
+        "promptTokenCount": 8561,
+        "candidatesTokenCount": 465,
+        "totalTokenCount": 9026,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 7553
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 1008
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 0,
+            "observation": "A young girl washes her hair in a freestanding bathtub in a dimly lit bathroom.",
+            "dialogue": null
+          },
+          {
+            "seconds": 5,
+            "observation": "A spectral pale hand with dark fingernails emerges from behind the bathtub, reaching towards the girl.",
+            "dialogue": null
+          },
+          {
+            "seconds": 38,
+            "observation": "The girl is pulled underwater by an unseen entity and gasps for air when brought back up.",
+            "dialogue": null
+          },
+          {
+            "seconds": 46,
+            "observation": "A woman rushes into the bathroom and rescues the child from the bathtub, clutching her in shock.",
+            "dialogue": null
+          },
+          {
+            "seconds": 115,
+            "observation": "A boy points towards the bathroom door as a terrifying pale spirit shrieks and lunges forward.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "A young girl in a bathtub attacked by a supernatural entity",
+          "A pale spirit with dark hair and yellow eyes",
+          "A mother and son trying to protect the child from a haunting",
+          "Suspenseful horror scenes set in a modern home bathroom"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "girl taking bath attacked by spirit",
+          "mother rescuing child from bathtub",
+          "creepy pale ghost hand reaching over bathtub"
+        ],
+        "actorHypotheses": [],
+        "sceneQuery": "horror movie girl bathtub ghost attack",
+        "recoveryQuery": "horror scene girl bathtub ghost pale hand",
+        "recoveryMomentIndex": 1,
+        "titleIsGuess": false,
+        "titles": [],
+        "year": null,
+        "query": "horror movie girl bathtub ghost attack",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 3395,
+      "usage": {
+        "promptTokenCount": 6341,
+        "candidatesTokenCount": 264,
+        "totalTokenCount": 6605,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1941
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "13 Ghosts",
+            "year": 2001,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              5
+            ],
+            "observedMatch": "A character in a freestanding bathtub in a tiled bathroom experiencing a terrifying ghostly encounter with a pale entity.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "13 Ghosts",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2001,
+        "confidence": "low",
+        "answer": "Ushbu videodagi lavha «13 Ghosts» (2001) filmidagi vanna sahnasiga o‘xshaydi.",
+        "sourceIndexes": [
+          5
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 2416,
+      "usage": {
+        "promptTokenCount": 6752,
+        "candidatesTokenCount": 285,
+        "totalTokenCount": 7037,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2352
+          },
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "13 Ghosts",
+            "year": 2001,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              5
+            ],
+            "observedMatch": "A character in a freestanding bathtub in a bathroom with a ghostly encounter.",
+            "contradictions": [
+              "No direct snippet quote is available to verify the exact bathtub sequence in the text."
+            ],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "unknown",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "13 Ghosts",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2001,
+        "confidence": "low",
+        "answer": "Ushbu kadrlar bo‘yicha film aniq tasdiqlanmadi. Qo'shimcha ma'lumot yoki aniqroq sahna tavsifi kerak.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "elapsedMs": 2404,
+      "usage": {
+        "promptTokenCount": 6787,
+        "candidatesTokenCount": 266,
+        "totalTokenCount": 7053,
+        "promptTokensDetails": [
+          {
+            "modality": "IMAGE",
+            "tokenCount": 4400
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 2387
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "13 Ghosts",
+            "year": 2001,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              9
+            ],
+            "observedMatch": "The bathtub scene matches the iconic bathroom attack from 13 Ghosts where a ghost attacks someone in the bath.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "original",
+        "matched": false,
+        "title": "",
+        "titleUz": null,
+        "titleRu": null,
+        "year": null,
+        "confidence": "low",
+        "answer": "Kanalimizda taqdim etilgan ma'lumotlarga ko'ra ushbu sahna aniq bir filmga to'liq ulanmadi, iltimos boshqa kadr yoki tavsif yuboring.",
+        "sourceIndexes": [],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "horror scene girl bathtub ghost pale hand movie scene",
+      "organic": [
+        {
+          "title": "11 Scariest Horror Movie Bath Scenes, Ranked",
+          "link": "https://horror.land/11-scariest-bath-scenes-in-horror-movie-history/",
+          "displayedLink": "https://horror.land › 11-scariest-bath-scenes-in-...",
+          "snippet": "Jack encounters a ghost of a young beautiful naked woman in the bathtub, who rises to greet him and slowly moves in for a kiss.",
+          "date": "Aug 10, 2018",
+          "position": 1
+        },
+        {
+          "title": "The Bathtub Scare Scene - The Exorcist: Believer - Movie Clip Watch ...",
+          "link": "https://www.facebook.com/movieclips/videos/the-exorcist-believer-movie-clip-the-bathtub-scare-scene-tm-universalpictures/860140599604120/",
+          "displayedLink": "https://www.facebook.com › movieclips › ... › 860140599604120",
+          "position": 2
+        },
+        {
+          "title": "Looking for a horror movie scene: man finds his girlfriend “Laura” in the bathroom being thrown by an invisible force",
+          "link": "https://www.reddit.com/r/HorrorMovies/comments/1op9281/looking_for_a_horror_movie_scene_man_finds_his/",
+          "displayedLink": "https://www.reddit.com › r › ... › looking_for_a_horror_movie_...",
+          "snippet": "Looking for a horror movie scene: man finds his girlfriend “Laura” in the bathroom being thrown by an invisible force. Hi everyone, I'm trying ...",
+          "position": 3
+        },
+        {
+          "title": "Rest in Pieces (1987) Creepy Bath Scene | Horror Watchers",
+          "link": "https://www.facebook.com/horrorwatchers/videos/rest-in-pieces-1987-creepy-bath-scene/172009935746862/",
+          "displayedLink": "https://www.facebook.com › horrorwatchers › ... › 172009935746862",
+          "snippet": "While washing her hair, she feels a mysterious, ghostly hand touch her hair and shoulder, causing her to panic. ... A pale, dark-haired ghost ...",
+          "position": 4
+        },
+        {
+          "title": "10 Terrifying Bath Scenes in Horror Movies",
+          "link": "https://www.flickeringmyth.com/10-terrifying-bath-scenes-in-horror-movies/",
+          "displayedLink": "https://www.flickeringmyth.com › 10-terrifying-bath-scenes-i...",
+          "snippet": "Casey Chong presents a selection of terrifying bath scenes from horror movies… Taking a bath is supposed to be a relaxing me-time moment.",
+          "date": "Dec 20, 2025",
+          "position": 5
+        },
+        {
+          "title": "When the bathroom stops being a “safe place”…  This iconic bathtub scene from 13 Ghosts will make you check behind the shower curtain tonight. Don't blink, don't scroll",
+          "link": "https://www.instagram.com/reel/DRkQkUgk8dJ/?hl=en",
+          "displayedLink": "https://www.instagram.com › reel › DRkQkUgk8dJ",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    {
+      "query": "horror movie girl bathtub ghost attack",
+      "organic": [
+        {
+          "title": "11 Scariest Horror Movie Bath Scenes, Ranked",
+          "link": "https://horror.land/11-scariest-bath-scenes-in-horror-movie-history/",
+          "displayedLink": "https://horror.land › 11-scariest-bath-scenes-in-...",
+          "snippet": "Jack encounters a ghost of a young beautiful naked woman in the bathtub, who rises to greet him and slowly moves in for a kiss.",
+          "date": "Aug 10, 2018",
+          "position": 1
+        },
+        {
+          "title": "SLITHER | Bathtub Attack (2006) Movie CLIP HD",
+          "link": "https://www.youtube.com/watch?v=jh9KKXR0I3s",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "people find mutilated livestock and a woman goes missing, Sheriff Bill Pardy discovers an alien organism. CAST: Nathan Fillion, Michael , ...",
+          "position": 2
+        },
+        {
+          "title": "Horror Movie With Bloody Bathtub Woman, Made No Later than 2006",
+          "link": "https://www.reddit.com/r/whatsthemoviecalled/comments/156t03x/horror_movie_with_bloody_bathtub_woman_made_no/",
+          "displayedLink": "https://www.reddit.com › r › ... › horror_movie_with_bloody_ba...",
+          "snippet": "Horror movie with a boy who sees a ghost woman in a bathtub filled with blood and starts saying “she” over and over 3",
+          "sitelinks": [
+            {
+              "title": "Help me find this movie with a girl in a bathtub with foam : r/horrorr/horror·90+ comments·4y",
+              "link": "https://www.reddit.com/r/horror/comments/tw5one/help_me_find_this_movie_with_a_girl_in_a_bathtub/"
+            },
+            {
+              "title": "Horror movie with a boy who sees a ghost woman in a bathtub filled with blood and starts saying “she” over and overr/whatisthatmovie·10+ comments·1y",
+              "link": "https://www.reddit.com/r/whatisthatmovie/comments/1mizesx/horror_movie_with_a_boy_who_sees_a_ghost_woman_in/"
+            }
+          ],
+          "position": 3
+        },
+        {
+          "title": "Little Girl Attacked by Ghost in Bathtub Horror Scene | John Riel A. Tampos",
+          "link": "https://www.facebook.com/100080883661087/videos/horrormovies-fypviral%E3%82%B7-follower-description-after-a-little-girl-was-attacked-by/1492989156066439/",
+          "displayedLink": "https://www.facebook.com › 100080883661087 › ... › 1492989156066439",
+          "snippet": "A woman and two young children are terrorized inside a dimly lit home; the woman screams as she is pulled toward a bathroom where a pale, clawed ...",
+          "position": 4
+        },
+        {
+          "title": "10 Terrifying Bath Scenes in Horror Movies",
+          "link": "https://www.flickeringmyth.com/10-terrifying-bath-scenes-in-horror-movies/",
+          "displayedLink": "https://www.flickeringmyth.com › 10-terrifying-bath-scenes-i...",
+          "snippet": "The scene in question begins with Marion Crane (Janet Leigh) taking a shower in her room at Bates Motel before she ends up getting stabbed to ...",
+          "date": "Dec 20, 2025",
+          "position": 5
+        },
+        {
+          "title": "What is the title of a late 70's early 80's horror movie with a girl drowning in a bathtub and a house being invaded by spiders?",
+          "link": "https://www.facebook.com/groups/495507144114546/posts/2593258694339370/",
+          "displayedLink": "https://www.facebook.com › groups › ... › 2593258694339370",
+          "snippet": "For some reason I keep thinking \"Staying Alive\" was in the title but of course all I get is the sequel to Saturday Night Fever.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-06T13:28:15.140Z",
+  "model": "gemini-3.5-flash-lite",
+  "metadata": {
+    "durationSeconds": 83.127438,
+    "sizeBytes": 5283692,
+    "width": 720,
+    "height": 1280,
+    "mimeType": "video/mp4",
+    "hasAudio": true
+  },
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-06T13:29:09.434Z",
+  "reportedCredits": 2
+}

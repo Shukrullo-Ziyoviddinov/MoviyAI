@@ -1,10 +1,9 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
 import {verifiedCatalogMatch} from '../dist/ai/utils/verified-catalog-match.js';
-import {createGoogleVideoTransport} from '../dist/ai/transport/google-video.transport.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
 import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
 import * as animationPolicy from '../dist/ai/utils/animation-discovery.js';
-const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','createGoogleVideoTransport','moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,createGoogleVideoTransport,moviePosterQuery,...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
+const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
 
 test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
  const h=harness({matchOverride:{visualFit:'consistent'}});
@@ -51,7 +50,7 @@ function harness({ frameAssessments=null, sourceDiscoveryLead=null, animationClu
     {productionYears:{value:'2013',sourceIndexes:[1]},countries:{value:['AQSH'],sourceIndexes:[1]},genres:{value:['Ilmiy fantastika'],sourceIndexes:[1]},runtimeMinutes:{value:169,sourceIndexes:[1]},ageRating:{value:'PG-13 (US)',sourceIndexes:[1]},synopsis:{value:'Kosmik sayohat haqida film.',sourceIndexes:[1]},directors:{value:['Christopher Nolan'],sourceIndexes:[0]},budget:{value:'USD 165 million',sourceIndexes:[2]},boxOffice:{value:'USD 700 million',sourceIndexes:[2]},imdb:{value:8.7,sourceIndexes:[0]},kinopoisk:{value:8.6,sourceIndexes:wrongRatingSource?[0]:[3]},characters:[],cast:['Matthew McConaughey','Anne Hathaway','Jessica Chastain','Michael Caine','Mackenzie Foy'].map(name=>({name,originalName:name,role:'Role',sourceIndexes:[0]}))},
   ];
   let lookups=0; let searches = 0, posters = 0;const calls=[],searchQueries=[],retryDelays=[];
-  class GoogleGenAI { models = { generateContent: async request => {calls.push(request);if(request.config.responseJsonSchema.properties.discoveryLead&&!request.config.responseJsonSchema.properties.title)return {text:JSON.stringify({discoveryLead:sourceDiscoveryLead})};if(failures[calls.length])throw Object.assign(Error('provider failed'),{status:failures[calls.length]});if(detailError&&calls.length===3)throw Error('dossier unavailable');let answer=request.config.responseJsonSchema.properties.candidateChecks&&frameAssessments?frameAssessments.shift():answers.shift();if(request.config.responseJsonSchema.properties.candidateChecks&&!answer?.candidateChecks)answer={...answer,candidateChecks:[],mediaOrigin:'unknown'};return { text: JSON.stringify(answer) };} }; }
+  class OpenAIProvider { models = { generateContent: async request => {calls.push(request);if(request.config.responseJsonSchema.properties.discoveryLead&&!request.config.responseJsonSchema.properties.title)return {text:JSON.stringify({discoveryLead:sourceDiscoveryLead})};if(failures[calls.length])throw Object.assign(Error('provider failed'),{status:failures[calls.length]});if(detailError&&calls.length===3)throw Error('dossier unavailable');let answer=request.config.responseJsonSchema.properties.candidateChecks&&frameAssessments?frameAssessments.shift():answers.shift();if(request.config.responseJsonSchema.properties.candidateChecks&&!answer?.candidateChecks)answer={...answer,candidateChecks:[],mediaOrigin:'unknown'};return { text: JSON.stringify(answer) };} }; }
   class AiServiceError extends Error {}
   const searchWeb = async query => {
     searches++;searchQueries.push(query);
@@ -65,12 +64,12 @@ function harness({ frameAssessments=null, sourceDiscoveryLead=null, animationClu
   const searchImages = async (_query, options) => { posters++; if(options.num===15)throw Object.assign(Error('Unsupported Serper image result count'),{status:400}); if (posterError) throw Error('unavailable'); return { images: manyPosters ? [{imageUrl:'https://example.com/tiny.jpg',imageWidth:80,imageHeight:100},{imageUrl:'https://example.com/wrong.jpg',title:'Interstellar 2025'},...Array.from({length:10},(_,index)=>({imageUrl:'https://example.com/poster-'+index+'.jpg',title:'Interstellar 2014',imageWidth:1000,imageHeight:1500})),{imageUrl:'https://example.com/poster-0.jpg'}] : [
     { imageUrl: 'https://example.com/poster.jpg', link: 'https://example.com/movie' }, { imageUrl: 'http://127.0.0.1/private' },
   ] }; };
-  const api = serviceFunction('videoReviewFrames','isDailyProviderQuota','PROVIDER_RETRY_DELAYS','waitForProviderRetry','videoEndOffset','ChatFailure','chatFailureCode','briefMovieResponse','selectWorkingPosters','hasCoreMovieFacts','researchMovieSources','MOVIE_FACT_INSTRUCTION','uzbekReleaseTitle', 'GoogleGenAI', 'z', 'AI_CONFIG', 'AiServiceError', 'searchWeb', 'searchImages', 'dossierSchema', 'verifiedDossier', 'emptyDossier', 'renderMovieDossier', 'findMovieTrailer', 'findUzbekMovieLinks', 'findCatalogChatCandidates', source + '\nreturn {findMovieFromImages,publicHttpsUrl};')
+  const api = serviceFunction('videoReviewFrames','isDailyProviderQuota','PROVIDER_RETRY_DELAYS','waitForProviderRetry','videoEndOffset','ChatFailure','chatFailureCode','briefMovieResponse','selectWorkingPosters','hasCoreMovieFacts','researchMovieSources','MOVIE_FACT_INSTRUCTION','uzbekReleaseTitle', 'OpenAIProvider', 'z', 'AI_CONFIG', 'AiServiceError', 'searchWeb', 'searchImages', 'dossierSchema', 'verifiedDossier', 'emptyDossier', 'renderMovieDossier', 'findMovieTrailer', 'findUzbekMovieLinks', 'findCatalogChatCandidates', source + '\nreturn {findMovieFromImages,publicHttpsUrl};')
     (reviewFrames??(async()=>[]),isDailyProviderQuota,PROVIDER_RETRY_DELAYS,async(delay,signal)=>{retryDelays.push(delay);if(retryWait)await retryWait(delay,signal);signal.throwIfAborted();},videoEndOffset,ChatFailure,chatFailureCode,briefMovieResponse,async candidates=>candidates.slice(0,2),hasCoreMovieFacts,async(film,sources,details,extract)=>{
  const evidence=[...sources];
  for(const query of ['film production','production budget','site:kinopoisk','IMDb rating']){try{for(const item of (await searchWeb(query)).organic??[]){const previous=evidence.find(source=>source.url===item.link);if(previous)previous.snippet+=' '+item.snippet;else evidence.push({title:item.title,url:item.link,snippet:item.snippet});}}catch{}}
  return extract(evidence,details);
- },'Extract only sourced facts',uzbekReleaseTitle, GoogleGenAI, z, { apiKey: 'test', models: { image: 'gemini-3.6-flash',video:'gemini-3.6-flash' } }, AiServiceError, searchWeb, searchImages, dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier, async()=>({videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Interstellar trailer',channel:'Warner Bros.',kind:'trailer'}),async()=>[{title:'Interstellar Uzbek',url:'https://uzmovi.net/123-interstellar.html',site:'uzmovi.net'}], async()=>++lookups===1?(cachedMovie?[cachedMovie]:[]):cachedLater?[cachedLater]:[]);
+ },'Extract only sourced facts',uzbekReleaseTitle, OpenAIProvider, z, { apiKey: 'test', models: { image: 'gpt-6.2-sol',video:'gpt-6.2-sol' } }, AiServiceError, searchWeb, searchImages, dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier, async()=>({videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Interstellar trailer',channel:'Warner Bros.',kind:'trailer'}),async()=>[{title:'Interstellar Uzbek',url:'https://uzmovi.net/123-interstellar.html',site:'uzmovi.net'}], async()=>++lookups===1?(cachedMovie?[cachedMovie]:[]):cachedLater?[cachedLater]:[]);
   return { ...api,findMovieFromImages:(text,images,onDelta,signal,mode='full',onProgress)=>api.findMovieFromImages(text,images,onDelta,signal,mode,onProgress), calls, searchQueries, retryDelays, searches: () => searches, posters: () => posters };
 }
 function completeDossier(){const d=emptyDossier(),sources=[{title:'Verified film',url:'https://example.com/film'}];for(const key of ['countries','genres','directors'])d[key]={value:['Known'],sources};d.runtimeMinutes={value:100,sources};d.synopsis={value:'Known plot',sources};d.cast=[{name:'Actor',originalName:'Actor',role:'Hero',sources}];return d;}
@@ -94,7 +93,7 @@ test('animation discovery uses the same Flash model without a duplicate fallback
    matchOverride:{matched:false,sourceIndexes:[],evidence:[]},reviewFrames:async()=>[{inlineData:{mimeType:'image/jpeg',data:'test'}}]});
   await assert.rejects(()=>h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief'),e=>e.failureCode==='identity_unconfirmed');
   assert.equal(h.calls.filter(call=>call.config.systemInstruction===animationPolicy.ANIMATION_DISCOVERY_POLICY).length,1);
-  assert.ok(h.calls.every(call=>call.model==='gemini-3.6-flash'));assert.equal(h.posters(),0);
+  assert.ok(h.calls.every(call=>call.model==='gpt-6.2-sol'));assert.equal(h.posters(),0);
  }
 });
 
@@ -195,7 +194,7 @@ test('a title-only quote gets at most one repair, without buying another search'
  const h=harness({frameAssessments:[bad,assessment],reviewFrames:async()=>testFrames});
  assert.equal((await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/video',durationSeconds:40}],undefined,undefined,'brief')).movie.title,'Interstellar');
  assert.equal(h.calls.length,3);assert.equal(h.searches(),1);
- assert.ok(h.calls.at(-1).config.systemInstruction.includes('TITLE instead of its SNIPPET'));
+ assert.ok(h.calls.at(-1).config.systemInstruction.includes('A bare film title or actor name is invalid'));
 });
 
 test('a failed recovery provider call reports its real cause instead of an identity failure',async()=>{
@@ -290,7 +289,7 @@ test('uncertain database candidate continues normal web discovery',async()=>{
 });
 test('image clues drive search and only supplied sources/posters are returned', async () => {
   const h = harness(), result = await h.findMovieFromImages('Bu qaysi kino?', images);
-  assert.equal(result.model, 'gemini-3.6-flash'); assert.equal(h.searches(), 6); assert.equal(h.posters(), 1);
+  assert.equal(result.model, 'gpt-6.2-sol'); assert.equal(h.searches(), 6); assert.equal(h.posters(), 1);
   assert.equal(result.movie.title, 'Interstellar'); assert.equal(result.movie.titleUz, 'Interstellar'); assert.equal(result.movie.uzbekLinks[0].site,'uzmovi.net');
   assert.equal(result.movie.sources[0].url, 'https://www.imdb.com/title/tt0816692/'); assert.equal(result.movie.posters.length, 1);
   assert.ok(result.movie.identitySources.some(source=>source.url==='https://www.imdb.com/title/tt0816692/'));
