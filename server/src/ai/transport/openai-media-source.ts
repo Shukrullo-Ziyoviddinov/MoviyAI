@@ -20,6 +20,7 @@ import {runVideoProcess} from '../video-import/services/video-process.service.js
 import {extractLocalRecognitionFrames} from '../services/video-review-frames.service.js';
 import {ChatFailure} from '../types/chat-progress.types.js';
 import type {Part} from '../types/provider.types.js';
+import {recordAIUsage} from '../utils/ai-usage.js';
 
 /** Private Telegram bytes go directly to a bounded temporary file, never into R2. */
 async function copyTelegram(uri:string,mime:string,signal:AbortSignal){
@@ -48,7 +49,9 @@ export async function transcribeVideoAudio(path:string,seconds:number,signal:Abo
   catch{signal.throwIfAborted();return '';}
   const size=(await stat(target)).size;if(size<128||size>2*1024*1024)return '';
   const form=new FormData();form.set('model',AI_CONFIG.models.transcription);form.set('file',new Blob([await readFile(target)],{type:'audio/mp4'}),'speech.m4a');
-  const response=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:`Bearer ${AI_CONFIG.apiKey??''}`},body:form,signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])});
+  const response=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:`Bearer ${AI_CONFIG.apiKey??''}`},body:form,signal:AbortSignal.any([signal,AbortSignal.timeout(20000)])})
+   .catch(async error=>{await recordAIUsage(AI_CONFIG.models.transcription,undefined,{stage:'transcription',status:'network_or_abort_unreported'});throw error;});
+  await recordAIUsage(AI_CONFIG.models.transcription,undefined,{stage:'transcription',status:response.ok?'completed':`http_${response.status}_unreported`,...(response.ok?{audioSeconds:seconds}:{})});
   if(!response.ok){console.warn('[OPENAI_MEDIA]',{event:'transcription-unavailable',status:response.status});return '';}
   const data=await response.json() as {text?:unknown};return typeof data.text==='string'?data.text.slice(0,14000):'';
  }finally{await workspace.cleanup();}

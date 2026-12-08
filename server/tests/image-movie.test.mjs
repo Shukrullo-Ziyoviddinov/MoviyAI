@@ -1,19 +1,28 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
+import * as usageHelpers from '../dist/ai/utils/ai-usage.js';
+import * as payloadHelpers from '../dist/ai/utils/helper-payload.js';
 import {verifiedCatalogMatch} from '../dist/ai/utils/verified-catalog-match.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
 import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
 import * as animationPolicy from '../dist/ai/utils/animation-discovery.js';
-const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery',...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
+const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery',...Object.keys(usageHelpers),...Object.keys(payloadHelpers),...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,...Object.values(usageHelpers),...Object.values(payloadHelpers),...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
 
 test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
  const h=harness({matchOverride:{visualFit:'consistent'}});
  await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/short',durationSeconds:46.122}],undefined,undefined,'brief');
  assert.equal(h.calls.length,2);assert.equal(h.searches(),1);
+ assert.ok(h.calls.every(call=>call.model==='gpt-6.2-sol'));
  for(const call of h.calls)assert.equal(call.contents[0].parts[0].videoMetadata.fps,2);
  assert.equal(Object.keys(h.calls[0].config.responseJsonSchema.properties)[0],'moments');
  assert.match(h.calls[0].config.systemInstruction,/Observations must be literal/);
  assert.match(h.calls[1].config.systemInstruction,/inspect the video independently/);
  assert.doesNotMatch(h.calls[0].config.systemInstruction,/Shang.Chi|Ten Rings|Creation of the Gods/);
+});
+test('source fact extraction uses the helper while recognition and identity keep Sol',async()=>{
+ const h=harness();await h.findMovieFromImages('Interstellar 2014',[]);
+ const facts=h.calls.filter(call=>call.config.maxOutputTokens===6000);
+ assert.ok(facts.length>0);assert.ok(facts.every(call=>call.model==='gpt-6-luna'));
+ assert.ok(h.calls.filter(call=>call.config.maxOutputTokens!==6000).every(call=>call.model==='gpt-6.2-sol'));
 });
 
 test('fresh recheck does not return the stored database match or publish the rejected identity',async()=>{
@@ -69,7 +78,7 @@ function harness({ frameAssessments=null, sourceDiscoveryLead=null, animationClu
  const evidence=[...sources];
  for(const query of ['film production','production budget','site:kinopoisk','IMDb rating']){try{for(const item of (await searchWeb(query)).organic??[]){const previous=evidence.find(source=>source.url===item.link);if(previous)previous.snippet+=' '+item.snippet;else evidence.push({title:item.title,url:item.link,snippet:item.snippet});}}catch{}}
  return extract(evidence,details);
- },'Extract only sourced facts',uzbekReleaseTitle, OpenAIProvider, z, { apiKey: 'test', models: { image: 'gpt-6.2-sol',video:'gpt-6.2-sol' } }, AiServiceError, searchWeb, searchImages, dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier, async()=>({videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Interstellar trailer',channel:'Warner Bros.',kind:'trailer'}),async()=>[{title:'Interstellar Uzbek',url:'https://uzmovi.net/123-interstellar.html',site:'uzmovi.net'}], async()=>++lookups===1?(cachedMovie?[cachedMovie]:[]):cachedLater?[cachedLater]:[]);
+ },'Extract only sourced facts',uzbekReleaseTitle, OpenAIProvider, z, { apiKey: 'test', models: { image: 'gpt-6.2-sol',video:'gpt-6.2-sol',helper:'gpt-6-luna' } }, AiServiceError, searchWeb, searchImages, dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier, async()=>({videoId:'zSWdZVtXT7E',url:'https://www.youtube.com/watch?v=zSWdZVtXT7E',title:'Interstellar trailer',channel:'Warner Bros.',kind:'trailer'}),async()=>[{title:'Interstellar Uzbek',url:'https://uzmovi.net/123-interstellar.html',site:'uzmovi.net'}], async()=>++lookups===1?(cachedMovie?[cachedMovie]:[]):cachedLater?[cachedLater]:[]);
   return { ...api,findMovieFromImages:(text,images,onDelta,signal,mode='full',onProgress)=>api.findMovieFromImages(text,images,onDelta,signal,mode,onProgress), calls, searchQueries, retryDelays, searches: () => searches, posters: () => posters };
 }
 function completeDossier(){const d=emptyDossier(),sources=[{title:'Verified film',url:'https://example.com/film'}];for(const key of ['countries','genres','directors'])d[key]={value:['Known'],sources};d.runtimeMinutes={value:100,sources};d.synopsis={value:'Known plot',sources};d.cast=[{name:'Actor',originalName:'Actor',role:'Hero',sources}];return d;}

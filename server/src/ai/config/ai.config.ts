@@ -7,6 +7,7 @@ export const AI_CONFIG = {
 
     text: "gpt-6.2-sol",
     chat: "gpt-6.2-sol",
+    helper: "gpt-6-luna",
     transcription: "gpt-transcribe",
   },
 

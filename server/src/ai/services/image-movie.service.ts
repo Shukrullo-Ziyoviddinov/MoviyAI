@@ -1,3 +1,4 @@
+import {compactKnownFacts} from '../utils/helper-payload.js';
 import {videoReviewFrames} from './video-review-frames.service.js';
 import {verifiedCatalogMatch} from '../utils/verified-catalog-match.js';
 import {animationHypotheses,animationFrameTimes,animationClueSchema,animationCandidateQuery,neutralAnimationQuery,ANIMATION_DISCOVERY_POLICY} from '../utils/animation-discovery.js';
@@ -7,6 +8,7 @@ import {namedVideoSearchHint,actorAnchoredVideoMatch,mergeVideoDiscoverySources,
 import {operationSignal,chatCheckpoint,checkpointKey,isFreshRecognition,isRejectedRecognition} from '../utils/chat-operation.js';
 import {researchMovieSources,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from './movie-source-research.service.js';
 import { OpenAIProvider } from '../services/openai-provider.js';
+import {noteAIUsageMovie} from '../utils/ai-usage.js';
 import type { Part } from '../types/provider.types.js';
 import { z } from 'zod';
 import { AI_CONFIG } from '../config/ai.config.js';
@@ -101,10 +103,12 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       for(let attempt=0;attempt<=PROVIDER_RETRY_DELAYS.length;attempt++)try {
         deadline.throwIfAborted();
         callSignal=AbortSignal.any([deadline,operationSignal(callTimeout)]);
-        const request={ model:mediaModel,
+        const helper=(schema as unknown)===dossierSchema;
+        const request={ model:helper?AI_CONFIG.models.helper:mediaModel,
           contents: [{ role: 'user', parts }], config: {
             systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(schema),
-            maxOutputTokens: (schema as unknown)===dossierSchema?8192:4096, abortSignal: callSignal,
+            usageStage:helper?'movie-facts':(schema as unknown)===videoClueSchema||(schema as unknown)===clueSchema?'recognition':'identity-verification',
+            maxOutputTokens: helper?6000:4096, abortSignal: callSignal,
           } };
         const response=await ai.models.generateContent(request);
         return schema.parse(JSON.parse(response.text ?? ''));
@@ -142,6 +146,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       return frameTask??=(!deps.reviewFrames?ai.videoFrames?.(video.fileUri):undefined)??(deps.reviewFrames??videoReviewFrames)(video.fileUri,video.mimeType,duration,AbortSignal.any([deadline,operationSignal(20000)]),characterView?animationFrameTimes(clues.moments??[],duration):recognitionReviewFrameTimes(clues.moments??[],duration,'recoveryMomentIndex' in clues?clues.recoveryMomentIndex as number|null:undefined));
     }
     async function completeCachedLinks(movie:MovieSearchResult) {
+      noteAIUsageMovie(movie);
       if(!images.length&&!movie.uzbekLinks?.length) {
         const links=await findUzbekMovieLinks(movie).catch(()=>[]);
         movie.uzbekLinks=links;
@@ -304,6 +309,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
     let detailedAnswer: string | undefined;
     if (match.matched && match.title.trim() && selectedSources.length && match.confidence !== 'low' &&
       (!isVideo||hasVideoMatchEvidence(match,moments,sources))) {
+      noteAIUsageMovie(match);
       // Recognition may need search when the first frame has no title clues.
       // Recheck the now-verified identity before buying a full dossier/media search.
       if (!isFreshRecognition() && deps.findCatalogChatCandidates) {
@@ -341,7 +347,7 @@ export function createImageMovieSearch(deps: { searchWeb: typeof searchWeb; sear
       let sourceResearchComplete=false;
       try {
         details=await (deps.researchSources??researchMovieSources)(match,sources,details,async(evidence,known)=>{
-          const raw=await structured(dossierSchema,[{text:JSON.stringify({film:{title:match.title,year:match.year},language:match.language,known,sources:evidence.map((source,index)=>({index,...source}))})}],MOVIE_FACT_INSTRUCTION+' Output language: '+match.language);
+          const raw=await structured(dossierSchema,[{text:JSON.stringify({film:{title:match.title,year:match.year},language:match.language,known:compactKnownFacts(known),sources:evidence.map((source,index)=>({index,...source}))})}],MOVIE_FACT_INSTRUCTION+' Output language: '+match.language);
           return verifiedDossier(raw,evidence);
         },deadline);
         sourceResearchComplete=!deadline.aborted&&hasCoreMovieFacts(details);

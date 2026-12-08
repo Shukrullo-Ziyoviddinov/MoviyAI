@@ -1,3 +1,4 @@
+import {compactKnownFacts} from '../utils/helper-payload.js';
 import {operationSignal} from '../utils/chat-operation.js';
 import {findCatalogChatCandidates} from './catalog-chat-lookup.service.js';
 import {researchMovieSources,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from './movie-source-research.service.js';
@@ -35,7 +36,7 @@ export function createMovieFollowup(deps={lookup:findCatalogChatCandidates,resea
   if(section==='trailer'){
    movie.trailer??=await deps.trailer(movie).catch(()=>null);
    const reply=movie.trailer?{uz:'Treyler',ru:'Трейлер',en:'Trailer'}[language]:{uz:'Hozircha mos video topilmadi.',ru:'Подходящее видео пока не найдено.',en:'No matching video was found.'}[language];
-   onDelta?.(reply);return {text:reply,movie,model:AI_CONFIG.models.image};
+   onDelta?.(reply);return {text:reply,movie,model:AI_CONFIG.models.helper};
   }
   let details=movie.details??emptyDossier();
   const requested=section==='cast'?['cast']:section==='characters'?['characters']:/imdb|kinopoisk|reyting|rating|рейтинг/i.test(text)?(/imdb/i.test(text)&&!/kinopoisk/i.test(text)?['imdb']:/kinopoisk/i.test(text)&&!/imdb/i.test(text)?['kinopoisk']:['imdb','kinopoisk']):['countries','genres','runtimeMinutes','synopsis','directors','writers','premiere','budget','boxOffice','ageRating','imdb','kinopoisk'];
@@ -43,7 +44,7 @@ export function createMovieFollowup(deps={lookup:findCatalogChatCandidates,resea
   if(!ready){
    const ai=new OpenAIProvider({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:30000,retryOptions:{attempts:1}}});
    details=await deps.research(movie,movie.sources,details,async(evidence,known)=>{
-    const response=await ai.models.generateContent({model:AI_CONFIG.models.image,contents:JSON.stringify({film:{title:movie.title,year:movie.year},known,sources:evidence.map((source,index)=>({index,...source}))}),config:{systemInstruction:MOVIE_FACT_INSTRUCTION+' Output language: '+language,responseMimeType:'application/json',responseJsonSchema:z.toJSONSchema(dossierSchema),maxOutputTokens:8192,abortSignal:operationSignal(30000)}});
+    const response=await ai.models.generateContent({model:AI_CONFIG.models.helper,contents:JSON.stringify({film:{title:movie.title,year:movie.year},known:compactKnownFacts(known),sources:evidence.map((source,index)=>({index,...source}))}),config:{usageStage:'movie-followup',systemInstruction:MOVIE_FACT_INSTRUCTION+' Output language: '+language,responseMimeType:'application/json',responseJsonSchema:z.toJSONSchema(dossierSchema),maxOutputTokens:8192,abortSignal:operationSignal(30000)}});
     return verifiedDossier(dossierSchema.parse(JSON.parse(response.text??'')),evidence);
    },operationSignal(90000),requested);
   }
@@ -54,7 +55,7 @@ export function createMovieFollowup(deps={lookup:findCatalogChatCandidates,resea
   const clean=(value:string)=>value.replace(/[\r\n*_`<>]/g,' ').trim();
   const body=section==='cast'?details.cast.map((actor,index)=>`${index+1}. **${clean(actor.name)}**${actor.role?' — '+clean(actor.role):''}`).join('\n'):section==='characters'?(details.characters??[]).map(item=>`- **${clean(item.name)} (${clean(item.originalName)}):** ${item.description?clean(item.description):''}`).join('\n'):details.synopsis.value;
   const reply=`### ${labels[section==='details'?'about':section]}\n\n${body||labels.unknown}`;
-  onDelta?.(reply);return {text:reply,movie,model:AI_CONFIG.models.image};
+  onDelta?.(reply);return {text:reply,movie,model:AI_CONFIG.models.helper};
  };
 }
 export const movieFollowup=createMovieFollowup();

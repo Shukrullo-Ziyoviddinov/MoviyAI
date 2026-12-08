@@ -6,6 +6,7 @@ import {enrichCatalogDraft} from './catalog-enrichment.service.js';
 import {stageCatalogActors,commitCatalogActors} from './catalog-actor-save.service.js';
 import {catalogFailureDetails} from '../utils/catalog-diagnostics.js';
 import {randomUUID} from 'node:crypto';
+import {withIndependentAIUsage} from '../../utils/ai-usage.js';
 import type {CatalogDraft} from '../types/catalog.types.js';
 
 export function createActorBackfillProcessor(deps={repository:catalogSaveRepository,media:catalogMediaService,enrich:enrichCatalogDraft}){
@@ -53,7 +54,7 @@ export async function runActorBackfillOnce(){
   const heartbeat=setInterval(()=>{void ActorEnrichmentJob.updateOne({_id:job._id,leaseToken:token,status:'processing'},{$set:{leaseUntil:new Date(Date.now()+600000)}}).then(result=>{if(!result.matchedCount)controller.abort();}).catch(()=>controller.abort());},30000);heartbeat.unref();
   const checkpoint=async(draft:CatalogDraft)=>{controller.signal.throwIfAborted();const r=await ActorEnrichmentJob.updateOne({_id:job._id,leaseToken:token,status:'processing'},{$set:{draft}});if(!r.matchedCount){controller.abort();throw new Error('ACTOR_LEASE_LOST');}};
   try{
-   const result=await process(job.movieId,job.draft as CatalogDraft,controller.signal,checkpoint);
+   const result=await withIndependentAIUsage('actor-backfill',()=>process(job.movieId,job.draft as CatalogDraft,controller.signal,checkpoint),String(job._id),(job.draft as CatalogDraft).research);
    controller.signal.throwIfAborted();
    const status=result.completed?'completed':job.attempts>=5?'paused':'retry';
    await ActorEnrichmentJob.updateOne({_id:job._id,leaseToken:token,status:'processing'},{$set:{draft:result.draft,status,nextAttemptAt:new Date(Date.now()+3600000),leaseToken:'',leaseUntil:new Date(0)}});

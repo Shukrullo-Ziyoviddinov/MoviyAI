@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AddMoviePanel } from "@/components/home/AddMoviePanel";
 import { MiniModal } from "@/components/MiniModal";
 import { apiBaseUrl, type Movie } from "@/lib/movies";
+import {MovieUsageButton} from '@/components/ai-usage/MovieUsageButton';
 
 function PencilIcon() {
   return (
@@ -81,6 +82,7 @@ export function EditMovieButton({ movie, loadMovie, onSaved, onDeleted }: { movi
         >
           <PencilIcon />
         </button>
+        <MovieUsageButton movieId={movie.id} title={movie.title?.uz||movie.title?.ru||String(movie.id)}/>
         <button
           type="button"
           aria-label="O‘chirish"

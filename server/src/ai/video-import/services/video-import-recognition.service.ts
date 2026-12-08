@@ -54,7 +54,7 @@ export function createVideoImportRecognition(deps = defaults) {
         const fileUri = await deps.storage.signForAnalysis(media.r2Key, signal);
         input = { mimeType: media.metadata.mimeType, fileUri, durationSeconds: media.metadata.durationSeconds };
       }
-      const result = await runChatOperation({ signal, checkpoints, save: async (key, value) => {
+      const result = await runChatOperation({ usageId:job.id,signal, checkpoints, save: async (key, value) => {
         if (!await deps.results.checkpoint(job.id, token, key, value)) throw new VideoRecognitionError('ANALYSIS_LEASE_LOST');
       } }, () => deps.findMovie(text, [input], options.onDelta, options.onProgress));
       signal.throwIfAborted();

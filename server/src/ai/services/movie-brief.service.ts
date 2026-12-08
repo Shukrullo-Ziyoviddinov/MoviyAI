@@ -1,4 +1,5 @@
 import {serperStage} from '../utils/serper-usage.js';
+import {noteAIUsageMovie} from '../utils/ai-usage.js';
 import {moviePosterQuery} from '../utils/movie-poster-query.js';
 import {searchImages} from './serper.service.js';
 import {findUzbekMovieLinks,uzbekReleaseTitle} from './uzbek-movie.service.js';
@@ -15,6 +16,7 @@ export function renderBriefMovie(movie:MovieSearchResult){
  return [`### ${labels.about}`,synopsis?synopsis.slice(0,600):`${movie.title}${movie.year?` (${movie.year})`:''}`,labels.confirm].join('\n\n');
 }
 export async function briefMovieResponse(input:MovieSearchResult,signal:AbortSignal,deps={searchImages,findLinks:findUzbekMovieLinks,select:selectWorkingPosters},onProgress?:ChatProgress){
+ noteAIUsageMovie(input);
  const meteredsearchImages=(...args:Parameters<typeof searchImages>)=>serperStage('posters',()=>deps.searchImages(...args));
  const movie=structuredClone(input);movie.presentation='brief';movie.trailer=null;movie.catalogPortraits=[];
  let linksReady=!!movie.uzbekLinks?.length;

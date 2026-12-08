@@ -1,3 +1,4 @@
+import {withAIUsage,withoutAIUsage} from './ai-usage.js';
 export {serperStage} from './serper-usage.js';
 import {withSerperUsage} from './serper-usage.js';
 import {AsyncLocalStorage} from 'node:async_hooks';
@@ -5,9 +6,9 @@ import {createHash} from 'node:crypto';
 
 type Context={signal:AbortSignal;checkpoints:Record<string,unknown>;save:(key:string,value:unknown)=>Promise<void>;usageId?:string;freshRecognition?:boolean;rejectedMovie?:{title:string;year:number|null};rejectedMovies?:Array<{title:string;year:number|null}>;shortsCorrection?:{jobId:string;revision:string}};
 const storage=new AsyncLocalStorage<Context>();
-export const runChatOperation=<T>(context:Context,work:()=>Promise<T>)=>storage.run({...context,rejectedMovies:context.rejectedMovies??storage.getStore()?.rejectedMovies,shortsCorrection:context.shortsCorrection??storage.getStore()?.shortsCorrection,rejectedMovie:context.rejectedMovie??storage.getStore()?.rejectedMovie,freshRecognition:context.freshRecognition??storage.getStore()?.freshRecognition},()=>withSerperUsage('chat',work,context.usageId));
+export const runChatOperation=<T>(context:Context,work:()=>Promise<T>)=>storage.run({...context,rejectedMovies:context.rejectedMovies??storage.getStore()?.rejectedMovies,shortsCorrection:context.shortsCorrection??storage.getStore()?.shortsCorrection,rejectedMovie:context.rejectedMovie??storage.getStore()?.rejectedMovie,freshRecognition:context.freshRecognition??storage.getStore()?.freshRecognition},()=>withAIUsage('chat',()=>withSerperUsage('chat',work,context.usageId),context.usageId));
 export const currentShortsCorrection=()=>storage.getStore()?.shortsCorrection;
-export const withoutChatOperation=<T>(work:()=>T)=>storage.exit(work);
+export const withoutChatOperation=<T>(work:()=>T)=>storage.exit(()=>withoutAIUsage(work));
 export const isFreshRecognition=()=>storage.getStore()?.freshRecognition===true;
 export function isRejectedRecognition(title:string,year:number|null){
  const context=storage.getStore(),rejected=[...(context?.rejectedMovies??[]),...(context?.rejectedMovie?[context.rejectedMovie]:[])];

@@ -39,7 +39,7 @@ async function generateAiResponseAttempt(
     const params = {
       model,
       contents,
-      config: { systemInstruction, maxOutputTokens: 4096, abortSignal: signal },
+      config: { usageStage:'text-chat',systemInstruction, maxOutputTokens: 4096, abortSignal: signal },
     };
     if (onDelta) {
       const stream = await ai.models.generateContentStream(params);

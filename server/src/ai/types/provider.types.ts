@@ -8,6 +8,6 @@ export interface Part {
 export interface Content {role?:string;parts?:Part[]}
 export interface GenerateContentParameters {
  model:string;contents:string|Content[];
- config?:{systemInstruction?:string;responseMimeType?:string;responseJsonSchema?:unknown;maxOutputTokens?:number;abortSignal?:AbortSignal};
+ config?:{systemInstruction?:string;responseMimeType?:string;responseJsonSchema?:unknown;maxOutputTokens?:number;abortSignal?:AbortSignal;usageStage?:string};
 }
 export interface ProviderResponse {text?:string;usageMetadata?:{promptTokenCount?:number;candidatesTokenCount?:number;totalTokenCount?:number}}

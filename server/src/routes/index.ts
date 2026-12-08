@@ -18,6 +18,7 @@ import catalogSearchRoutes from '../catalog-search/catalog-search.routes.js';
 import shortsRoutes from '../shorts/shorts.routes.js';
 import shortsAdminRoutes from '../shorts/admin/shorts-admin.routes.js';
 import adminContentRoutes from '../admin-content/admin-content.routes.js';
+import adminAIUsageRoutes from '../admin-ai-usage/admin-ai-usage.routes.js';
 
 const router = Router();
 router.use('/watch-embed', watchRoutes);
@@ -41,5 +42,6 @@ router.use('/catalog-search', catalogSearchRoutes);
 router.use('/shorts', shortsRoutes);
 router.use('/admin/shorts', shortsAdminRoutes);
 router.use('/admin/daily-content', adminContentRoutes);
+router.use('/admin/ai-usage', adminAIUsageRoutes);
 
 export default router;

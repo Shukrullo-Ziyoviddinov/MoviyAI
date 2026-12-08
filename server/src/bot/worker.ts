@@ -128,7 +128,7 @@ export async function drainBotQueue() {
             await BotSession.updateOne({ _id: job.telegramId, lockToken }, { $set: { history: [], movie: null, conversationId: randomUUID() } });
             result = { text: 'Yangi suhbat boshlandi. Qanday kino izlayapsiz?', model: 'bot-help' };
           } else {
-            result = await runChatOperation({ signal: controller.signal, checkpoints: {}, save: async () => {} }, async () => {
+            result = await runChatOperation({ usageId:`telegram-${job._id}`,signal: controller.signal, checkpoints: {}, save: async () => {} }, async () => {
               const imported = await findMovieFromVideoUrl({kind:'telegram',id:job.telegramId},job.conversationId,`telegram-${job._id}`,text,{
                 signal:controller.signal,onProgress:progress?.report,hasMedia,
                 onImport:async videoImportId=>{

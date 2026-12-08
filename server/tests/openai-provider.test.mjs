@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {OpenAIProvider,openAISchema,restoreOptionalFields} from '../dist/ai/services/openai-provider.js';
+import {withAIUsage} from '../dist/ai/utils/ai-usage.js';
 const frame={inlineData:{mimeType:'image/jpeg',data:'dGVzdA=='}};
 const input={model:'gpt-6.2-sol',contents:[{role:'user',parts:[{text:'Find movie'},frame]}],config:{abortSignal:AbortSignal.timeout(2000)}};
 const payload=text=>({status:'completed',output:[{content:[{type:'output_text',text}]}],usage:{input_tokens:10,output_tokens:3,total_tokens:13}});
@@ -7,9 +8,20 @@ test('provider preserves prompts, image inputs, usage and original conversation 
  let sent;const ai=new OpenAIProvider({apiKey:'private-key'},{fetch:async(url,options)=>{assert.equal(url,'https://api.openai.com/v1/responses');sent=JSON.parse(options.body);return new Response(JSON.stringify(payload('Answer')));},prepareVideo:async()=>{throw Error('Unexpected video');}});
  const result=await ai.models.generateContent({...input,contents:[{role:'model',parts:[{text:'Previous answer'}]},...input.contents],config:{...input.config,systemInstruction:'Film-only policy'}});
  assert.equal(sent.store,false);assert.equal(sent.instructions,'Film-only policy');assert.equal(sent.input[0].role,'assistant');
+ assert.equal(sent.service_tier,'default');assert.equal(sent.reasoning.effort,'low');
  assert.equal(sent.input[1].content[1].type,'input_image');assert.equal(sent.tools,undefined);
  assert.equal(result.text,'Answer');assert.equal(result.usageMetadata.totalTokenCount,13);
  assert.doesNotMatch(JSON.stringify(sent),/private-key/);
+});
+test('helper routing uses no reasoning and identical calls across clients share only the current operation',async()=>{
+ let calls=0;const sent=[],rows=[];
+ const deps={prepareVideo:async()=>[],fetch:async(_url,options)=>{calls++;sent.push(JSON.parse(options.body));return new Response(JSON.stringify(payload('Translated')));}};
+ const a=new OpenAIProvider({apiKey:'key'},deps),b=new OpenAIProvider({apiKey:'key'},deps);
+ const request={...input,model:'gpt-6-luna',contents:'Translate this supported fact',config:{maxOutputTokens:200}};
+ await withAIUsage('chat',async()=>{await Promise.all([a.models.generateContent(request),b.models.generateContent(request)]);},'helpers',undefined,async row=>rows.push(row));
+ assert.equal(calls,1);assert.equal(sent[0].reasoning.effort,'none');assert.equal(sent[0].max_output_tokens,200);
+ assert.equal(rows.filter(row=>row.kind==='call').length,1);
+ await a.models.generateContent(request);assert.equal(calls,2);
 });
 test('strict schemas preserve optional versus nullable fields, including references',()=>{
  const schema={type:'object',properties:{optional:{type:'string'},nullable:{anyOf:[{type:'string'},{type:'null'}]},nested:{$ref:'#/$defs/child'}},required:['nullable','nested'],$defs:{child:{type:'object',properties:{optional:{type:'string'}},required:[]}}};

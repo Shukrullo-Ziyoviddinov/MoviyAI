@@ -1,3 +1,4 @@
+import {compactKnownFacts} from '../../utils/helper-payload.js';
 import {researchMovieSources,createMovieSourceResearch,readMovieSource,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from '../../services/movie-source-research.service.js';
 import { OpenAIProvider } from '../../services/openai-provider.js';
 import { z } from 'zod';
@@ -38,7 +39,7 @@ const generate: CatalogStructuredGenerator = async (schema, payload, instruction
   if (!AI_CONFIG.apiKey) throw new Error('CATALOG_OPENAI_KEY_MISSING');
   const ai = new OpenAIProvider({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 30000, retryOptions: { attempts: 1 } } });
   for(let attempt=0;attempt<2;attempt++)try{
-  const response = await ai.models.generateContent({ model: AI_CONFIG.models.image, contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
+  const response = await ai.models.generateContent({ model: AI_CONFIG.models.helper, contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
     config: { systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(schema), maxOutputTokens: 6000,
       abortSignal: AbortSignal.any([signal, AbortSignal.timeout(30000)]) } });
   return JSON.parse(response.text ?? '');
@@ -59,7 +60,7 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
   const rawGenerate = deps.generate;
   deps = { ...deps, generate: (schema,payload,instruction,signal) => {
     const stage = schema === actorSchema ? 'actor-facts' : schema === filmSchema ? 'movie-facts' : 'translation';
-    return catalogOperation({provider:'openai',stage,model:AI_CONFIG.models.image},async()=>schema.parse(await rawGenerate(schema,payload,instruction,signal)));
+    return catalogOperation({provider:'openai',stage,model:AI_CONFIG.models.helper},async()=>schema.parse(await rawGenerate(schema,payload,instruction,signal)));
   } };
   async function webEvidence(queries: string[], stage: CatalogStage = 'movie-evidence'): Promise<MovieSource[]> {
     const results = await Promise.allSettled(queries.map(query => catalogOperation({provider:'serper',stage},()=>deps.searchWeb(query, { num: 5 }))));
@@ -80,7 +81,7 @@ export function createCatalogEnricher(deps: { generate: CatalogStructuredGenerat
         .filter(link=>!!uzbekDetailUrl(link.url)).map(link=>({title:link.title,url:link.url})));
       const research=deps.researchSources??createMovieSourceResearch({searchWeb:deps.searchWeb,read:deps.readSource??readMovieSource});
       const found=await research({title:draft.identity.originalTitle,titleRu:draft.research.titleRu,year:draft.identity.year},draft.research.sources,draft.research.details??emptyDossier(),async(evidence,known)=>{
-        const raw=filmSchema.parse(await deps.generate(filmSchema,{film:draft.identity,language:draft.language,known,sources:evidence.map((source,index)=>({index,...source}))},MOVIE_FACT_INSTRUCTION+' Output language: '+draft.language+' Also return a release year only when explicitly stated in the supplied film page.',signal));
+        const raw=filmSchema.parse(await deps.generate(filmSchema,{film:draft.identity,language:draft.language,known:compactKnownFacts(known),sources:evidence.map((source,index)=>({index,...source}))},MOVIE_FACT_INSTRUCTION+' Output language: '+draft.language+' Also return a release year only when explicitly stated in the supplied film page.',signal));
         if(raw.year.value&&sourcesAt(raw.year.sourceIndexes,evidence).some(source=>new RegExp('\\b'+raw.year.value+'\\b').test(source.title+' '+(source.snippet??'')))){releaseYear=raw.year.value;yearEvidence=sourcesAt(raw.year.sourceIndexes,evidence);}
         return verifiedDossier(raw.dossier,evidence);
       },signal);

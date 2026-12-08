@@ -16,7 +16,7 @@ const schema = z.object({ seriesName: z.string().max(200).nullable(), sourceInde
 const generate: CatalogStructuredGenerator = async (format, payload, instruction, signal) => {
   if (!AI_CONFIG.apiKey) throw new Error('CATALOG_OPENAI_KEY_MISSING');
   const ai = new OpenAIProvider({ apiKey: AI_CONFIG.apiKey, httpOptions: { timeout: 20000, retryOptions: { attempts: 1 } } });
-  const response = await ai.models.generateContent({ model: AI_CONFIG.models.image, contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }], config: {
+  const response = await ai.models.generateContent({ model: AI_CONFIG.models.helper, contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }], config: {
     systemInstruction: instruction, responseMimeType: 'application/json', responseJsonSchema: z.toJSONSchema(format), maxOutputTokens: 2000,
     abortSignal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
   } }); return JSON.parse(response.text ?? '');
@@ -26,7 +26,7 @@ export function createCatalogFranchiseResearch(deps:{searchWeb:typeof searchWeb;
   const raw=deps;
   deps={...raw,
     searchWeb:(...args)=>catalogOperation({provider:'serper',stage:'franchise-search'},()=>raw.searchWeb(...args)),
-    generate:(...args)=>catalogOperation({provider:'openai',stage:'franchise-facts',model:AI_CONFIG.models.image},()=>raw.generate(...args)),
+    generate:(...args)=>catalogOperation({provider:'openai',stage:'franchise-facts',model:AI_CONFIG.models.helper},()=>raw.generate(...args)),
   };
   return async function researchFranchise(input: CatalogDraft, signal: AbortSignal): Promise<CatalogDraft> {
     if (input.franchiseCandidates !== undefined) return input;

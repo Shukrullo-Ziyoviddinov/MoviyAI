@@ -14,4 +14,5 @@ const schema = new Schema({
   movieId: { type: Number, default: null },
 }, { timestamps: true, collection: 'ai_catalog_save_jobs' });
 schema.index({ status: 1, nextAttemptAt: 1, leaseUntil: 1 });
+schema.index({movieId:1});
 export const CatalogSaveJob = model('AiCatalogSaveJob', schema);

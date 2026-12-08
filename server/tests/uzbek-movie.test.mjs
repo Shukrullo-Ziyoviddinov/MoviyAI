@@ -56,7 +56,7 @@ function harness({badYear=false,wrongFilm=false,unavailable=false,imageError=fal
  class OpenAIProvider{models={generateContent:async request=>{if(request.config.maxOutputTokens===300)return {text:JSON.stringify({queries:[recoverAlias?'SupportedLocalName 2014':'Interstellar 2014 uzbek']})};calls.push(request);if(transientError&&calls.length===1)throw Error('Temporary provider failure');if(imageError&&request.contents[0].parts.some(part=>part.fileData))throw Error('Poster inaccessible');return {text:JSON.stringify({matches:[{index:0,title:'Interstellar',sameFilm:!wrongFilm,yearConfirmed:!badYear,identityEvidence:'Interstellar, 2014, Christopher Nolan'},{index:99,title:'Invented',sameFilm:true,yearConfirmed:true,identityEvidence:'Invented evidence string'}]})};}};}
  const searchWeb=async query=>{queries++;searchQueries.push(query);if(recoverAlias&&!query.includes('SupportedLocalName'))return {organic:[]};return {organic:[{title:'Movie',link:query.includes('site:uzmovi.net')?valid:'https://untrusted.example/film'}]};};
  const readPage=async url=>unavailable?null:{url,title:'Interstellar Uzbek tilida',text:'Interstellar, 2014, Christopher Nolan',posterUrl:'https://uzmovi.net/uploads/poster.jpg'};
- const api=serviceFunction('OpenAIProvider','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(OpenAIProvider,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
+ const api=serviceFunction('OpenAIProvider','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(OpenAIProvider,z,{apiKey:'fake',models:{image:'image-model',helper:'helper-model'}},searchWeb,()=>null)({searchWeb,readPage});
  return {api,calls,searchQueries,queries:()=>queries};
 }
 const film={title:'Interstellar',titleUz:null,titleRu:null,year:2014};
@@ -72,7 +72,7 @@ for(const rejectCombined of [false,true])test(`combined discovery ${rejectCombin
   return {organic:(combined?sites:site?[site]:[]).map(site=>({title:'Film',link:`https://${site}/${combined&&rejectCombined?'wrong':'correct'}-film.html`}))};
  };
  const readPage=async url=>{reads.push(url);return {url,title:'Interstellar Uzbek tilida',text:url.includes('wrong')?'Wrong film':'Interstellar 2014 Christopher Nolan'};};
- const api=serviceFunction('OpenAIProvider','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(OpenAIProvider,z,{apiKey:'fake',models:{image:'image-model'}},searchWeb,()=>null)({searchWeb,readPage});
+ const api=serviceFunction('OpenAIProvider','z','AI_CONFIG','searchWeb','watchProvider',source+'\nreturn createUzbekMovieSearch;')(OpenAIProvider,z,{apiKey:'fake',models:{image:'image-model',helper:'helper-model'}},searchWeb,()=>null)({searchWeb,readPage});
  const links=await api({...film,titleUz:'Interstellar'});
  assert.equal(links.length,5);assert.ok(links.every(link=>link.url.includes('correct')));
  assert.equal(queries.length,rejectCombined?6:1);assert.equal(new Set(reads).size,reads.length);
@@ -92,7 +92,7 @@ test('known local movie title and year are searched without invented aliases',as
  assert.ok(h.searchQueries.some(query=>query.includes('Mahalliy nom 2 2014 uzbek tilida')));
  assert.equal(h.queries(),9); // one combined request, two aliases only for four missing sites
 });
-test('temporary verification failure gets one text-only retry',async()=>{
+test('later discovery can recover a failed text verification without an immediate identical visual fallback',async()=>{
  const h=harness({transientError:true});assert.equal((await h.api(film)).length,1);assert.equal(h.calls.length,2);
 });
 test('failed local lookup expands to other sources then rechecks selected sites',async()=>{
