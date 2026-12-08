@@ -1,5 +1,7 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
-const serviceFunction=(...args)=>new Function(...Object.keys(operationHelpers),...args).bind(null,...Object.values(operationHelpers));
+import {createUzbekPageSession} from '../dist/ai/services/uzbek-page-session.js';
+import {stripPageChrome} from '../dist/ai/utils/page-evidence.js';
+const serviceFunction=(...args)=>new Function('createUzbekPageSession','stripPageChrome',...Object.keys(operationHelpers),...args).bind(null,createUzbekPageSession,stripPageChrome,...Object.values(operationHelpers));
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -82,6 +84,18 @@ test('a known allowed release page is verified directly without searching that s
  const h=harness();const links=await h.api({...film,sources:[{title:'Interstellar Uzbek tilida',url:valid}]});
  assert.equal(links[0].url,valid);assert.equal(h.searchQueries.some(query=>query.startsWith('site:uzmovi.net ')),false);
  assert.deepEqual(await harness({wrongFilm:true}).api({...film,sources:[{title:'Unrelated',url:valid}]}),[]);
+});
+test('dub verification receives only film identity, not its entire already-known dossier',async()=>{
+ const h=harness();await h.api({...film,details:{synopsis:{value:'Astronauts travel through a wormhole',sources:[{url:'https://example.com/plot'}]},cast:[{name:'Actor',originalName:'Actor',role:'Hero',biography:'Large already-known biography '.repeat(200)}],directors:{value:['Nolan']}},posters:['https://example.com/poster']});
+ const payload=JSON.parse(h.calls[0].contents[0].parts.find(part=>part.text?.startsWith('{')).text);
+ assert.deepEqual(payload.film.cast,[{name:'Actor',originalName:'Actor',role:'Hero'}]);assert.deepEqual(payload.film.directors,['Nolan']);
+ assert.equal(payload.film.synopsis,'Astronauts travel through a wormhole');
+ assert.equal(JSON.stringify(payload).includes('Large already-known biography'),false);
+ assert.equal(JSON.stringify(payload).includes('https://example.com/plot'),false);
+});
+test('repeated rejected page across aliases is verified once per changed film context, not every search',async()=>{
+ const h=harness({wrongFilm:true});assert.deepEqual(await h.api({...film,sources:[{title:'Candidate',url:valid}]}),[]);
+ assert.equal(h.calls.length,2); // original identity, then newly discovered alias
 });
 test('series verification accepts a series landing page instead of applying movie-only exclusions',async()=>{
  const h=harness();await h.api({...film,mediaType:'series'});assert.match(h.calls[0].config.systemInstruction,/TV SERIES/);assert.match(h.calls[0].config.systemInstruction,/barcha qismlari/);assert.match(h.calls[0].config.systemInstruction,/episode release year/);

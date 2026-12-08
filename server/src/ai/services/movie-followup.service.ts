@@ -1,8 +1,9 @@
-import {compactKnownFacts} from '../utils/helper-payload.js';
+import {movieFactContext} from '../utils/helper-payload.js';
+import {movieFactOutput} from './movie-fact-output.js';
 import {operationSignal} from '../utils/chat-operation.js';
 import {findCatalogChatCandidates} from './catalog-chat-lookup.service.js';
 import {researchMovieSources,MOVIE_FACT_INSTRUCTION,hasCoreMovieFacts} from './movie-source-research.service.js';
-import {dossierSchema,verifiedDossier,emptyDossier} from './movie-dossier.js';
+import {verifiedDossier,emptyDossier} from './movie-dossier.js';
 import { OpenAIProvider } from '../services/openai-provider.js';import {z} from 'zod';
 import {AI_CONFIG} from '../config/ai.config.js';
 import {findMovieTrailer} from './movie-trailer.service.js';
@@ -43,9 +44,10 @@ export function createMovieFollowup(deps={lookup:findCatalogChatCandidates,resea
   const ready=requested.every(field=>{const item=details[field as keyof MovieDetails];if(Array.isArray(item))return item.length>0;if(item&&typeof item==='object'&&'value'in item)return item.value!==null&&item.value!==undefined&&(!Array.isArray(item.value)||item.value.length>0);return false;});
   if(!ready){
    const ai=new OpenAIProvider({apiKey:AI_CONFIG.apiKey,httpOptions:{timeout:30000,retryOptions:{attempts:1}}});
-   details=await deps.research(movie,movie.sources,details,async(evidence,known)=>{
-    const response=await ai.models.generateContent({model:AI_CONFIG.models.helper,contents:JSON.stringify({film:{title:movie.title,year:movie.year},known:compactKnownFacts(known),sources:evidence.map((source,index)=>({index,...source}))}),config:{usageStage:'movie-followup',systemInstruction:MOVIE_FACT_INSTRUCTION+' Output language: '+language,responseMimeType:'application/json',responseJsonSchema:z.toJSONSchema(dossierSchema),maxOutputTokens:8192,abortSignal:operationSignal(30000)}});
-    return verifiedDossier(dossierSchema.parse(JSON.parse(response.text??'')),evidence);
+   details=await deps.research(movie,movie.sources,details,async(evidence,known,missingFields)=>{
+    const output=movieFactOutput(missingFields);
+    const response=await ai.models.generateContent({model:AI_CONFIG.models.helper,contents:JSON.stringify({film:{title:movie.title,year:movie.year},missingFields,known:movieFactContext(known,missingFields),sources:evidence.map((source,index)=>({index,...source}))}),config:{usageStage:'movie-followup',systemInstruction:MOVIE_FACT_INSTRUCTION+' Return only requested missingFields; known facts need not be repeated. Output language: '+language,responseMimeType:'application/json',responseJsonSchema:z.toJSONSchema(output.schema),maxOutputTokens:8192,abortSignal:operationSignal(30000)}});
+    return verifiedDossier(output.expand(JSON.parse(response.text??'')),evidence);
    },operationSignal(90000),requested);
   }
   movie.details=structuredClone(details);movie.trailer=null;

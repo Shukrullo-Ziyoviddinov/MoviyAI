@@ -1,11 +1,12 @@
 import * as operationHelpers from '../dist/ai/utils/chat-operation.js';
 import * as usageHelpers from '../dist/ai/utils/ai-usage.js';
 import * as payloadHelpers from '../dist/ai/utils/helper-payload.js';
+import * as factOutputs from '../dist/ai/services/movie-fact-output.js';
 import {verifiedCatalogMatch} from '../dist/ai/utils/verified-catalog-match.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
 import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
 import * as animationPolicy from '../dist/ai/utils/animation-discovery.js';
-const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery',...Object.keys(usageHelpers),...Object.keys(payloadHelpers),...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,...Object.values(usageHelpers),...Object.values(payloadHelpers),...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
+const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery',...Object.keys(factOutputs),...Object.keys(usageHelpers),...Object.keys(payloadHelpers),...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,...Object.values(factOutputs),...Object.values(usageHelpers),...Object.values(payloadHelpers),...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
 
 test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
  const h=harness({matchOverride:{visualFit:'consistent'}});

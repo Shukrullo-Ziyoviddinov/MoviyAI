@@ -65,3 +65,24 @@ test('page reader rejects private redirects and extracts infobox/JSON-LD page co
  const result=await readMovieSource(wiki,signal,async()=>new Response('<script type="application/ld+json">{"@type":"Movie","name":"Spider-Man 2"}</script><table class="infobox"><tr><td>Country</td><td>United States</td></tr></table>',{headers:{'content-type':'text/html'}}));
  assert.match(result.snippet,/United States/);assert.match(result.snippet,/@type/);
 });
+test('later extraction requests only remaining fields and preserves opportunistic cast roles',async()=>{
+ const initial=complete();initial.countries={value:null,sources:[]};initial.cast[0].role=null;
+ let extracts=0;
+ const research=createMovieSourceResearch({searchWeb:async()=>{throw Error('unnecessary');},read:async source=>source});
+ const result=await research({title:'Spider-Man 2',year:2004},[wiki],initial,async([source],known,missing)=>{
+  extracts++;assert.deepEqual(missing,['countries','cast']);assert.equal(known.synopsis.value,'known');
+  const d=emptyDossier();d.countries={value:['USA'],sources:[source]};d.cast=[{...initial.cast[0],role:'Hero',sources:[source]}];return d;
+ },AbortSignal.timeout(1000));
+ assert.equal(extracts,1);assert.equal(result.cast[0].role,'Hero');assert.equal(result.synopsis.value,'known');assert.equal(initial.cast[0].role,null);
+});
+test('duplicate URLs do not buy the same source extraction twice',async()=>{
+ let reads=0,extracts=0;const initial=complete();initial.countries={value:null,sources:[]};
+ const research=createMovieSourceResearch({searchWeb:async()=>({organic:[]}),read:async source=>{reads++;return source;}});
+ await research({title:'Spider-Man 2',year:2004},[{...wiki,snippet:'First source fact'},{...wiki,snippet:'Second source fact'}],initial,async([source])=>{extracts++;assert.match(source.snippet,/First source fact/);assert.match(source.snippet,/Second source fact/);return emptyDossier();},AbortSignal.timeout(1000));
+ assert.equal(reads,1);assert.equal(extracts,1);
+});
+test('a late infobox stays prioritized and is not repeated in the extracted page body',async()=>{
+ const table='<table class="infobox"><tr><th>Country</th><td>UniqueCountryFact</td></tr></table>';
+ const result=await readMovieSource(wiki,AbortSignal.timeout(1000),async()=>new Response('<h1>Spider-Man 2</h1>'+('Long introduction. '.repeat(2000))+table,{headers:{'content-type':'text/html'}}));
+ assert.ok(result.snippet.includes('UniqueCountryFact'));assert.equal(result.snippet.split('UniqueCountryFact').length-1,1);
+});
