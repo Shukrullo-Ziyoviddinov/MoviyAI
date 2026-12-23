@@ -444,7 +444,7 @@ test('a film page found after recognition restores stored posters and year when 
 
 test('thin catalogue evidence is enriched before the first verdict within two discovery searches',async()=>{
  const h=harness({clueOverride:{query:'Interstellar 2014 astronauts wormhole scene'},searchResponses:[
-  {organic:[{title:'Interstellar (2014)',link:'https://www.imdb.com/title/tt0816692/',snippet:'A science fiction film.'}]},
+  {organic:[{title:'Interstellar (2014)',link:'https://www.imdb.com/title/tt0816692/',snippet:'A science fiction film.'},...Array.from({length:5},(_,i)=>({title:'Unrelated '+i,link:'https://example.com/noise'+i,snippet:'Unrelated catalogue.'}))]},
   {organic:[{title:'Interstellar (2014)',link:'https://example.com/plot',snippet:'Astronauts travel through a wormhole to save humanity.'}]}
  ]});
  const result=await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/short',durationSeconds:46}],undefined,undefined,'brief');

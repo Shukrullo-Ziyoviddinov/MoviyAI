@@ -16,7 +16,14 @@ test('unrelated or conflicting-year sources do not reinforce a guessed title',()
 test('an ungrounded title alone cannot trigger plot prefetch',()=>{
  assert.equal(videoEvidenceQuery({...clues,query:'Winter Adventure 2017 movie'},thin),undefined);
 });
-test('broad or empty evidence retains the normal discovery flow',()=>{
+test('empty evidence retains the normal discovery flow',()=>{
  assert.equal(videoEvidenceQuery(clues,[]),undefined);
- assert.equal(videoEvidenceQuery(clues,[...thin,...thin,...thin]),undefined);
+});
+
+test('mixed unrelated results do not block enrichment of a thin named candidate',()=>{
+ const noise=Array.from({length:5},(_,index)=>({title:'Unrelated result '+index,snippet:'A lengthy unrelated page: '+ 'toy workshop masks unrelated '.repeat(16)}));
+ assert.equal(videoEvidenceQuery(clues,[...thin,...noise]),'Winter Adventure 2017 synopsis');
+});
+test('a list entry can support retrieval but not identification',()=>{
+ assert.equal(videoEvidenceQuery(clues,[{title:'Movies A-Z',snippet:'Winter Adventure (2017). Another film (2001).'}, {title:'Other (2020)',snippet:'A different movie.'}]),'Winter Adventure 2017 synopsis');
 });

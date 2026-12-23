@@ -1,0 +1,124 @@
+{
+  "calls": [
+    {
+      "result": {
+        "moments": [
+          {
+            "seconds": 1.59475,
+            "observation": "At a brightly lit workbench, a worker holds a blond, crowned face mask over their face. The worker opposite wears red overalls over a pale gray top and a tall, bent black cap.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.97375,
+            "observation": "One worker holds a flat green oval upright while the other raises a crowned green frog mask. The blond crowned mask lies face-up on the workbench between them.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17.54225,
+            "observation": "Two workers hold masks to their faces across the workbench. A long pink tongue extends from the green creature mask on the left toward the blue insect mask with bulging pink eyes on the right.",
+            "dialogue": null
+          },
+          {
+            "seconds": 20.73175,
+            "observation": "A gray-haired man with a full white beard looks upward. His dark green patterned coat has thick white fur trim, and points of light dot the deep blue background.",
+            "dialogue": null
+          },
+          {
+            "seconds": 27.11075,
+            "observation": "A worker bends down beside an upright wooden grid to look into a tabletop model with miniature farm animals, green hills and a red barn backdrop.",
+            "dialogue": null
+          },
+          {
+            "seconds": 36.67925,
+            "observation": "Seen from behind, the man in the fur-trimmed green coat looks up at a teddy bear suspended below a clear bubble above colorful buildings.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Workshop uniforms pair red overalls and pale gray tops with tall black caps that bend at the tip.",
+          "Oversized masks include a blond crowned face, a crowned frog, and a blue insect face with bulging pink eyes.",
+          "A later close-up shows upright illustrated blocks with green hills, a red barn and farm animals.",
+          "The upper Uzbek overlay reads “Sarguzasht film xohlovchilar uchun Ajoyib film”; the lower overlay reads “Film kodi: 388.”"
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "red overalls and tall bent black caps",
+          "green mask tongue reaches toward pink-eyed insect mask",
+          "miniature farm animals behind upright wooden grid",
+          "teddy bear suspended beneath clear bubble"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alain Chabat",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Alain Chabat green fur-trimmed coat toy workshop red-overall workers frog and pink-eyed insect masks miniature farm",
+        "recoveryQuery": "Toy workshop workers hold a green creature mask and a pink-eyed insect mask across a workbench, with a long pink tongue stretching between them",
+        "recoveryMomentIndex": 2,
+        "titleIsGuess": true,
+        "titles": [
+          "Santa & Cie",
+          "Santa & Company",
+          "Санта и компания"
+        ],
+        "year": 2017,
+        "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink-eyed insect mask scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    }
+  ],
+  "searches": [
+    {
+      "organic": [
+        {
+          "title": "Christmas Movies on DVD: Complete List, A-Z",
+          "link": "https://www.christmasmovies.us/a-z.html",
+          "displayedLink": "https://www.christmasmovies.us › a-z.html",
+          "snippet": "Deleted scenes, (2017) (French title: Santa & Cie) Starring: Alain Chabat, Golshifteh Farahani, and Pio Marmai. A Very Merry Toy Store (2017)",
+          "position": 1
+        },
+        {
+          "title": "Collection 10 Global Actresses born 1935-1939",
+          "link": "https://www.imdb.com/list/ls524760717/",
+          "displayedLink": "https://www.imdb.com › list › ls524760717",
+          "snippet": "With many scenes set in the shop. Alain Chabat and successor Gainsbourg. Her performance in this movie won her a third nomination for the Best Supporting ...",
+          "position": 2
+        },
+        {
+          "title": "Seven Days, December 6, 2017",
+          "link": "https://issuu.com/7days/docs/seven_days__december_6__2017",
+          "displayedLink": "https://issuu.com › 7days › docs › seven_days__december_6__2017",
+          "snippet": "available on site at Santa's Workshop, located adjacent to Grazers. Participants don eye masks and embark on a sonic journey of relaxing and ...",
+          "date": "Dec 6, 2017",
+          "position": 3
+        },
+        {
+          "title": "See new photos from our readers",
+          "link": "https://www.lohud.com/picture-gallery/news/local/2015/12/21/photos-see-14-new-photos-from-our-readers/77703394/",
+          "displayedLink": "https://www.lohud.com › picture-gallery › ... › 77703394",
+          "snippet": "View a large gallery of reader-submitted photos. Santa and Toys for Tots Drive … the 2017 Yonkers St.",
+          "date": "Dec 21, 2015",
+          "position": 4
+        },
+        {
+          "title": "Ceramics | PDF | Knife | Spoon",
+          "link": "https://www.scribd.com/document/385575122/108591662-Ceramics",
+          "displayedLink": "https://www.scribd.com › document › 385575122 › 108591662-Ceramics",
+          "snippet": "Free download as PDF File. Marti & Cie., Shade and pink jewels on transparent. Frog United States, early 20th century Art glass … a winged insect on 158 blue ...",
+          "rating": 5,
+          "ratingCount": 2,
+          "position": 5
+        },
+        {
+          "title": "736 kB",
+          "link": "https://huggingface.co/microsoft/cocolm-base/resolve/main/dict.txt?download=true",
+          "displayedLink": "https://huggingface.co › microsoft › ... › dict.txt",
+          "snippet": "[MASK] 1 ▁the 1 ▁. ▁The 1 ▁as 1 ▁at 1 t ・ ▁2017 1 ▁keep 1 ▁former 1 ▁making 1 ▁early ・ ▁His 1 ▁room 1 ▁looking 1 ▁power 1 ▁free",
+          "position": 6
+        }
+      ]
+    }
+  ]
+}

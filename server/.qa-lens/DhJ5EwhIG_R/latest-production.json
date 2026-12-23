@@ -1,0 +1,299 @@
+{
+  "_id": "637ef8f1c34be004ca2b9a511e87eae1004dea1d7f376fd655ea0a772e396ad8",
+  "__v": 0,
+  "catalogDispatch": "none",
+  "checkpoints": {
+    "38c55bb5c64735629c92a0c54ef176374abacf750bda9c66f01ecd44b3d193e5": {
+      "moments": [
+        {
+          "seconds": 1.59475,
+          "observation": "At a brightly lit workbench, a worker holds a blond, crowned face mask over their face. The worker opposite wears red overalls over a pale gray top and a tall, bent black cap.",
+          "dialogue": null
+        },
+        {
+          "seconds": 7.97375,
+          "observation": "One worker holds a flat green oval upright while the other raises a crowned green frog mask. The blond crowned mask lies face-up on the workbench between them.",
+          "dialogue": null
+        },
+        {
+          "seconds": 17.54225,
+          "observation": "Two workers hold masks to their faces across the workbench. A long pink tongue extends from the green creature mask on the left toward the blue insect mask with bulging pink eyes on the right.",
+          "dialogue": null
+        },
+        {
+          "seconds": 20.73175,
+          "observation": "A gray-haired man with a full white beard looks upward. His dark green patterned coat has thick white fur trim, and points of light dot the deep blue background.",
+          "dialogue": null
+        },
+        {
+          "seconds": 27.11075,
+          "observation": "A worker bends down beside an upright wooden grid to look into a tabletop model with miniature farm animals, green hills and a red barn backdrop.",
+          "dialogue": null
+        },
+        {
+          "seconds": 36.67925,
+          "observation": "Seen from behind, the man in the fur-trimmed green coat looks up at a teddy bear suspended below a clear bubble above colorful buildings.",
+          "dialogue": null
+        }
+      ],
+      "clues": [
+        "Workshop uniforms pair red overalls and pale gray tops with tall black caps that bend at the tip.",
+        "Oversized masks include a blond crowned face, a crowned frog, and a blue insect face with bulging pink eyes.",
+        "A later close-up shows upright illustrated blocks with green hills, a red barn and farm animals.",
+        "The upper Uzbek overlay reads “Sarguzasht film xohlovchilar uchun Ajoyib film”; the lower overlay reads “Film kodi: 388.”"
+      ],
+      "visualMedium": "live_action",
+      "searchAnchors": [
+        "red overalls and tall bent black caps",
+        "green mask tongue reaches toward pink-eyed insect mask",
+        "miniature farm animals behind upright wooden grid",
+        "teddy bear suspended beneath clear bubble"
+      ],
+      "actorHypotheses": [
+        {
+          "name": "Alain Chabat",
+          "confidence": "high"
+        }
+      ],
+      "sceneQuery": "Alain Chabat green fur-trimmed coat toy workshop red-overall workers frog and pink-eyed insect masks miniature farm",
+      "recoveryQuery": "Toy workshop workers hold a green creature mask and a pink-eyed insect mask across a workbench, with a long pink tongue stretching between them",
+      "recoveryMomentIndex": 2,
+      "titleIsGuess": true,
+      "titles": [
+        "Santa & Cie",
+        "Santa & Company",
+        "Санта и компания"
+      ],
+      "year": 2017,
+      "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink-eyed insect mask scene",
+      "searchable": true,
+      "language": "uz"
+    },
+    "75bbf3fe7039b8ba6890ab61f5222468169d0807f623c477c6b0f0d9e2ca6f17": {
+      "searchParameters": {
+        "q": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink-eyed insect mask scene",
+        "type": "search",
+        "num": 6,
+        "engine": "google"
+      },
+      "organic": [
+        {
+          "title": "Christmas Movies on DVD: Complete List, A-Z",
+          "link": "https://www.christmasmovies.us/a-z.html",
+          "displayedLink": "https://www.christmasmovies.us › a-z.html",
+          "snippet": "Deleted scenes, (2017) (French title: Santa & Cie) Starring: Alain Chabat, Golshifteh Farahani, and Pio Marmai. A Very Merry Toy Store (2017)",
+          "position": 1
+        },
+        {
+          "title": "Collection 10 Global Actresses born 1935-1939",
+          "link": "https://www.imdb.com/list/ls524760717/",
+          "displayedLink": "https://www.imdb.com › list › ls524760717",
+          "snippet": "With many scenes set in the shop. Alain Chabat and successor Gainsbourg. Her performance in this movie won her a third nomination for the Best Supporting ...",
+          "position": 2
+        },
+        {
+          "title": "Seven Days, December 6, 2017",
+          "link": "https://issuu.com/7days/docs/seven_days__december_6__2017",
+          "displayedLink": "https://issuu.com › 7days › docs › seven_days__december_6__2017",
+          "snippet": "available on site at Santa's Workshop, located adjacent to Grazers. Participants don eye masks and embark on a sonic journey of relaxing and ...",
+          "date": "Dec 6, 2017",
+          "position": 3
+        },
+        {
+          "title": "See new photos from our readers",
+          "link": "https://www.lohud.com/picture-gallery/news/local/2015/12/21/photos-see-14-new-photos-from-our-readers/77703394/",
+          "displayedLink": "https://www.lohud.com › picture-gallery › ... › 77703394",
+          "snippet": "View a large gallery of reader-submitted photos. Santa and Toys for Tots Drive … the 2017 Yonkers St.",
+          "date": "Dec 21, 2015",
+          "position": 4
+        },
+        {
+          "title": "Ceramics | PDF | Knife | Spoon",
+          "link": "https://www.scribd.com/document/385575122/108591662-Ceramics",
+          "displayedLink": "https://www.scribd.com › document › 385575122 › 108591662-Ceramics",
+          "snippet": "Free download as PDF File. Marti & Cie., Shade and pink jewels on transparent. Frog United States, early 20th century Art glass … a winged insect on 158 blue ...",
+          "rating": 5,
+          "ratingCount": 2,
+          "position": 5
+        },
+        {
+          "title": "736 kB",
+          "link": "https://huggingface.co/microsoft/cocolm-base/resolve/main/dict.txt?download=true",
+          "displayedLink": "https://huggingface.co › microsoft › ... › dict.txt",
+          "snippet": "[MASK] 1 ▁the 1 ▁. ▁The 1 ▁as 1 ▁at 1 t ・ ▁2017 1 ▁keep 1 ▁former 1 ▁making 1 ▁early ・ ▁His 1 ▁room 1 ▁looking 1 ▁power 1 ▁free",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    "19b33dfe9e546cc219ec1bcedd53888f8aaa3f8149024c729b107377ac4f6194": {
+      "candidateChecks": [
+        {
+          "title": "Santa & Cie",
+          "year": 2017,
+          "sceneFit": "uncertain",
+          "sceneConfidence": "low",
+          "sourceIndexes": [
+            0
+          ],
+          "observedMatch": "Yashil, oq mo‘ynali chopon kiygan oq soqolli qahramon va qizil kombinezonli ustalar Rojdestvo ustaxonasiga mos keladi. Ammo manba tojli qurbaqa niqobi, hasharot niqobiga cho‘zilgan pushti til yoki shaffof pufak ostidagi ayiqcha sahnasini tasvirlamaydi.",
+          "contradictions": [],
+          "evidenceIndexes": []
+        },
+        {
+          "title": "A Very Merry Toy Store",
+          "year": 2017,
+          "sceneFit": "uncertain",
+          "sceneConfidence": "low",
+          "sourceIndexes": [
+            0
+          ],
+          "observedMatch": "Kadrlarda o‘yinchoqlar va ferma maketi bor, lekin manbada film nomi va yilidan boshqa, bu ustaxona sahnasini filmga bog‘laydigan ma’lumot yo‘q.",
+          "contradictions": [],
+          "evidenceIndexes": []
+        }
+      ],
+      "mediaOrigin": "edited",
+      "discoveryLead": {
+        "sourceIndex": 0,
+        "momentIndex": 3,
+        "sourceQuote": "(2017) (French title: Santa & Cie)"
+      },
+      "matched": false,
+      "title": "Santa & Cie",
+      "titleUz": null,
+      "titleRu": null,
+      "year": 2017,
+      "confidence": "low",
+      "answer": "Eng ehtimoliy nomzod — «Santa & Cie» (2017), lekin manba videodagi ustaxona sahnasini tasdiqlamaydi. Film nomi yoki subtitr ko‘rinadigan boshqa kadr yubora olasizmi?",
+      "sourceIndexes": [
+        0
+      ],
+      "language": "uz",
+      "summary": null,
+      "mediaType": "movie",
+      "visualFit": "uncertain",
+      "evidence": []
+    },
+    "422f0af984570f15499bad193e3354293cc0e18cc8094aef3a31deb44f4ed95f": {
+      "searchParameters": {
+        "q": "Toy workshop workers hold a green creature mask and a pink-eyed insect mask across a workbench, with a long pink tongue stretching between them movie scene",
+        "type": "search",
+        "num": 6,
+        "engine": "google"
+      },
+      "organic": [
+        {
+          "title": "The Mask -Sponsored By Matt And Beth Baldwin - The Lyric",
+          "link": "https://www.lyricwooster.org/movie/the-mask--sponsored-by-matt-and-beth-baldwin/",
+          "displayedLink": "https://www.lyricwooster.org › movie › the-mask--sponsored-by-matt...",
+          "snippet": "Stanley Ipkiss discovers a magical mask infused with the spirit of the Norse god Loki. Donning it transforms him into an unrestrained, green-faced, cartoon- ...",
+          "position": 1
+        },
+        {
+          "title": "A neat detail about the alien masks is they have lines that mimic ...",
+          "link": "https://www.reddit.com/r/NopeMovie/comments/xiswsz/a_neat_detail_about_the_alien_masks_is_they_have/",
+          "displayedLink": "https://www.reddit.com › r › ... › a_neat_detail_about_the_ali...",
+          "snippet": "A neat detail about the alien masks is they have lines that mimic the stitching on the dolls. So many little details in this movie!",
+          "position": 2
+        },
+        {
+          "title": "Honey, I Shrunk the Kids Giant Bee Scene | Giant Freakin Robot",
+          "link": "https://www.facebook.com/giantfreakinrobot/videos/the-backyard-had-its-own-airline/2257879848468411/",
+          "displayedLink": "https://www.facebook.com › giantfreakinrobot › ... › 2257879848468411",
+          "position": 3
+        },
+        {
+          "title": "The Mask (object) - The Mask Wiki - Fandom",
+          "link": "https://the-mask.fandom.com/wiki/The_Mask_(object)",
+          "displayedLink": "https://the-mask.fandom.com › wiki › The_Mask_(object)",
+          "snippet": "The Mask (or the Mask of Loki) is a supernatural artifact. When it is worn by an animal that is small, it turns their head green-headed and large along with ...",
+          "position": 4
+        },
+        {
+          "title": "\"The Mask, a classic movie released in 1994 featuring a mysterious artifact ...",
+          "link": "https://www.instagram.com/reel/CIlNa3bjTPD/?hl=ar",
+          "displayedLink": "https://www.instagram.com › reel › CIlNa3bjTPD",
+          "position": 5
+        }
+      ],
+      "credits": 1
+    },
+    "0177cf4550635b54e4ee282266f72b739481466e75843835615ba398a0cd371f": {
+      "candidateChecks": [
+        {
+          "title": "Santa & Cie",
+          "year": 2017,
+          "sceneFit": "uncertain",
+          "sceneConfidence": "medium",
+          "sourceIndexes": [
+            5
+          ],
+          "observedMatch": "Yashil, oq mo‘ynali chopon kiygan oq soqolli qahramon va qizil kiyimli ustalar ishlayotgan o‘yinchoq ustaxonasi Rojdestvo filmiga mos keladi. Manba film nomi va yilini keltiradi, lekin niqoblar yoki havodagi ayiqcha sahnasini tasvirlamaydi.",
+          "contradictions": [],
+          "evidenceIndexes": []
+        },
+        {
+          "title": "The Mask",
+          "year": 1994,
+          "sceneFit": "conflicting",
+          "sceneConfidence": "high",
+          "sourceIndexes": [
+            0,
+            3,
+            4
+          ],
+          "observedMatch": "Yashil niqob yuz oldiga tutiladi, ammo u ustaxonadagi bir nechta niqobdan biri.",
+          "contradictions": [
+            "Manbada Stenli Ipkissni o‘zgartiradigan sehrli niqob tasvirlangan. Lavhada esa ikki usta qurbaqa va hasharot niqoblarini yuzlariga qo‘lda tutib turibdi."
+          ],
+          "evidenceIndexes": []
+        },
+        {
+          "title": "Honey, I Shrunk the Kids",
+          "year": null,
+          "sceneFit": "conflicting",
+          "sceneConfidence": "high",
+          "sourceIndexes": [
+            2
+          ],
+          "observedMatch": "Lavhada katta hasharotga o‘xshash buyum ko‘rinadi.",
+          "contradictions": [
+            "Manba sarlavhasida ulkan asalari sahnasi tilga olingan, lavhadagi bo‘rtma pushti ko‘zli buyum esa usta yuziga tutib turgan niqob."
+          ],
+          "evidenceIndexes": []
+        }
+      ],
+      "mediaOrigin": "edited",
+      "discoveryLead": {
+        "sourceIndex": 5,
+        "momentIndex": 3,
+        "sourceQuote": "Deleted scenes, (2017) (French title: Santa & Cie)"
+      },
+      "matched": false,
+      "title": "Santa & Cie",
+      "titleUz": null,
+      "titleRu": null,
+      "year": 2017,
+      "confidence": "medium",
+      "answer": "Eng ehtimoliy nomzod — «Santa & Cie» (2017). O‘yinchoq ustaxonasi va yashil, oq mo‘ynali chopondagi qahramon shu filmga mos keladi, ammo manba aynan shu lavhani tasdiqlamaydi. Film nomi yoki subtitr ko‘rinadigan yana bir kadr yubora olasizmi?",
+      "sourceIndexes": [
+        5
+      ],
+      "language": "uz",
+      "summary": null,
+      "mediaType": "movie",
+      "visualFit": "uncertain",
+      "evidence": []
+    }
+  },
+  "createdAt": "2026-12-23T16:14:46.842Z",
+  "deletedAt": null,
+  "fingerprint": "74181d6c12a8536e8a5319c77a5168a8b6bb24e33b3c156aeebf16e618a9b9b0",
+  "leaseToken": "",
+  "leaseUntil": "1970-01-01T00:00:00.000Z",
+  "pauseRequested": false,
+  "result": null,
+  "status": "pending",
+  "updatedAt": "2026-12-23T16:15:45.554Z"
+}
