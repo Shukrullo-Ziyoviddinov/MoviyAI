@@ -1,0 +1,319 @@
+{
+  "calls": [
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 37168,
+      "usage": {
+        "promptTokenCount": 5221,
+        "candidatesTokenCount": 784,
+        "totalTokenCount": 6005
+      },
+      "result": {
+        "moments": [
+          {
+            "seconds": 1.59,
+            "observation": "Rang-barang ustaxonada qizil kombinezon va uchli qora qalpoq kiygan ayol oltin tojli sariq yuz niqobini yuziga tutadi. Qarshisidagi erkak ham xuddi shunday kiyimda.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.95,
+            "observation": "Erkak stol ustida oltin tojli yashil qurbaqa yuzini ko‘tarib ko‘rsatadi; ayol esa yashil oval buyumni ushlab turibdi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17.49,
+            "observation": "Ayol yashil jonzot niqobini, erkak esa ikkita yirik pushti ko‘zli ko‘k niqobni yuziga tutadi. Yashil niqobdan cho‘zilgan uzun pushti til ko‘k niqobgacha yetadi.",
+            "dialogue": null
+          },
+          {
+            "seconds": 20.67,
+            "observation": "Uzun kulrang sochli, oq soqolli erkak yulduzsimon chiroqlar fonida yuqoriga qaraydi. Uning naqshli yashil kiyimi oq mo‘yna bilan hoshiyalangan.",
+            "dialogue": null
+          },
+          {
+            "seconds": 27.03,
+            "observation": "Uchli qora qalpoqli erkak yog‘och katakli rom ortiga egilib qaraydi. Rom yonidagi yashil maketda qizil ombor va mayda hayvon shakllari bor.",
+            "dialogue": null
+          },
+          {
+            "seconds": 36.57,
+            "observation": "Orqadan ko‘ringan oq mo‘ynali yashil kiyimli erkak rang-barang binolar tepasiga qarab turibdi. Yuqorida shaffof halqa tagida ayiqcha osilib turibdi.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Yuqoridagi yozuv: “Sarguzasht film xohlovchilar uchun” va “Ajoyib film”.",
+          "Pastdagi yozuv: “Film kodi: 388”.",
+          "Ustaxona ishchilari bir xil qizil kombinezon, och rangli ko‘ylak va uchli qora qalpoq kiygan.",
+          "Ferma rasmi tushirilgan kubiklar yog‘och katakli rom yonida terilgan.",
+          "Oq soqolli erkakning yashil kiyimida keng oq mo‘yna hoshiyasi bor."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "crowned green frog face prop",
+          "long pink tongue reaching a blue bug-eyed mask",
+          "wooden grid beside farm picture cubes",
+          "green fur-trimmed robe beneath floating teddy bear"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alain Chabat",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Alain Chabat green fur-trimmed robe Christmas workshop elves red overalls frog mask long pink tongue farm picture cubes",
+        "recoveryQuery": "Toy workshop scene woman holds green creature mask with long pink tongue reaching man's blue bug-eyed mask",
+        "recoveryMomentIndex": 2,
+        "titleIsGuess": true,
+        "titles": [
+          "Santa & Cie",
+          "Christmas & Co.",
+          "Санта и компания"
+        ],
+        "year": 2017,
+        "query": "Santa & Cie (2017) Alain Chabat Christmas workshop elves frog mask scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 11840,
+      "usage": {
+        "promptTokenCount": 6571,
+        "candidatesTokenCount": 610,
+        "totalTokenCount": 7181
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Santa & Cie",
+            "year": 2017,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              0,
+              2,
+              4
+            ],
+            "observedMatch": "Qizil kombinezonli, uchli qalpoq kiygan yordamchilar o‘yinchoq ustaxonasida niqoblar va yog‘och maket bilan ishlaydi. Oq mo‘ynali yashil libosdagi Qorbobo ham shu rang-barang muhitda ko‘rinadi. Bu sovg‘a tayyorlovchi elflar va an’anaviy libosdagi Qorbobo haqidagi manba tavsiflariga mos.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0,
+              1
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Santa & Cie",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2017,
+        "confidence": "high",
+        "answer": "Bu — «Santa & Cie» (2017) filmi. Qorboboning yashil, oq mo‘ynali libosi va sovg‘a ustaxonasidagi elflar film tavsifiga mos keladi.",
+        "sourceIndexes": [
+          0,
+          2,
+          4
+        ],
+        "language": "uz",
+        "summary": "Rojdestvo arafasida bolalarga sovg‘a tayyorlaydigan elflar birdan kasal bo‘lib qoladi. Qorbobo yordam izlab Yerga yo‘l oladi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 4,
+            "sourceQuote": "92,000 elves, responsible for making children's gifts",
+            "explanation": "Uchli qalpoqli yordamchi ustaxonada hayvon shakllari joylangan yog‘och o‘yinchoq maketini ko‘zdan kechiradi. Bu manbada tasvirlangan sovg‘a tayyorlovchi elflarning ishiga mos.",
+            "distinctive": true
+          },
+          {
+            "momentIndex": 3,
+            "sourceIndex": 2,
+            "sourceQuote": "Alain Chabat revêt les atours d'un Père Noël d'antan",
+            "explanation": "Uzun oq soqol va oq mo‘yna bilan hoshiyalangan naqshli yashil libos manbadagi an’anaviy Qorbobo qiyofasiga mos.",
+            "distinctive": false
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Santa & Cie (2017) Alain Chabat Christmas workshop elves frog mask scene",
+      "organic": [
+        {
+          "title": "Santa et cie",
+          "link": "https://www.ecran-et-toile.com/decembre-2017/santa-et-cie",
+          "displayedLink": "https://www.ecran-et-toile.com › decembre-2017 › santa-et-cie",
+          "snippet": "Résumé du film : Rien ne va plus à l'approche du réveillon : les 92 000 lutins chargés de fabriquer les cadeaux des enfants tombent tous malades ...",
+          "position": 1
+        },
+        {
+          "title": "Santa & Cie - un film de - une critique de Cinopsis",
+          "link": "https://www.cinopsis.be/films/santa-cie/",
+          "displayedLink": "https://www.cinopsis.be › films › santa-cie",
+          "snippet": "Quelques jours avant Noël, Santa Claus fête ses noces d'argent avec Wanda. Tout en dépouillant le nombreux courrier qu'il reçoit chaque seconde ...",
+          "date": "Dec 3, 2017",
+          "position": 2
+        },
+        {
+          "title": "SANTA & CIE",
+          "link": "https://ecranvillage.net/film/santa-cie/",
+          "displayedLink": "https://ecranvillage.net › film › santa-cie",
+          "snippet": "Dans « Santa & Cie », Alain Chabat revêt les atours d'un Père Noël d'antan et signe une comédie drôle, inventive et tendre, doublée d'une profession de foi ...",
+          "position": 3
+        },
+        {
+          "title": "Santa & Cie - Combo Critique",
+          "link": "https://www.youtube.com/watch?v=QxG25PESEK0",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Découvrez la combo critique de Santa & Cie. Le nouveau film d'Alain Chabat. The Tragic Scene That Reveals",
+          "position": 4
+        },
+        {
+          "title": "Santa & Cie (2017)",
+          "link": "https://mubi.com/nl/us/films/santa-cie",
+          "displayedLink": "https://mubi.com › nl › ... › santa-cie",
+          "snippet": "When 92,000 elves, responsible for making children's gifts, get sick at the same time, Santa Claus has no other choice but to head to Earth with his ...",
+          "rating": 2.9,
+          "ratingCount": 37,
+          "position": 5
+        },
+        {
+          "title": "SANTA & CIE (2017) - Films Fantastiques",
+          "link": "https://www.filmsfantastiques.com/2018/04/santa-cie/",
+          "displayedLink": "https://www.filmsfantastiques.com › 2018 › 04 › santa-cie",
+          "snippet": "Le cinquième long-métrage d'Alain Chabat est un conte de Noël calibré à la fois pour le jeune public et pour les fans de la première heure des Nuls. SANTA & ...",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-23T16:06:03.775Z",
+  "model": "gpt-6.2-sol",
+  "metadata": {
+    "durationSeconds": 38.159,
+    "sizeBytes": 1585166,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "result": {
+    "title": "Santa & Cie",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2017,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Santa et cie",
+        "url": "https://www.ecran-et-toile.com/decembre-2017/santa-et-cie"
+      },
+      {
+        "title": "SANTA & CIE",
+        "url": "https://ecranvillage.net/film/santa-cie/"
+      },
+      {
+        "title": "Santa & Cie (2017)",
+        "url": "https://mubi.com/nl/us/films/santa-cie"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Santa et cie",
+        "url": "https://www.ecran-et-toile.com/decembre-2017/santa-et-cie"
+      },
+      {
+        "title": "SANTA & CIE",
+        "url": "https://ecranvillage.net/film/santa-cie/"
+      },
+      {
+        "title": "Santa & Cie (2017)",
+        "url": "https://mubi.com/nl/us/films/santa-cie"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Rojdestvo arafasida bolalarga sovg‘a tayyorlaydigan elflar birdan kasal bo‘lib qoladi. Qorbobo yordam izlab Yerga yo‘l oladi.",
+        "sources": [
+          {
+            "title": "Santa et cie",
+            "url": "https://www.ecran-et-toile.com/decembre-2017/santa-et-cie"
+          },
+          {
+            "title": "SANTA & CIE",
+            "url": "https://ecranvillage.net/film/santa-cie/"
+          },
+          {
+            "title": "Santa & Cie (2017)",
+            "url": "https://mubi.com/nl/us/films/santa-cie"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-23T16:06:54.473Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-23T16:06:54.473Z",
+  "reportedCredits": 1
+}

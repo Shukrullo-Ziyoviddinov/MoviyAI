@@ -30,7 +30,7 @@ async function extractFrameSet(path:string,times:number[],signal:AbortSignal,wid
   for(const [index,time] of times.entries()){
    signal.throwIfAborted();const target=join(workspace.directory,`frame-${index}.jpg`);
    await runVideoProcess(videoTools().ffmpeg,['-nostdin','-hide_banner','-loglevel','error','-threads','1','-protocol_whitelist','file',
-    '-ss',String(time),'-i',path,'-frames:v','1','-an','-sn','-dn','-vf',`scale=${width}:${width}:force_original_aspect_ratio=decrease,format=yuvj420p`,
+    '-ss',String(time),'-i',path,'-frames:v','1','-an','-sn','-dn','-vf',`scale='min(${width},iw)':'min(${width},ih)':force_original_aspect_ratio=decrease,format=yuvj420p`,
     '-filter_threads','1','-threads','1','-q:v','3','-y',target],{cwd:dirname(target),signal,timeoutMs:8000});
    // Audio may outlast the final video frame. Keep earlier decoded frames when
    // FFmpeg reaches EOF successfully without producing this final JPEG.

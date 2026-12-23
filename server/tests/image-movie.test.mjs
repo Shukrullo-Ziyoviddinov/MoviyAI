@@ -4,9 +4,10 @@ import * as payloadHelpers from '../dist/ai/utils/helper-payload.js';
 import * as factOutputs from '../dist/ai/services/movie-fact-output.js';
 import {verifiedCatalogMatch} from '../dist/ai/utils/verified-catalog-match.js';
 import {moviePosterQuery} from '../dist/ai/utils/movie-poster-query.js';
+import * as evidencePolicy from '../dist/ai/utils/video-evidence-query.js';
 import * as videoPolicy from '../dist/ai/utils/video-recognition-policy.js';
 import * as animationPolicy from '../dist/ai/utils/animation-discovery.js';
-const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery',...Object.keys(factOutputs),...Object.keys(usageHelpers),...Object.keys(payloadHelpers),...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,...Object.values(factOutputs),...Object.values(usageHelpers),...Object.values(payloadHelpers),...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
+const serviceFunction=(...args)=>new Function('verifiedCatalogMatch','moviePosterQuery','readMovieSource',...Object.keys(evidencePolicy),...Object.keys(factOutputs),...Object.keys(usageHelpers),...Object.keys(payloadHelpers),...Object.keys(videoPolicy),...Object.keys(animationPolicy),...Object.keys(operationHelpers),...args).bind(null,verifiedCatalogMatch,moviePosterQuery,async()=>null,...Object.values(evidencePolicy),...Object.values(factOutputs),...Object.values(usageHelpers),...Object.values(payloadHelpers),...Object.values(videoPolicy),...Object.values(animationPolicy),...Object.values(operationHelpers));
 
 test('short clip analysis observes frames before naming the movie without adding provider calls',async()=>{
  const h=harness({matchOverride:{visualFit:'consistent'}});
@@ -49,7 +50,7 @@ import { dossierSchema, verifiedDossier, emptyDossier, renderMovieDossier } from
 
 const source = readFileSync(new URL('../dist/ai/services/image-movie.service.js', import.meta.url), 'utf8')
   .replace(/^import .*;$/gm, '').replace(/\bexport /g, '');
-function harness({ frameAssessments=null, sourceDiscoveryLead=null, animationClues=null, fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, cachedLater = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reconciledReview = null, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
+function harness({ searchResponses=null, frameAssessments=null, sourceDiscoveryLead=null, animationClues=null, fresh=false, searchable = true, badSource = false, posterError = false, detailError = false, evidenceError = false, wrongRatingSource = false, manyPosters = false, cachedMovie = null, cachedLater = null, verifyCache = true, cacheOverride = {}, clueOverride = {}, matchOverride = {}, reconciledReview = null, reviewMatch = null, reviewFrames = null, recoveryMatch = null, recoveryError = false, failures = {}, retryWait } = {}) {
   const answers = [
     { query: 'Interstellar 2014 movie', clues: ['Spacesuit', 'Interstellar title'],visualMedium:'unknown',searchAnchors:[],recoveryQuery:'',actorHypotheses:[],moments:searchable?[{seconds:1,observation:'Astronauts travel through a wormhole to save humanity',dialogue:null}]:[],sceneQuery:searchable?'astronauts wormhole save humanity movie':'', searchable, titles:['Interstellar'],year:2014,language:'uz',...clueOverride },
     ...(animationClues?[animationClues]:[]),
@@ -64,6 +65,7 @@ function harness({ frameAssessments=null, sourceDiscoveryLead=null, animationClu
   class AiServiceError extends Error {}
   const searchWeb = async query => {
     searches++;searchQueries.push(query);
+    if(searchResponses?.length)return searchResponses.shift();
     if(query==='Korean organ transplant recipients superpowers movie'||query==='Korean organ transplant recipients superpowers movie film'){if(recoveryError)throw Error('search failed');return {organic:[{title:'Hi-Five (2025)',link:'https://example.com/hi-five',snippet:'Organ recipients develop superpowers in a Korean film.'}]};}
     if(evidenceError&&searches>2)throw Error('search unavailable');
     if(query.includes('site:kinopoisk'))return {organic:[{title:'Interstellar (2014)',link:'https://www.kinopoisk.ru/film/258687/',snippet:'Rating 8.6/10'}]};
@@ -438,4 +440,13 @@ test('a film page found after recognition restores stored posters and year when 
  const answer=await h.findMovieFromImages('Find',images,undefined,undefined,'brief');
  assert.equal(answer.movie.catalogId,8059);assert.equal(answer.movie.year,2014);
  assert.equal(answer.movie.posters[0].url,'https://stored.example/poster.jpg');
+});
+
+test('thin catalogue evidence is enriched before the first verdict within two discovery searches',async()=>{
+ const h=harness({clueOverride:{query:'Interstellar 2014 astronauts wormhole scene'},searchResponses:[
+  {organic:[{title:'Interstellar (2014)',link:'https://www.imdb.com/title/tt0816692/',snippet:'A science fiction film.'}]},
+  {organic:[{title:'Interstellar (2014)',link:'https://example.com/plot',snippet:'Astronauts travel through a wormhole to save humanity.'}]}
+ ]});
+ const result=await h.findMovieFromImages('Find',[{mimeType:'video/mp4',fileUri:'https://r2.example/short',durationSeconds:46}],undefined,undefined,'brief');
+ assert.equal(h.searches(),2);assert.equal(h.calls.length,2);assert.equal(result.movie.title,'Interstellar');
 });

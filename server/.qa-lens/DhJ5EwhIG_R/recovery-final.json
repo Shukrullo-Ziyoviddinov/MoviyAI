@@ -1,0 +1,334 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1.59475,
+            "observation": "At a brightly lit workbench, a worker holds a glossy blond princess mask with a gold crown over their face. Another worker faces them with mouth open. Both wear red sleeveless outfits over pale gray tops and tall, bent black hats.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.97375,
+            "observation": "The worker on the right holds up a green frog face topped with a gold crown. The worker on the left holds a flat green oval upright, and the princess mask lies face-up on the table between them.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17.54225,
+            "observation": "Two workers hold oversized masks against their faces. A long pink tongue extends from the turquoise frog mask on the left and touches the blue insect mask with bulbous pink eyes on the right.",
+            "dialogue": null
+          },
+          {
+            "seconds": 20.73175,
+            "observation": "A gray-haired man with a full white beard and an embroidered green coat edged in thick white fur looks upward against a dark blue backdrop dotted with lights.",
+            "dialogue": null
+          },
+          {
+            "seconds": 27.11075,
+            "observation": "A red-clad worker leans down and reaches behind an upright wooden grid on a tabletop model. Cutout farm animals stand on its green slatted base in front of layered hills and a red barn.",
+            "dialogue": null
+          },
+          {
+            "seconds": 36.67925,
+            "observation": "Seen from behind, the green-coated man faces a colorful plaza where a teddy bear hangs below a transparent sphere against a starry sky. A red-clad worker crosses the foreground carrying a box.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Workshop workers wear matching red outfits, pale gray tops, and tall black hats with curved tips.",
+          "The workbench holds oversized character masks, including a crowned blond princess and a crowned green frog.",
+          "A separate turquoise frog mask extends a pink tongue to a bug mask with huge pink eyes.",
+          "The tabletop farm appears both as a model with upright cutouts and as a close-up of illustrated blocks showing farm animals and a barn.",
+          "A white-bearded man wears an embroidered green coat with wide white fur trim.",
+          "The Uzbek overlay reads “Sarguzasht film xohlovchilar uchun”, “Ajoyib film”, and “Film kodi: 388”."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "crowned princess and green frog masks",
+          "frog mask tongue touches pink-eyed insect mask",
+          "wooden grid and illustrated farm blocks",
+          "white-fur green coat beneath floating teddy bear"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alain Chabat",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Alain Chabat green fur-trimmed coat toy workshop red-clad workers frog mask pink tongue insect eyes wooden farm puzzle scene",
+        "recoveryQuery": "Toy workshop workers hold masks to their faces as a turquoise frog mask extends a pink tongue to touch a blue insect mask with bulbous pink eyes",
+        "recoveryMomentIndex": 2,
+        "titleIsGuess": true,
+        "titles": [
+          "Santa & Cie",
+          "Christmas & Co.",
+          "Санта и компания"
+        ],
+        "year": 2017,
+        "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink tongue scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 18030,
+      "usage": {
+        "promptTokenCount": 6527,
+        "candidatesTokenCount": 433,
+        "totalTokenCount": 6960
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Santa & Cie",
+            "year": 2017,
+            "sceneFit": "consistent",
+            "sceneConfidence": "high",
+            "sourceIndexes": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "observedMatch": "Yashil, oq mo‘ynali libosdagi Qorbobo va o‘yinchoq ustaxonasidagi elflar film tavsifiga mos. Elflar avval tojli malika va qurbaqa niqoblarini sinab ko‘rishadi, keyin hayvon shakllari bor ferma maketi bilan ishlashadi. Manbalarda aynan shu buyumlar tasvirlanmagan.",
+            "contradictions": [],
+            "evidenceIndexes": [
+              0
+            ]
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": true,
+        "title": "Santa & Cie",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2017,
+        "confidence": "high",
+        "answer": "Bu — «Santa & Cie» (2017), xalqaro nomi «Christmas & Co.». Lavhada yashil libosdagi Qorbobo va uning o‘yinchoq ustaxonasidagi elflar ko‘rinadi.",
+        "sourceIndexes": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "language": "uz",
+        "summary": "Sovg‘a tayyorlaydigan elflar birdan kasal bo‘lib qoladi. Rojdestvoni saqlab qolish uchun Qorbobo Yerga dori izlab boradi.",
+        "mediaType": "movie",
+        "visualFit": "consistent",
+        "evidence": [
+          {
+            "momentIndex": 4,
+            "sourceIndex": 5,
+            "sourceQuote": "The 92,000 responsible for manufacturing children's toys all become sick at the same time!",
+            "explanation": "Qizil kiyimli elf yog‘och panjara ortida ferma o‘yinchog‘i ustida ishlayapti. Bu kadr va yashil libosdagi Qorbobo tasviri filmda bolalar o‘yinchoqlarini tayyorlaydigan elflar haqidagi tavsifga mos.",
+            "distinctive": true
+          }
+        ]
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink tongue scene",
+      "replayed": true,
+      "organic": [
+        {
+          "title": "Santa & Cie Scenes & Quotes | 184 video clips",
+          "link": "https://clip.cafe/santa-and-cie-2017/?srsltid=AY6E963jWkL18j0g9PQreQRIfAgBJxmAWjDVSWIbpXomvu6QIeW4mhUj",
+          "displayedLink": "https://clip.cafe › santa-and-cie-2017",
+          "snippet": "Watch 184 video clips and quotes from Santa & Cie. Year 2017 Genre comedy Alain Chabat Santa Claus. Genre: comedy Year: 2017",
+          "position": 1
+        }
+      ],
+      "credits": 0
+    },
+    {
+      "query": "Santa & Cie 2017 synopsis",
+      "organic": [
+        {
+          "title": "Santa & Cie",
+          "link": "https://www.rottentomatoes.com/m/christmas_and_co",
+          "displayedLink": "https://www.rottentomatoes.com › m › christmas_and_co",
+          "snippet": "This is a delightful holiday family movie, with just a hint of adult humour. Synopsis Santa searches for a cure on Earth after the elves get sick.",
+          "position": 1
+        },
+        {
+          "title": "Christmas & Co. (2017)",
+          "link": "https://www.filmaffinity.com/us/film621643.html",
+          "displayedLink": "https://www.filmaffinity.com › us › film621643.html",
+          "snippet": "Synopsis When all the elves get sick, Santa must find a cure on Earth to save Christmas. Genre Comedy Christmas. Santa & Cie Running time 92 min.",
+          "position": 2
+        },
+        {
+          "title": "Christmas & Co (Santa & Cie)",
+          "link": "https://cineuropa.org/film/343705/",
+          "displayedLink": "https://cineuropa.org › film › 343705",
+          "snippet": "synopsis. When all the elves get sick, Santa must find a cure on Earth to save Christmas. international title: Christmas & Co. original title: Santa & Cie.",
+          "position": 3
+        },
+        {
+          "title": "Santa & Cie (2017)",
+          "link": "https://mubi.com/en/au/films/santa-cie",
+          "displayedLink": "https://mubi.com › en › ... › santa-cie",
+          "snippet": "When 92,000 elves, responsible for making children's gifts, get sick at the same time, Santa Claus has no other choice but to head to Earth with his reindeers ...",
+          "position": 4
+        },
+        {
+          "title": "Santa & Cie (2017) - Plot",
+          "link": "https://www.imdb.com/title/tt7018010/plotsummary/",
+          "displayedLink": "https://www.imdb.com › title › tt7018010 › plotsummary",
+          "snippet": "When all the elves get sick, Santa must find a cure on Earth to save Christmas. Synopsis.",
+          "position": 5
+        },
+        {
+          "title": "Christmas & Co. (2017) directed by Alain Chabat • Reviews, film + cast",
+          "link": "https://letterboxd.com/film/christmas-co/",
+          "displayedLink": "https://letterboxd.com › film › christmas-co",
+          "snippet": "Christmas is on its way and with it disaster. The 92,000 responsible for manufacturing children's toys all become sick at the same time!",
+          "rating": 3,
+          "ratingCount": 22477,
+          "position": 6
+        }
+      ],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-23T16:07:38.328Z",
+  "model": "gpt-6.2-sol",
+  "metadata": {
+    "durationSeconds": 38.159,
+    "sizeBytes": 1585166,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "result": {
+    "title": "Santa & Cie",
+    "titleUz": null,
+    "titleRu": null,
+    "year": 2017,
+    "confidence": "high",
+    "mediaType": "movie",
+    "language": "uz",
+    "sources": [
+      {
+        "title": "Christmas & Co. (2017)",
+        "url": "https://www.filmaffinity.com/us/film621643.html"
+      },
+      {
+        "title": "Christmas & Co (Santa & Cie)",
+        "url": "https://cineuropa.org/film/343705/"
+      },
+      {
+        "title": "Santa & Cie (2017)",
+        "url": "https://mubi.com/en/au/films/santa-cie"
+      },
+      {
+        "title": "Christmas & Co. (2017) directed by Alain Chabat • Reviews, film + cast",
+        "url": "https://letterboxd.com/film/christmas-co/"
+      }
+    ],
+    "identitySources": [
+      {
+        "title": "Christmas & Co. (2017)",
+        "url": "https://www.filmaffinity.com/us/film621643.html"
+      },
+      {
+        "title": "Christmas & Co (Santa & Cie)",
+        "url": "https://cineuropa.org/film/343705/"
+      },
+      {
+        "title": "Santa & Cie (2017)",
+        "url": "https://mubi.com/en/au/films/santa-cie"
+      },
+      {
+        "title": "Christmas & Co. (2017) directed by Alain Chabat • Reviews, film + cast",
+        "url": "https://letterboxd.com/film/christmas-co/"
+      }
+    ],
+    "details": {
+      "productionYears": {
+        "value": null,
+        "sources": []
+      },
+      "countries": {
+        "value": null,
+        "sources": []
+      },
+      "genres": {
+        "value": null,
+        "sources": []
+      },
+      "runtimeMinutes": {
+        "value": null,
+        "sources": []
+      },
+      "ageRating": {
+        "value": null,
+        "sources": []
+      },
+      "synopsis": {
+        "value": "Sovg‘a tayyorlaydigan elflar birdan kasal bo‘lib qoladi. Rojdestvoni saqlab qolish uchun Qorbobo Yerga dori izlab boradi.",
+        "sources": [
+          {
+            "title": "Christmas & Co. (2017)",
+            "url": "https://www.filmaffinity.com/us/film621643.html"
+          },
+          {
+            "title": "Christmas & Co (Santa & Cie)",
+            "url": "https://cineuropa.org/film/343705/"
+          },
+          {
+            "title": "Santa & Cie (2017)",
+            "url": "https://mubi.com/en/au/films/santa-cie"
+          },
+          {
+            "title": "Christmas & Co. (2017) directed by Alain Chabat • Reviews, film + cast",
+            "url": "https://letterboxd.com/film/christmas-co/"
+          }
+        ]
+      },
+      "directors": {
+        "value": null,
+        "sources": []
+      },
+      "budget": {
+        "value": null,
+        "sources": []
+      },
+      "boxOffice": {
+        "value": null,
+        "sources": []
+      },
+      "writers": {
+        "value": null,
+        "sources": []
+      },
+      "premiere": {
+        "value": null,
+        "sources": []
+      },
+      "imdb": {
+        "value": null,
+        "sources": []
+      },
+      "kinopoisk": {
+        "value": null,
+        "sources": []
+      },
+      "cast": [],
+      "characters": [],
+      "checkedAt": "2026-12-23T16:08:03.247Z"
+    },
+    "posters": [],
+    "sourceResearchComplete": false
+  },
+  "outcome": "identity_validated",
+  "finished": "2026-12-23T16:08:03.247Z",
+  "reportedCredits": 1
+}

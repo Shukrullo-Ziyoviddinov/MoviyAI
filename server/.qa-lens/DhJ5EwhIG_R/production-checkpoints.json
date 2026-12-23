@@ -1,0 +1,216 @@
+{
+  "_id": "b68fbdef8e28a0eec07bb084a57903030e5c6a3d0148ad91123a8c1c439b4298",
+  "checkpoints": {
+    "38c55bb5c64735629c92a0c54ef176374abacf750bda9c66f01ecd44b3d193e5": {
+      "moments": [
+        {
+          "seconds": 1.59475,
+          "observation": "At a brightly lit workbench, a worker holds a glossy blond princess mask with a gold crown over their face. Another worker faces them with mouth open. Both wear red sleeveless outfits over pale gray tops and tall, bent black hats.",
+          "dialogue": null
+        },
+        {
+          "seconds": 7.97375,
+          "observation": "The worker on the right holds up a green frog face topped with a gold crown. The worker on the left holds a flat green oval upright, and the princess mask lies face-up on the table between them.",
+          "dialogue": null
+        },
+        {
+          "seconds": 17.54225,
+          "observation": "Two workers hold oversized masks against their faces. A long pink tongue extends from the turquoise frog mask on the left and touches the blue insect mask with bulbous pink eyes on the right.",
+          "dialogue": null
+        },
+        {
+          "seconds": 20.73175,
+          "observation": "A gray-haired man with a full white beard and an embroidered green coat edged in thick white fur looks upward against a dark blue backdrop dotted with lights.",
+          "dialogue": null
+        },
+        {
+          "seconds": 27.11075,
+          "observation": "A red-clad worker leans down and reaches behind an upright wooden grid on a tabletop model. Cutout farm animals stand on its green slatted base in front of layered hills and a red barn.",
+          "dialogue": null
+        },
+        {
+          "seconds": 36.67925,
+          "observation": "Seen from behind, the green-coated man faces a colorful plaza where a teddy bear hangs below a transparent sphere against a starry sky. A red-clad worker crosses the foreground carrying a box.",
+          "dialogue": null
+        }
+      ],
+      "clues": [
+        "Workshop workers wear matching red outfits, pale gray tops, and tall black hats with curved tips.",
+        "The workbench holds oversized character masks, including a crowned blond princess and a crowned green frog.",
+        "A separate turquoise frog mask extends a pink tongue to a bug mask with huge pink eyes.",
+        "The tabletop farm appears both as a model with upright cutouts and as a close-up of illustrated blocks showing farm animals and a barn.",
+        "A white-bearded man wears an embroidered green coat with wide white fur trim.",
+        "The Uzbek overlay reads “Sarguzasht film xohlovchilar uchun”, “Ajoyib film”, and “Film kodi: 388”."
+      ],
+      "visualMedium": "live_action",
+      "searchAnchors": [
+        "crowned princess and green frog masks",
+        "frog mask tongue touches pink-eyed insect mask",
+        "wooden grid and illustrated farm blocks",
+        "white-fur green coat beneath floating teddy bear"
+      ],
+      "actorHypotheses": [
+        {
+          "name": "Alain Chabat",
+          "confidence": "high"
+        }
+      ],
+      "sceneQuery": "Alain Chabat green fur-trimmed coat toy workshop red-clad workers frog mask pink tongue insect eyes wooden farm puzzle scene",
+      "recoveryQuery": "Toy workshop workers hold masks to their faces as a turquoise frog mask extends a pink tongue to touch a blue insect mask with bulbous pink eyes",
+      "recoveryMomentIndex": 2,
+      "titleIsGuess": true,
+      "titles": [
+        "Santa & Cie",
+        "Christmas & Co.",
+        "Санта и компания"
+      ],
+      "year": 2017,
+      "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink tongue scene",
+      "searchable": true,
+      "language": "uz"
+    },
+    "6d28bc5b9bab392ee738b494d4e58c7e95e4fa9791bbb4cf7eded731ea5385a6": {
+      "searchParameters": {
+        "q": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink tongue scene",
+        "type": "search",
+        "num": 6,
+        "engine": "google"
+      },
+      "organic": [
+        {
+          "title": "Santa & Cie Scenes & Quotes | 184 video clips",
+          "link": "https://clip.cafe/santa-and-cie-2017/?srsltid=AY6E963jWkL18j0g9PQreQRIfAgBJxmAWjDVSWIbpXomvu6QIeW4mhUj",
+          "displayedLink": "https://clip.cafe › santa-and-cie-2017",
+          "snippet": "Watch 184 video clips and quotes from Santa & Cie. Year 2017 Genre comedy Alain Chabat Santa Claus. Genre: comedy Year: 2017",
+          "position": 1
+        }
+      ],
+      "credits": 1
+    },
+    "75cb3fb131c31de0a8c14d97a0bd69e7e7fc80d8e6c4d7fa0db59135a6bcdbaf": {
+      "candidateChecks": [
+        {
+          "title": "Santa & Cie",
+          "year": 2017,
+          "sceneFit": "uncertain",
+          "sceneConfidence": "medium",
+          "sourceIndexes": [
+            0
+          ],
+          "observedMatch": "Yashil, oq mo‘ynali palto kiygan oq soqolli qahramon manbadagi Santa Claus obraziga mos keladi. Ammo manbada ustaxonadagi qurbaqa va hasharot niqoblari yoki yog‘och ferma maketi tasvirlanmagan.",
+          "contradictions": [],
+          "evidenceIndexes": []
+        }
+      ],
+      "mediaOrigin": "edited",
+      "discoveryLead": {
+        "sourceIndex": 0,
+        "momentIndex": 3,
+        "sourceQuote": "Alain Chabat Santa Claus."
+      },
+      "matched": false,
+      "title": "Santa & Cie",
+      "titleUz": null,
+      "titleRu": null,
+      "year": 2017,
+      "confidence": "low",
+      "answer": "Eng ehtimoliy variant — «Santa & Cie» (2017), lekin berilgan manba aynan shu ustaxona sahnasini tasdiqlamaydi. Film nomi yoki subtitr ko‘rinadigan yana bir kadr yubora olasizmi?",
+      "sourceIndexes": [
+        0
+      ],
+      "language": "uz",
+      "summary": null,
+      "mediaType": "movie",
+      "visualFit": "uncertain",
+      "evidence": []
+    },
+    "338bf6e2bb46d5dfe1db43e13783b1573c4f0c24e045089e20574ddfc096a71c": {
+      "searchParameters": {
+        "q": "Toy workshop workers hold masks to their faces as a turquoise frog mask extends a pink tongue to touch a blue insect mask with bulbous pink eyes movie scene",
+        "type": "search",
+        "num": 6,
+        "engine": "google"
+      },
+      "organic": [
+        {
+          "title": "scene 6 pt two Flashcards",
+          "link": "https://quizlet.com/1164811197/scene-6-pt-two-flash-cards/",
+          "displayedLink": "https://quizlet.com › 1164811197 › scene-6-pt-two-flash-cards",
+          "snippet": "Learn with flashcards, games, and more. Play your way to mastery with fun games. Beyond adorable and no woman should be denied her dog Perfect. Now that's a ...",
+          "position": 1
+        },
+        {
+          "title": "Poppy Playtime Funny 3",
+          "link": "https://www.youtube.com/watch?v=HvdAABoDnW8",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Share your videos with friends, family, and the world.",
+          "position": 2
+        },
+        {
+          "title": "<b>The</b> Foe of Many <b>Masks</b>",
+          "link": "https://www.youtube.com/watch?v=4kdBPK-gZCo",
+          "displayedLink": "https://www.youtube.com › watch",
+          "snippet": "Share your videos with friends, family, and the world.",
+          "position": 3
+        },
+        {
+          "title": "10/26 Flashcards",
+          "link": "https://quizlet.com/1223329719/1026-flash-cards/",
+          "displayedLink": "https://quizlet.com › 1223329719 › 1026-flash-cards",
+          "snippet": "Study with Quizlet and memorize flashcards containing terms. Play your way to mastery with fun games Match Blocks. Respiratory ConditionsDrugs. ...",
+          "date": "22 hours ago",
+          "position": 4
+        },
+        {
+          "title": "Flashcards 30",
+          "link": "https://quizlet.com/656343849/flashcards?funnelUUID=ad83d26a-a42a-435d-943e-f311a9273779",
+          "displayedLink": "https://quizlet.com › 656343849 › flashcards",
+          "snippet": "Quizlet has study tools to help you learn anything. Improve your grades and reach your goals with flashcards, practice tests and expert-written solutions today.",
+          "position": 5
+        },
+        {
+          "title": "SCENE 1.5 Flashcards",
+          "link": "https://quizlet.com/1166892212/scene-15-flash-cards/",
+          "displayedLink": "https://quizlet.com › 1166892212 › scene-15-flash-cards",
+          "snippet": "Study with Quizlet and memorize flashcards containing terms like HALLEY: Play your way to mastery with fun games. The best way to study.",
+          "position": 6
+        }
+      ],
+      "credits": 1
+    },
+    "4c74929f02b529e9d7ab04df08d8b5e9526c95c4a6a327ba91397be9f0359ebc": {
+      "candidateChecks": [
+        {
+          "title": "Santa & Cie",
+          "year": 2017,
+          "sceneFit": "uncertain",
+          "sceneConfidence": "medium",
+          "sourceIndexes": [
+            6
+          ],
+          "observedMatch": "Yashil, oq mo‘ynali palto kiygan oq soqolli qahramon va o‘yinchoq ustaxonasidagi ishchilar Santa haqidagi filmga mos keladi. Ammo manba tojli niqoblar, qurbaqaning hasharot niqobiga tekkan uzun tili yoki yog‘och ferma maketi sahnasini tasdiqlamaydi.",
+          "contradictions": [],
+          "evidenceIndexes": []
+        }
+      ],
+      "mediaOrigin": "edited",
+      "discoveryLead": null,
+      "matched": false,
+      "title": "Santa & Cie",
+      "titleUz": null,
+      "titleRu": null,
+      "year": 2017,
+      "confidence": "low",
+      "answer": "Eng ehtimoliy nom — «Santa & Cie» (2017). Oq soqolli qahramon va rang-barang o‘yinchoq ustaxonasi filmga mos, lekin manba aynan niqoblar yoki ferma maketi sahnasini tasdiqlamaydi. Tekshirish uchun boshqa sahnadan kadr yoki subtitr ko‘rinadigan kadr yubora olasizmi?",
+      "sourceIndexes": [
+        6
+      ],
+      "language": "uz",
+      "summary": null,
+      "mediaType": "movie",
+      "visualFit": "uncertain",
+      "evidence": []
+    }
+  },
+  "status": "pending"
+}

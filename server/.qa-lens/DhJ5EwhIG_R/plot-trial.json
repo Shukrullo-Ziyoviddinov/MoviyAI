@@ -1,0 +1,156 @@
+{
+  "calls": [
+    {
+      "elapsedMs": 0,
+      "result": {
+        "moments": [
+          {
+            "seconds": 1.59475,
+            "observation": "At a brightly lit workbench, a worker holds a glossy blond princess mask with a gold crown over their face. Another worker faces them with mouth open. Both wear red sleeveless outfits over pale gray tops and tall, bent black hats.",
+            "dialogue": null
+          },
+          {
+            "seconds": 7.97375,
+            "observation": "The worker on the right holds up a green frog face topped with a gold crown. The worker on the left holds a flat green oval upright, and the princess mask lies face-up on the table between them.",
+            "dialogue": null
+          },
+          {
+            "seconds": 17.54225,
+            "observation": "Two workers hold oversized masks against their faces. A long pink tongue extends from the turquoise frog mask on the left and touches the blue insect mask with bulbous pink eyes on the right.",
+            "dialogue": null
+          },
+          {
+            "seconds": 20.73175,
+            "observation": "A gray-haired man with a full white beard and an embroidered green coat edged in thick white fur looks upward against a dark blue backdrop dotted with lights.",
+            "dialogue": null
+          },
+          {
+            "seconds": 27.11075,
+            "observation": "A red-clad worker leans down and reaches behind an upright wooden grid on a tabletop model. Cutout farm animals stand on its green slatted base in front of layered hills and a red barn.",
+            "dialogue": null
+          },
+          {
+            "seconds": 36.67925,
+            "observation": "Seen from behind, the green-coated man faces a colorful plaza where a teddy bear hangs below a transparent sphere against a starry sky. A red-clad worker crosses the foreground carrying a box.",
+            "dialogue": null
+          }
+        ],
+        "clues": [
+          "Workshop workers wear matching red outfits, pale gray tops, and tall black hats with curved tips.",
+          "The workbench holds oversized character masks, including a crowned blond princess and a crowned green frog.",
+          "A separate turquoise frog mask extends a pink tongue to a bug mask with huge pink eyes.",
+          "The tabletop farm appears both as a model with upright cutouts and as a close-up of illustrated blocks showing farm animals and a barn.",
+          "A white-bearded man wears an embroidered green coat with wide white fur trim.",
+          "The Uzbek overlay reads “Sarguzasht film xohlovchilar uchun”, “Ajoyib film”, and “Film kodi: 388”."
+        ],
+        "visualMedium": "live_action",
+        "searchAnchors": [
+          "crowned princess and green frog masks",
+          "frog mask tongue touches pink-eyed insect mask",
+          "wooden grid and illustrated farm blocks",
+          "white-fur green coat beneath floating teddy bear"
+        ],
+        "actorHypotheses": [
+          {
+            "name": "Alain Chabat",
+            "confidence": "high"
+          }
+        ],
+        "sceneQuery": "Alain Chabat green fur-trimmed coat toy workshop red-clad workers frog mask pink tongue insect eyes wooden farm puzzle scene",
+        "recoveryQuery": "Toy workshop workers hold masks to their faces as a turquoise frog mask extends a pink tongue to touch a blue insect mask with bulbous pink eyes",
+        "recoveryMomentIndex": 2,
+        "titleIsGuess": true,
+        "titles": [
+          "Santa & Cie",
+          "Christmas & Co.",
+          "Санта и компания"
+        ],
+        "year": 2017,
+        "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink tongue scene",
+        "searchable": true,
+        "language": "uz"
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "elapsedMs": 8852,
+      "usage": {
+        "promptTokenCount": 6123,
+        "candidatesTokenCount": 352,
+        "totalTokenCount": 6475
+      },
+      "result": {
+        "candidateChecks": [
+          {
+            "title": "Santa & Cie",
+            "year": 2017,
+            "sceneFit": "uncertain",
+            "sceneConfidence": "low",
+            "sourceIndexes": [
+              0
+            ],
+            "observedMatch": "Yashil, oq mo‘ynali kiyimdagi soqolli qahramon va qizil kiyimli ustaxona ishchilari manbadagi Santa Klaus obraziga umumiy jihatdan mos. Biroq manbada tojli qurbaqa niqobi, hasharot niqobiga tegadigan uzun til yoki fermani tasvirlovchi o‘yinchoq maketi haqida ma’lumot yo‘q.",
+            "contradictions": [],
+            "evidenceIndexes": []
+          }
+        ],
+        "mediaOrigin": "edited",
+        "discoveryLead": null,
+        "matched": false,
+        "title": "Santa & Cie",
+        "titleUz": null,
+        "titleRu": null,
+        "year": 2017,
+        "confidence": "low",
+        "answer": "Eng ehtimoliy nom — «Santa & Cie» (2017), lekin berilgan manba aynan shu ustaxona sahnasini tasdiqlamaydi. Aniqlash uchun dialog eshitiladigan qisqa parcha yoki boshqa sahnadan kadr yubora olasizmi?",
+        "sourceIndexes": [
+          0
+        ],
+        "language": "uz",
+        "summary": null,
+        "mediaType": "movie",
+        "visualFit": "uncertain",
+        "evidence": []
+      }
+    }
+  ],
+  "searches": [
+    {
+      "query": "Santa & Cie 2017 Alain Chabat toy workshop frog mask pink tongue scene",
+      "replayed": true,
+      "organic": [
+        {
+          "title": "Santa & Cie Scenes & Quotes | 184 video clips",
+          "link": "https://clip.cafe/santa-and-cie-2017/?srsltid=AY6E963jWkL18j0g9PQreQRIfAgBJxmAWjDVSWIbpXomvu6QIeW4mhUj",
+          "displayedLink": "https://clip.cafe › santa-and-cie-2017",
+          "snippet": "Watch 184 video clips and quotes from Santa & Cie. Year 2017 Genre comedy Alain Chabat Santa Claus. Genre: comedy Year: 2017",
+          "position": 1
+        }
+      ],
+      "credits": 0
+    },
+    {
+      "query": "\"Santa & Cie\" 2017 plot synopsis Wikipedia",
+      "organic": [],
+      "credits": 1
+    }
+  ],
+  "started": "2026-12-23T16:04:50.599Z",
+  "model": "gpt-6.2-sol",
+  "metadata": {
+    "durationSeconds": 38.159,
+    "sizeBytes": 1585166,
+    "width": 360,
+    "height": 640,
+    "mimeType": "video/webm",
+    "hasAudio": true
+  },
+  "replayedObservations": true,
+  "failure": {
+    "name": "ChatFailure",
+    "code": "identity_unconfirmed",
+    "status": null
+  },
+  "finished": "2026-12-23T16:05:01.992Z",
+  "reportedCredits": 1
+}
